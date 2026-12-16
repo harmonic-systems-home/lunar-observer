@@ -123,9 +123,10 @@ Lunar II (Jack Fitzmier):
 - **Binoculars:** Nikon Monarch M7 8×42, 8.3° field.
 - **Prior certificates:** none (no Lunar certificate yet, no 2019 Apollo 50th). Lunar comes first; Lunar II and Lunar Evolution evidence can be gathered early but can't be submitted until Lunar is awarded.
 - **Public identity:** Rick Wilson, Pleasanton CA, member of [Tri-Valley Stargazers](https://trivalleystargazers.org/).
-- **Sites:** the backyard patio (trees and neighbouring houses limit the sky, especially low west/southwest) and a common lawn about four houses away with a more open view, used with the DWARF on a tripod. Setting photos are in the private inbox; the horizon profiles still need the iPhone originals (time and compass heading) or a by-hand estimate.
+- **Sites:** the backyard patio and a common lawn about four houses away, both with the DWARF. Rough horizon profiles (private) were fitted from one iPhone photo each, calibrated on the Moon's computed position: toward the southwest the trees and rooflines stand about 20–28° high, with gaps down to about 12° (backyard) and 14° (lawn). The compass headings were 2–3° off.
+- **Publishing setting photos:** allowed, one by one with Rick's approval, with the location rounded to whole degrees. Purpose: show that lunar observing works from a townhouse patio with trees and rooftops in the way; the About page should make this point.
 - **DWARF stacks:** 2026-12-12, -14 and -15 exported from Photos and staged in the private inbox. Their frame counts aren't in the EXIF.
-- **2026-12-15 seeing:** recorded as poor (judged live) in the Moon Mosaic run log.
+- **2026-12-15 conditions:** sky clear, seeing poor (turbulent), now recorded in the Moon Mosaic run log.
 
 ## Next: Phase 1 plan
 
