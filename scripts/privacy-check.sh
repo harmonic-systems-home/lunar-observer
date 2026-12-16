@@ -24,8 +24,15 @@ for f in "${files[@]}"; do
   case "$(printf '%s' "$f" | tr '[:upper:]' '[:lower:]')" in
     *.jpg|*.jpeg|*.heic|*.png|*.tif|*.tiff|*.dng|*.mov|*.mp4)
       if command -v exiftool >/dev/null 2>&1; then
-        if exiftool -q -q -gps:all -location:all "$f" | grep -q .; then
-          echo "$f: image contains GPS/location metadata (strip with: exiftool -all= \"$f\")"
+        # Allowed: latitude/longitude rounded to whole degrees, plus the
+        # compass heading. Anything else that locates the image is blocked.
+        bad="$(exiftool -q -q -n -s -gps:all -xmp:all -location:all "$f" | awk '
+          $1 ~ /^GPS(VersionID|ImgDirection|ImgDirectionRef|LatitudeRef|LongitudeRef)$/ { next }
+          $1 ~ /^GPS(Latitude|Longitude)$/ { if ($3 == int($3)) next }
+          $1 == "GPSPosition" { if ($3 == int($3) && $4 == int($4)) next }
+          $1 ~ /^(Location|City|State|Country|Sub-location|Province)/ || $1 ~ /^GPS/ { print $1 }' | sort -u | paste -sd, -)"
+        if [ -n "$bad" ]; then
+          echo "$f: image has location metadata finer than whole degrees ($bad)"
           status=1
         fi
       else

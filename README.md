@@ -16,6 +16,17 @@ Moon's geometry and the weather forecast.
 - Credit is never inferred: each piece of evidence is linked to a requirement
   by hand and reviewed.
 
+## Where the observing happens
+
+Rick Wilson, Pleasanton CA, member of [Tri-Valley Stargazers](https://trivalleystargazers.org/).
+Lunar observing doesn't need a dark site or an open horizon. These are the two spots used,
+a townhouse patio and a shared lawn a few doors away, with trees and rooflines blocking the
+sky up to about 20–28° in the southwest.
+
+| Backyard patio (2026-12-12, crescent Moon in the gap) | Common lawn (2026-12-13) |
+|---|---|
+| <img src="site/images/setting/setting_home-backyard_2026-12-12.jpg" width="300" alt="DWARF 3 smart telescope on a townhouse patio at dusk, crescent Moon visible above the trees"> | <img src="site/images/setting/setting_common-lawn_2026-12-13.jpg" width="300" alt="DWARF 3 on a tripod on a shared lawn at night, Moon above the trees"> |
+
 ## Layout
 
 | Path | Contents |
