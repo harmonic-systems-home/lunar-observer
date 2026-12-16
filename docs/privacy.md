@@ -1,0 +1,35 @@
+# Privacy
+
+This repository and its GitHub Pages site are public. The observing data behind them is not.
+
+## What stays out of the repo
+
+| Category | Examples |
+|---|---|
+| Observing location | Home latitude/longitude and elevation, exact portable sites, horizon details that identify the house |
+| Image metadata | EXIF/XMP GPS, FITS site keywords, device and camera serial numbers |
+| Originals | SER videos, raw frames, TIFFs, full-size stacks, Moon Mosaic run folders |
+| Private records | The local database, import logs, submission packets, contact details |
+| Official worksheets | The AL checklists and target lists (linked, summarized, never copied) |
+| Credentials | API keys and tokens (1Password, cached in the Keychain; never in JS, JSON, logs or commits) |
+
+## Where it lives instead
+
+- **Data folder** (`data_dir` in `config/lunar-observer.local.toml`): the database, imports, reference copies of official documents. Currently on the Express drive; may be backed up to the NAS.
+- **Site:** read from Celestron-Workbench's git-ignored `config/site.local.toml`. Public output uses only a region label.
+- **Fixtures:** synthetic data only, clearly marked, never counted as progress.
+
+## Published images
+
+Public derivatives follow Celestron-Workbench's 2026-11-20 rule for the owner's own Moon images:
+location rounded to whole degrees (or removed) in every metadata field, altitude removed,
+serial numbers and unique identifiers removed, capture time and stacking details kept.
+Only images approved in the review step are exported, and only at a capped size.
+
+## Automated checks
+
+- `scripts/privacy-check.sh` scans files for coordinate-like values, private IPs, MAC addresses, serials, personal email addresses and image GPS metadata.
+- `.githooks/pre-commit` runs it on staged files (`git config core.hooksPath .githooks`).
+- CI runs it on every push and pull request.
+
+For a deliberate match, such as an example in documentation, put `privacy-check: allow` on the same line.

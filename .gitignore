@@ -1,0 +1,30 @@
+# --- Private data: never commit (see docs/privacy.md) ---
+*.local.*
+*.sqlite
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+*.ser
+*.fits
+*.fit
+*.tif
+*.tiff
+*.heic
+*.HEIC
+*.jpg
+*.jpeg
+*.png
+!/site/images/**
+.env
+.env.*
+
+# --- Python ---
+__pycache__/
+.venv/
+*.egg-info/
+
+# --- OS / editors ---
+.DS_Store
+.vscode/
+.idea/

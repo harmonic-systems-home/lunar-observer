@@ -1,0 +1,12 @@
+# Copy to config/lunar-observer.local.toml (git-ignored) and fill in.
+
+# Private data folder: database, imports, official reference copies.
+data_dir = "/path/to/Lunar Observer"
+
+# Where existing captures live (read-only to this project).
+moon_mosaic_dir = "/path/to/Moon Mosaic"
+dwarf_dir = "/path/to/DWARF 3"
+
+# Home site: a TOML file with latitude, longitude and time_zone
+# (Celestron-Workbench's config/site.local.toml has this shape).
+site_file = "/path/to/site.local.toml"
