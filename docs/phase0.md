@@ -118,14 +118,14 @@ Lunar II (Jack Fitzmier):
 9. On the imaging path, can tasks 1–3 (full-Moon sketch map) be met with an annotated full-Moon image?
 10. Is the 2006 target list (served as the 2023 PDF) still current?
 
-## Questions for Rick
+## Answers from Rick (2026-12-16)
 
-- Which Nikon Monarch M7 binocular (8×30, 8×42, 10×30 or 10×42)? Which EdgeHD eyepieces?
-- Have you already earned the Lunar certificate, or the 2019 NASA Apollo 50th Observing Challenge certificate (it gives Lunar Evolution credit for the Apollo sites)?
-- The horizon from the backyard: a rough obstruction profile by azimuth to start with.
-- The public site: title, real name or initials, region label (e.g. "Tri-Valley, CA").
-- Exporting the 2026-12-15 DWARF stack from Photos: as an original (with EXIF) into `<data>/inbox/`?
-- "Poor seeing" on 2026-12-15 was observed live but isn't in the run log's `conditions`. Should it be added there, or recorded only in this project's session?
+- **Binoculars:** Nikon Monarch M7 8×42, 8.3° field.
+- **Prior certificates:** none (no Lunar certificate yet, no 2019 Apollo 50th). Lunar comes first; Lunar II and Lunar Evolution evidence can be gathered early but can't be submitted until Lunar is awarded.
+- **Public identity:** Rick Wilson, Pleasanton CA, member of [Tri-Valley Stargazers](https://trivalleystargazers.org/).
+- **Sites:** the backyard patio (trees and neighbouring houses limit the sky, especially low west/southwest) and a common lawn about four houses away with a more open view, used with the DWARF on a tripod. Setting photos are in the private inbox; the horizon profiles still need the iPhone originals (time and compass heading) or a by-hand estimate.
+- **DWARF stacks:** 2026-12-12, -14 and -15 exported from Photos and staged in the private inbox. Their frame counts aren't in the EXIF.
+- **2026-12-15 seeing:** recorded as poor (judged live) in the Moon Mosaic run log.
 
 ## Next: Phase 1 plan
 
