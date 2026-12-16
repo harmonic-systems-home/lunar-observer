@@ -1,0 +1,72 @@
+{
+ "note": "Planning heuristics, not measurements and not program rules. Minutes. Edit freely; `lunar-observer estimate` reads this file. Evidence for the numbers is in each method's basis.",
+ "methods": {
+  "eye": {
+   "label": "Naked eye",
+   "family": "visual",
+   "setup_min": 0,
+   "per_target_min": 2,
+   "basis": "Step outside, look, note the time and conditions."
+  },
+  "binocular": {
+   "label": "Binoculars (Monarch M7 8x42)",
+   "family": "visual",
+   "setup_min": 3,
+   "per_target_min": 4,
+   "basis": "Fetch binoculars (optional tripod); find each feature against a chart and note it."
+  },
+  "telescope-visual": {
+   "label": "Evolution 8 EdgeHD, eyepiece",
+   "family": "visual",
+   "setup_min": 45,
+   "per_target_min": 6,
+   "basis": "Carry out, StarSense alignment, about 30-45 min cool-down overlapping it; then find, study and note each feature."
+  },
+  "dwarf": {
+   "label": "DWARF 3 (whole-disk stack)",
+   "family": "imaging",
+   "setup_min": 10,
+   "per_capture_min": 8,
+   "processing_per_capture_min": 10,
+   "per_target_min": 2,
+   "basis": "Tripod, app, calibration and go-to the Moon; ~600 frames plus on-device stacking per capture; download and adjust afterwards. One capture covers every target lit that night; per target is identifying and annotating it."
+  },
+  "evolution-single": {
+   "label": "Evolution 8 EdgeHD + ASI482MC, single target (ASIStudio)",
+   "family": "imaging",
+   "setup_min": 50,
+   "per_target_min": 10,
+   "processing_per_target_min": 20,
+   "basis": "Setup with cool-down; per target centre, focus and capture 1,000-2,000 frames (45-90 s at ~23 fps), usually twice; stack and sharpen each afterwards."
+  },
+  "evolution-mosaic": {
+   "label": "Evolution 8 EdgeHD + ASI482MC, Moon Mosaic",
+   "family": "imaging",
+   "setup_min": 75,
+   "per_capture_min": 20,
+   "processing_per_capture_min": 100,
+   "per_target_min": 3,
+   "basis": "2026-12-15: setup runs 18:49-19:48, mosaics 20:04-20:10 (17 min recorded per run), TIFF 21:52 and JPEG 21:59, so ~75 min setup and ~100 min of mostly unattended PSS + Hugin processing. 600 frames per tile would lengthen the capture to ~20 min."
+  }
+ },
+ "evidence_extra_min": {
+  "description": 5,
+  "sketch": 25,
+  "sketch-or-image": 0,
+  "epoch-estimate": 3,
+  "epoch-actual": 2,
+  "epoch-reasoning": 5,
+  "site-rationale": 10
+ },
+ "imaging_choice": {
+  "note": "How the estimator picks an imaging method per requirement. DWARF native sampling is ~5 km/px at the Moon, EdgeHD + ASI482MC ~1.1 km/px.",
+  "dwarf_min_feature_km": 25,
+  "narrow_types": ["Rima", "Rupes", "Vallis", "Catena", "Dorsum", "Mons"],
+  "narrow_types_note": "Linear or small-relief features: their Gazetteer size is a length, so they go to the EdgeHD whatever it says.",
+  "mosaic_when_single_targets_at_least": 4
+ },
+ "approximate_age": {
+  "note": "Until Phase 3 geometry: the lunar age (days after new) when the morning terminator crosses longitude L (east-positive) is about 7.4 - L/12.19; the evening terminator 14.77 days later. Targets within ±1 day share a night.",
+  "bin_days": 1
+ }
+}

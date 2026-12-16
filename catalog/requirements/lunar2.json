@@ -1,0 +1,1718 @@
+[
+ {
+  "id": "lunar2.001",
+  "number": 1,
+  "name": "Full-Moon nearside sketch map",
+  "section": "Full-Moon sketch map (3 credits)",
+  "evidence": [
+   "sketch"
+  ],
+  "lighting": {
+   "class": "full"
+  },
+  "kind": "activity",
+  "together": [
+   "lunar2.001",
+   "lunar2.002",
+   "lunar2.003"
+  ],
+  "summary": "One sketch map of the nearside at full Moon, at least 5 in. across, drawn from observation; label maria, prominent craters and major rays (maps may be used only for labelling). Counts as tasks 1-3."
+ },
+ {
+  "id": "lunar2.002",
+  "number": 2,
+  "name": "Full-Moon nearside sketch map",
+  "section": "Full-Moon sketch map (3 credits)",
+  "evidence": [
+   "sketch"
+  ],
+  "lighting": {
+   "class": "full"
+  },
+  "kind": "activity",
+  "together": [
+   "lunar2.001",
+   "lunar2.002",
+   "lunar2.003"
+  ],
+  "summary": "One sketch map of the nearside at full Moon, at least 5 in. across, drawn from observation; label maria, prominent craters and major rays (maps may be used only for labelling). Counts as tasks 1-3."
+ },
+ {
+  "id": "lunar2.003",
+  "number": 3,
+  "name": "Full-Moon nearside sketch map",
+  "section": "Full-Moon sketch map (3 credits)",
+  "evidence": [
+   "sketch"
+  ],
+  "lighting": {
+   "class": "full"
+  },
+  "kind": "activity",
+  "together": [
+   "lunar2.001",
+   "lunar2.002",
+   "lunar2.003"
+  ],
+  "summary": "One sketch map of the nearside at full Moon, at least 5 in. across, drawn from observation; label maria, prominent craters and major rays (maps may be used only for labelling). Counts as tasks 1-3."
+ },
+ {
+  "id": "lunar2.004",
+  "number": 4,
+  "name": "Alpetragius",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Alpetragius"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.005",
+  "number": 5,
+  "name": "Arago",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Arago"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.006",
+  "number": 6,
+  "name": "Arago Alpha & Arago Beta",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Arago Alpha",
+   "Arago Beta"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.007",
+  "number": 7,
+  "name": "Aristarchus Plateau",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Aristarchus"
+  ],
+  "lighting": {
+   "class": "research"
+  },
+  "source_note": "source name: Aristarchus Plateau"
+ },
+ {
+  "id": "lunar2.008",
+  "number": 8,
+  "name": "Baco",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Baco"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.009",
+  "number": 9,
+  "name": "Bailly",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Bailly"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.010",
+  "number": 10,
+  "name": "Beer, Beer Catena & Feuillée",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Beer",
+   "Catena Beer",
+   "Feuillée"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.011",
+  "number": 11,
+  "name": "Bullialdus, Bullialdus A & Bullialdus B",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Bullialdus",
+   "Bullialdus A",
+   "Bullialdus B"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.012",
+  "number": 12,
+  "name": "Cassini, Cassini A & Cassini B",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Cassini",
+   "Cassini A",
+   "Cassini B"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.013",
+  "number": 13,
+  "name": "Cauchy, Cauchy Omega & Cauchy Tau",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Cauchy",
+   "Cauchy Omega",
+   "Cauchy Tau"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.014",
+  "number": 14,
+  "name": "Censorinus",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Censorinus"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.015",
+  "number": 15,
+  "name": "Crüger",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Crüger"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.016",
+  "number": 16,
+  "name": "Dorsa Lister & Smirnov (Serpentine Ridge)",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Dorsa Lister",
+   "Dorsa Smirnov"
+  ],
+  "lighting": {
+   "class": "research"
+  },
+  "source_note": "source spelling: Dorsae Lister & Smirnov"
+ },
+ {
+  "id": "lunar2.017",
+  "number": 17,
+  "name": "Grimaldi basin, outer and inner rings",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Grimaldi"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.018",
+  "number": 18,
+  "name": "Hainzel, Hainzel A & Hainzel C",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Hainzel",
+   "Hainzel A",
+   "Hainzel C"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.019",
+  "number": 19,
+  "name": "Hercules, Hercules G & Hercules E",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Hercules",
+   "Hercules G",
+   "Hercules E"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.020",
+  "number": 20,
+  "name": "Hesiodus A",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Hesiodus A"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.021",
+  "number": 21,
+  "name": "Hortensius dome field",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Hortensius"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.022",
+  "number": 22,
+  "name": "Julius Caesar",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Julius Caesar"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.023",
+  "number": 23,
+  "name": "Kies",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Kies"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.024",
+  "number": 24,
+  "name": "Kies Pi",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Kies Pi"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.025",
+  "number": 25,
+  "name": "Lacus Mortis",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Lacus Mortis"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.026",
+  "number": 26,
+  "name": "Linné",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Linné"
+  ],
+  "lighting": {
+   "class": "research"
+  },
+  "source_note": "source spelling: Linne"
+ },
+ {
+  "id": "lunar2.027",
+  "number": 27,
+  "name": "Lamont",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Lamont"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.028",
+  "number": 28,
+  "name": "Mairan",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Mairan"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.029",
+  "number": 29,
+  "name": "Mare Australe",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Mare Australe"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.030",
+  "number": 30,
+  "name": "Mare Cognitum",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Mare Cognitum"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.031",
+  "number": 31,
+  "name": "Mare Humboldtianum basin",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Mare Humboldtianum"
+  ],
+  "lighting": {
+   "class": "research"
+  },
+  "source_note": "source spelling: Humboltianum"
+ },
+ {
+  "id": "lunar2.032",
+  "number": 32,
+  "name": "Mare Insularum & Sinus Aestuum",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Mare Insularum",
+   "Sinus Aestuum"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.033",
+  "number": 33,
+  "name": "Mare Marginis",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Mare Marginis"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.034",
+  "number": 34,
+  "name": "Mare Smythii",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Mare Smythii"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.035",
+  "number": 35,
+  "name": "Mare Spumans",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Mare Spumans"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.036",
+  "number": 36,
+  "name": "Mare Undarum",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Mare Undarum"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.037",
+  "number": 37,
+  "name": "Marius Hills",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Marius"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.038",
+  "number": 38,
+  "name": "Mersenius",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Mersenius"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.039",
+  "number": 39,
+  "name": "Milichius Pi",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Milichius Pi"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.040",
+  "number": 40,
+  "name": "Mons Gruithuisen Gamma & Mons Gruithuisen Delta",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Mons Gruithuisen Gamma",
+   "Mons Gruithuisen Delta"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.041",
+  "number": 41,
+  "name": "Mons Rümker (Rümker Hills)",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Mons Rümker"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.042",
+  "number": 42,
+  "name": "Montes Agricola",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Montes Agricola"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.043",
+  "number": 43,
+  "name": "Montes Cordillera",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Montes Cordillera"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.044",
+  "number": 44,
+  "name": "Montes Foucault (just west and north of Foucault crater)",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Foucault"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.045",
+  "number": 45,
+  "name": "Montes Rook",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Montes Rook"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.046",
+  "number": 46,
+  "name": "Montes Recti, Teneriffe & Spitzbergen",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Montes Recti",
+   "Montes Teneriffe",
+   "Montes Spitzbergen"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.047",
+  "number": 47,
+  "name": "Mösting A",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Mösting A"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.048",
+  "number": 48,
+  "name": "Promontorium Archerusia",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Promontorium Archerusia"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.049",
+  "number": 49,
+  "name": "Regiomontanus & Regiomontanus A",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Regiomontanus",
+   "Regiomontanus A"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.050",
+  "number": 50,
+  "name": "Rabbi Levi",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Rabbi Levi"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.051",
+  "number": 51,
+  "name": "Rima Ariadaeus",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Rima Ariadaeus"
+  ],
+  "lighting": {
+   "class": "research"
+  },
+  "source_note": "source spelling: Rima Aridaeus"
+ },
+ {
+  "id": "lunar2.052",
+  "number": 52,
+  "name": "Rima Cauchy",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Rima Cauchy"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.053",
+  "number": 53,
+  "name": "Rima Hadley",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Rima Hadley"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.054",
+  "number": 54,
+  "name": "Rima Hesiodus",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Rima Hesiodus"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.055",
+  "number": 55,
+  "name": "Rimae Hippalus",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Rimae Hippalus"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.056",
+  "number": 56,
+  "name": "Rimae Janssen",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Rimae Janssen"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.057",
+  "number": 57,
+  "name": "Rimae Triesnecker",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Rimae Triesnecker"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.058",
+  "number": 58,
+  "name": "Ritter & Sabine",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Ritter",
+   "Sabine"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.059",
+  "number": 59,
+  "name": "Sacrobosco",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Sacrobosco"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.060",
+  "number": 60,
+  "name": "Schiller, Segner & Zucchius region",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Schiller",
+   "Segner",
+   "Zucchius"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.061",
+  "number": 61,
+  "name": "Sinus Amoris",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Sinus Amoris"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.062",
+  "number": 62,
+  "name": "Sinus Asperitatis",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Sinus Asperitatis"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.063",
+  "number": 63,
+  "name": "Sinus Concordiae",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Sinus Concordiae"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.064",
+  "number": 64,
+  "name": "Sinus Lunicus",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Sinus Lunicus"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.065",
+  "number": 65,
+  "name": "Stadius & Stadius chain craters",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Stadius"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.066",
+  "number": 66,
+  "name": "Taruntius",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Taruntius"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.067",
+  "number": 67,
+  "name": "Timocharis",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Timocharis"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.068",
+  "number": 68,
+  "name": "Vallis Rheita",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Vallis Rheita"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.069",
+  "number": 69,
+  "name": "Wargentin",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Wargentin"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.070",
+  "number": 70,
+  "name": "Wolf",
+  "section": "Targets with a written description",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Wolf"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.071",
+  "number": 71,
+  "name": "Any polar crater (above 80° N or S)",
+  "section": "Targets with a sketch",
+  "evidence": [
+   "sketch"
+  ],
+  "lighting": {
+   "class": "research"
+  },
+  "kind": "choice",
+  "summary": "Any crater poleward of 80° latitude; record which."
+ },
+ {
+  "id": "lunar2.072",
+  "number": 72,
+  "name": "Clavius and its interior craterlets",
+  "section": "Targets with a sketch",
+  "evidence": [
+   "sketch"
+  ],
+  "features": [
+   "Clavius"
+  ],
+  "lighting": {
+   "class": "research"
+  },
+  "together": [
+   "lunar2.072",
+   "lunar2.073"
+  ]
+ },
+ {
+  "id": "lunar2.073",
+  "number": 73,
+  "name": "Clavius and its interior craterlets",
+  "section": "Targets with a sketch",
+  "evidence": [
+   "sketch"
+  ],
+  "features": [
+   "Clavius"
+  ],
+  "lighting": {
+   "class": "research"
+  },
+  "together": [
+   "lunar2.072",
+   "lunar2.073"
+  ]
+ },
+ {
+  "id": "lunar2.074",
+  "number": 74,
+  "name": "Davy Y (crater chain)",
+  "section": "Targets with a sketch",
+  "evidence": [
+   "sketch"
+  ],
+  "features": [
+   "Davy Y",
+   "Catena Davy"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.075",
+  "number": 75,
+  "name": "Delaunay",
+  "section": "Targets with a sketch",
+  "evidence": [
+   "sketch"
+  ],
+  "features": [
+   "Delaunay"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.076",
+  "number": 76,
+  "name": "Mare Crisium",
+  "section": "Targets with a sketch",
+  "evidence": [
+   "sketch"
+  ],
+  "features": [
+   "Mare Crisium"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.077",
+  "number": 77,
+  "name": "Messier, Messier A & rays",
+  "section": "Targets with a sketch",
+  "evidence": [
+   "sketch"
+  ],
+  "features": [
+   "Messier",
+   "Messier A"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.078",
+  "number": 78,
+  "name": "Montes Jura",
+  "section": "Targets with a sketch",
+  "evidence": [
+   "sketch"
+  ],
+  "features": [
+   "Montes Jura"
+  ],
+  "lighting": {
+   "class": "research"
+  },
+  "together": [
+   "lunar2.078",
+   "lunar2.079"
+  ]
+ },
+ {
+  "id": "lunar2.079",
+  "number": 79,
+  "name": "Montes Jura",
+  "section": "Targets with a sketch",
+  "evidence": [
+   "sketch"
+  ],
+  "features": [
+   "Montes Jura"
+  ],
+  "lighting": {
+   "class": "research"
+  },
+  "together": [
+   "lunar2.078",
+   "lunar2.079"
+  ]
+ },
+ {
+  "id": "lunar2.080",
+  "number": 80,
+  "name": "Müller and craterlet chains",
+  "section": "Targets with a sketch",
+  "evidence": [
+   "sketch"
+  ],
+  "features": [
+   "Müller"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.081",
+  "number": 81,
+  "name": "Thebit, Thebit A & Thebit L",
+  "section": "Targets with a sketch",
+  "evidence": [
+   "sketch"
+  ],
+  "features": [
+   "Thebit",
+   "Thebit A",
+   "Thebit L"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.082",
+  "number": 82,
+  "name": "Vallis Alpes",
+  "section": "Targets with a sketch",
+  "evidence": [
+   "sketch"
+  ],
+  "features": [
+   "Vallis Alpes"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar2.083",
+  "number": 83,
+  "name": "Earthshine, with any features identified on the dark side",
+  "section": "Earthshine",
+  "evidence": [
+   "sketch",
+   "image"
+  ],
+  "lighting": {
+   "class": "near-new"
+  },
+  "kind": "activity"
+ },
+ {
+  "id": "lunar2.084",
+  "number": 84,
+  "name": "Libration shown by limb features",
+  "section": "Libration (2 credits)",
+  "evidence": [
+   "sketch",
+   "image"
+  ],
+  "lighting": {
+   "class": "any",
+   "note": "compare limb features on different dates"
+  },
+  "kind": "activity",
+  "together": [
+   "lunar2.084",
+   "lunar2.085"
+  ]
+ },
+ {
+  "id": "lunar2.085",
+  "number": 85,
+  "name": "Libration shown by limb features",
+  "section": "Libration (2 credits)",
+  "evidence": [
+   "sketch",
+   "image"
+  ],
+  "lighting": {
+   "class": "any",
+   "note": "compare limb features on different dates"
+  },
+  "kind": "activity",
+  "together": [
+   "lunar2.084",
+   "lunar2.085"
+  ]
+ },
+ {
+  "id": "lunar2.086",
+  "number": 86,
+  "name": "Close conjunction of the Moon with a bright star or planet",
+  "section": "Conjunction",
+  "evidence": [
+   "sketch",
+   "image"
+  ],
+  "lighting": {
+   "class": "event",
+   "event": "conjunction"
+  },
+  "kind": "event"
+ },
+ {
+  "id": "lunar2.087",
+  "number": 87,
+  "name": "Byrgius A near lunar sunrise or sunset",
+  "section": "Same targets under different lighting",
+  "evidence": [
+   "sketch",
+   "image"
+  ],
+  "features": [
+   "Byrgius A"
+  ],
+  "lighting": {
+   "class": "sunrise-or-sunset"
+  },
+  "repeat_of": "Byrgius A",
+  "summary": "Byrgius A with the local Sun at sunrise or sunset; a separate observation from the other lighting."
+ },
+ {
+  "id": "lunar2.088",
+  "number": 88,
+  "name": "Byrgius A near lunar midday",
+  "section": "Same targets under different lighting",
+  "evidence": [
+   "sketch",
+   "image"
+  ],
+  "features": [
+   "Byrgius A"
+  ],
+  "lighting": {
+   "class": "midday"
+  },
+  "repeat_of": "Byrgius A",
+  "summary": "Byrgius A with the local Sun at midday; a separate observation from the other lighting."
+ },
+ {
+  "id": "lunar2.089",
+  "number": 89,
+  "name": "Proclus near lunar midday",
+  "section": "Same targets under different lighting",
+  "evidence": [
+   "sketch",
+   "image"
+  ],
+  "features": [
+   "Proclus"
+  ],
+  "lighting": {
+   "class": "midday"
+  },
+  "repeat_of": "Proclus",
+  "summary": "Proclus with the local Sun at midday; a separate observation from the other lighting."
+ },
+ {
+  "id": "lunar2.090",
+  "number": 90,
+  "name": "Proclus near lunar sunset",
+  "section": "Same targets under different lighting",
+  "evidence": [
+   "sketch",
+   "image"
+  ],
+  "features": [
+   "Proclus"
+  ],
+  "lighting": {
+   "class": "sunset"
+  },
+  "repeat_of": "Proclus",
+  "summary": "Proclus with the local Sun at sunset; a separate observation from the other lighting."
+ },
+ {
+  "id": "lunar2.091",
+  "number": 91,
+  "name": "Rupes Recta near lunar sunrise",
+  "section": "Same targets under different lighting",
+  "evidence": [
+   "sketch",
+   "image"
+  ],
+  "features": [
+   "Rupes Recta"
+  ],
+  "lighting": {
+   "class": "sunrise"
+  },
+  "repeat_of": "Rupes Recta",
+  "summary": "Rupes Recta with the local Sun at sunrise; a separate observation from the other lighting."
+ },
+ {
+  "id": "lunar2.092",
+  "number": 92,
+  "name": "Rupes Recta near lunar sunset",
+  "section": "Same targets under different lighting",
+  "evidence": [
+   "sketch",
+   "image"
+  ],
+  "features": [
+   "Rupes Recta"
+  ],
+  "lighting": {
+   "class": "sunset"
+  },
+  "repeat_of": "Rupes Recta",
+  "summary": "Rupes Recta with the local Sun at sunset; a separate observation from the other lighting."
+ },
+ {
+  "id": "lunar2.093",
+  "number": 93,
+  "name": "Tycho near lunar sunrise or sunset",
+  "section": "Same targets under different lighting",
+  "evidence": [
+   "sketch",
+   "image"
+  ],
+  "features": [
+   "Tycho"
+  ],
+  "lighting": {
+   "class": "sunrise-or-sunset"
+  },
+  "repeat_of": "Tycho",
+  "summary": "Tycho with the local Sun at sunrise or sunset; a separate observation from the other lighting."
+ },
+ {
+  "id": "lunar2.094",
+  "number": 94,
+  "name": "Tycho near lunar midday",
+  "section": "Same targets under different lighting",
+  "evidence": [
+   "sketch",
+   "image"
+  ],
+  "features": [
+   "Tycho"
+  ],
+  "lighting": {
+   "class": "midday"
+  },
+  "repeat_of": "Tycho",
+  "summary": "Tycho with the local Sun at midday; a separate observation from the other lighting."
+ },
+ {
+  "id": "lunar2.095",
+  "number": 95,
+  "name": "Statio Tranquillitatis (Apollo 11) region",
+  "section": "Mission sites",
+  "evidence": [
+   "description"
+  ],
+  "features": [
+   "Statio Tranquillitatis"
+  ],
+  "lighting": {
+   "class": "research"
+  },
+  "kind": "site",
+  "summary": "Observe the region; notes include mission name, dates and why it mattered."
+ },
+ {
+  "id": "lunar2.096",
+  "number": 96,
+  "name": "Another Luna, Lunokhod or Apollo site",
+  "section": "Mission sites",
+  "evidence": [
+   "description"
+  ],
+  "lighting": {
+   "class": "research"
+  },
+  "kind": "site",
+  "choice_group": "lunar2.sites",
+  "summary": "A different landing site each time; notes include mission name, dates and why it mattered."
+ },
+ {
+  "id": "lunar2.097",
+  "number": 97,
+  "name": "Another Luna, Lunokhod or Apollo site",
+  "section": "Mission sites",
+  "evidence": [
+   "description"
+  ],
+  "lighting": {
+   "class": "research"
+  },
+  "kind": "site",
+  "choice_group": "lunar2.sites",
+  "summary": "A different landing site each time; notes include mission name, dates and why it mattered."
+ },
+ {
+  "id": "lunar2.098",
+  "number": 98,
+  "name": "Occultation of a bright star, planet or planetary moon",
+  "section": "Events",
+  "evidence": [
+   "description"
+  ],
+  "lighting": {
+   "class": "event",
+   "event": "occultation"
+  },
+  "kind": "event",
+  "bonus": {
+   "credit": 1,
+   "condition": "both ingress and egress logged"
+  },
+  "summary": "Record the exact time of the event."
+ },
+ {
+  "id": "lunar2.099",
+  "number": 99,
+  "name": "Lunar eclipse (entry and maximum)",
+  "section": "Events",
+  "evidence": [
+   "description",
+   "sketch",
+   "image"
+  ],
+  "lighting": {
+   "class": "event",
+   "event": "lunar-eclipse"
+  },
+  "kind": "event",
+  "together": [
+   "lunar2.099",
+   "lunar2.100"
+  ]
+ },
+ {
+  "id": "lunar2.100",
+  "number": 100,
+  "name": "Lunar eclipse (entry and maximum)",
+  "section": "Events",
+  "evidence": [
+   "description",
+   "sketch",
+   "image"
+  ],
+  "lighting": {
+   "class": "event",
+   "event": "lunar-eclipse"
+  },
+  "kind": "event",
+  "together": [
+   "lunar2.099",
+   "lunar2.100"
+  ]
+ },
+ {
+  "id": "lunar2.opt-a",
+  "number": "OPT-A",
+  "name": "Daily phase/position change over 3+ nights at about the same hour",
+  "section": "Optional substitutes",
+  "evidence": [
+   "sketch",
+   "image"
+  ],
+  "kind": "activity",
+  "lighting": {
+   "class": "any"
+  },
+  "credit": 0,
+  "substitute": {
+   "credit": 2
+  }
+ },
+ {
+  "id": "lunar2.opt-b",
+  "number": "OPT-B",
+  "name": "Change in the Moon's path against horizon landmarks, a month or more apart",
+  "section": "Optional substitutes",
+  "evidence": [
+   "sketch",
+   "image"
+  ],
+  "kind": "activity",
+  "lighting": {
+   "class": "any"
+  },
+  "credit": 0,
+  "substitute": {
+   "credit": 2
+  },
+  "source_note": "same equipment and magnification"
+ },
+ {
+  "id": "lunar2.opt-c",
+  "number": "OPT-C",
+  "name": "Apparent diameter at apogee vs perigee",
+  "section": "Optional substitutes",
+  "evidence": [
+   "sketch",
+   "image"
+  ],
+  "kind": "activity",
+  "lighting": {
+   "class": "event"
+  },
+  "credit": 0,
+  "substitute": {
+   "credit": 1
+  },
+  "source_note": "same equipment and magnification"
+ },
+ {
+  "id": "lunar2.opt-d",
+  "number": "OPT-D",
+  "name": "Solar eclipse",
+  "section": "Optional substitutes",
+  "evidence": [
+   "sketch",
+   "image"
+  ],
+  "kind": "activity",
+  "lighting": {
+   "class": "event"
+  },
+  "credit": 0,
+  "substitute": {
+   "credit": 1
+  },
+  "source_note": "2 credits if sketches/images show entry and maximum"
+ },
+ {
+  "id": "lunar2.opt-e",
+  "number": "OPT-E",
+  "name": "A lowland area through colour filters vs unfiltered",
+  "section": "Optional substitutes",
+  "evidence": [
+   "sketch",
+   "image"
+  ],
+  "kind": "activity",
+  "lighting": {
+   "class": "any"
+  },
+  "credit": 0,
+  "substitute": {
+   "credit": 1
+  }
+ },
+ {
+  "id": "lunar2.opt-f",
+  "number": "OPT-F",
+  "name": "Hourly series of the terminator crossing a prominent feature",
+  "section": "Optional substitutes",
+  "evidence": [
+   "sketch",
+   "image"
+  ],
+  "kind": "activity",
+  "lighting": {
+   "class": "any"
+  },
+  "credit": 0,
+  "substitute": {
+   "credit": 2
+  }
+ }
+]

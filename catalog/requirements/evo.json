@@ -1,0 +1,1582 @@
+[
+ {
+  "id": "evo.01",
+  "number": 1,
+  "name": "Alphonsus",
+  "section": "Lunar Evolution objects",
+  "evidence": [
+   "description",
+   "epoch-estimate",
+   "epoch-actual",
+   "epoch-reasoning"
+  ],
+  "lighting": {
+   "class": "terminator",
+   "age_days": [
+    7,
+    20
+   ],
+   "note": "morning (waxing) or evening (waning) terminator"
+  },
+  "features": [
+   "Alphonsus"
+  ],
+  "substitutable": {
+   "max_total": 5,
+   "rule": "same epoch"
+  }
+ },
+ {
+  "id": "evo.02",
+  "number": 2,
+  "name": "Arzachel",
+  "section": "Lunar Evolution objects",
+  "evidence": [
+   "description",
+   "epoch-estimate",
+   "epoch-actual",
+   "epoch-reasoning"
+  ],
+  "lighting": {
+   "class": "terminator",
+   "age_days": [
+    7,
+    20
+   ],
+   "note": "morning (waxing) or evening (waning) terminator"
+  },
+  "features": [
+   "Arzachel"
+  ],
+  "substitutable": {
+   "max_total": 5,
+   "rule": "same epoch"
+  }
+ },
+ {
+  "id": "evo.03",
+  "number": 3,
+  "name": "Ptolemaeus",
+  "section": "Lunar Evolution objects",
+  "evidence": [
+   "description",
+   "epoch-estimate",
+   "epoch-actual",
+   "epoch-reasoning"
+  ],
+  "lighting": {
+   "class": "terminator",
+   "age_days": [
+    7,
+    20
+   ],
+   "note": "morning (waxing) or evening (waning) terminator"
+  },
+  "features": [
+   "Ptolemaeus"
+  ],
+  "substitutable": {
+   "max_total": 5,
+   "rule": "same epoch"
+  }
+ },
+ {
+  "id": "evo.04",
+  "number": 4,
+  "name": "Archimedes",
+  "section": "Lunar Evolution objects",
+  "evidence": [
+   "description",
+   "epoch-estimate",
+   "epoch-actual",
+   "epoch-reasoning"
+  ],
+  "lighting": {
+   "class": "terminator",
+   "age_days": [
+    7,
+    20
+   ],
+   "note": "morning (waxing) or evening (waning) terminator"
+  },
+  "features": [
+   "Archimedes"
+  ],
+  "substitutable": {
+   "max_total": 5,
+   "rule": "same epoch"
+  }
+ },
+ {
+  "id": "evo.05",
+  "number": 5,
+  "name": "Autolycus",
+  "section": "Lunar Evolution objects",
+  "evidence": [
+   "description",
+   "epoch-estimate",
+   "epoch-actual",
+   "epoch-reasoning"
+  ],
+  "lighting": {
+   "class": "terminator",
+   "age_days": [
+    7,
+    20
+   ],
+   "note": "morning (waxing) or evening (waning) terminator"
+  },
+  "features": [
+   "Autolycus"
+  ],
+  "substitutable": {
+   "max_total": 5,
+   "rule": "same epoch"
+  }
+ },
+ {
+  "id": "evo.06",
+  "number": 6,
+  "name": "Atlas",
+  "section": "Lunar Evolution objects",
+  "evidence": [
+   "description",
+   "epoch-estimate",
+   "epoch-actual",
+   "epoch-reasoning"
+  ],
+  "lighting": {
+   "class": "terminator",
+   "age_days": [
+    4,
+    17
+   ],
+   "note": "morning (waxing) or evening (waning) terminator"
+  },
+  "features": [
+   "Atlas"
+  ],
+  "substitutable": {
+   "max_total": 5,
+   "rule": "same epoch"
+  }
+ },
+ {
+  "id": "evo.07",
+  "number": 7,
+  "name": "Rimae Atlas",
+  "section": "Lunar Evolution objects",
+  "evidence": [
+   "description",
+   "epoch-estimate",
+   "epoch-actual",
+   "epoch-reasoning"
+  ],
+  "lighting": {
+   "class": "terminator",
+   "age_days": [
+    4,
+    17
+   ],
+   "note": "morning (waxing) or evening (waning) terminator"
+  },
+  "features": [
+   "Rimae Atlas"
+  ],
+  "substitutable": {
+   "max_total": 5,
+   "rule": "same epoch"
+  }
+ },
+ {
+  "id": "evo.08",
+  "number": 8,
+  "name": "Cassini",
+  "section": "Lunar Evolution objects",
+  "evidence": [
+   "description",
+   "epoch-estimate",
+   "epoch-actual",
+   "epoch-reasoning"
+  ],
+  "lighting": {
+   "class": "terminator",
+   "age_days": [
+    7,
+    20
+   ],
+   "note": "morning (waxing) or evening (waning) terminator"
+  },
+  "features": [
+   "Cassini"
+  ],
+  "substitutable": {
+   "max_total": 5,
+   "rule": "same epoch"
+  }
+ },
+ {
+  "id": "evo.09",
+  "number": 9,
+  "name": "Clavius",
+  "section": "Lunar Evolution objects",
+  "evidence": [
+   "description",
+   "epoch-estimate",
+   "epoch-actual",
+   "epoch-reasoning"
+  ],
+  "lighting": {
+   "class": "terminator",
+   "age_days": [
+    8,
+    21
+   ],
+   "note": "morning (waxing) or evening (waning) terminator"
+  },
+  "features": [
+   "Clavius"
+  ],
+  "substitutable": {
+   "max_total": 5,
+   "rule": "same epoch"
+  }
+ },
+ {
+  "id": "evo.10",
+  "number": 10,
+  "name": "Rutherfurd",
+  "section": "Lunar Evolution objects",
+  "evidence": [
+   "description",
+   "epoch-estimate",
+   "epoch-actual",
+   "epoch-reasoning"
+  ],
+  "lighting": {
+   "class": "terminator",
+   "age_days": [
+    8,
+    21
+   ],
+   "note": "morning (waxing) or evening (waning) terminator"
+  },
+  "features": [
+   "Rutherfurd"
+  ],
+  "substitutable": {
+   "max_total": 5,
+   "rule": "same epoch"
+  }
+ },
+ {
+  "id": "evo.11",
+  "number": 11,
+  "name": "Copernicus",
+  "section": "Lunar Evolution objects",
+  "evidence": [
+   "description",
+   "epoch-estimate",
+   "epoch-actual",
+   "epoch-reasoning"
+  ],
+  "lighting": {
+   "class": "terminator",
+   "age_days": [
+    9,
+    22
+   ],
+   "note": "morning (waxing) or evening (waning) terminator"
+  },
+  "features": [
+   "Copernicus"
+  ],
+  "substitutable": {
+   "max_total": 5,
+   "rule": "same epoch"
+  },
+  "repeats": [
+   "evo.12"
+  ]
+ },
+ {
+  "id": "evo.12",
+  "number": 12,
+  "name": "Copernicus",
+  "section": "Lunar Evolution objects",
+  "evidence": [
+   "description",
+   "epoch-estimate",
+   "epoch-actual",
+   "epoch-reasoning"
+  ],
+  "lighting": {
+   "class": "midday",
+   "age_days": [
+    15
+   ]
+  },
+  "repeat_of": "evo.11",
+  "features": [
+   "Copernicus"
+  ],
+  "substitutable": {
+   "max_total": 5,
+   "rule": "same epoch"
+  }
+ },
+ {
+  "id": "evo.13",
+  "number": 13,
+  "name": "Deslandres",
+  "section": "Lunar Evolution objects",
+  "evidence": [
+   "description",
+   "epoch-estimate",
+   "epoch-actual",
+   "epoch-reasoning"
+  ],
+  "lighting": {
+   "class": "terminator",
+   "age_days": [
+    7,
+    20
+   ],
+   "note": "morning (waxing) or evening (waning) terminator"
+  },
+  "features": [
+   "Deslandres"
+  ],
+  "substitutable": {
+   "max_total": 5,
+   "rule": "same epoch"
+  }
+ },
+ {
+  "id": "evo.14",
+  "number": 14,
+  "name": "Walther",
+  "section": "Lunar Evolution objects",
+  "evidence": [
+   "description",
+   "epoch-estimate",
+   "epoch-actual",
+   "epoch-reasoning"
+  ],
+  "lighting": {
+   "class": "terminator",
+   "age_days": [
+    7,
+    20
+   ],
+   "note": "morning (waxing) or evening (waning) terminator"
+  },
+  "features": [
+   "Walther"
+  ],
+  "substitutable": {
+   "max_total": 5,
+   "rule": "same epoch"
+  }
+ },
+ {
+  "id": "evo.15",
+  "number": 15,
+  "name": "Werner",
+  "section": "Lunar Evolution objects",
+  "evidence": [
+   "description",
+   "epoch-estimate",
+   "epoch-actual",
+   "epoch-reasoning"
+  ],
+  "lighting": {
+   "class": "terminator",
+   "age_days": [
+    7,
+    20
+   ],
+   "note": "morning (waxing) or evening (waning) terminator"
+  },
+  "features": [
+   "Werner"
+  ],
+  "substitutable": {
+   "max_total": 5,
+   "rule": "same epoch"
+  }
+ },
+ {
+  "id": "evo.16",
+  "number": 16,
+  "name": "Endymion",
+  "section": "Lunar Evolution objects",
+  "evidence": [
+   "description",
+   "epoch-estimate",
+   "epoch-actual",
+   "epoch-reasoning"
+  ],
+  "lighting": {
+   "class": "terminator",
+   "age_days": [
+    3,
+    16
+   ],
+   "note": "morning (waxing) or evening (waning) terminator"
+  },
+  "features": [
+   "Endymion"
+  ],
+  "substitutable": {
+   "max_total": 5,
+   "rule": "same epoch"
+  }
+ },
+ {
+  "id": "evo.17",
+  "number": 17,
+  "name": "Eratosthenes",
+  "section": "Lunar Evolution objects",
+  "evidence": [
+   "description",
+   "epoch-estimate",
+   "epoch-actual",
+   "epoch-reasoning"
+  ],
+  "lighting": {
+   "class": "terminator",
+   "age_days": [
+    8,
+    21
+   ],
+   "note": "morning (waxing) or evening (waning) terminator"
+  },
+  "features": [
+   "Eratosthenes"
+  ],
+  "substitutable": {
+   "max_total": 5,
+   "rule": "same epoch"
+  }
+ },
+ {
+  "id": "evo.18",
+  "number": 18,
+  "name": "Furnerius, Furnerius A",
+  "section": "Lunar Evolution objects",
+  "evidence": [
+   "description",
+   "epoch-estimate",
+   "epoch-actual",
+   "epoch-reasoning"
+  ],
+  "lighting": {
+   "class": "terminator",
+   "age_days": [
+    3,
+    16
+   ],
+   "note": "morning (waxing) or evening (waning) terminator"
+  },
+  "features": [
+   "Furnerius",
+   "Furnerius A"
+  ],
+  "substitutable": {
+   "max_total": 5,
+   "rule": "same epoch"
+  },
+  "repeats": [
+   "evo.19"
+  ]
+ },
+ {
+  "id": "evo.19",
+  "number": 19,
+  "name": "Furnerius, Furnerius A",
+  "section": "Lunar Evolution objects",
+  "evidence": [
+   "description",
+   "epoch-estimate",
+   "epoch-actual",
+   "epoch-reasoning"
+  ],
+  "lighting": {
+   "class": "midday",
+   "age_days": [
+    9
+   ]
+  },
+  "repeat_of": "evo.18",
+  "features": [
+   "Furnerius",
+   "Furnerius A"
+  ],
+  "substitutable": {
+   "max_total": 5,
+   "rule": "same epoch"
+  }
+ },
+ {
+  "id": "evo.20",
+  "number": 20,
+  "name": "Grimaldi",
+  "section": "Lunar Evolution objects",
+  "evidence": [
+   "description",
+   "epoch-estimate",
+   "epoch-actual",
+   "epoch-reasoning"
+  ],
+  "lighting": {
+   "class": "terminator",
+   "age_days": [
+    13,
+    26
+   ],
+   "note": "morning (waxing) or evening (waning) terminator"
+  },
+  "features": [
+   "Grimaldi"
+  ],
+  "substitutable": {
+   "max_total": 5,
+   "rule": "same epoch"
+  }
+ },
+ {
+  "id": "evo.21",
+  "number": 21,
+  "name": "Hevelius",
+  "section": "Lunar Evolution objects",
+  "evidence": [
+   "description",
+   "epoch-estimate",
+   "epoch-actual",
+   "epoch-reasoning"
+  ],
+  "lighting": {
+   "class": "terminator",
+   "age_days": [
+    13,
+    26
+   ],
+   "note": "morning (waxing) or evening (waning) terminator"
+  },
+  "features": [
+   "Hevelius"
+  ],
+  "substitutable": {
+   "max_total": 5,
+   "rule": "same epoch"
+  }
+ },
+ {
+  "id": "evo.22",
+  "number": 22,
+  "name": "Cavalerius",
+  "section": "Lunar Evolution objects",
+  "evidence": [
+   "description",
+   "epoch-estimate",
+   "epoch-actual",
+   "epoch-reasoning"
+  ],
+  "lighting": {
+   "class": "terminator",
+   "age_days": [
+    13,
+    26
+   ],
+   "note": "morning (waxing) or evening (waning) terminator"
+  },
+  "features": [
+   "Cavalerius"
+  ],
+  "substitutable": {
+   "max_total": 5,
+   "rule": "same epoch"
+  }
+ },
+ {
+  "id": "evo.23",
+  "number": 23,
+  "name": "Hainzel",
+  "section": "Lunar Evolution objects",
+  "evidence": [
+   "description",
+   "epoch-estimate",
+   "epoch-actual",
+   "epoch-reasoning"
+  ],
+  "lighting": {
+   "class": "terminator",
+   "age_days": [
+    10,
+    23
+   ],
+   "note": "morning (waxing) or evening (waning) terminator"
+  },
+  "features": [
+   "Hainzel"
+  ],
+  "substitutable": {
+   "max_total": 5,
+   "rule": "same epoch"
+  }
+ },
+ {
+  "id": "evo.24",
+  "number": 24,
+  "name": "Hainzel A",
+  "section": "Lunar Evolution objects",
+  "evidence": [
+   "description",
+   "epoch-estimate",
+   "epoch-actual",
+   "epoch-reasoning"
+  ],
+  "lighting": {
+   "class": "terminator",
+   "age_days": [
+    10,
+    23
+   ],
+   "note": "morning (waxing) or evening (waning) terminator"
+  },
+  "features": [
+   "Hainzel A"
+  ],
+  "substitutable": {
+   "max_total": 5,
+   "rule": "same epoch"
+  }
+ },
+ {
+  "id": "evo.25",
+  "number": 25,
+  "name": "Harpalus",
+  "section": "Lunar Evolution objects",
+  "evidence": [
+   "description",
+   "epoch-estimate",
+   "epoch-actual",
+   "epoch-reasoning"
+  ],
+  "lighting": {
+   "class": "terminator",
+   "age_days": [
+    11,
+    24
+   ],
+   "note": "morning (waxing) or evening (waning) terminator"
+  },
+  "features": [
+   "Harpalus"
+  ],
+  "substitutable": {
+   "max_total": 5,
+   "rule": "same epoch"
+  }
+ },
+ {
+  "id": "evo.26",
+  "number": 26,
+  "name": "Hortensius",
+  "section": "Lunar Evolution objects",
+  "evidence": [
+   "description",
+   "epoch-estimate",
+   "epoch-actual",
+   "epoch-reasoning"
+  ],
+  "lighting": {
+   "class": "terminator",
+   "age_days": [
+    9,
+    22
+   ],
+   "note": "morning (waxing) or evening (waning) terminator"
+  },
+  "features": [
+   "Hortensius"
+  ],
+  "substitutable": {
+   "max_total": 5,
+   "rule": "same epoch"
+  }
+ },
+ {
+  "id": "evo.27",
+  "number": 27,
+  "name": "Hortensius Omega",
+  "section": "Lunar Evolution objects",
+  "evidence": [
+   "description",
+   "epoch-estimate",
+   "epoch-actual",
+   "epoch-reasoning"
+  ],
+  "lighting": {
+   "class": "terminator",
+   "age_days": [
+    9,
+    22
+   ],
+   "note": "morning (waxing) or evening (waning) terminator"
+  },
+  "features": [
+   "Hortensius Omega"
+  ],
+  "substitutable": {
+   "max_total": 5,
+   "rule": "same epoch"
+  }
+ },
+ {
+  "id": "evo.28",
+  "number": 28,
+  "name": "Kepler",
+  "section": "Lunar Evolution objects",
+  "evidence": [
+   "description",
+   "epoch-estimate",
+   "epoch-actual",
+   "epoch-reasoning"
+  ],
+  "lighting": {
+   "class": "terminator",
+   "age_days": [
+    10,
+    23
+   ],
+   "note": "morning (waxing) or evening (waning) terminator"
+  },
+  "features": [
+   "Kepler"
+  ],
+  "substitutable": {
+   "max_total": 5,
+   "rule": "same epoch"
+  },
+  "repeats": [
+   "evo.29"
+  ]
+ },
+ {
+  "id": "evo.29",
+  "number": 29,
+  "name": "Kepler",
+  "section": "Lunar Evolution objects",
+  "evidence": [
+   "description",
+   "epoch-estimate",
+   "epoch-actual",
+   "epoch-reasoning"
+  ],
+  "lighting": {
+   "class": "midday",
+   "age_days": [
+    16
+   ]
+  },
+  "repeat_of": "evo.28",
+  "features": [
+   "Kepler"
+  ],
+  "substitutable": {
+   "max_total": 5,
+   "rule": "same epoch"
+  }
+ },
+ {
+  "id": "evo.30",
+  "number": 30,
+  "name": "Langrenus",
+  "section": "Lunar Evolution objects",
+  "evidence": [
+   "description",
+   "epoch-estimate",
+   "epoch-actual",
+   "epoch-reasoning"
+  ],
+  "lighting": {
+   "class": "terminator",
+   "age_days": [
+    3,
+    16
+   ],
+   "note": "morning (waxing) or evening (waning) terminator"
+  },
+  "features": [
+   "Langrenus"
+  ],
+  "substitutable": {
+   "max_total": 5,
+   "rule": "same epoch"
+  }
+ },
+ {
+  "id": "evo.31",
+  "number": 31,
+  "name": "Mare Imbrium",
+  "section": "Lunar Evolution objects",
+  "evidence": [
+   "description",
+   "epoch-estimate",
+   "epoch-actual",
+   "epoch-reasoning"
+  ],
+  "lighting": {
+   "class": "terminator",
+   "age_days": [
+    11,
+    21
+   ],
+   "note": "morning (waxing) or evening (waning) terminator"
+  },
+  "features": [
+   "Mare Imbrium"
+  ],
+  "substitutable": {
+   "max_total": 5,
+   "rule": "same epoch"
+  }
+ },
+ {
+  "id": "evo.32",
+  "number": 32,
+  "name": "Mare Nectaris",
+  "section": "Lunar Evolution objects",
+  "evidence": [
+   "description",
+   "epoch-estimate",
+   "epoch-actual",
+   "epoch-reasoning"
+  ],
+  "lighting": {
+   "class": "terminator",
+   "age_days": [
+    5,
+    18
+   ],
+   "note": "morning (waxing) or evening (waning) terminator"
+  },
+  "features": [
+   "Mare Nectaris"
+  ],
+  "substitutable": {
+   "max_total": 5,
+   "rule": "same epoch"
+  }
+ },
+ {
+  "id": "evo.33",
+  "number": 33,
+  "name": "Mare Vaporum",
+  "section": "Lunar Evolution objects",
+  "evidence": [
+   "description",
+   "epoch-estimate",
+   "epoch-actual",
+   "epoch-reasoning"
+  ],
+  "lighting": {
+   "class": "terminator",
+   "age_days": [
+    7,
+    21
+   ],
+   "note": "morning (waxing) or evening (waning) terminator"
+  },
+  "features": [
+   "Mare Vaporum"
+  ],
+  "substitutable": {
+   "max_total": 5,
+   "rule": "same epoch"
+  }
+ },
+ {
+  "id": "evo.34",
+  "number": 34,
+  "name": "Maurolycus",
+  "section": "Lunar Evolution objects",
+  "evidence": [
+   "description",
+   "epoch-estimate",
+   "epoch-actual",
+   "epoch-reasoning"
+  ],
+  "lighting": {
+   "class": "terminator",
+   "age_days": [
+    6,
+    19
+   ],
+   "note": "morning (waxing) or evening (waning) terminator"
+  },
+  "features": [
+   "Maurolycus"
+  ],
+  "substitutable": {
+   "max_total": 5,
+   "rule": "same epoch"
+  }
+ },
+ {
+  "id": "evo.35",
+  "number": 35,
+  "name": "Meton",
+  "section": "Lunar Evolution objects",
+  "evidence": [
+   "description",
+   "epoch-estimate",
+   "epoch-actual",
+   "epoch-reasoning"
+  ],
+  "lighting": {
+   "class": "terminator",
+   "age_days": [
+    5,
+    19
+   ],
+   "note": "morning (waxing) or evening (waning) terminator"
+  },
+  "features": [
+   "Meton"
+  ],
+  "substitutable": {
+   "max_total": 5,
+   "rule": "same epoch"
+  }
+ },
+ {
+  "id": "evo.36",
+  "number": 36,
+  "name": "Milichius",
+  "section": "Lunar Evolution objects",
+  "evidence": [
+   "description",
+   "epoch-estimate",
+   "epoch-actual",
+   "epoch-reasoning"
+  ],
+  "lighting": {
+   "class": "terminator",
+   "age_days": [
+    10,
+    23
+   ],
+   "note": "morning (waxing) or evening (waning) terminator"
+  },
+  "features": [
+   "Milichius"
+  ],
+  "substitutable": {
+   "max_total": 5,
+   "rule": "same epoch"
+  }
+ },
+ {
+  "id": "evo.37",
+  "number": 37,
+  "name": "Milichius Pi",
+  "section": "Lunar Evolution objects",
+  "evidence": [
+   "description",
+   "epoch-estimate",
+   "epoch-actual",
+   "epoch-reasoning"
+  ],
+  "lighting": {
+   "class": "terminator",
+   "age_days": [
+    10,
+    23
+   ],
+   "note": "morning (waxing) or evening (waning) terminator"
+  },
+  "features": [
+   "Milichius Pi"
+  ],
+  "substitutable": {
+   "max_total": 5,
+   "rule": "same epoch"
+  }
+ },
+ {
+  "id": "evo.38",
+  "number": 38,
+  "name": "Montes Carpatus",
+  "section": "Lunar Evolution objects",
+  "evidence": [
+   "description",
+   "epoch-estimate",
+   "epoch-actual",
+   "epoch-reasoning"
+  ],
+  "lighting": {
+   "class": "terminator",
+   "age_days": [
+    9,
+    22
+   ],
+   "note": "morning (waxing) or evening (waning) terminator"
+  },
+  "features": [
+   "Montes Carpatus"
+  ],
+  "substitutable": {
+   "max_total": 5,
+   "rule": "same epoch"
+  }
+ },
+ {
+  "id": "evo.39",
+  "number": 39,
+  "name": "Petavius",
+  "section": "Lunar Evolution objects",
+  "evidence": [
+   "description",
+   "epoch-estimate",
+   "epoch-actual",
+   "epoch-reasoning"
+  ],
+  "lighting": {
+   "class": "terminator",
+   "age_days": [
+    3,
+    16
+   ],
+   "note": "morning (waxing) or evening (waning) terminator"
+  },
+  "features": [
+   "Petavius"
+  ],
+  "substitutable": {
+   "max_total": 5,
+   "rule": "same epoch"
+  }
+ },
+ {
+  "id": "evo.40",
+  "number": 40,
+  "name": "Plato",
+  "section": "Lunar Evolution objects",
+  "evidence": [
+   "description",
+   "epoch-estimate",
+   "epoch-actual",
+   "epoch-reasoning"
+  ],
+  "lighting": {
+   "class": "terminator",
+   "age_days": [
+    8,
+    21
+   ],
+   "note": "morning (waxing) or evening (waning) terminator"
+  },
+  "features": [
+   "Plato"
+  ],
+  "substitutable": {
+   "max_total": 5,
+   "rule": "same epoch"
+  }
+ },
+ {
+  "id": "evo.41",
+  "number": 41,
+  "name": "Posidonius",
+  "section": "Lunar Evolution objects",
+  "evidence": [
+   "description",
+   "epoch-estimate",
+   "epoch-actual",
+   "epoch-reasoning"
+  ],
+  "lighting": {
+   "class": "terminator",
+   "age_days": [
+    5,
+    18
+   ],
+   "note": "morning (waxing) or evening (waning) terminator"
+  },
+  "features": [
+   "Posidonius"
+  ],
+  "substitutable": {
+   "max_total": 5,
+   "rule": "same epoch"
+  }
+ },
+ {
+  "id": "evo.42",
+  "number": 42,
+  "name": "Proclus",
+  "section": "Lunar Evolution objects",
+  "evidence": [
+   "description",
+   "epoch-estimate",
+   "epoch-actual",
+   "epoch-reasoning"
+  ],
+  "lighting": {
+   "class": "terminator",
+   "age_days": [
+    4,
+    17
+   ],
+   "note": "morning (waxing) or evening (waning) terminator"
+  },
+  "features": [
+   "Proclus"
+  ],
+  "substitutable": {
+   "max_total": 5,
+   "rule": "same epoch"
+  },
+  "repeats": [
+   "evo.43"
+  ]
+ },
+ {
+  "id": "evo.43",
+  "number": 43,
+  "name": "Proclus",
+  "section": "Lunar Evolution objects",
+  "evidence": [
+   "description",
+   "epoch-estimate",
+   "epoch-actual",
+   "epoch-reasoning"
+  ],
+  "lighting": {
+   "class": "midday",
+   "age_days": [
+    10
+   ]
+  },
+  "repeat_of": "evo.42",
+  "features": [
+   "Proclus"
+  ],
+  "substitutable": {
+   "max_total": 5,
+   "rule": "same epoch"
+  }
+ },
+ {
+  "id": "evo.44",
+  "number": 44,
+  "name": "Rima Ariadaeus",
+  "section": "Lunar Evolution objects",
+  "evidence": [
+   "description",
+   "epoch-estimate",
+   "epoch-actual",
+   "epoch-reasoning"
+  ],
+  "lighting": {
+   "class": "terminator",
+   "age_days": [
+    6,
+    19
+   ],
+   "note": "morning (waxing) or evening (waning) terminator"
+  },
+  "features": [
+   "Rima Ariadaeus"
+  ],
+  "substitutable": {
+   "max_total": 5,
+   "rule": "same epoch"
+  }
+ },
+ {
+  "id": "evo.45",
+  "number": 45,
+  "name": "Sacrobosco",
+  "section": "Lunar Evolution objects",
+  "evidence": [
+   "description",
+   "epoch-estimate",
+   "epoch-actual",
+   "epoch-reasoning"
+  ],
+  "lighting": {
+   "class": "terminator",
+   "age_days": [
+    6,
+    19
+   ],
+   "note": "morning (waxing) or evening (waning) terminator"
+  },
+  "features": [
+   "Sacrobosco"
+  ],
+  "substitutable": {
+   "max_total": 5,
+   "rule": "same epoch"
+  }
+ },
+ {
+  "id": "evo.46",
+  "number": 46,
+  "name": "Sirsalis",
+  "section": "Lunar Evolution objects",
+  "evidence": [
+   "description",
+   "epoch-estimate",
+   "epoch-actual",
+   "epoch-reasoning"
+  ],
+  "lighting": {
+   "class": "terminator",
+   "age_days": [
+    12,
+    25
+   ],
+   "note": "morning (waxing) or evening (waning) terminator"
+  },
+  "features": [
+   "Sirsalis"
+  ],
+  "substitutable": {
+   "max_total": 5,
+   "rule": "same epoch"
+  }
+ },
+ {
+  "id": "evo.47",
+  "number": 47,
+  "name": "Sirsalis A",
+  "section": "Lunar Evolution objects",
+  "evidence": [
+   "description",
+   "epoch-estimate",
+   "epoch-actual",
+   "epoch-reasoning"
+  ],
+  "lighting": {
+   "class": "terminator",
+   "age_days": [
+    12,
+    25
+   ],
+   "note": "morning (waxing) or evening (waning) terminator"
+  },
+  "features": [
+   "Sirsalis A"
+  ],
+  "substitutable": {
+   "max_total": 5,
+   "rule": "same epoch"
+  }
+ },
+ {
+  "id": "evo.48",
+  "number": 48,
+  "name": "Tycho",
+  "section": "Lunar Evolution objects",
+  "evidence": [
+   "description",
+   "epoch-estimate",
+   "epoch-actual",
+   "epoch-reasoning"
+  ],
+  "lighting": {
+   "class": "terminator",
+   "age_days": [
+    8,
+    21
+   ],
+   "note": "morning (waxing) or evening (waning) terminator"
+  },
+  "features": [
+   "Tycho"
+  ],
+  "substitutable": {
+   "max_total": 5,
+   "rule": "same epoch"
+  },
+  "repeats": [
+   "evo.49"
+  ]
+ },
+ {
+  "id": "evo.49",
+  "number": 49,
+  "name": "Tycho",
+  "section": "Lunar Evolution objects",
+  "evidence": [
+   "description",
+   "epoch-estimate",
+   "epoch-actual",
+   "epoch-reasoning"
+  ],
+  "lighting": {
+   "class": "midday",
+   "age_days": [
+    14
+   ]
+  },
+  "repeat_of": "evo.48",
+  "features": [
+   "Tycho"
+  ],
+  "substitutable": {
+   "max_total": 5,
+   "rule": "same epoch"
+  }
+ },
+ {
+  "id": "evo.50",
+  "number": 50,
+  "name": "Vallis Rheita",
+  "section": "Lunar Evolution objects",
+  "evidence": [
+   "description",
+   "epoch-estimate",
+   "epoch-actual",
+   "epoch-reasoning"
+  ],
+  "lighting": {
+   "class": "terminator",
+   "age_days": [
+    4,
+    17
+   ],
+   "note": "morning (waxing) or evening (waning) terminator"
+  },
+  "features": [
+   "Vallis Rheita"
+  ],
+  "substitutable": {
+   "max_total": 5,
+   "rule": "same epoch"
+  }
+ },
+ {
+  "id": "evo.51",
+  "number": 51,
+  "name": "Apollo 11",
+  "section": "Apollo sites",
+  "evidence": [
+   "sketch-or-image",
+   "description",
+   "epoch-estimate",
+   "epoch-actual",
+   "epoch-reasoning",
+   "site-rationale"
+  ],
+  "lighting": {
+   "class": "terminator",
+   "age_days": [
+    5,
+    18
+   ],
+   "note": "morning (waxing) or evening (waning) terminator"
+  },
+  "kind": "site",
+  "features": [
+   "Statio Tranquillitatis",
+   "Ritter",
+   "Sabine",
+   "Moltke"
+  ],
+  "summary": "Label Ritter, Sabine, Moltke (and Aldrin, Collins, Armstrong if seen); mark the landing; why this site.",
+  "substitutable": false
+ },
+ {
+  "id": "evo.52",
+  "number": 52,
+  "name": "Apollo 12",
+  "section": "Apollo sites",
+  "evidence": [
+   "sketch-or-image",
+   "description",
+   "epoch-estimate",
+   "epoch-actual",
+   "epoch-reasoning",
+   "site-rationale"
+  ],
+  "lighting": {
+   "class": "terminator",
+   "age_days": [
+    9,
+    22
+   ],
+   "note": "morning (waxing) or evening (waning) terminator"
+  },
+  "kind": "site",
+  "features": [
+   "Lansberg",
+   "Reinhold",
+   "Montes Riphaeus",
+   "Fra Mauro"
+  ],
+  "summary": "Label Lansberg, Reinhold, Montes Riphaeus, Fra Mauro B; domes may show in low light; mark the landing; why this site.",
+  "substitutable": false
+ },
+ {
+  "id": "evo.53",
+  "number": 53,
+  "name": "Apollo 14",
+  "section": "Apollo sites",
+  "evidence": [
+   "sketch-or-image",
+   "description",
+   "epoch-estimate",
+   "epoch-actual",
+   "epoch-reasoning",
+   "site-rationale"
+  ],
+  "lighting": {
+   "class": "terminator",
+   "age_days": [
+    8,
+    21
+   ],
+   "note": "morning (waxing) or evening (waning) terminator"
+  },
+  "kind": "site",
+  "features": [
+   "Fra Mauro",
+   "Bonpland",
+   "Parry"
+  ],
+  "summary": "Label Fra Mauro, Bonpland, Parry; mark the landing; why this site.",
+  "substitutable": false
+ },
+ {
+  "id": "evo.54",
+  "number": 54,
+  "name": "Apollo 15",
+  "section": "Apollo sites",
+  "evidence": [
+   "sketch-or-image",
+   "description",
+   "epoch-estimate",
+   "epoch-actual",
+   "epoch-reasoning",
+   "site-rationale"
+  ],
+  "lighting": {
+   "class": "terminator",
+   "age_days": [
+    7,
+    20
+   ],
+   "note": "morning (waxing) or evening (waning) terminator"
+  },
+  "kind": "site",
+  "features": [
+   "Rima Hadley",
+   "Mons Hadley",
+   "Archimedes",
+   "Autolycus",
+   "Aristillus",
+   "Palus Putredinis",
+   "Conon"
+  ],
+  "summary": "Label Rima Hadley, Mons Hadley and the landing; Aristillus, Archimedes, Autolycus, Palus Putredinis and Conon are guideposts; why this site.",
+  "substitutable": false
+ },
+ {
+  "id": "evo.55",
+  "number": 55,
+  "name": "Apollo 16",
+  "section": "Apollo sites",
+  "evidence": [
+   "sketch-or-image",
+   "description",
+   "epoch-estimate",
+   "epoch-actual",
+   "epoch-reasoning",
+   "site-rationale"
+  ],
+  "lighting": {
+   "class": "terminator",
+   "age_days": [
+    7,
+    20
+   ],
+   "note": "morning (waxing) or evening (waning) terminator"
+  },
+  "kind": "site",
+  "features": [
+   "Dollond",
+   "Lindsay",
+   "Descartes"
+  ],
+  "summary": "Label Lindsay, Dollond, Dollond B and the landing; at high Sun look for the North and South Ray craters; why this site.",
+  "substitutable": false,
+  "repeats": [
+   "evo.56"
+  ]
+ },
+ {
+  "id": "evo.56",
+  "number": 56,
+  "name": "Apollo 16",
+  "section": "Apollo sites",
+  "evidence": [
+   "sketch-or-image",
+   "description",
+   "epoch-estimate",
+   "epoch-actual",
+   "epoch-reasoning",
+   "site-rationale"
+  ],
+  "lighting": {
+   "class": "midday",
+   "age_days": [
+    14
+   ]
+  },
+  "repeat_of": "evo.55",
+  "kind": "site",
+  "features": [
+   "Dollond",
+   "Lindsay",
+   "Descartes"
+  ],
+  "summary": "Label Lindsay, Dollond, Dollond B and the landing; at high Sun look for the North and South Ray craters; why this site.",
+  "substitutable": false
+ },
+ {
+  "id": "evo.57",
+  "number": 57,
+  "name": "Apollo 17",
+  "section": "Apollo sites",
+  "evidence": [
+   "sketch-or-image",
+   "description",
+   "epoch-estimate",
+   "epoch-actual",
+   "epoch-reasoning",
+   "site-rationale"
+  ],
+  "lighting": {
+   "class": "terminator",
+   "age_days": [
+    5,
+    18
+   ],
+   "note": "morning (waxing) or evening (waning) terminator"
+  },
+  "kind": "site",
+  "features": [
+   "Littrow",
+   "Vitruvius",
+   "Mons Argaeus"
+  ],
+  "summary": "Label Littrow, Vitruvius, Mons Argaeus and the landing; low Sun shows the massifs and the Taurus-Littrow valley; why this site.",
+  "substitutable": false
+ }
+]

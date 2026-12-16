@@ -1,0 +1,2726 @@
+{
+ "source": "USGS/IAU Gazetteer of Planetary Nomenclature, MOON_nomenclature_center_pts (public domain)",
+ "frame": "selenographic (planetocentric) sel_lat; sel_lon east-positive, -180..180 (converted from 0-360 E)",
+ "features": [
+  {
+   "id": "albategnius",
+   "name": "Albategnius",
+   "gazetteer": {
+    "name": "Albategnius",
+    "id": 162,
+    "type": "Crater",
+    "sel_lat": -11.24,
+    "sel_lon": 4.0092,
+    "diameter_km": 130.84,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "alpetragius",
+   "name": "Alpetragius",
+   "gazetteer": {
+    "name": "Alpetragius",
+    "id": 202,
+    "type": "Crater",
+    "sel_lat": -16.048,
+    "sel_lon": -4.5104,
+    "diameter_km": 40.02,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "alphonsus",
+   "name": "Alphonsus",
+   "gazetteer": {
+    "name": "Alphonsus",
+    "id": 206,
+    "type": "Crater",
+    "sel_lat": -13.3879,
+    "sel_lon": -2.8463,
+    "diameter_km": 110.54,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "arago",
+   "name": "Arago",
+   "gazetteer": {
+    "name": "Arago",
+    "id": 337,
+    "type": "Crater",
+    "sel_lat": 6.1487,
+    "sel_lon": 21.4261,
+    "diameter_km": 25.51,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "aragoalpha",
+   "name": "Arago Alpha",
+   "gazetteer": {
+    "name": "Arago",
+    "id": 337,
+    "type": "Crater",
+    "sel_lat": 6.1487,
+    "sel_lon": 21.4261,
+    "diameter_km": null,
+    "approval": "Adopted by IAU"
+   },
+   "approximate": true,
+   "note": "lunar dome; Greek-letter name not adopted by the IAU, located relative to Arago"
+  },
+  {
+   "id": "aragobeta",
+   "name": "Arago Beta",
+   "gazetteer": {
+    "name": "Arago",
+    "id": 337,
+    "type": "Crater",
+    "sel_lat": 6.1487,
+    "sel_lon": 21.4261,
+    "diameter_km": null,
+    "approval": "Adopted by IAU"
+   },
+   "approximate": true,
+   "note": "lunar dome; Greek-letter name not adopted by the IAU, located relative to Arago"
+  },
+  {
+   "id": "archimedes",
+   "name": "Archimedes",
+   "gazetteer": {
+    "name": "Archimedes",
+    "id": 350,
+    "type": "Crater",
+    "sel_lat": 29.7172,
+    "sel_lon": -3.9931,
+    "diameter_km": 81.04,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "aristarchus",
+   "name": "Aristarchus",
+   "gazetteer": {
+    "name": "Aristarchus",
+    "id": 380,
+    "type": "Crater",
+    "sel_lat": 23.7299,
+    "sel_lon": -47.4901,
+    "diameter_km": 39.99,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "aristillus",
+   "name": "Aristillus",
+   "gazetteer": {
+    "name": "Aristillus",
+    "id": 381,
+    "type": "Crater",
+    "sel_lat": 33.8808,
+    "sel_lon": 1.2075,
+    "diameter_km": 54.37,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "aristoteles",
+   "name": "Aristoteles",
+   "gazetteer": {
+    "name": "Aristoteles",
+    "id": 382,
+    "type": "Crater",
+    "sel_lat": 50.243,
+    "sel_lon": 17.32,
+    "diameter_km": 87.57,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "arzachel",
+   "name": "Arzachel",
+   "gazetteer": {
+    "name": "Arzachel",
+    "id": 412,
+    "type": "Crater",
+    "sel_lat": -18.2643,
+    "sel_lon": -1.9304,
+    "diameter_km": 96.99,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "atlas",
+   "name": "Atlas",
+   "gazetteer": {
+    "name": "Atlas",
+    "id": 458,
+    "type": "Crater",
+    "sel_lat": 46.7403,
+    "sel_lon": 44.3816,
+    "diameter_km": 88.12,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "autolycus",
+   "name": "Autolycus",
+   "gazetteer": {
+    "name": "Autolycus",
+    "id": 493,
+    "type": "Crater",
+    "sel_lat": 30.6757,
+    "sel_lon": 1.4858,
+    "diameter_km": 38.88,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "baco",
+   "name": "Baco",
+   "gazetteer": {
+    "name": "Baco",
+    "id": 543,
+    "type": "Crater",
+    "sel_lat": -51.0441,
+    "sel_lon": 19.0964,
+    "diameter_km": 65.31,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "bailly",
+   "name": "Bailly",
+   "gazetteer": {
+    "name": "Bailly",
+    "id": 561,
+    "type": "Crater",
+    "sel_lat": -66.8215,
+    "sel_lon": -68.8954,
+    "diameter_km": 300.56,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "beer",
+   "name": "Beer",
+   "gazetteer": {
+    "name": "Beer",
+    "id": 658,
+    "type": "Crater",
+    "sel_lat": 27.0746,
+    "sel_lon": -9.1017,
+    "diameter_km": 9.06,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "billy",
+   "name": "Billy",
+   "gazetteer": {
+    "name": "Billy",
+    "id": 747,
+    "type": "Crater",
+    "sel_lat": -13.8324,
+    "sel_lon": -50.2382,
+    "diameter_km": 45.57,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "bonpland",
+   "name": "Bonpland",
+   "gazetteer": {
+    "name": "Bonpland",
+    "id": 817,
+    "type": "Crater",
+    "sel_lat": -8.3755,
+    "sel_lon": -17.3341,
+    "diameter_km": 59.25,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "bullialdus",
+   "name": "Bullialdus",
+   "gazetteer": {
+    "name": "Bullialdus",
+    "id": 917,
+    "type": "Crater",
+    "sel_lat": -20.7477,
+    "sel_lon": -22.2632,
+    "diameter_km": 60.72,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "bullialdusa",
+   "name": "Bullialdus A",
+   "gazetteer": {
+    "name": "Bullialdus A",
+    "id": 7985,
+    "type": "Satellite Feature",
+    "sel_lat": -22.2113,
+    "sel_lon": -21.5709,
+    "diameter_km": 25.48,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "bullialdusb",
+   "name": "Bullialdus B",
+   "gazetteer": {
+    "name": "Bullialdus B",
+    "id": 7986,
+    "type": "Satellite Feature",
+    "sel_lat": -23.4632,
+    "sel_lon": -21.9634,
+    "diameter_km": 21.27,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "byrgiusa",
+   "name": "Byrgius A",
+   "gazetteer": {
+    "name": "Byrgius A",
+    "id": 8030,
+    "type": "Satellite Feature",
+    "sel_lat": -24.5483,
+    "sel_lon": -63.8097,
+    "diameter_km": 18.45,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "cassini",
+   "name": "Cassini",
+   "gazetteer": {
+    "name": "Cassini",
+    "id": 1045,
+    "type": "Crater",
+    "sel_lat": 40.2503,
+    "sel_lon": 4.6437,
+    "diameter_km": 56.88,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "cassinia",
+   "name": "Cassini A",
+   "gazetteer": {
+    "name": "Cassini A",
+    "id": 8140,
+    "type": "Satellite Feature",
+    "sel_lat": 40.5138,
+    "sel_lon": 4.7756,
+    "diameter_km": 16.76,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "cassinib",
+   "name": "Cassini B",
+   "gazetteer": {
+    "name": "Cassini B",
+    "id": 8141,
+    "type": "Satellite Feature",
+    "sel_lat": 40.0219,
+    "sel_lon": 3.8713,
+    "diameter_km": 9.42,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "cassinic",
+   "name": "Cassini C",
+   "gazetteer": {
+    "name": "Cassini C",
+    "id": 8142,
+    "type": "Satellite Feature",
+    "sel_lat": 41.7576,
+    "sel_lon": 7.8028,
+    "diameter_km": 13.79,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "catenabeer",
+   "name": "Catena Beer",
+   "gazetteer": {
+    "name": "Beer",
+    "id": 658,
+    "type": "Crater",
+    "sel_lat": 27.0746,
+    "sel_lon": -9.1017,
+    "diameter_km": null,
+    "approval": "Adopted by IAU"
+   },
+   "approximate": true,
+   "note": "crater chain near Beer; no Gazetteer entry by this name"
+  },
+  {
+   "id": "catenadavy",
+   "name": "Catena Davy",
+   "gazetteer": {
+    "name": "Catena Davy",
+    "id": 1058,
+    "type": "Catena",
+    "sel_lat": -10.9847,
+    "sel_lon": -6.2656,
+    "diameter_km": 52.34,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "catharina",
+   "name": "Catharina",
+   "gazetteer": {
+    "name": "Catharina",
+    "id": 1076,
+    "type": "Crater",
+    "sel_lat": -17.9802,
+    "sel_lon": 23.5521,
+    "diameter_km": 98.77,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "cauchy",
+   "name": "Cauchy",
+   "gazetteer": {
+    "name": "Cauchy",
+    "id": 1081,
+    "type": "Crater",
+    "sel_lat": 9.5561,
+    "sel_lon": 38.6261,
+    "diameter_km": 11.8,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "cauchyomega",
+   "name": "Cauchy Omega",
+   "gazetteer": {
+    "name": "Cauchy",
+    "id": 1081,
+    "type": "Crater",
+    "sel_lat": 9.5561,
+    "sel_lon": 38.6261,
+    "diameter_km": null,
+    "approval": "Adopted by IAU"
+   },
+   "approximate": true,
+   "note": "lunar dome; Greek-letter name not adopted by the IAU, located relative to Cauchy"
+  },
+  {
+   "id": "cauchytau",
+   "name": "Cauchy Tau",
+   "gazetteer": {
+    "name": "Cauchy",
+    "id": 1081,
+    "type": "Crater",
+    "sel_lat": 9.5561,
+    "sel_lon": 38.6261,
+    "diameter_km": null,
+    "approval": "Adopted by IAU"
+   },
+   "approximate": true,
+   "note": "lunar dome; Greek-letter name not adopted by the IAU, located relative to Cauchy"
+  },
+  {
+   "id": "cavalerius",
+   "name": "Cavalerius",
+   "gazetteer": {
+    "name": "Cavalerius",
+    "id": 1083,
+    "type": "Crater",
+    "sel_lat": 5.0973,
+    "sel_lon": -66.928,
+    "diameter_km": 59.35,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "censorinus",
+   "name": "Censorinus",
+   "gazetteer": {
+    "name": "Censorinus",
+    "id": 1099,
+    "type": "Crater",
+    "sel_lat": -0.4169,
+    "sel_lon": 32.6907,
+    "diameter_km": 4.1,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "clavius",
+   "name": "Clavius",
+   "gazetteer": {
+    "name": "Clavius",
+    "id": 1236,
+    "type": "Crater",
+    "sel_lat": -58.6228,
+    "sel_lon": -14.7275,
+    "diameter_km": 230.77,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "cleomedes",
+   "name": "Cleomedes",
+   "gazetteer": {
+    "name": "Cleomedes",
+    "id": 1239,
+    "type": "Crater",
+    "sel_lat": 27.6005,
+    "sel_lon": 55.5005,
+    "diameter_km": 130.77,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "conon",
+   "name": "Conon",
+   "gazetteer": {
+    "name": "Conon",
+    "id": 1289,
+    "type": "Crater",
+    "sel_lat": 21.6571,
+    "sel_lon": 1.9504,
+    "diameter_km": 20.96,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "copernicus",
+   "name": "Copernicus",
+   "gazetteer": {
+    "name": "Copernicus",
+    "id": 1296,
+    "type": "Crater",
+    "sel_lat": 9.6209,
+    "sel_lon": -20.0786,
+    "diameter_km": 96.07,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "cruger",
+   "name": "Crüger",
+   "gazetteer": {
+    "name": "Cruger",
+    "id": 1343,
+    "type": "Crater",
+    "sel_lat": -16.6769,
+    "sel_lon": -66.9602,
+    "diameter_km": 45.94,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "cyrillus",
+   "name": "Cyrillus",
+   "gazetteer": {
+    "name": "Cyrillus",
+    "id": 1372,
+    "type": "Crater",
+    "sel_lat": -13.2913,
+    "sel_lon": 24.0655,
+    "diameter_km": 98.09,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "davy",
+   "name": "Davy",
+   "gazetteer": {
+    "name": "Davy",
+    "id": 1429,
+    "type": "Crater",
+    "sel_lat": -11.847,
+    "sel_lon": -8.1491,
+    "diameter_km": 33.94,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "davyy",
+   "name": "Davy Y",
+   "gazetteer": {
+    "name": "Davy Y",
+    "id": 8612,
+    "type": "Satellite Feature",
+    "sel_lat": -11.0458,
+    "sel_lon": -7.2494,
+    "diameter_km": 69.56,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "delaunay",
+   "name": "Delaunay",
+   "gazetteer": {
+    "name": "Delaunay",
+    "id": 1468,
+    "type": "Crater",
+    "sel_lat": -22.2577,
+    "sel_lon": 2.6187,
+    "diameter_km": 44.63,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "descartes",
+   "name": "Descartes",
+   "gazetteer": {
+    "name": "Descartes",
+    "id": 1498,
+    "type": "Crater",
+    "sel_lat": -11.7428,
+    "sel_lon": 15.6667,
+    "diameter_km": 47.73,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "deslandres",
+   "name": "Deslandres",
+   "gazetteer": {
+    "name": "Deslandres",
+    "id": 1502,
+    "type": "Crater",
+    "sel_lat": -32.554,
+    "sel_lon": -5.5716,
+    "diameter_km": 227.02,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "dollond",
+   "name": "Dollond",
+   "gazetteer": {
+    "name": "Dollond",
+    "id": 1566,
+    "type": "Crater",
+    "sel_lat": -10.4833,
+    "sel_lon": 14.413,
+    "diameter_km": 11.04,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "dorsalister",
+   "name": "Dorsa Lister",
+   "gazetteer": {
+    "name": "Dorsa Lister",
+    "id": 1597,
+    "type": "Dorsum",
+    "sel_lat": 19.7625,
+    "sel_lon": 23.5192,
+    "diameter_km": 180.09,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "dorsasmirnov",
+   "name": "Dorsa Smirnov",
+   "gazetteer": {
+    "name": "Dorsa Smirnov",
+    "id": 1600,
+    "type": "Dorsum",
+    "sel_lat": 26.4082,
+    "sel_lon": 25.5294,
+    "diameter_km": 221.78,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "endymion",
+   "name": "Endymion",
+   "gazetteer": {
+    "name": "Endymion",
+    "id": 1799,
+    "type": "Crater",
+    "sel_lat": 53.6067,
+    "sel_lon": 56.4832,
+    "diameter_km": 122.1,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "eratosthenes",
+   "name": "Eratosthenes",
+   "gazetteer": {
+    "name": "Eratosthenes",
+    "id": 1820,
+    "type": "Crater",
+    "sel_lat": 14.4737,
+    "sel_lon": -11.3162,
+    "diameter_km": 58.77,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "eudoxus",
+   "name": "Eudoxus",
+   "gazetteer": {
+    "name": "Eudoxus",
+    "id": 1863,
+    "type": "Crater",
+    "sel_lat": 44.2656,
+    "sel_lon": 16.2257,
+    "diameter_km": 70.16,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "feuillee",
+   "name": "Feuillée",
+   "gazetteer": {
+    "name": "Feuillee",
+    "id": 1952,
+    "type": "Crater",
+    "sel_lat": 27.3724,
+    "sel_lon": -9.4615,
+    "diameter_km": 8.94,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "foucault",
+   "name": "Foucault",
+   "gazetteer": {
+    "name": "Foucault",
+    "id": 2001,
+    "type": "Crater",
+    "sel_lat": 50.4589,
+    "sel_lon": -39.8618,
+    "diameter_km": 25.08,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "framauro",
+   "name": "Fra Mauro",
+   "gazetteer": {
+    "name": "Fra Mauro",
+    "id": 2007,
+    "type": "Crater",
+    "sel_lat": -6.061,
+    "sel_lon": -16.9738,
+    "diameter_km": 96.76,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "fracastorius",
+   "name": "Fracastorius",
+   "gazetteer": {
+    "name": "Fracastorius",
+    "id": 2008,
+    "type": "Crater",
+    "sel_lat": -21.3587,
+    "sel_lon": 33.0703,
+    "diameter_km": 120.58,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "furnerius",
+   "name": "Furnerius",
+   "gazetteer": {
+    "name": "Furnerius",
+    "id": 2043,
+    "type": "Crater",
+    "sel_lat": -36.0038,
+    "sel_lon": 60.5383,
+    "diameter_km": 135.03,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "furneriusa",
+   "name": "Furnerius A",
+   "gazetteer": {
+    "name": "Furnerius A",
+    "id": 9253,
+    "type": "Satellite Feature",
+    "sel_lat": -33.54,
+    "sel_lon": 59.0258,
+    "diameter_km": 11.21,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "gassendi",
+   "name": "Gassendi",
+   "gazetteer": {
+    "name": "Gassendi",
+    "id": 2111,
+    "type": "Crater",
+    "sel_lat": -17.5546,
+    "sel_lon": -39.9637,
+    "diameter_km": 111.39,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "gemmafrisius",
+   "name": "Gemma Frisius",
+   "gazetteer": {
+    "name": "Gemma Frisius",
+    "id": 2138,
+    "type": "Crater",
+    "sel_lat": -34.3285,
+    "sel_lon": 13.3685,
+    "diameter_km": 88.54,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "grimaldi",
+   "name": "Grimaldi",
+   "gazetteer": {
+    "name": "Grimaldi",
+    "id": 2252,
+    "type": "Crater",
+    "sel_lat": -5.38,
+    "sel_lon": -68.36,
+    "diameter_km": 235.0,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "hainzel",
+   "name": "Hainzel",
+   "gazetteer": {
+    "name": "Hainzel",
+    "id": 2317,
+    "type": "Crater",
+    "sel_lat": -41.2315,
+    "sel_lon": -33.5207,
+    "diameter_km": 70.56,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "hainzela",
+   "name": "Hainzel A",
+   "gazetteer": {
+    "name": "Hainzel A",
+    "id": 9668,
+    "type": "Satellite Feature",
+    "sel_lat": -40.3124,
+    "sel_lon": -34.0249,
+    "diameter_km": 55.52,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "hainzelc",
+   "name": "Hainzel C",
+   "gazetteer": {
+    "name": "Hainzel C",
+    "id": 9670,
+    "type": "Satellite Feature",
+    "sel_lat": -41.17,
+    "sel_lon": -32.7903,
+    "diameter_km": 37.76,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "harpalus",
+   "name": "Harpalus",
+   "gazetteer": {
+    "name": "Harpalus",
+    "id": 2372,
+    "type": "Crater",
+    "sel_lat": 52.7316,
+    "sel_lon": -43.4938,
+    "diameter_km": 39.77,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "hercules",
+   "name": "Hercules",
+   "gazetteer": {
+    "name": "Hercules",
+    "id": 2467,
+    "type": "Crater",
+    "sel_lat": 46.8219,
+    "sel_lon": 39.2135,
+    "diameter_km": 68.32,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "herculese",
+   "name": "Hercules E",
+   "gazetteer": {
+    "name": "Hercules E",
+    "id": 9892,
+    "type": "Satellite Feature",
+    "sel_lat": 45.7994,
+    "sel_lon": 38.6996,
+    "diameter_km": 9.98,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "herculesg",
+   "name": "Hercules G",
+   "gazetteer": {
+    "name": "Hercules G",
+    "id": 9894,
+    "type": "Satellite Feature",
+    "sel_lat": 46.4646,
+    "sel_lon": 39.2763,
+    "diameter_km": 13.82,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "hesiodusa",
+   "name": "Hesiodus A",
+   "gazetteer": {
+    "name": "Hesiodus A",
+    "id": 9949,
+    "type": "Satellite Feature",
+    "sel_lat": -30.1273,
+    "sel_lon": -17.075,
+    "diameter_km": 14.13,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "hevelius",
+   "name": "Hevelius",
+   "gazetteer": {
+    "name": "Hevelius",
+    "id": 2493,
+    "type": "Crater",
+    "sel_lat": 2.1952,
+    "sel_lon": -67.4626,
+    "diameter_km": 113.87,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "hippalus",
+   "name": "Hippalus",
+   "gazetteer": {
+    "name": "Hippalus",
+    "id": 2515,
+    "type": "Crater",
+    "sel_lat": -24.9186,
+    "sel_lon": -30.4173,
+    "diameter_km": 57.36,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "hipparchus",
+   "name": "Hipparchus",
+   "gazetteer": {
+    "name": "Hipparchus",
+    "id": 2516,
+    "type": "Crater",
+    "sel_lat": -5.3565,
+    "sel_lon": 4.9133,
+    "diameter_km": 143.95,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "hortensius",
+   "name": "Hortensius",
+   "gazetteer": {
+    "name": "Hortensius",
+    "id": 2559,
+    "type": "Crater",
+    "sel_lat": 6.4671,
+    "sel_lon": -27.9995,
+    "diameter_km": 14.16,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "hortensiusomega",
+   "name": "Hortensius Omega",
+   "gazetteer": {
+    "name": "Hortensius",
+    "id": 2559,
+    "type": "Crater",
+    "sel_lat": 6.4671,
+    "sel_lon": -27.9995,
+    "diameter_km": null,
+    "approval": "Adopted by IAU"
+   },
+   "approximate": true,
+   "note": "lunar dome; Greek-letter name not adopted by the IAU, located relative to Hortensius"
+  },
+  {
+   "id": "jherschel",
+   "name": "J. Herschel",
+   "gazetteer": {
+    "name": "J  Herschel",
+    "id": 2779,
+    "type": "Crater",
+    "sel_lat": 62.3139,
+    "sel_lon": -41.8586,
+    "diameter_km": 154.44,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "juliuscaesar",
+   "name": "Julius Caesar",
+   "gazetteer": {
+    "name": "Julius Caesar",
+    "id": 2859,
+    "type": "Crater",
+    "sel_lat": 9.1665,
+    "sel_lon": 15.2105,
+    "diameter_km": 84.72,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "kepler",
+   "name": "Kepler",
+   "gazetteer": {
+    "name": "Kepler",
+    "id": 2990,
+    "type": "Crater",
+    "sel_lat": 8.121,
+    "sel_lon": -38.0087,
+    "diameter_km": 29.49,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "kies",
+   "name": "Kies",
+   "gazetteer": {
+    "name": "Kies",
+    "id": 3025,
+    "type": "Crater",
+    "sel_lat": -26.3072,
+    "sel_lon": -22.6253,
+    "diameter_km": 45.54,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "kiespi",
+   "name": "Kies Pi",
+   "gazetteer": {
+    "name": "Kies",
+    "id": 3025,
+    "type": "Crater",
+    "sel_lat": -26.3072,
+    "sel_lon": -22.6253,
+    "diameter_km": null,
+    "approval": "Adopted by IAU"
+   },
+   "approximate": true,
+   "note": "lunar dome; Greek-letter name not adopted by the IAU, located relative to Kies"
+  },
+  {
+   "id": "lacusmortis",
+   "name": "Lacus Mortis",
+   "gazetteer": {
+    "name": "Lacus Mortis",
+    "id": 3212,
+    "type": "Lacus",
+    "sel_lat": 45.1348,
+    "sel_lon": 27.3191,
+    "diameter_km": 158.78,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "lamont",
+   "name": "Lamont",
+   "gazetteer": {
+    "name": "Lamont",
+    "id": 3256,
+    "type": "Crater",
+    "sel_lat": 5.1381,
+    "sel_lon": 23.3164,
+    "diameter_km": 83.23,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "langrenus",
+   "name": "Langrenus",
+   "gazetteer": {
+    "name": "Langrenus",
+    "id": 3273,
+    "type": "Crater",
+    "sel_lat": -8.8604,
+    "sel_lon": 61.038,
+    "diameter_km": 131.98,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "lansberg",
+   "name": "Lansberg",
+   "gazetteer": {
+    "name": "Lansberg",
+    "id": 3276,
+    "type": "Crater",
+    "sel_lat": -0.3118,
+    "sel_lon": -26.6273,
+    "diameter_km": 38.75,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "lindsay",
+   "name": "Lindsay",
+   "gazetteer": {
+    "name": "Lindsay",
+    "id": 3411,
+    "type": "Crater",
+    "sel_lat": -6.9975,
+    "sel_lon": 13.0101,
+    "diameter_km": 32.23,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "linne",
+   "name": "Linné",
+   "gazetteer": {
+    "name": "Linne",
+    "id": 3413,
+    "type": "Crater",
+    "sel_lat": 27.7464,
+    "sel_lon": 11.7994,
+    "diameter_km": 2.23,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "littrow",
+   "name": "Littrow",
+   "gazetteer": {
+    "name": "Littrow",
+    "id": 3427,
+    "type": "Crater",
+    "sel_lat": 21.5037,
+    "sel_lon": 31.3941,
+    "diameter_km": 28.52,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "longomontanus",
+   "name": "Longomontanus",
+   "gazetteer": {
+    "name": "Longomontanus",
+    "id": 3465,
+    "type": "Crater",
+    "sel_lat": -49.5516,
+    "sel_lon": -21.8793,
+    "diameter_km": 145.5,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "macrobius",
+   "name": "Macrobius",
+   "gazetteer": {
+    "name": "Macrobius",
+    "id": 3560,
+    "type": "Crater",
+    "sel_lat": 21.2556,
+    "sel_lon": 45.9702,
+    "diameter_km": 62.79,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "maginus",
+   "name": "Maginus",
+   "gazetteer": {
+    "name": "Maginus",
+    "id": 3581,
+    "type": "Crater",
+    "sel_lat": -50.0337,
+    "sel_lon": -5.9837,
+    "diameter_km": 155.58,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "mairan",
+   "name": "Mairan",
+   "gazetteer": {
+    "name": "Mairan",
+    "id": 3597,
+    "type": "Crater",
+    "sel_lat": 41.5965,
+    "sel_lon": -43.4979,
+    "diameter_km": 39.49,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "manilius",
+   "name": "Manilius",
+   "gazetteer": {
+    "name": "Manilius",
+    "id": 3631,
+    "type": "Crater",
+    "sel_lat": 14.452,
+    "sel_lon": 9.0737,
+    "diameter_km": 38.34,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "mareaustrale",
+   "name": "Mare Australe",
+   "gazetteer": {
+    "name": "Mare Australe",
+    "id": 3665,
+    "type": "Mare",
+    "sel_lat": -47.7705,
+    "sel_lon": 91.9854,
+    "diameter_km": 996.84,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "marecognitum",
+   "name": "Mare Cognitum",
+   "gazetteer": {
+    "name": "Mare Cognitum",
+    "id": 3670,
+    "type": "Mare",
+    "sel_lat": -10.5308,
+    "sel_lon": -22.3144,
+    "diameter_km": 350.01,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "marecrisium",
+   "name": "Mare Crisium",
+   "gazetteer": {
+    "name": "Mare Crisium",
+    "id": 3671,
+    "type": "Mare",
+    "sel_lat": 16.1774,
+    "sel_lon": 59.1037,
+    "diameter_km": 555.92,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "marefecunditatis",
+   "name": "Mare Fecunditatis",
+   "gazetteer": {
+    "name": "Mare Fecunditatis",
+    "id": 3673,
+    "type": "Mare",
+    "sel_lat": -7.835,
+    "sel_lon": 53.6691,
+    "diameter_km": 840.35,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "marefrigoris",
+   "name": "Mare Frigoris",
+   "gazetteer": {
+    "name": "Mare Frigoris",
+    "id": 3674,
+    "type": "Mare",
+    "sel_lat": 57.5923,
+    "sel_lon": -0.0064,
+    "diameter_km": 1446.41,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "marehumboldtianum",
+   "name": "Mare Humboldtianum",
+   "gazetteer": {
+    "name": "Mare Humboldtianum",
+    "id": 3676,
+    "type": "Mare",
+    "sel_lat": 56.9221,
+    "sel_lon": 81.5428,
+    "diameter_km": 230.78,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "marehumorum",
+   "name": "Mare Humorum",
+   "gazetteer": {
+    "name": "Mare Humorum",
+    "id": 3677,
+    "type": "Mare",
+    "sel_lat": -24.4785,
+    "sel_lon": -38.5716,
+    "diameter_km": 419.67,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "mareimbrium",
+   "name": "Mare Imbrium",
+   "gazetteer": {
+    "name": "Mare Imbrium",
+    "id": 3678,
+    "type": "Mare",
+    "sel_lat": 34.7244,
+    "sel_lon": -14.9086,
+    "diameter_km": 1145.53,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "mareinsularum",
+   "name": "Mare Insularum",
+   "gazetteer": {
+    "name": "Mare Insularum",
+    "id": 3680,
+    "type": "Mare",
+    "sel_lat": 7.792,
+    "sel_lon": -30.6402,
+    "diameter_km": 511.93,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "maremarginis",
+   "name": "Mare Marginis",
+   "gazetteer": {
+    "name": "Mare Marginis",
+    "id": 3681,
+    "type": "Mare",
+    "sel_lat": 12.7019,
+    "sel_lon": 86.5153,
+    "diameter_km": 357.63,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "marenectaris",
+   "name": "Mare Nectaris",
+   "gazetteer": {
+    "name": "Mare Nectaris",
+    "id": 3683,
+    "type": "Mare",
+    "sel_lat": -15.1852,
+    "sel_lon": 34.6021,
+    "diameter_km": 339.39,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "marenubium",
+   "name": "Mare Nubium",
+   "gazetteer": {
+    "name": "Mare Nubium",
+    "id": 3684,
+    "type": "Mare",
+    "sel_lat": -20.5894,
+    "sel_lon": -17.2872,
+    "diameter_km": 714.5,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "mareserenitatis",
+   "name": "Mare Serenitatis",
+   "gazetteer": {
+    "name": "Mare Serenitatis",
+    "id": 3686,
+    "type": "Mare",
+    "sel_lat": 27.2879,
+    "sel_lon": 18.3596,
+    "diameter_km": 674.28,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "maresmythii",
+   "name": "Mare Smythii",
+   "gazetteer": {
+    "name": "Mare Smythii",
+    "id": 3689,
+    "type": "Mare",
+    "sel_lat": -1.7088,
+    "sel_lon": 87.0495,
+    "diameter_km": 373.97,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "marespumans",
+   "name": "Mare Spumans",
+   "gazetteer": {
+    "name": "Mare Spumans",
+    "id": 3690,
+    "type": "Mare",
+    "sel_lat": 1.3023,
+    "sel_lon": 65.3033,
+    "diameter_km": 143.13,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "maretranquillitatis",
+   "name": "Mare Tranquillitatis",
+   "gazetteer": {
+    "name": "Mare Tranquillitatis",
+    "id": 3691,
+    "type": "Mare",
+    "sel_lat": 8.3487,
+    "sel_lon": 30.8346,
+    "diameter_km": 875.75,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "mareundarum",
+   "name": "Mare Undarum",
+   "gazetteer": {
+    "name": "Mare Undarum",
+    "id": 3693,
+    "type": "Mare",
+    "sel_lat": 7.4912,
+    "sel_lon": 68.6589,
+    "diameter_km": 244.84,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "marevaporum",
+   "name": "Mare Vaporum",
+   "gazetteer": {
+    "name": "Mare Vaporum",
+    "id": 3694,
+    "type": "Mare",
+    "sel_lat": 13.2,
+    "sel_lon": 4.09,
+    "diameter_km": 242.46,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "marius",
+   "name": "Marius",
+   "gazetteer": {
+    "name": "Marius",
+    "id": 3715,
+    "type": "Crater",
+    "sel_lat": 11.8968,
+    "sel_lon": -50.8355,
+    "diameter_km": 40.09,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "maurolycus",
+   "name": "Maurolycus",
+   "gazetteer": {
+    "name": "Maurolycus",
+    "id": 3760,
+    "type": "Crater",
+    "sel_lat": -41.7719,
+    "sel_lon": 13.9201,
+    "diameter_km": 115.35,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "mersenius",
+   "name": "Mersenius",
+   "gazetteer": {
+    "name": "Mersenius",
+    "id": 3862,
+    "type": "Crater",
+    "sel_lat": -21.4928,
+    "sel_lon": -49.3362,
+    "diameter_km": 84.46,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "messier",
+   "name": "Messier",
+   "gazetteer": {
+    "name": "Messier",
+    "id": 3869,
+    "type": "Crater",
+    "sel_lat": -1.9038,
+    "sel_lon": 47.6533,
+    "diameter_km": 13.8,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "messiera",
+   "name": "Messier A",
+   "gazetteer": {
+    "name": "Messier A",
+    "id": 11385,
+    "type": "Satellite Feature",
+    "sel_lat": -2.027,
+    "sel_lon": 46.9433,
+    "diameter_km": 11.03,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "meton",
+   "name": "Meton",
+   "gazetteer": {
+    "name": "Meton",
+    "id": 3874,
+    "type": "Crater",
+    "sel_lat": 73.5673,
+    "sel_lon": 19.6262,
+    "diameter_km": 124.7,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "milichius",
+   "name": "Milichius",
+   "gazetteer": {
+    "name": "Milichius",
+    "id": 3897,
+    "type": "Crater",
+    "sel_lat": 10.0059,
+    "sel_lon": -30.2314,
+    "diameter_km": 12.19,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "milichiuspi",
+   "name": "Milichius Pi",
+   "gazetteer": {
+    "name": "Milichius",
+    "id": 3897,
+    "type": "Crater",
+    "sel_lat": 10.0059,
+    "sel_lon": -30.2314,
+    "diameter_km": null,
+    "approval": "Adopted by IAU"
+   },
+   "approximate": true,
+   "note": "lunar dome; Greek-letter name not adopted by the IAU, located relative to Milichius"
+  },
+  {
+   "id": "mitchell",
+   "name": "Mitchell",
+   "gazetteer": {
+    "name": "Mitchell",
+    "id": 3932,
+    "type": "Crater",
+    "sel_lat": 49.7696,
+    "sel_lon": 20.171,
+    "diameter_km": 32.15,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "moltke",
+   "name": "Moltke",
+   "gazetteer": {
+    "name": "Moltke",
+    "id": 3957,
+    "type": "Crater",
+    "sel_lat": -0.5928,
+    "sel_lon": 24.1642,
+    "diameter_km": 6.15,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "monsargaeus",
+   "name": "Mons Argaeus",
+   "gazetteer": {
+    "name": "Mons Argaeus",
+    "id": 3974,
+    "type": "Mons",
+    "sel_lat": 19.3309,
+    "sel_lon": 29.0068,
+    "diameter_km": 61.48,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "monsgruithuisendelta",
+   "name": "Mons Gruithuisen Delta",
+   "gazetteer": {
+    "name": "Mons Gruithuisen Delta",
+    "id": 3981,
+    "type": "Mons",
+    "sel_lat": 36.0678,
+    "sel_lon": -39.5899,
+    "diameter_km": 27.24,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "monsgruithuisengamma",
+   "name": "Mons Gruithuisen Gamma",
+   "gazetteer": {
+    "name": "Mons Gruithuisen Gamma",
+    "id": 3982,
+    "type": "Mons",
+    "sel_lat": 36.5585,
+    "sel_lon": -40.7213,
+    "diameter_km": 19.65,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "monshadley",
+   "name": "Mons Hadley",
+   "gazetteer": {
+    "name": "Mons Hadley",
+    "id": 3983,
+    "type": "Mons",
+    "sel_lat": 26.6948,
+    "sel_lon": 4.1183,
+    "diameter_km": 26.4,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "monspico",
+   "name": "Mons Pico",
+   "gazetteer": {
+    "name": "Mons Pico",
+    "id": 3992,
+    "type": "Mons",
+    "sel_lat": 45.82,
+    "sel_lon": -8.87,
+    "diameter_km": 24.42,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "monspiton",
+   "name": "Mons Piton",
+   "gazetteer": {
+    "name": "Mons Piton",
+    "id": 3993,
+    "type": "Mons",
+    "sel_lat": 40.7167,
+    "sel_lon": -0.9227,
+    "diameter_km": 22.5,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "monsrumker",
+   "name": "Mons Rümker",
+   "gazetteer": {
+    "name": "Mons Rumker",
+    "id": 3994,
+    "type": "Mons",
+    "sel_lat": 40.7607,
+    "sel_lon": -58.3775,
+    "diameter_km": 73.25,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "montesagricola",
+   "name": "Montes Agricola",
+   "gazetteer": {
+    "name": "Montes Agricola",
+    "id": 4002,
+    "type": "Mons",
+    "sel_lat": 29.0593,
+    "sel_lon": -54.0715,
+    "diameter_km": 159.76,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "montesalpes",
+   "name": "Montes Alpes",
+   "gazetteer": {
+    "name": "Montes Alpes",
+    "id": 4003,
+    "type": "Mons",
+    "sel_lat": 48.36,
+    "sel_lon": -0.58,
+    "diameter_km": 334.48,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "montesapenninus",
+   "name": "Montes Apenninus",
+   "gazetteer": {
+    "name": "Montes Apenninus",
+    "id": 4004,
+    "type": "Mons",
+    "sel_lat": 19.8714,
+    "sel_lon": 0.0253,
+    "diameter_km": 599.67,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "montescarpatus",
+   "name": "Montes Carpatus",
+   "gazetteer": {
+    "name": "Montes Carpatus",
+    "id": 4006,
+    "type": "Mons",
+    "sel_lat": 14.5677,
+    "sel_lon": -23.6245,
+    "diameter_km": 333.59,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "montescordillera",
+   "name": "Montes Cordillera",
+   "gazetteer": {
+    "name": "Montes Cordillera",
+    "id": 4008,
+    "type": "Mons",
+    "sel_lat": -19.4358,
+    "sel_lon": -94.931,
+    "diameter_km": 963.5,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "montesjura",
+   "name": "Montes Jura",
+   "gazetteer": {
+    "name": "Montes Jura",
+    "id": 4011,
+    "type": "Mons",
+    "sel_lat": 47.4935,
+    "sel_lon": -36.111,
+    "diameter_km": 420.8,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "montesrecti",
+   "name": "Montes Recti",
+   "gazetteer": {
+    "name": "Montes Recti",
+    "id": 4013,
+    "type": "Mons",
+    "sel_lat": 48.2957,
+    "sel_lon": -19.7239,
+    "diameter_km": 83.24,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "montesriphaeus",
+   "name": "Montes Riphaeus",
+   "gazetteer": {
+    "name": "Montes Riphaeus",
+    "id": 4014,
+    "type": "Mons",
+    "sel_lat": -7.4829,
+    "sel_lon": -27.6025,
+    "diameter_km": 190.12,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "montesrook",
+   "name": "Montes Rook",
+   "gazetteer": {
+    "name": "Montes Rook",
+    "id": 4015,
+    "type": "Mons",
+    "sel_lat": -19.4868,
+    "sel_lon": -94.9477,
+    "diameter_km": 682.27,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "montesspitzbergen",
+   "name": "Montes Spitzbergen",
+   "gazetteer": {
+    "name": "Montes Spitzbergen",
+    "id": 4017,
+    "type": "Mons",
+    "sel_lat": 34.4724,
+    "sel_lon": -5.2135,
+    "diameter_km": 59.19,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "montesteneriffe",
+   "name": "Montes Teneriffe",
+   "gazetteer": {
+    "name": "Montes Teneriffe",
+    "id": 4019,
+    "type": "Mons",
+    "sel_lat": 47.8908,
+    "sel_lon": -13.1872,
+    "diameter_km": 111.98,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "mostinga",
+   "name": "Mösting A",
+   "gazetteer": {
+    "name": "Mosting A",
+    "id": 11484,
+    "type": "Satellite Feature",
+    "sel_lat": -3.2147,
+    "sel_lon": -5.1898,
+    "diameter_km": 12.19,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "muller",
+   "name": "Müller",
+   "gazetteer": {
+    "name": "Muller",
+    "id": 4095,
+    "type": "Crater",
+    "sel_lat": -7.6391,
+    "sel_lon": 2.0386,
+    "diameter_km": 23.4,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "oceanusprocellarum",
+   "name": "Oceanus Procellarum",
+   "gazetteer": {
+    "name": "Oceanus Procellarum",
+    "id": 4395,
+    "type": "Oceanus",
+    "sel_lat": 20.6714,
+    "sel_lon": -56.6774,
+    "diameter_km": 2592.24,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "palusepidemiarum",
+   "name": "Palus Epidemiarum",
+   "gazetteer": {
+    "name": "Palus Epidemiarum",
+    "id": 4565,
+    "type": "Palus",
+    "sel_lat": -31.9959,
+    "sel_lon": -27.5433,
+    "diameter_km": 300.38,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "palusputredinis",
+   "name": "Palus Putredinis",
+   "gazetteer": {
+    "name": "Palus Putredinis",
+    "id": 4566,
+    "type": "Palus",
+    "sel_lat": 27.356,
+    "sel_lon": 0.0039,
+    "diameter_km": 180.45,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "palussomnii",
+   "name": "Palus Somnii",
+   "gazetteer": {
+    "name": "Palus Somni",
+    "id": 4567,
+    "type": "Palus",
+    "sel_lat": 13.6881,
+    "sel_lon": 44.7247,
+    "diameter_km": 163.45,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "parry",
+   "name": "Parry",
+   "gazetteer": {
+    "name": "Parry",
+    "id": 4595,
+    "type": "Crater",
+    "sel_lat": -7.8834,
+    "sel_lon": -15.7794,
+    "diameter_km": 47.28,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "petavius",
+   "name": "Petavius",
+   "gazetteer": {
+    "name": "Petavius",
+    "id": 4668,
+    "type": "Crater",
+    "sel_lat": -25.3914,
+    "sel_lon": 60.7776,
+    "diameter_km": 184.06,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "picard",
+   "name": "Picard",
+   "gazetteer": {
+    "name": "Picard",
+    "id": 4720,
+    "type": "Crater",
+    "sel_lat": 14.5663,
+    "sel_lon": 54.724,
+    "diameter_km": 22.35,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "piccolomini",
+   "name": "Piccolomini",
+   "gazetteer": {
+    "name": "Piccolomini",
+    "id": 4721,
+    "type": "Crater",
+    "sel_lat": -29.6998,
+    "sel_lon": 32.1986,
+    "diameter_km": 87.58,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "pitatus",
+   "name": "Pitatus",
+   "gazetteer": {
+    "name": "Pitatus",
+    "id": 4740,
+    "type": "Crater",
+    "sel_lat": -29.8816,
+    "sel_lon": -13.5269,
+    "diameter_km": 100.63,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "plato",
+   "name": "Plato",
+   "gazetteer": {
+    "name": "Plato",
+    "id": 4757,
+    "type": "Crater",
+    "sel_lat": 51.6192,
+    "sel_lon": -9.3825,
+    "diameter_km": 100.68,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "plinius",
+   "name": "Plinius",
+   "gazetteer": {
+    "name": "Plinius",
+    "id": 4762,
+    "type": "Crater",
+    "sel_lat": 15.3569,
+    "sel_lon": 23.6067,
+    "diameter_km": 41.31,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "posidonius",
+   "name": "Posidonius",
+   "gazetteer": {
+    "name": "Posidonius",
+    "id": 4808,
+    "type": "Crater",
+    "sel_lat": 31.8783,
+    "sel_lon": 29.9913,
+    "diameter_km": 95.06,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "proclus",
+   "name": "Proclus",
+   "gazetteer": {
+    "name": "Proclus",
+    "id": 4827,
+    "type": "Crater",
+    "sel_lat": 16.0878,
+    "sel_lon": 46.8943,
+    "diameter_km": 26.91,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "promontoriumagarum",
+   "name": "Promontorium Agarum",
+   "gazetteer": {
+    "name": "Promontorium Agarum",
+    "id": 4838,
+    "type": "Promontorium",
+    "sel_lat": 13.8717,
+    "sel_lon": 65.7342,
+    "diameter_km": 62.46,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "promontoriumarcherusia",
+   "name": "Promontorium Archerusia",
+   "gazetteer": {
+    "name": "Promontorium Archerusia",
+    "id": 4840,
+    "type": "Promontorium",
+    "sel_lat": 16.8043,
+    "sel_lon": 21.9434,
+    "diameter_km": 11.21,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "promontoriumheraclides",
+   "name": "Promontorium Heraclides",
+   "gazetteer": {
+    "name": "Promontorium Heraclides",
+    "id": 4843,
+    "type": "Promontorium",
+    "sel_lat": 40.5986,
+    "sel_lon": -34.0972,
+    "diameter_km": 50.0,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "promontoriumlaplace",
+   "name": "Promontorium Laplace",
+   "gazetteer": {
+    "name": "Promontorium Laplace",
+    "id": 4845,
+    "type": "Promontorium",
+    "sel_lat": 46.8449,
+    "sel_lon": -25.5077,
+    "diameter_km": 50.0,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "ptolemaeus",
+   "name": "Ptolemaeus",
+   "gazetteer": {
+    "name": "Ptolemaeus",
+    "id": 4860,
+    "type": "Crater",
+    "sel_lat": -9.1605,
+    "sel_lon": -1.8373,
+    "diameter_km": 153.67,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "rabbilevi",
+   "name": "Rabbi Levi",
+   "gazetteer": {
+    "name": "Rabbi Levi",
+    "id": 4908,
+    "type": "Crater",
+    "sel_lat": -34.7815,
+    "sel_lon": 23.4565,
+    "diameter_km": 82.44,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "regiomontanus",
+   "name": "Regiomontanus",
+   "gazetteer": {
+    "name": "Regiomontanus",
+    "id": 4979,
+    "type": "Crater",
+    "sel_lat": -28.2794,
+    "sel_lon": -1.0861,
+    "diameter_km": 126.64,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "regiomontanusa",
+   "name": "Regiomontanus A",
+   "gazetteer": {
+    "name": "Regiomontanus A",
+    "id": 12465,
+    "type": "Satellite Feature",
+    "sel_lat": -28.0348,
+    "sel_lon": -0.7023,
+    "diameter_km": 5.58,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "reinergamma",
+   "name": "Reiner Gamma",
+   "gazetteer": {
+    "name": "Reiner Gamma",
+    "id": 4987,
+    "type": "Albedo Feature",
+    "sel_lat": 7.3853,
+    "sel_lon": -58.9583,
+    "diameter_km": 73.44,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "reinhold",
+   "name": "Reinhold",
+   "gazetteer": {
+    "name": "Reinhold",
+    "id": 4988,
+    "type": "Crater",
+    "sel_lat": 3.2815,
+    "sel_lon": -22.8625,
+    "diameter_km": 43.28,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "rimaariadaeus",
+   "name": "Rima Ariadaeus",
+   "gazetteer": {
+    "name": "Rima Ariadaeus",
+    "id": 5040,
+    "type": "Rima",
+    "sel_lat": 6.4752,
+    "sel_lon": 13.4381,
+    "diameter_km": 247.45,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "rimacauchy",
+   "name": "Rima Cauchy",
+   "gazetteer": {
+    "name": "Rima Cauchy",
+    "id": 5049,
+    "type": "Rima",
+    "sel_lat": 10.4151,
+    "sel_lon": 38.0746,
+    "diameter_km": 167.0,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "rimahadley",
+   "name": "Rima Hadley",
+   "gazetteer": {
+    "name": "Rima Hadley",
+    "id": 5064,
+    "type": "Rima",
+    "sel_lat": 25.7159,
+    "sel_lon": 3.1467,
+    "diameter_km": 116.09,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "rimahesiodus",
+   "name": "Rima Hesiodus",
+   "gazetteer": {
+    "name": "Rima Hesiodus",
+    "id": 5066,
+    "type": "Rima",
+    "sel_lat": -30.5396,
+    "sel_lon": -21.8493,
+    "diameter_km": 251.46,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "rimahyginus",
+   "name": "Rima Hyginus",
+   "gazetteer": {
+    "name": "Rima Hyginus",
+    "id": 5067,
+    "type": "Rima",
+    "sel_lat": 7.6164,
+    "sel_lon": 6.7746,
+    "diameter_km": 203.96,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "rimaeatlas",
+   "name": "Rimae Atlas",
+   "gazetteer": {
+    "name": "Rimae Atlas",
+    "id": 5096,
+    "type": "Rima",
+    "sel_lat": 46.819,
+    "sel_lon": 44.4177,
+    "diameter_km": 46.8,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "rimaehippalus",
+   "name": "Rimae Hippalus",
+   "gazetteer": {
+    "name": "Rimae Hippalus",
+    "id": 5114,
+    "type": "Rima",
+    "sel_lat": -25.5976,
+    "sel_lon": -29.3571,
+    "diameter_km": 266.0,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "rimaejanssen",
+   "name": "Rimae Janssen",
+   "gazetteer": {
+    "name": "Rimae Janssen",
+    "id": 5116,
+    "type": "Rima",
+    "sel_lat": -45.7988,
+    "sel_lon": 39.2604,
+    "diameter_km": 120.0,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "rimaetriesnecker",
+   "name": "Rimae Triesnecker",
+   "gazetteer": {
+    "name": "Rimae Triesnecker",
+    "id": 5146,
+    "type": "Rima",
+    "sel_lat": 5.1042,
+    "sel_lon": 4.8329,
+    "diameter_km": 200.0,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "ritter",
+   "name": "Ritter",
+   "gazetteer": {
+    "name": "Ritter",
+    "id": 5158,
+    "type": "Crater",
+    "sel_lat": 1.958,
+    "sel_lon": 19.1713,
+    "diameter_km": 29.52,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "rupesaltai",
+   "name": "Rupes Altai",
+   "gazetteer": {
+    "name": "Rupes Altai",
+    "id": 5224,
+    "type": "Rupes",
+    "sel_lat": -24.3176,
+    "sel_lon": 23.124,
+    "diameter_km": 545.19,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "rupesrecta",
+   "name": "Rupes Recta",
+   "gazetteer": {
+    "name": "Rupes Recta",
+    "id": 5230,
+    "type": "Rupes",
+    "sel_lat": -21.6748,
+    "sel_lon": -7.7019,
+    "diameter_km": 115.95,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "rutherfurd",
+   "name": "Rutherfurd",
+   "gazetteer": {
+    "name": "Rutherfurd",
+    "id": 5241,
+    "type": "Crater",
+    "sel_lat": -61.1458,
+    "sel_lon": -12.2468,
+    "diameter_km": 49.98,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "sabine",
+   "name": "Sabine",
+   "gazetteer": {
+    "name": "Sabine",
+    "id": 5258,
+    "type": "Crater",
+    "sel_lat": 1.3769,
+    "sel_lon": 20.066,
+    "diameter_km": 29.75,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "sacrobosco",
+   "name": "Sacrobosco",
+   "gazetteer": {
+    "name": "Sacrobosco",
+    "id": 5270,
+    "type": "Crater",
+    "sel_lat": -23.7522,
+    "sel_lon": 16.6401,
+    "diameter_km": 97.67,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "schickard",
+   "name": "Schickard",
+   "gazetteer": {
+    "name": "Schickard",
+    "id": 5368,
+    "type": "Crater",
+    "sel_lat": -44.3793,
+    "sel_lon": -55.1052,
+    "diameter_km": 212.18,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "schiller",
+   "name": "Schiller",
+   "gazetteer": {
+    "name": "Schiller",
+    "id": 5369,
+    "type": "Crater",
+    "sel_lat": -51.7244,
+    "sel_lon": -39.784,
+    "diameter_km": 179.36,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "segner",
+   "name": "Segner",
+   "gazetteer": {
+    "name": "Segner",
+    "id": 5407,
+    "type": "Crater",
+    "sel_lat": -58.9597,
+    "sel_lon": -48.6752,
+    "diameter_km": 67.84,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "sinusaestuum",
+   "name": "Sinus Aestuum",
+   "gazetteer": {
+    "name": "Sinus Aestuum",
+    "id": 5558,
+    "type": "Sinus",
+    "sel_lat": 12.0976,
+    "sel_lon": -8.3396,
+    "diameter_km": 316.5,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "sinusamoris",
+   "name": "Sinus Amoris",
+   "gazetteer": {
+    "name": "Sinus Amoris",
+    "id": 5559,
+    "type": "Sinus",
+    "sel_lat": 19.9203,
+    "sel_lon": 37.2893,
+    "diameter_km": 189.1,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "sinusasperitatis",
+   "name": "Sinus Asperitatis",
+   "gazetteer": {
+    "name": "Sinus Asperitatis",
+    "id": 5561,
+    "type": "Sinus",
+    "sel_lat": -5.4119,
+    "sel_lon": 27.4885,
+    "diameter_km": 219.14,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "sinusconcordiae",
+   "name": "Sinus Concordiae",
+   "gazetteer": {
+    "name": "Sinus Concordiae",
+    "id": 5562,
+    "type": "Sinus",
+    "sel_lat": 10.979,
+    "sel_lon": 42.4723,
+    "diameter_km": 159.03,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "sinusiridum",
+   "name": "Sinus Iridum",
+   "gazetteer": {
+    "name": "Sinus Iridum",
+    "id": 5565,
+    "type": "Sinus",
+    "sel_lat": 45.0101,
+    "sel_lon": -31.6653,
+    "diameter_km": 249.29,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "sinuslunicus",
+   "name": "Sinus Lunicus",
+   "gazetteer": {
+    "name": "Sinus Lunicus",
+    "id": 5566,
+    "type": "Sinus",
+    "sel_lat": 32.3641,
+    "sel_lon": -1.8511,
+    "diameter_km": 119.18,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "sinusmedii",
+   "name": "Sinus Medii",
+   "gazetteer": {
+    "name": "Sinus Medii",
+    "id": 5567,
+    "type": "Sinus",
+    "sel_lat": 1.63,
+    "sel_lon": 1.03,
+    "diameter_km": 286.67,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "sinusroris",
+   "name": "Sinus Roris",
+   "gazetteer": {
+    "name": "Sinus Roris",
+    "id": 5569,
+    "type": "Sinus",
+    "sel_lat": 50.2613,
+    "sel_lon": -50.8588,
+    "diameter_km": 195.04,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "sirsalis",
+   "name": "Sirsalis",
+   "gazetteer": {
+    "name": "Sirsalis",
+    "id": 5577,
+    "type": "Crater",
+    "sel_lat": -12.4922,
+    "sel_lon": -60.5065,
+    "diameter_km": 44.17,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "sirsalisa",
+   "name": "Sirsalis A",
+   "gazetteer": {
+    "name": "Sirsalis A",
+    "id": 13117,
+    "type": "Satellite Feature",
+    "sel_lat": -12.6657,
+    "sel_lon": -61.4026,
+    "diameter_km": 48.46,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "stadius",
+   "name": "Stadius",
+   "gazetteer": {
+    "name": "Stadius",
+    "id": 5680,
+    "type": "Crater",
+    "sel_lat": 10.4758,
+    "sel_lon": -13.7737,
+    "diameter_km": 68.48,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "statiotranquillitatis",
+   "name": "Statio Tranquillitatis",
+   "gazetteer": {
+    "name": "Statio Tranquillitatis",
+    "id": 5684,
+    "type": "Statio",
+    "sel_lat": 0.6741,
+    "sel_lon": 23.4732,
+    "diameter_km": 0.01,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "taruntius",
+   "name": "Taruntius",
+   "gazetteer": {
+    "name": "Taruntius",
+    "id": 5878,
+    "type": "Crater",
+    "sel_lat": 5.5022,
+    "sel_lon": 46.5426,
+    "diameter_km": 57.32,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "thebit",
+   "name": "Thebit",
+   "gazetteer": {
+    "name": "Thebit",
+    "id": 5957,
+    "type": "Crater",
+    "sel_lat": -22.0111,
+    "sel_lon": -4.0157,
+    "diameter_km": 54.64,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "thebita",
+   "name": "Thebit A",
+   "gazetteer": {
+    "name": "Thebit A",
+    "id": 13441,
+    "type": "Satellite Feature",
+    "sel_lat": -21.5799,
+    "sel_lon": -4.9271,
+    "diameter_km": 19.91,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "thebitl",
+   "name": "Thebit L",
+   "gazetteer": {
+    "name": "Thebit L",
+    "id": 13449,
+    "type": "Satellite Feature",
+    "sel_lat": -21.4659,
+    "sel_lon": -5.3696,
+    "diameter_km": 10.64,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "theophilus",
+   "name": "Theophilus",
+   "gazetteer": {
+    "name": "Theophilus",
+    "id": 5965,
+    "type": "Crater",
+    "sel_lat": -11.4524,
+    "sel_lon": 26.2847,
+    "diameter_km": 98.59,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "timocharis",
+   "name": "Timocharis",
+   "gazetteer": {
+    "name": "Timocharis",
+    "id": 6012,
+    "type": "Crater",
+    "sel_lat": 26.7172,
+    "sel_lon": -13.1002,
+    "diameter_km": 34.14,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "tycho",
+   "name": "Tycho",
+   "gazetteer": {
+    "name": "Tycho",
+    "id": 6163,
+    "type": "Crater",
+    "sel_lat": -43.2958,
+    "sel_lon": -11.2153,
+    "diameter_km": 85.29,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "vallisalpes",
+   "name": "Vallis Alpes",
+   "gazetteer": {
+    "name": "Vallis Alpes",
+    "id": 6290,
+    "type": "Vallis",
+    "sel_lat": 49.2088,
+    "sel_lon": 3.6314,
+    "diameter_km": 155.42,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "vallisrheita",
+   "name": "Vallis Rheita",
+   "gazetteer": {
+    "name": "Vallis Rheita",
+    "id": 6298,
+    "type": "Vallis",
+    "sel_lat": -42.5126,
+    "sel_lon": 51.654,
+    "diameter_km": 509.07,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "vallisschroteri",
+   "name": "Vallis Schröteri",
+   "gazetteer": {
+    "name": "Vallis Schroteri",
+    "id": 6300,
+    "type": "Vallis",
+    "sel_lat": 26.1555,
+    "sel_lon": -51.5805,
+    "diameter_km": 185.32,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "vendelinus",
+   "name": "Vendelinus",
+   "gazetteer": {
+    "name": "Vendelinus",
+    "id": 6346,
+    "type": "Crater",
+    "sel_lat": -16.4576,
+    "sel_lon": 61.5456,
+    "diameter_km": 141.21,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "vitruvius",
+   "name": "Vitruvius",
+   "gazetteer": {
+    "name": "Vitruvius",
+    "id": 6414,
+    "type": "Crater",
+    "sel_lat": 17.6627,
+    "sel_lon": 31.2797,
+    "diameter_km": 30.94,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "walther",
+   "name": "Walther",
+   "gazetteer": {
+    "name": "Walther",
+    "id": 6483,
+    "type": "Crater",
+    "sel_lat": -33.2485,
+    "sel_lon": 0.6156,
+    "diameter_km": 134.23,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "wargentin",
+   "name": "Wargentin",
+   "gazetteer": {
+    "name": "Wargentin",
+    "id": 6488,
+    "type": "Crater",
+    "sel_lat": -49.5313,
+    "sel_lon": -60.4386,
+    "diameter_km": 84.69,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "werner",
+   "name": "Werner",
+   "gazetteer": {
+    "name": "Werner",
+    "id": 6523,
+    "type": "Crater",
+    "sel_lat": -28.0263,
+    "sel_lon": 3.2927,
+    "diameter_km": 70.59,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "wolf",
+   "name": "Wolf",
+   "gazetteer": {
+    "name": "Wolf",
+    "id": 6569,
+    "type": "Crater",
+    "sel_lat": -22.7856,
+    "sel_lon": -16.6258,
+    "diameter_km": 25.74,
+    "approval": "Adopted by IAU"
+   }
+  },
+  {
+   "id": "zucchius",
+   "name": "Zucchius",
+   "gazetteer": {
+    "name": "Zucchius",
+    "id": 6757,
+    "type": "Crater",
+    "sel_lat": -61.3822,
+    "sel_lon": -50.6484,
+    "diameter_km": 63.18,
+    "approval": "Adopted by IAU"
+   }
+  }
+ ]
+}

@@ -1,0 +1,1655 @@
+[
+ {
+  "id": "lunar.ne.earthshine-waxing",
+  "name": "Old Moon in New Moon's Arms (earthshine, waxing)",
+  "level": "naked-eye",
+  "section": "Special objects",
+  "lighting": {
+   "class": "near-new",
+   "waxing": true,
+   "max_hours_from_new": 72
+  },
+  "kind": "activity",
+  "summary": "Earthshine on the dark part of a young evening crescent."
+ },
+ {
+  "id": "lunar.ne.earthshine-waning",
+  "name": "New Moon in Old Moon's Arms (earthshine, waning)",
+  "level": "naked-eye",
+  "section": "Special objects",
+  "lighting": {
+   "class": "near-new",
+   "waxing": false,
+   "max_hours_from_new": 72
+  },
+  "kind": "activity",
+  "summary": "Earthshine on an old morning crescent."
+ },
+ {
+  "id": "lunar.ne.crescent-waxing",
+  "name": "Waxing crescent within 48 h of new",
+  "level": "naked-eye",
+  "section": "Special objects",
+  "lighting": {
+   "class": "near-new",
+   "waxing": true,
+   "max_hours_from_new": 48
+  },
+  "kind": "activity",
+  "summary": "A thin evening crescent no more than two days after new Moon."
+ },
+ {
+  "id": "lunar.ne.crescent-waning",
+  "name": "Waning crescent within 48 h of new",
+  "level": "naked-eye",
+  "section": "Special objects",
+  "lighting": {
+   "class": "near-new",
+   "waxing": false,
+   "max_hours_from_new": 48
+  },
+  "kind": "activity",
+  "summary": "A thin morning crescent no more than two days before new Moon."
+ },
+ {
+  "id": "lunar.ne.figure-man",
+  "name": "Man in the Moon",
+  "level": "naked-eye",
+  "section": "Special objects: figures in the Moon (any 4)",
+  "lighting": {
+   "class": "full"
+  },
+  "kind": "pareidolia",
+  "choose": {
+   "group": "lunar.figures",
+   "count": 4
+  },
+  "summary": "Pick out the traditional figure (Man in the Moon) in the pattern of maria. Any four of the twelve count."
+ },
+ {
+  "id": "lunar.ne.figure-woman",
+  "name": "Woman in the Moon",
+  "level": "naked-eye",
+  "section": "Special objects: figures in the Moon (any 4)",
+  "lighting": {
+   "class": "full"
+  },
+  "kind": "pareidolia",
+  "choose": {
+   "group": "lunar.figures",
+   "count": 4
+  },
+  "summary": "Pick out the traditional figure (Woman in the Moon) in the pattern of maria. Any four of the twelve count."
+ },
+ {
+  "id": "lunar.ne.figure-rabbit",
+  "name": "Rabbit in the Moon",
+  "level": "naked-eye",
+  "section": "Special objects: figures in the Moon (any 4)",
+  "lighting": {
+   "class": "full"
+  },
+  "kind": "pareidolia",
+  "choose": {
+   "group": "lunar.figures",
+   "count": 4
+  },
+  "summary": "Pick out the traditional figure (Rabbit in the Moon) in the pattern of maria. Any four of the twelve count."
+ },
+ {
+  "id": "lunar.ne.figure-cow",
+  "name": "Cow Jumping Over the Moon",
+  "level": "naked-eye",
+  "section": "Special objects: figures in the Moon (any 4)",
+  "lighting": {
+   "class": "gibbous"
+  },
+  "kind": "pareidolia",
+  "choose": {
+   "group": "lunar.figures",
+   "count": 4
+  },
+  "summary": "Pick out the traditional figure (Cow Jumping Over the Moon) in the pattern of maria. Any four of the twelve count."
+ },
+ {
+  "id": "lunar.ne.figure-lion",
+  "name": "Lion in the Moon",
+  "level": "naked-eye",
+  "section": "Special objects: figures in the Moon (any 4)",
+  "lighting": {
+   "class": "full"
+  },
+  "kind": "pareidolia",
+  "choose": {
+   "group": "lunar.figures",
+   "count": 4
+  },
+  "summary": "Pick out the traditional figure (Lion in the Moon) in the pattern of maria. Any four of the twelve count."
+ },
+ {
+  "id": "lunar.ne.figure-crab",
+  "name": "Crab in the Moon",
+  "level": "naked-eye",
+  "section": "Special objects: figures in the Moon (any 4)",
+  "lighting": {
+   "class": "full"
+  },
+  "kind": "pareidolia",
+  "choose": {
+   "group": "lunar.figures",
+   "count": 4
+  },
+  "summary": "Pick out the traditional figure (Crab in the Moon) in the pattern of maria. Any four of the twelve count."
+ },
+ {
+  "id": "lunar.ne.figure-rabbit-rice-cakes",
+  "name": "Rabbit Making Rice Cakes",
+  "level": "naked-eye",
+  "section": "Special objects: figures in the Moon (any 4)",
+  "lighting": {
+   "class": "full"
+  },
+  "kind": "pareidolia",
+  "choose": {
+   "group": "lunar.figures",
+   "count": 4
+  },
+  "summary": "Pick out the traditional figure (Rabbit Making Rice Cakes) in the pattern of maria. Any four of the twelve count."
+ },
+ {
+  "id": "lunar.ne.figure-man-carrying-sticks",
+  "name": "Man Carrying Sticks",
+  "level": "naked-eye",
+  "section": "Special objects: figures in the Moon (any 4)",
+  "lighting": {
+   "class": "full"
+  },
+  "kind": "pareidolia",
+  "choose": {
+   "group": "lunar.figures",
+   "count": 4
+  },
+  "summary": "Pick out the traditional figure (Man Carrying Sticks) in the pattern of maria. Any four of the twelve count."
+ },
+ {
+  "id": "lunar.ne.figure-rona",
+  "name": "Rona (a woman) in the Moon",
+  "level": "naked-eye",
+  "section": "Special objects: figures in the Moon (any 4)",
+  "lighting": {
+   "class": "full"
+  },
+  "kind": "pareidolia",
+  "choose": {
+   "group": "lunar.figures",
+   "count": 4
+  },
+  "summary": "Pick out the traditional figure (Rona (a woman) in the Moon) in the pattern of maria. Any four of the twelve count."
+ },
+ {
+  "id": "lunar.ne.figure-frog",
+  "name": "Frog in the Moon",
+  "level": "naked-eye",
+  "section": "Special objects: figures in the Moon (any 4)",
+  "lighting": {
+   "class": "full"
+  },
+  "kind": "pareidolia",
+  "choose": {
+   "group": "lunar.figures",
+   "count": 4
+  },
+  "summary": "Pick out the traditional figure (Frog in the Moon) in the pattern of maria. Any four of the twelve count."
+ },
+ {
+  "id": "lunar.ne.figure-jack-and-jill",
+  "name": "Jack and Jill",
+  "level": "naked-eye",
+  "section": "Special objects: figures in the Moon (any 4)",
+  "lighting": {
+   "class": "full"
+  },
+  "kind": "pareidolia",
+  "choose": {
+   "group": "lunar.figures",
+   "count": 4
+  },
+  "summary": "Pick out the traditional figure (Jack and Jill) in the pattern of maria. Any four of the twelve count."
+ },
+ {
+  "id": "lunar.ne.figure-hands",
+  "name": "Hands on the Moon",
+  "level": "naked-eye",
+  "section": "Special objects: figures in the Moon (any 4)",
+  "lighting": {
+   "class": "full"
+  },
+  "kind": "pareidolia",
+  "choose": {
+   "group": "lunar.figures",
+   "count": 4
+  },
+  "summary": "Pick out the traditional figure (Hands on the Moon) in the pattern of maria. Any four of the twelve count."
+ },
+ {
+  "id": "lunar.ne.mare-crisium",
+  "name": "Mare Crisium",
+  "level": "naked-eye",
+  "section": "Maria",
+  "features": [
+   "Mare Crisium"
+  ],
+  "lighting": {
+   "class": "any"
+  }
+ },
+ {
+  "id": "lunar.ne.mare-fecunditatis",
+  "name": "Mare Fecunditatis",
+  "level": "naked-eye",
+  "section": "Maria",
+  "features": [
+   "Mare Fecunditatis"
+  ],
+  "lighting": {
+   "class": "any"
+  }
+ },
+ {
+  "id": "lunar.ne.mare-frigoris",
+  "name": "Mare Frigoris",
+  "level": "naked-eye",
+  "section": "Maria",
+  "features": [
+   "Mare Frigoris"
+  ],
+  "lighting": {
+   "class": "any"
+  }
+ },
+ {
+  "id": "lunar.ne.mare-humorum",
+  "name": "Mare Humorum",
+  "level": "naked-eye",
+  "section": "Maria",
+  "features": [
+   "Mare Humorum"
+  ],
+  "lighting": {
+   "class": "any"
+  }
+ },
+ {
+  "id": "lunar.ne.mare-imbrium",
+  "name": "Mare Imbrium",
+  "level": "naked-eye",
+  "section": "Maria",
+  "features": [
+   "Mare Imbrium"
+  ],
+  "lighting": {
+   "class": "any"
+  }
+ },
+ {
+  "id": "lunar.ne.mare-nectaris",
+  "name": "Mare Nectaris",
+  "level": "naked-eye",
+  "section": "Maria",
+  "features": [
+   "Mare Nectaris"
+  ],
+  "lighting": {
+   "class": "any"
+  }
+ },
+ {
+  "id": "lunar.ne.mare-nubium",
+  "name": "Mare Nubium",
+  "level": "naked-eye",
+  "section": "Maria",
+  "features": [
+   "Mare Nubium"
+  ],
+  "lighting": {
+   "class": "any"
+  }
+ },
+ {
+  "id": "lunar.ne.oceanus-procellarum",
+  "name": "Oceanus Procellarum",
+  "level": "naked-eye",
+  "section": "Maria",
+  "features": [
+   "Oceanus Procellarum"
+  ],
+  "lighting": {
+   "class": "any"
+  }
+ },
+ {
+  "id": "lunar.ne.mare-serenitatis",
+  "name": "Mare Serenitatis",
+  "level": "naked-eye",
+  "section": "Maria",
+  "features": [
+   "Mare Serenitatis"
+  ],
+  "lighting": {
+   "class": "any"
+  }
+ },
+ {
+  "id": "lunar.ne.mare-tranquillitatis",
+  "name": "Mare Tranquillitatis",
+  "level": "naked-eye",
+  "section": "Maria",
+  "features": [
+   "Mare Tranquillitatis"
+  ],
+  "lighting": {
+   "class": "any"
+  }
+ },
+ {
+  "id": "lunar.bn.rays",
+  "name": "Lunar rays",
+  "level": "binocular",
+  "section": "Binocular objects",
+  "lighting": {
+   "class": "full"
+  },
+  "kind": "activity",
+  "summary": "Bright ray systems, best near full Moon."
+ },
+ {
+  "id": "lunar.bn.mare-vaporum",
+  "name": "Mare Vaporum",
+  "level": "binocular",
+  "section": "Binocular objects",
+  "features": [
+   "Mare Vaporum"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar.bn.palus-epidemiarum",
+  "name": "Palus Epidemiarum",
+  "level": "binocular",
+  "section": "Binocular objects",
+  "features": [
+   "Palus Epidemiarum"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar.bn.palus-somnii",
+  "name": "Palus Somnii",
+  "level": "binocular",
+  "section": "Binocular objects",
+  "features": [
+   "Palus Somnii"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar.bn.sinus-iridum",
+  "name": "Sinus Iridum",
+  "level": "binocular",
+  "section": "Binocular objects",
+  "features": [
+   "Sinus Iridum"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar.bn.sinus-medii",
+  "name": "Sinus Medii",
+  "level": "binocular",
+  "section": "Binocular objects",
+  "features": [
+   "Sinus Medii"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar.bn.sinus-roris",
+  "name": "Sinus Roris",
+  "level": "binocular",
+  "section": "Binocular objects",
+  "features": [
+   "Sinus Roris"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar.bn.atlas",
+  "name": "Atlas",
+  "level": "binocular",
+  "section": "Binocular craters (~4 days old)",
+  "features": [
+   "Atlas"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    4
+   ]
+  }
+ },
+ {
+  "id": "lunar.bn.cleomedes",
+  "name": "Cleomedes",
+  "level": "binocular",
+  "section": "Binocular craters (~4 days old)",
+  "features": [
+   "Cleomedes"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    4
+   ]
+  }
+ },
+ {
+  "id": "lunar.bn.endymion",
+  "name": "Endymion",
+  "level": "binocular",
+  "section": "Binocular craters (~4 days old)",
+  "features": [
+   "Endymion"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    4
+   ]
+  }
+ },
+ {
+  "id": "lunar.bn.hercules",
+  "name": "Hercules",
+  "level": "binocular",
+  "section": "Binocular craters (~4 days old)",
+  "features": [
+   "Hercules"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    4
+   ]
+  }
+ },
+ {
+  "id": "lunar.bn.langrenus",
+  "name": "Langrenus",
+  "level": "binocular",
+  "section": "Binocular craters (~4 days old)",
+  "features": [
+   "Langrenus"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    4
+   ]
+  }
+ },
+ {
+  "id": "lunar.bn.macrobius",
+  "name": "Macrobius",
+  "level": "binocular",
+  "section": "Binocular craters (~4 days old)",
+  "features": [
+   "Macrobius"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    4
+   ]
+  }
+ },
+ {
+  "id": "lunar.bn.petavius",
+  "name": "Petavius",
+  "level": "binocular",
+  "section": "Binocular craters (~4 days old)",
+  "features": [
+   "Petavius"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    4
+   ]
+  }
+ },
+ {
+  "id": "lunar.bn.vendelinus",
+  "name": "Vendelinus",
+  "level": "binocular",
+  "section": "Binocular craters (~4 days old)",
+  "features": [
+   "Vendelinus"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    4
+   ]
+  }
+ },
+ {
+  "id": "lunar.bn.albategnius",
+  "name": "Albategnius",
+  "level": "binocular",
+  "section": "Binocular craters (~7 days old)",
+  "features": [
+   "Albategnius"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    7
+   ]
+  }
+ },
+ {
+  "id": "lunar.bn.aristillus",
+  "name": "Aristillus",
+  "level": "binocular",
+  "section": "Binocular craters (~7 days old)",
+  "features": [
+   "Aristillus"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    7
+   ]
+  }
+ },
+ {
+  "id": "lunar.bn.aristoteles",
+  "name": "Aristoteles",
+  "level": "binocular",
+  "section": "Binocular craters (~7 days old)",
+  "features": [
+   "Aristoteles"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    7
+   ]
+  }
+ },
+ {
+  "id": "lunar.bn.autolycus",
+  "name": "Autolycus",
+  "level": "binocular",
+  "section": "Binocular craters (~7 days old)",
+  "features": [
+   "Autolycus"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    7
+   ]
+  }
+ },
+ {
+  "id": "lunar.bn.cassini",
+  "name": "Cassini",
+  "level": "binocular",
+  "section": "Binocular craters (~7 days old)",
+  "features": [
+   "Cassini"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    7
+   ]
+  }
+ },
+ {
+  "id": "lunar.bn.catharina",
+  "name": "Catharina",
+  "level": "binocular",
+  "section": "Binocular craters (~7 days old)",
+  "features": [
+   "Catharina"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    7
+   ]
+  }
+ },
+ {
+  "id": "lunar.bn.cyrillus",
+  "name": "Cyrillus",
+  "level": "binocular",
+  "section": "Binocular craters (~7 days old)",
+  "features": [
+   "Cyrillus"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    7
+   ]
+  }
+ },
+ {
+  "id": "lunar.bn.eudoxus",
+  "name": "Eudoxus",
+  "level": "binocular",
+  "section": "Binocular craters (~7 days old)",
+  "features": [
+   "Eudoxus"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    7
+   ]
+  }
+ },
+ {
+  "id": "lunar.bn.fracastorius",
+  "name": "Fracastorius",
+  "level": "binocular",
+  "section": "Binocular craters (~7 days old)",
+  "features": [
+   "Fracastorius"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    7
+   ]
+  }
+ },
+ {
+  "id": "lunar.bn.hipparchus",
+  "name": "Hipparchus",
+  "level": "binocular",
+  "section": "Binocular craters (~7 days old)",
+  "features": [
+   "Hipparchus"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    7
+   ]
+  }
+ },
+ {
+  "id": "lunar.bn.maurolycus",
+  "name": "Maurolycus",
+  "level": "binocular",
+  "section": "Binocular craters (~7 days old)",
+  "features": [
+   "Maurolycus"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    7
+   ]
+  }
+ },
+ {
+  "id": "lunar.bn.piccolomini",
+  "name": "Piccolomini",
+  "level": "binocular",
+  "section": "Binocular craters (~7 days old)",
+  "features": [
+   "Piccolomini"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    7
+   ]
+  }
+ },
+ {
+  "id": "lunar.bn.posidonius",
+  "name": "Posidonius",
+  "level": "binocular",
+  "section": "Binocular craters (~7 days old)",
+  "features": [
+   "Posidonius"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    7
+   ]
+  }
+ },
+ {
+  "id": "lunar.bn.theophilus",
+  "name": "Theophilus",
+  "level": "binocular",
+  "section": "Binocular craters (~7 days old)",
+  "features": [
+   "Theophilus"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    7
+   ]
+  }
+ },
+ {
+  "id": "lunar.bn.alphonsus",
+  "name": "Alphonsus",
+  "level": "binocular",
+  "section": "Binocular craters (~10 days old)",
+  "features": [
+   "Alphonsus"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    10
+   ]
+  }
+ },
+ {
+  "id": "lunar.bn.archimedes",
+  "name": "Archimedes",
+  "level": "binocular",
+  "section": "Binocular craters (~10 days old)",
+  "features": [
+   "Archimedes"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    10
+   ]
+  }
+ },
+ {
+  "id": "lunar.bn.arzachel",
+  "name": "Arzachel",
+  "level": "binocular",
+  "section": "Binocular craters (~10 days old)",
+  "features": [
+   "Arzachel"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    10
+   ]
+  }
+ },
+ {
+  "id": "lunar.bn.bullialdus",
+  "name": "Bullialdus",
+  "level": "binocular",
+  "section": "Binocular craters (~10 days old)",
+  "features": [
+   "Bullialdus"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    10
+   ]
+  }
+ },
+ {
+  "id": "lunar.bn.clavius",
+  "name": "Clavius",
+  "level": "binocular",
+  "section": "Binocular craters (~10 days old)",
+  "features": [
+   "Clavius"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    10
+   ]
+  }
+ },
+ {
+  "id": "lunar.bn.copernicus",
+  "name": "Copernicus",
+  "level": "binocular",
+  "section": "Binocular craters (~10 days old)",
+  "features": [
+   "Copernicus"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    10
+   ]
+  }
+ },
+ {
+  "id": "lunar.bn.eratosthenes",
+  "name": "Eratosthenes",
+  "level": "binocular",
+  "section": "Binocular craters (~10 days old)",
+  "features": [
+   "Eratosthenes"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    10
+   ]
+  }
+ },
+ {
+  "id": "lunar.bn.gassendi",
+  "name": "Gassendi",
+  "level": "binocular",
+  "section": "Binocular craters (~10 days old)",
+  "features": [
+   "Gassendi"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    10
+   ]
+  }
+ },
+ {
+  "id": "lunar.bn.longomontanus",
+  "name": "Longomontanus",
+  "level": "binocular",
+  "section": "Binocular craters (~10 days old)",
+  "features": [
+   "Longomontanus"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    10
+   ]
+  }
+ },
+ {
+  "id": "lunar.bn.maginus",
+  "name": "Maginus",
+  "level": "binocular",
+  "section": "Binocular craters (~10 days old)",
+  "features": [
+   "Maginus"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    10
+   ]
+  }
+ },
+ {
+  "id": "lunar.bn.plato",
+  "name": "Plato",
+  "level": "binocular",
+  "section": "Binocular craters (~10 days old)",
+  "features": [
+   "Plato"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    10
+   ]
+  }
+ },
+ {
+  "id": "lunar.bn.ptolemaeus",
+  "name": "Ptolemaeus",
+  "level": "binocular",
+  "section": "Binocular craters (~10 days old)",
+  "features": [
+   "Ptolemaeus"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    10
+   ]
+  }
+ },
+ {
+  "id": "lunar.bn.tycho",
+  "name": "Tycho",
+  "level": "binocular",
+  "section": "Binocular craters (~10 days old)",
+  "features": [
+   "Tycho"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    10
+   ]
+  }
+ },
+ {
+  "id": "lunar.bn.walther",
+  "name": "Walther",
+  "level": "binocular",
+  "section": "Binocular craters (~10 days old)",
+  "features": [
+   "Walther"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    10
+   ]
+  }
+ },
+ {
+  "id": "lunar.bn.aristarchus",
+  "name": "Aristarchus",
+  "level": "binocular",
+  "section": "Binocular craters (~14 days old)",
+  "features": [
+   "Aristarchus"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    14
+   ]
+  }
+ },
+ {
+  "id": "lunar.bn.grimaldi",
+  "name": "Grimaldi",
+  "level": "binocular",
+  "section": "Binocular craters (~14 days old)",
+  "features": [
+   "Grimaldi"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    14
+   ]
+  }
+ },
+ {
+  "id": "lunar.bn.kepler",
+  "name": "Kepler",
+  "level": "binocular",
+  "section": "Binocular craters (~14 days old)",
+  "features": [
+   "Kepler"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    14
+   ]
+  }
+ },
+ {
+  "id": "lunar.ts.lacus-mortis",
+  "name": "Lacus Mortis",
+  "level": "telescope",
+  "section": "Telescope objects (research the best time)",
+  "features": [
+   "Lacus Mortis"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar.ts.mons-hadley",
+  "name": "Mons Hadley",
+  "level": "telescope",
+  "section": "Telescope objects (research the best time)",
+  "features": [
+   "Mons Hadley"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar.ts.mons-pico",
+  "name": "Mons Pico",
+  "level": "telescope",
+  "section": "Telescope objects (research the best time)",
+  "features": [
+   "Mons Pico"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar.ts.mons-piton",
+  "name": "Mons Piton",
+  "level": "telescope",
+  "section": "Telescope objects (research the best time)",
+  "features": [
+   "Mons Piton"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar.ts.montes-alpes",
+  "name": "Montes Alpes",
+  "level": "telescope",
+  "section": "Telescope objects (research the best time)",
+  "features": [
+   "Montes Alpes"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar.ts.montes-apenninus",
+  "name": "Montes Apenninus",
+  "level": "telescope",
+  "section": "Telescope objects (research the best time)",
+  "features": [
+   "Montes Apenninus"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar.ts.palus-putredinis",
+  "name": "Palus Putredinis",
+  "level": "telescope",
+  "section": "Telescope objects (research the best time)",
+  "features": [
+   "Palus Putredinis"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar.ts.promontorium-agarum",
+  "name": "Promontorium Agarum",
+  "level": "telescope",
+  "section": "Telescope objects (research the best time)",
+  "features": [
+   "Promontorium Agarum"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar.ts.promontorium-heraclides",
+  "name": "Promontorium Heraclides",
+  "level": "telescope",
+  "section": "Telescope objects (research the best time)",
+  "features": [
+   "Promontorium Heraclides"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar.ts.promontorium-laplace",
+  "name": "Promontorium Laplace",
+  "level": "telescope",
+  "section": "Telescope objects (research the best time)",
+  "features": [
+   "Promontorium Laplace"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar.ts.rima-hyginus",
+  "name": "Rima Hyginus",
+  "level": "telescope",
+  "section": "Telescope objects (research the best time)",
+  "features": [
+   "Rima Hyginus"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar.ts.rupes-altai",
+  "name": "Rupes Altai",
+  "level": "telescope",
+  "section": "Telescope objects (research the best time)",
+  "features": [
+   "Rupes Altai"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar.ts.rupes-recta",
+  "name": "Rupes Recta (Straight Wall)",
+  "level": "telescope",
+  "section": "Telescope objects (research the best time)",
+  "features": [
+   "Rupes Recta"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar.ts.sinus-aestuum",
+  "name": "Sinus Aestuum",
+  "level": "telescope",
+  "section": "Telescope objects (research the best time)",
+  "features": [
+   "Sinus Aestuum"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar.ts.vallis-alpes",
+  "name": "Vallis Alpes",
+  "level": "telescope",
+  "section": "Telescope objects (research the best time)",
+  "features": [
+   "Vallis Alpes"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar.ts.vallis-schroteri",
+  "name": "Vallis Schroteri",
+  "level": "telescope",
+  "section": "Telescope objects (research the best time)",
+  "features": [
+   "Vallis Schröteri"
+  ],
+  "lighting": {
+   "class": "research"
+  }
+ },
+ {
+  "id": "lunar.ts.furnerius",
+  "name": "Furnerius",
+  "level": "telescope",
+  "section": "Telescope craters (~4 days old)",
+  "features": [
+   "Furnerius"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    4
+   ]
+  }
+ },
+ {
+  "id": "lunar.ts.messier-messier-a",
+  "name": "Messier/Messier A",
+  "level": "telescope",
+  "section": "Telescope craters (~4 days old)",
+  "features": [
+   "Messier",
+   "Messier A"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    4
+   ]
+  }
+ },
+ {
+  "id": "lunar.ts.mitchell",
+  "name": "Mitchell",
+  "level": "telescope",
+  "section": "Telescope craters (~4 days old)",
+  "features": [
+   "Mitchell"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    4
+   ]
+  }
+ },
+ {
+  "id": "lunar.ts.petavius-wall",
+  "name": "Petavius wall",
+  "level": "telescope",
+  "section": "Telescope craters (~4 days old)",
+  "features": [
+   "Petavius"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    4
+   ]
+  }
+ },
+ {
+  "id": "lunar.ts.picard",
+  "name": "Picard",
+  "level": "telescope",
+  "section": "Telescope craters (~4 days old)",
+  "features": [
+   "Picard"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    4
+   ]
+  }
+ },
+ {
+  "id": "lunar.ts.plinius",
+  "name": "Plinius",
+  "level": "telescope",
+  "section": "Telescope craters (~4 days old)",
+  "features": [
+   "Plinius"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    4
+   ]
+  }
+ },
+ {
+  "id": "lunar.ts.cassini-a",
+  "name": "Cassini A",
+  "level": "telescope",
+  "section": "Telescope craters (~7 days old)",
+  "features": [
+   "Cassini A"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    7
+   ]
+  }
+ },
+ {
+  "id": "lunar.ts.cassini-b",
+  "name": "Cassini B",
+  "level": "telescope",
+  "section": "Telescope craters (~7 days old)",
+  "features": [
+   "Cassini B"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    7
+   ]
+  }
+ },
+ {
+  "id": "lunar.ts.cassini-c",
+  "name": "Cassini C",
+  "level": "telescope",
+  "section": "Telescope craters (~7 days old)",
+  "features": [
+   "Cassini C"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    7
+   ]
+  }
+ },
+ {
+  "id": "lunar.ts.gemma-frisius",
+  "name": "Gemma Frisius",
+  "level": "telescope",
+  "section": "Telescope craters (~7 days old)",
+  "features": [
+   "Gemma Frisius"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    7
+   ]
+  }
+ },
+ {
+  "id": "lunar.ts.manilius",
+  "name": "Manilius",
+  "level": "telescope",
+  "section": "Telescope craters (~7 days old)",
+  "features": [
+   "Manilius"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    7
+   ]
+  }
+ },
+ {
+  "id": "lunar.ts.clavius-craterlets",
+  "name": "Clavius craterlets",
+  "level": "telescope",
+  "section": "Telescope craters (~10 days old)",
+  "features": [
+   "Clavius"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    10
+   ]
+  }
+ },
+ {
+  "id": "lunar.ts.davy",
+  "name": "Davy",
+  "level": "telescope",
+  "section": "Telescope craters (~10 days old)",
+  "features": [
+   "Davy"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    10
+   ]
+  }
+ },
+ {
+  "id": "lunar.ts.fra-mauro",
+  "name": "Fra Mauro",
+  "level": "telescope",
+  "section": "Telescope craters (~10 days old)",
+  "features": [
+   "Fra Mauro"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    10
+   ]
+  }
+ },
+ {
+  "id": "lunar.ts.hippalus",
+  "name": "Hippalus",
+  "level": "telescope",
+  "section": "Telescope craters (~10 days old)",
+  "features": [
+   "Hippalus"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    10
+   ]
+  }
+ },
+ {
+  "id": "lunar.ts.j-herschel",
+  "name": "J. Herschel",
+  "level": "telescope",
+  "section": "Telescope craters (~10 days old)",
+  "features": [
+   "J. Herschel"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    10
+   ]
+  }
+ },
+ {
+  "id": "lunar.ts.pitatus",
+  "name": "Pitatus",
+  "level": "telescope",
+  "section": "Telescope craters (~10 days old)",
+  "features": [
+   "Pitatus"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    10
+   ]
+  }
+ },
+ {
+  "id": "lunar.ts.billy",
+  "name": "Billy",
+  "level": "telescope",
+  "section": "Telescope craters (~14 days old)",
+  "features": [
+   "Billy"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    14
+   ]
+  }
+ },
+ {
+  "id": "lunar.ts.reiner-gamma",
+  "name": "Reiner Gamma",
+  "level": "telescope",
+  "section": "Telescope craters (~14 days old)",
+  "features": [
+   "Reiner Gamma"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    14
+   ]
+  }
+ },
+ {
+  "id": "lunar.ts.schickard",
+  "name": "Schickard",
+  "level": "telescope",
+  "section": "Telescope craters (~14 days old)",
+  "features": [
+   "Schickard"
+  ],
+  "lighting": {
+   "class": "age",
+   "age_days": [
+    14
+   ]
+  }
+ },
+ {
+  "id": "lunar.opt.third-quarter",
+  "name": "Estimate third quarter to within 8 hours",
+  "level": "eyes-only",
+  "section": "Optional activities (each counts as 2)",
+  "lighting": {
+   "class": "age",
+   "note": "around last quarter"
+  },
+  "kind": "activity",
+  "substitute": {
+   "credit": 2
+  },
+  "credit": 0,
+  "summary": "Optional activity; counts as two standard observations when substituted."
+ },
+ {
+  "id": "lunar.opt.full-moon",
+  "name": "Estimate full Moon to within 36 hours",
+  "level": "eyes-only",
+  "section": "Optional activities (each counts as 2)",
+  "lighting": {
+   "class": "full"
+  },
+  "kind": "activity",
+  "substitute": {
+   "credit": 2
+  },
+  "credit": 0,
+  "summary": "Optional activity; counts as two standard observations when substituted."
+ },
+ {
+  "id": "lunar.opt.position-3-days",
+  "name": "Plot the Moon's position against the stars on three consecutive nights",
+  "level": "eyes-only",
+  "section": "Optional activities (each counts as 2)",
+  "lighting": {
+   "class": "any"
+  },
+  "kind": "activity",
+  "substitute": {
+   "credit": 2
+  },
+  "credit": 0,
+  "summary": "Optional activity; counts as two standard observations when substituted."
+ },
+ {
+  "id": "lunar.opt.horizon-size",
+  "name": "Compare the full Moon's size on the horizon and on the meridian (a dime at arm's length)",
+  "level": "eyes-only",
+  "section": "Optional activities (each counts as 2)",
+  "lighting": {
+   "class": "full"
+  },
+  "kind": "activity",
+  "substitute": {
+   "credit": 2
+  },
+  "credit": 0,
+  "summary": "Optional activity; counts as two standard observations when substituted."
+ },
+ {
+  "id": "lunar.opt.thinnest-newsprint",
+  "name": "Find the thinnest phase by whose light you can read newsprint",
+  "level": "eyes-only",
+  "section": "Optional activities (each counts as 2)",
+  "lighting": {
+   "class": "any"
+  },
+  "kind": "activity",
+  "substitute": {
+   "credit": 2
+  },
+  "credit": 0,
+  "summary": "Optional activity; counts as two standard observations when substituted."
+ },
+ {
+  "id": "lunar.opt.sketch-libration",
+  "name": "Sketch libration (e.g. Mare Crisium or Grimaldi)",
+  "level": "binocular",
+  "section": "Optional activities (each counts as 2)",
+  "lighting": {
+   "class": "any",
+   "note": "needs two or more nights"
+  },
+  "kind": "activity",
+  "substitute": {
+   "credit": 2
+  },
+  "credit": 0,
+  "summary": "Optional activity; counts as two standard observations when substituted."
+ },
+ {
+  "id": "lunar.opt.sketch-map",
+  "name": "Sketch a lunar map at any scale (binoculars only)",
+  "level": "binocular",
+  "section": "Optional activities (each counts as 2)",
+  "lighting": {
+   "class": "full"
+  },
+  "kind": "activity",
+  "substitute": {
+   "credit": 2
+  },
+  "credit": 0,
+  "summary": "Optional activity; counts as two standard observations when substituted."
+ },
+ {
+  "id": "lunar.opt.hourly-motion",
+  "name": "Plot the Moon's hourly motion against the stars for two or more hours",
+  "level": "telescope",
+  "section": "Optional activities (each counts as 2)",
+  "lighting": {
+   "class": "any"
+  },
+  "kind": "activity",
+  "substitute": {
+   "credit": 2
+  },
+  "credit": 0,
+  "summary": "Optional activity; counts as two standard observations when substituted."
+ },
+ {
+  "id": "lunar.opt.mountain-height",
+  "name": "Measure a lunar mountain's height from its shadow (try Mons Piton)",
+  "level": "telescope",
+  "section": "Optional activities (each counts as 2)",
+  "features": [
+   "Mons Piton"
+  ],
+  "lighting": {
+   "class": "terminator"
+  },
+  "kind": "activity",
+  "substitute": {
+   "credit": 2
+  },
+  "credit": 0,
+  "summary": "Optional activity; counts as two standard observations when substituted."
+ }
+]

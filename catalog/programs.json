@@ -1,0 +1,148 @@
+{
+ "programs": [
+  {
+   "id": "lunar",
+   "name": "Lunar",
+   "rules_url": "https://www.astroleague.org/lunar-observing-program/",
+   "source": {
+    "document": "Lunar-Checklist-v20250811",
+    "retrieved": "2026-12-16"
+   },
+   "prerequisites": [],
+   "paths": [
+    {
+     "id": "lunar.eyes-only",
+     "name": "Eyes-Only (partial)",
+     "need": {
+      "credits": 18,
+      "levels": [
+       "naked-eye"
+      ]
+     },
+     "modalities": [
+      "eye"
+     ],
+     "note": "The 18 naked-eye items, no optics at all."
+    },
+    {
+     "id": "lunar.binocular",
+     "name": "Binocular (partial)",
+     "need": {
+      "credits": 64,
+      "levels": [
+       "naked-eye",
+       "binocular"
+      ]
+     },
+     "modalities": [
+      "eye",
+      "binocular"
+     ],
+     "note": "The naked-eye and binocular items (optional activities may substitute); no telescope."
+    },
+    {
+     "id": "lunar.visual",
+     "name": "Regular (visual)",
+     "need": {
+      "credits": 100
+     },
+     "modalities": [
+      "eye",
+      "binocular",
+      "telescope",
+      "imaging"
+     ],
+     "note": "Any instrument; harder items may be moved up a level. Some imaging is allowed (limit unconfirmed)."
+    },
+    {
+     "id": "lunar.imaging",
+     "name": "Imaging",
+     "need": {
+      "credits": 100
+     },
+     "modalities": [
+      "imaging"
+     ],
+     "note": "All 100 through imaging; web gallery preferred, with exposure and stacked-frame count. Certificate number gets an \"I\"."
+    }
+   ]
+  },
+  {
+   "id": "lunar2",
+   "name": "Lunar II",
+   "rules_url": "https://www.astroleague.org/lunar-ii-observing-program/",
+   "source": {
+    "document": "L_II_Targets (2006 text",
+    "served 2023)": null,
+    "retrieved": "2026-12-16"
+   },
+   "prerequisites": [
+    "lunar"
+   ],
+   "paths": [
+    {
+     "id": "lunar2.visual",
+     "name": "Visual",
+     "need": {
+      "credits": 100
+     },
+     "modalities": [
+      "eye",
+      "binocular",
+      "telescope"
+     ],
+     "note": "Written descriptions for about three-quarters, labelled sketches for about one-quarter, as each task specifies."
+    },
+    {
+     "id": "lunar2.imaging",
+     "name": "Imaging",
+     "need": {
+      "credits": 100
+     },
+     "modalities": [
+      "imaging"
+     ],
+     "note": "Every task documented by images. Certificate number gets an \"I\"."
+    }
+   ]
+  },
+  {
+   "id": "evo",
+   "name": "Lunar Evolution",
+   "rules_url": "https://www.astroleague.org/lunar-evolution-observing-program/",
+   "source": {
+    "document": "Lunar-Evolution-Checklist-v3",
+    "retrieved": "2026-12-16"
+   },
+   "prerequisites": [
+    "lunar"
+   ],
+   "paths": [
+    {
+     "id": "evo.visual",
+     "name": "Visual",
+     "need": {
+      "credits": 57
+     },
+     "modalities": [
+      "eye",
+      "binocular",
+      "telescope"
+     ],
+     "note": "Sketch or image at least one object per epoch and every Apollo site; descriptions with estimated epoch, actual epoch and reasoning for all."
+    },
+    {
+     "id": "evo.imaging",
+     "name": "Imaging",
+     "need": {
+      "credits": 57
+     },
+     "modalities": [
+      "imaging"
+     ],
+     "note": "Image all objects. Whether a separate imaging award exists is unconfirmed (coordinator question 5)."
+    }
+   ]
+  }
+ ]
+}

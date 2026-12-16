@@ -1,0 +1,138 @@
+"""Public export: versioned JSON for the static site, built from an explicit allowlist.
+
+Only approved sessions and approved images appear in the journal. Private fields
+(original paths, provenance, private site labels) are never read into the output.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import shutil
+import sqlite3
+import subprocess
+import tempfile
+from pathlib import Path
+
+from . import estimate as est
+from .catalog import Catalog
+from .config import SITE
+from .db import now
+from .importers import HOME_TZ
+from .progress import path_progress
+
+SCHEMA_VERSION = 1
+REQ_FIELDS = ("id", "program", "number", "name", "section", "level", "kind", "credit", "choose", "substitute",
+              "lighting", "evidence", "together", "repeat_of", "repeats", "features", "summary", "bonus")
+MAX_EDGE = 2000
+
+
+def _local(utc: str | None) -> str | None:
+    if not utc:
+        return None
+    return dt.datetime.fromisoformat(utc.replace("Z", "+00:00")).astimezone(HOME_TZ).isoformat()
+
+
+def catalog_json(cat: Catalog) -> dict:
+    return {
+        "schema": SCHEMA_VERSION,
+        "programs": [{k: p[k] for k in ("id", "name", "rules_url", "prerequisites", "paths")} for p in cat.programs],
+        "requirements": [{k: r[k] for k in REQ_FIELDS if k in r} for r in cat.requirements],
+        "features": [{"name": f["name"], "approximate": bool(f.get("approximate")),
+                      **({k: f["gazetteer"][k] for k in ("sel_lat", "sel_lon", "diameter_km", "type", "id")} if f.get("gazetteer") else {})}
+                     for f in cat.features],
+        "effort": {"methods": {k: {"label": m["label"], "family": m["family"], "basis": m["basis"]}
+                               for k, m in cat.effort["methods"].items()},
+                   "note": cat.effort["note"]},
+        "estimates": {p: est.estimate(cat, p) for p in cat.paths},
+    }
+
+
+def progress_json(cat: Catalog, con: sqlite3.Connection) -> dict:
+    out = {"schema": SCHEMA_VERSION, "paths": {}}
+    for pid in cat.paths:
+        p = path_progress(cat, con, pid)
+        out["paths"][pid] = {k: p[k] for k in ("need", "credits", "substitute_credits", "total", "complete", "states",
+                                               "prerequisites", "requirements")}
+    # Evidence is listed publicly only when its session has been approved for the journal.
+    out["evidence"] = [dict(r) for r in con.execute(
+        "SELECT e.requirement_id, e.path_id, e.state, e.observation_id, o.session_id, a.public_path AS image"
+        " FROM evidence e JOIN observations o ON o.id = e.observation_id JOIN sessions s ON s.id = o.session_id"
+        " LEFT JOIN assets a ON a.id = e.asset_id AND a.public_approved_utc IS NOT NULL"
+        " WHERE s.public_approved_utc IS NOT NULL ORDER BY e.requirement_id")]
+    certs = {r["path_id"]: dict(r) for r in con.execute(
+        "SELECT path_id, state, submitted_utc, awarded_utc, certificate_no FROM certifications")}
+    out["certifications"] = certs
+    return out
+
+
+def journal_json(cat: Catalog, con: sqlite3.Connection) -> dict:
+    labels = {k: m["label"] for k, m in cat.effort["methods"].items()}
+    sessions = []
+    for s in con.execute(
+            "SELECT s.*, t.public_label FROM sessions s LEFT JOIN sites t ON t.id = s.site_id"
+            " WHERE s.public_approved_utc IS NOT NULL ORDER BY s.start_utc DESC"):
+        details = json.loads(s["details"]) if s["details"] else {}
+        assets = [{
+            "image": a["public_path"], "kind": a["kind"], "capture_local": _local(a["capture_utc"]),
+            "camera": a["camera"], "telescope": a["telescope"], "exposure_s": a["exposure_s"], "gain": a["gain"],
+            "iso": a["iso"], "frames_captured": a["frames_captured"], "frames_stacked": a["frames_stacked"],
+            "width": a["width"], "height": a["height"],
+            "processing": json.loads(a["processing"]) if a["processing"] else None,
+        } for a in con.execute("SELECT * FROM assets WHERE session_id=? AND public_approved_utc IS NOT NULL"
+                               " ORDER BY capture_utc", (s["id"],))]
+        obs = [{
+            "id": o["id"], "modality": o["modality"], "method": o["method"], "time_local": _local(o["time_utc"]),
+            "features": [r[0] for r in con.execute("SELECT feature FROM observation_features WHERE observation_id=?", (o["id"],))],
+            "description": o["description"], "epoch_estimate": o["epoch_estimate"], "epoch_actual": o["epoch_actual"],
+            "epoch_reasoning": o["epoch_reasoning"],
+        } for o in con.execute("SELECT * FROM observations WHERE session_id=? ORDER BY time_utc", (s["id"],))]
+        sessions.append({
+            "id": s["id"], "start_local": _local(s["start_utc"]), "end_local": _local(s["end_utc"]),
+            "site": s["public_label"], "instrument": labels.get(s["instrument"], s["instrument"]),
+            "sky": s["sky"], "seeing": s["seeing"], "transparency": s["transparency"], "notes": s["notes"],
+            "moon": details.get("moon_start"), "assets": assets, "observations": obs})
+    return {"schema": SCHEMA_VERSION, "sessions": sessions}
+
+
+def build(cat: Catalog, con: sqlite3.Connection) -> dict[str, dict]:
+    files = {"catalog.json": catalog_json(cat), "progress.json": progress_json(cat, con),
+             "journal.json": journal_json(cat, con)}
+    files["meta.json"] = {"schema": SCHEMA_VERSION, "generated_utc": now(), "mode": "live",
+                          "sessions_published": len(files["journal.json"]["sessions"]),
+                          "observer": "Rick Wilson", "region": "Pleasanton, CA",
+                          "club": {"name": "Tri-Valley Stargazers", "url": "https://trivalleystargazers.org/"}}
+    return files
+
+
+def write(files: dict[str, dict], dest: Path = SITE / "data", dry_run: bool = False) -> list[str]:
+    """Write all files atomically (temp dir, then rename each). Returns the names that changed."""
+    changed = []
+    for name, data in files.items():
+        new = json.dumps(data, indent=1, ensure_ascii=False, sort_keys=False) + "\n"
+        old = (dest / name).read_text() if (dest / name).exists() else None
+        strip = lambda t: None if t is None else "\n".join(l for l in t.splitlines() if '"generated_utc"' not in l)
+        if strip(new) != strip(old):
+            changed.append(name)
+    if dry_run or not changed:
+        return changed
+    dest.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
+        for name, data in files.items():
+            (Path(tmp) / name).write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n")
+        for name in files:
+            (Path(tmp) / name).replace(dest / name)
+    return changed
+
+
+def make_public_image(src: Path, dest: Path) -> None:
+    """A capped-size JPEG with location, maker notes and identifiers removed (macOS sips + exiftool)."""
+    if not (shutil.which("sips") and shutil.which("exiftool")):
+        raise SystemExit("Needs sips (macOS) and exiftool to make public images.")
+    o = subprocess.run(["exiftool", "-n", "-s3", "-Orientation", str(src)], capture_output=True, text=True).stdout.strip()
+    if o not in ("", "1"):
+        raise SystemExit(f"{src}: EXIF orientation {o}; rotate it first so markers stay correct.")
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "90", "-Z", str(MAX_EDGE), str(src),
+                    "--out", str(dest)], check=True, capture_output=True)
+    subprocess.run(["exiftool", "-q", "-overwrite_original", "-gps:all=", "-xmp:all=", "-iptc:all=", "-makernotes:all=",
+                    "-SerialNumber=", "-LensSerialNumber=", "-ImageUniqueID=", "-OwnerName=", str(dest)], check=True)
