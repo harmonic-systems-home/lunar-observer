@@ -281,7 +281,7 @@ def _asset_page(cfg, con, cat: Catalog, token: str, aid: int, msg: str = "") -> 
       <td class="small muted">{x['x']:.3f}, {x['y']:.3f}</td>
       <td><form class="inline" method="post" action="/asset/{aid}/ann/{x['id']}/verify">{hid}
         <input type="hidden" name="verified" value="{0 if x['verified'] else 1}">
-        <button title="Confirm you identified this feature">{'✓ checked' if x['verified'] else 'Confirm'}</button></form>
+        <button title="{'Click to mark as not confirmed' if x['verified'] else 'Confirm you identified this feature'}">{'✓ Confirmed (undo)' if x['verified'] else 'Confirm'}</button></form>
       <form class="inline" method="post" action="/asset/{aid}/ann/{x['id']}/delete">{hid}<button>Remove</button></form></td></tr>"""
                        for x in anns)
     oid = evidence.image_observation(con, aid)
