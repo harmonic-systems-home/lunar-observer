@@ -122,6 +122,11 @@ def auto_publish(cfg, con, site_dir: Path = cfgmod.SITE, removed_keys: set[str] 
         f" WHERE a.kind IN ({','.join('?' * len(CELESTIAL_KINDS))}) AND a.public_path IS NULL"
         f" AND a.public_removed_utc IS NULL AND s.public_removed_utc IS NULL ORDER BY a.capture_utc",
         CELESTIAL_KINDS).fetchall()
+    # A public copy made from an image that has since been replaced (its name carries the old sha256[:8]).
+    for x in con.execute("SELECT id, sha256, public_path FROM assets WHERE public_path IS NOT NULL").fetchall():
+        if not Path(x["public_path"]).stem.endswith("_" + x["sha256"][:8]):
+            withdraw_asset(cfg, con, x["id"], "auto (image replaced)", site_dir)
+            done.append(approve_asset(cfg, con, x["id"], "auto (image replaced)", site_dir))
     for r in rows:
         if r["key"] in removed_keys:
             continue

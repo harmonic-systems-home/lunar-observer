@@ -63,3 +63,21 @@ def test_dwarf_folder_import_and_replace(con, tmp_path, monkeypatch):
     (d / "stacked-16_x.png").write_bytes((d / "stacked-16_x.png").read_bytes() + b"B")
     sid2, was_public = importers.import_dwarf_folder(con, d)
     assert sid2 == sid and was_public == a["id"]
+
+
+def test_moon_mosaic_refresh_replaces_changed_jpeg_keeping_key(con, tmp_path, monkeypatch):
+    run = _run(tmp_path)
+    monkeypatch.setattr(importers, "exif", lambda p: {"ImageWidth": 3408, "ImageHeight": 3408})
+    sid = importers.import_moon_mosaic(con, run)
+    old = con.execute("SELECT * FROM assets WHERE session_id=?", (sid,)).fetchone()
+    assert importers.import_moon_mosaic(con, run, refresh=True) == sid       # unchanged: nothing replaced
+    assert con.execute("SELECT public_key FROM assets WHERE id=?", (old["id"],)).fetchone()[0] is None
+    (run / "Moon_2030-01-01_20-00.jpg").write_bytes(b"re-finished jpeg")
+    monkeypatch.setattr(importers, "exif", lambda p: {"ImageWidth": 3458, "ImageHeight": 3458})
+    importers.import_moon_mosaic(con, run, refresh=True)
+    new = con.execute("SELECT * FROM assets WHERE id=?", (old["id"],)).fetchone()
+    assert new["sha256"] != old["sha256"] and new["public_key"] == old["sha256"][:16]
+    assert (new["width"], new["height"]) == (3458, 3458)
+    (run / "Moon_2030-01-01_20-00.jpg").write_bytes(b"finished again")
+    importers.import_moon_mosaic(con, run, refresh=True)                     # the key stays the first one
+    assert con.execute("SELECT public_key FROM assets WHERE id=?", (old["id"],)).fetchone()[0] == old["sha256"][:16]

@@ -79,7 +79,7 @@ def journal_json(cat: Catalog, con: sqlite3.Connection, approx: tuple[int, int] 
             " WHERE s.public_approved_utc IS NOT NULL ORDER BY s.start_utc DESC"):
         details = json.loads(s["details"]) if s["details"] else {}
         assets = [{
-            "key": a["sha256"][:16], "image": a["public_path"], "thumb": thumb_rel(a["public_path"], site_dir), "kind": a["kind"],
+            "key": a["public_key"] or a["sha256"][:16], "image": a["public_path"], "thumb": thumb_rel(a["public_path"], site_dir), "kind": a["kind"],
             **full_info(a["public_path"], site_dir),
             "capture_utc": a["capture_utc"], "capture_local": _local(a["capture_utc"]),
             "camera": a["camera"], "telescope": a["telescope"], "exposure_s": a["exposure_s"], "gain": a["gain"],

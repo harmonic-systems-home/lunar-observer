@@ -110,7 +110,9 @@ def import_moon_mosaic(con: sqlite3.Connection, run: Path, site_id: str | None =
                        refresh: bool = False) -> int:
     """One Moon Mosaic run folder (after moon_finish.py) -> session + mosaic asset. Returns the session id.
 
-    With refresh=True an already-imported run has its asset's processing details re-read (nothing else changes).
+    With refresh=True an already-imported run has its asset's processing details re-read, and a re-finished
+    JPEG replaces the old one (same public key, so online markers stay attached; the public copy is rebuilt
+    by approvals.auto_publish).
     """
     run = run.resolve()
     name = run.name
@@ -135,6 +137,12 @@ def import_moon_mosaic(con: sqlite3.Connection, run: Path, site_id: str | None =
             row = con.execute("SELECT id FROM sessions WHERE external_id=?", (external,)).fetchone()
             if row:
                 with con:
+                    a = con.execute("SELECT id, sha256 FROM assets WHERE session_id=? AND kind='mosaic'", (row["id"],)).fetchone()
+                    if a and a["sha256"] != digest:
+                        meta = exif(jpeg)
+                        con.execute("UPDATE assets SET public_key=COALESCE(public_key, substr(sha256, 1, 16)), sha256=?,"
+                                    " original_path=?, width=?, height=? WHERE id=?",
+                                    (digest, str(jpeg), meta.get("ImageWidth"), meta.get("ImageHeight"), a["id"]))
                     con.execute("UPDATE assets SET processing=?, frames_captured=COALESCE(?, frames_captured)"
                                 " WHERE session_id=? AND kind='mosaic'",
                                 (json.dumps(_mosaic_processing(st, tiles)), _uniform([t["frames_recorded"] for t in tiles]),
@@ -246,6 +254,7 @@ def import_dwarf_folder(con: sqlite3.Connection, folder: Path, site_id: str | No
             if a and a["sha256"] == digest:
                 raise Skip(external)
             con.execute("UPDATE sessions SET start_utc=?, end_utc=? WHERE id=?", (start, stacked, s["id"]))
+            con.execute("UPDATE assets SET public_key=COALESCE(public_key, substr(sha256, 1, 16)) WHERE id=?", (a["id"],))
             con.execute(f"UPDATE assets SET {', '.join(k + '=?' for k in values)} WHERE id=?", (*values.values(), a["id"]))
             return s["id"], (a["id"] if a["public_approved_utc"] else None)
         if con.execute("SELECT 1 FROM assets WHERE sha256=?", (digest,)).fetchone():
