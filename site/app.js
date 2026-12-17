@@ -91,6 +91,8 @@ function renderReqTable() {
     }).join("") + `</tbody></table><p class="small muted">${rows.length} shown</p>`;
 }
 
+// Short camera ID for thumbnails: "DWARF 3 TELE" -> "DWARF3", "ZWO ASI482MC" -> "ASI482MC".
+const camShort = c => !c ? "" : /^DWARF/i.test(c) ? "DWARF3" : c.replace(/^ZWO\s+/i, "");
 const fmtDay = (iso, opts) => new Date(iso).toLocaleDateString(undefined, opts);
 
 function viewJournal() {
@@ -105,11 +107,12 @@ function viewJournal() {
   }
   const lnTitle = g => g.ln == null ? "Lunation unknown"
     : `LN ${g.ln} <span class="muted">· new Moon ${esc(fmtDay(g.lun.new_moon_utc, {month: "short", day: "numeric", year: "numeric"}))}</span>`;
-  const rail = groups.map(g => `<div class="jgroup"><div class="jln">${lnTitle(g)}</div>
+  const rail = groups.map(g => `<div class="jgroup"><div class="jln">${lnTitle(g)}</div><div class="jthumbs">
     ${g.sessions.map(s => s.assets.map(a => `<button type="button" class="jthumb" data-target="journal-${s.id}" title="${esc(s.instrument)}">
       <img src="${esc(a.thumb || a.image)}" alt="" loading="lazy">
-      <span>${esc(fmtDay(s.start_local, {month: "short", day: "numeric"}))}${s.lunation ? ` · day ${s.lunation.age_days.toFixed(1)}` : ""}</span>
-    </button>`).join("")).join("")}</div>`).join("");
+      <span class="jcap"><span>${esc(fmtDay(s.start_local, {month: "short", day: "numeric"}))}</span><span class="jcam">${esc(camShort(a.camera))}</span></span>
+      ${s.lunation ? `<span>day ${s.lunation.age_days.toFixed(1)}</span>` : ""}
+    </button>`).join("")).join("")}</div></div>`).join("");
   const entries = groups.map(g => `<h2 class="jlnhead">${lnTitle(g)}</h2>` + g.sessions.map(s => {
     const d = new Date(s.start_local);
     const moon = s.moon ? `Moon ${s.moon.lit_percent}% lit (${esc(s.moon.phase)}), ${Math.round(s.moon.altitude_deg)}° up` : "";
@@ -137,19 +140,28 @@ function wireJournal() {
   if (!rail) return;
   const thumbs = [...rail.querySelectorAll(".jthumb")];
   const entries = [...document.querySelectorAll(".jentry")];
+  let current = null, queued = false, pinned = null;
+  // A clicked thumbnail stays selected (even if its entry can't reach the top near the end of the page)
+  // until the reader scrolls by hand.
+  const unpin = () => { pinned = null; };
+  ["wheel", "touchstart", "keydown", "pointerdown"].forEach(ev => window.addEventListener(ev, unpin, {passive: true}));
   thumbs.forEach(t => t.addEventListener("click", () => {
-    document.getElementById(t.dataset.target)?.scrollIntoView({behavior: "smooth", block: "start"});
-    history.replaceState(null, "", "#" + t.dataset.target);
+    pinned = t.dataset.target;
+    select(pinned);
+    document.getElementById(pinned)?.scrollIntoView({behavior: "smooth", block: "start"});
+    history.replaceState(null, "", "#" + pinned);
   }));
-  let current = null, queued = false;
   const update = () => {
     queued = false;
-    if (!document.body.contains(rail)) return;
+    if (!document.body.contains(rail) || pinned) return;
     const line = window.innerHeight * 0.3;
     let active = entries[0];
     for (const e of entries) { if (e.getBoundingClientRect().top <= line) active = e; else break; }
-    if (!active || active.id === current) return;
-    current = active.id;
+    if (active) select(active.id);
+  };
+  function select(id) {
+    if (id === current) return;
+    current = id;
     thumbs.forEach(t => t.classList.toggle("on", t.dataset.target === current));
     const t = thumbs.find(x => x.dataset.target === current);
     if (!t) return;
@@ -159,7 +171,7 @@ function wireJournal() {
       rail.scrollTop += b.top - r.top - (rail.clientHeight - b.height) / 2;
     if (rail.scrollWidth > rail.clientWidth + 1 && (b.left < r.left || b.right > r.right))
       rail.scrollLeft += b.left - r.left - (rail.clientWidth - b.width) / 2;
-  };
+  }
   if (journalScroll) window.removeEventListener("scroll", journalScroll);
   journalScroll = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
   window.addEventListener("scroll", journalScroll, {passive: true});
@@ -222,6 +234,7 @@ function route() {
     ["#f-path", "#f-state", "#f-method", "#f-text"].forEach(s => $(s).addEventListener("input", renderReqTable));
     renderReqTable();
   }
+  document.body.classList.toggle("wide", view === "journal");
   if (view === "journal") wireJournal();
   if (anchor) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }

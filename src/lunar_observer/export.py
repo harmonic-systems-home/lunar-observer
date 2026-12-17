@@ -75,6 +75,14 @@ def progress_json(cat: Catalog, con: sqlite3.Connection) -> dict:
     return out
 
 
+def _instrument(label: str, assets: list[dict]) -> str:
+    """Method label with the session's actual ZWO camera (the Moon Mosaic label names the ASI482MC)."""
+    cams = {a["camera"] for a in assets if (a["camera"] or "").startswith("ZWO ")}
+    if len(cams) == 1 and "ASI482MC" in label:
+        return label.replace("ASI482MC", cams.pop().removeprefix("ZWO "))
+    return label
+
+
 def journal_json(cat: Catalog, con: sqlite3.Connection, approx: tuple[int, int] | None = None,
                  site_dir: Path = SITE) -> dict:
     labels = {k: m["label"] for k, m in cat.effort["methods"].items()}
@@ -99,7 +107,8 @@ def journal_json(cat: Catalog, con: sqlite3.Connection, approx: tuple[int, int] 
         } for o in con.execute("SELECT * FROM observations WHERE session_id=? ORDER BY time_utc", (s["id"],))]
         sessions.append({
             "id": s["id"], "start_local": _local(s["start_utc"]), "end_local": _local(s["end_utc"]),
-            "site": s["public_label"], "approx_location": approx_label(approx), "instrument": labels.get(s["instrument"], s["instrument"]),
+            "site": s["public_label"], "approx_location": approx_label(approx),
+            "instrument": _instrument(labels.get(s["instrument"], s["instrument"]), assets),
             "sky": s["sky"], "seeing": s["seeing"], "transparency": s["transparency"], "notes": s["notes"],
             "moon": details.get("moon_start"), "assets": assets, "observations": obs,
             "lunation": lunation.lunation(dt.datetime.fromisoformat(s["start_utc"].replace("Z", "+00:00")))})
