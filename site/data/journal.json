@@ -2223,6 +2223,8 @@
      "journal": "moon-mosaic:2026-11-23_19-03",
      "lit_percent": 99,
      "colongitude_deg": 86.57,
+     "sub_solar_lat": -1.521,
+     "sub_solar_lon": 3.433,
      "sun_altitude_median_deg": 35.8,
      "share_of_disc": 0.4356,
      "label_at": [
@@ -4654,6 +4656,8 @@
      "journal": "moon-mosaic:2026-12-16_20-30",
      "lit_percent": 50,
      "colongitude_deg": 7.12,
+     "sub_solar_lat": -1.334,
+     "sub_solar_lon": 82.877,
      "sun_altitude_median_deg": 8.4,
      "share_of_disc": 0.133,
      "label_at": [
@@ -5603,6 +5607,8 @@
      "journal": "moon-mosaic:2026-12-15_20-07",
      "lit_percent": 40,
      "colongitude_deg": 354.76,
+     "sub_solar_lat": -1.351,
+     "sub_solar_lon": 95.237,
      "sun_altitude_median_deg": 16.1,
      "share_of_disc": 0.2387,
      "label_at": [
@@ -6132,6 +6138,8 @@
      "journal": null,
      "lit_percent": 76,
      "colongitude_deg": 37.94,
+     "sub_solar_lat": -1.542,
+     "sub_solar_lon": 52.062,
      "sun_altitude_median_deg": 10.9,
      "share_of_disc": 0.0778,
      "label_at": [
@@ -6689,6 +6697,8 @@
      "journal": "moon-mosaic:2026-11-19_21-23",
      "lit_percent": 76,
      "colongitude_deg": 39.18,
+     "sub_solar_lat": -1.542,
+     "sub_solar_lon": 50.815,
      "sun_altitude_median_deg": 14.5,
      "share_of_disc": 0.0259,
      "label_at": [
@@ -7034,6 +7044,8 @@
      "journal": "dwarf:2026-12-14T03:06:58Z",
      "lit_percent": 21,
      "colongitude_deg": 329.77,
+     "sub_solar_lat": -1.381,
+     "sub_solar_lon": 120.227,
      "sun_altitude_median_deg": 10.0,
      "share_of_disc": 0.0349,
      "label_at": [
@@ -7155,6 +7167,8 @@
      "journal": "dwarf:2026-12-13T01:32:32Z",
      "lit_percent": 14,
      "colongitude_deg": 316.79,
+     "sub_solar_lat": -1.395,
+     "sub_solar_lon": 133.209,
      "sun_altitude_median_deg": 8.8,
      "share_of_disc": 0.0404,
      "label_at": [
@@ -7894,6 +7908,8 @@
      "journal": null,
      "lit_percent": 99,
      "colongitude_deg": 86.61,
+     "sub_solar_lat": -1.521,
+     "sub_solar_lon": 3.39,
      "sun_altitude_median_deg": 10.5,
      "share_of_disc": 0.0135,
      "label_at": [
@@ -8243,6 +8259,8 @@
      "journal": "moon-mosaic:2026-11-23_19-03",
      "lit_percent": 99,
      "colongitude_deg": 86.57,
+     "sub_solar_lat": -1.521,
+     "sub_solar_lon": 3.433,
      "sun_altitude_median_deg": 51.5,
      "share_of_disc": 0.7706,
      "label_at": [
@@ -10174,6 +10192,8 @@
      "journal": null,
      "lit_percent": 96,
      "colongitude_deg": 111.3,
+     "sub_solar_lat": -1.506,
+     "sub_solar_lon": -21.302,
      "sun_altitude_median_deg": 7.7,
      "share_of_disc": 0.0061,
      "label_at": [
@@ -10665,6 +10685,8 @@
      "journal": "moon-mosaic:2026-11-25_20-11",
      "lit_percent": 96,
      "colongitude_deg": 111.37,
+     "sub_solar_lat": -1.506,
+     "sub_solar_lon": -21.373,
      "sun_altitude_median_deg": 19.4,
      "share_of_disc": 0.2233,
      "label_at": [

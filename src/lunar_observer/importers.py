@@ -378,7 +378,8 @@ def import_asistudio(con: sqlite3.Connection, image: Path, site_id: str | None =
 
 # ---- terminator composite (Celestron-Workbench scripts/moon_composite.py) ---------------------------
 COMPOSITE_PIECE_FIELDS = ("id", "role", "kind", "camera", "night", "local_time", "utc", "journal", "run", "lit_percent",
-                          "waxing", "colongitude_deg", "libration_deg", "sun_altitude_deg", "share_of_disc", "outline")
+                          "waxing", "colongitude_deg", "sub_solar_lat", "sub_solar_lon", "libration_deg", "sun_altitude_deg",
+                          "share_of_disc", "outline")
 
 
 def import_composite(con: sqlite3.Connection, folder: Path, site_id: str | None = "home-backyard") -> list[tuple[str, int, str]]:

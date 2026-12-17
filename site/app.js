@@ -310,7 +310,7 @@ function finderBar() {
 }
 
 // Where the Sun was for a point of an image: the image's sub-solar point, or for a composite, the colongitude
-// of the night whose part covers that point (sub-solar latitude taken as 0°, within about 1.5°).
+// of the night whose part covers that point.
 function inRings(rings, x, y) {
   let inside = false;
   for (const r of rings) for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
@@ -327,9 +327,12 @@ function sunFinder(fig, geo) {
   return (lat, lon, px, py) => {
     const p = [...c.pieces].reverse().find(p => p.role !== "base" && inRings(p.outline, px, py))
       || c.pieces.find(p => p.role === "base" && inRings(p.outline, px, py));
-    if (!p || p.colongitude_deg == null) return null;
-    return {lat: 0, lon: 90 - p.colongitude_deg,
-            how: `${p.night} ${p.kind === "dwarf" ? "DWARF 3" : p.camera || ""}'s colongitude ${p.colongitude_deg}° (Sun's latitude taken as 0°)`};
+    if (!p) return null;
+    const who = `${p.night} ${p.kind === "dwarf" ? "DWARF 3" : p.camera || ""}`;
+    if (p.sub_solar_lat != null && p.sub_solar_lon != null)
+      return {lat: p.sub_solar_lat, lon: p.sub_solar_lon, how: `the ephemeris for ${who}, the part covering this point`};
+    if (p.colongitude_deg == null) return null;
+    return {lat: 0, lon: 90 - p.colongitude_deg, how: `${who}'s colongitude ${p.colongitude_deg}° (Sun's latitude taken as 0°)`};
   };
 }
 

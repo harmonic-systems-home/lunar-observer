@@ -136,6 +136,7 @@ def composites_json(con: sqlite3.Connection, site_dir: Path = SITE) -> list[dict
             pieces.append({"id": p.get("id"), "role": p.get("role"), "kind": p.get("kind"), "camera": p.get("camera"),
                            "night": p.get("night"), "local_time": p.get("local_time"), "journal": p.get("journal"),
                            "lit_percent": p.get("lit_percent"), "colongitude_deg": p.get("colongitude_deg"),
+                           "sub_solar_lat": p.get("sub_solar_lat"), "sub_solar_lon": p.get("sub_solar_lon"),
                            "sun_altitude_median_deg": sun.get("median"), "share_of_disc": p.get("share_of_disc"),
                            "label_at": [round(v, 1) for v in _centroid(big)] if big else None, "outline": rings})
         disc = c.get("disc") or {}
