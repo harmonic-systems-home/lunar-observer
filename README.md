@@ -57,8 +57,10 @@ uv run lunar-observer observe --session 1 --modality imaging --asset 1 --feature
 uv run lunar-observer link lunar.bn.copernicus --path lunar.imaging --observation 1 --asset 1
 uv run lunar-observer review 1 --state verified  # or insufficient --note "why"
 uv run lunar-observer status [--path lunar.imaging -v]
-uv run lunar-observer approve session 1         # publish a journal entry
-uv run lunar-observer approve asset 1           # publish an image (capped size, location stripped)
+uv run lunar-observer review-page              # local page: look at each session, publish or withdraw it
+uv run lunar-observer approve session 1         # or from the command line: publish a journal entry
+uv run lunar-observer approve asset 1           # publish an image (capped size, location rounded to whole degrees)
+uv run lunar-observer withdraw session 1        # take it back off the public site
 uv run lunar-observer export [--dry-run]        # write site/data/*.json
 uv run lunar-observer serve                     # preview on 127.0.0.1
 ```
