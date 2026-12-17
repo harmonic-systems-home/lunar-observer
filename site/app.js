@@ -2,8 +2,8 @@
 // `lunar-observer export`); hand-entered records (markers, observations, evidence, session notes,
 // removals) come from the edits document via the Worker, with data/edits.json as the fallback copy.
 // Progress is computed here with the same rules the Worker enforces (rules.js).
-import * as R from "./rules.js";
-import { openViewer, gridSVG, findSVG, project } from "./viewer.js";
+import * as R from "./rules.js?v=dev";
+import { openViewer, gridSVG, findSVG, project } from "./viewer.js?v=dev";
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const STATE_LABEL = {none: "not observed", captured: "captured, pending review", insufficient: "insufficient",
