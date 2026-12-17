@@ -41,7 +41,7 @@ def _page(cfg, con, token: str, msg: str = "") -> str:
                             for t in sites)
         seeing_opts = "".join(f'<option{" selected" if v == (s["seeing"] or "") else ""}>{v}</option>' for v in SEEING)
         cards.append(f"""
-<article class="card {'pub' if state == 'Public' else ''}">
+<article class="card {'pub' if state == 'Public' else ''}" id="s{s['id']}">
   <h2>{e(export._local(s['start_utc'])[:16].replace('T', ' '))} <span class="muted">· {e(labels.get(s['instrument'], s['instrument']))}</span>
     <span class="badge">{state}</span></h2>
   {figs or '<p class="muted">No image in this session.</p>'}
@@ -82,6 +82,7 @@ input, select, textarea, button {{ font:inherit; color:var(--fg); background:var
   border-radius:6px; padding:4px 8px; }}
 textarea {{ width: 100%; box-sizing: border-box; }}
 button {{ cursor:pointer; }} button.primary {{ background:var(--accent); color:var(--bg); border-color:var(--accent); font-weight:600; }}
+article {{ scroll-margin-top: 8px; }}
 .msg {{ background: var(--card); border-left: 4px solid var(--ok); padding: 8px 12px; }}
 </style></head><body><main>
 <h1>Review for the public journal</h1>
@@ -154,7 +155,7 @@ def serve(cfg, con, port: int) -> None:
             changed = export.write(export.build(Catalog.load(), con, cfg.approx_location()))
             if changed:
                 state["msg"] += f" Site data updated: {', '.join(changed)}."
-            self._send(303, b"", extra=[("Location", "/")])
+            self._send(303, b"", extra=[("Location", f"/#s{sid}")])
 
     srv = http.server.HTTPServer(("127.0.0.1", port), H)
     print(f"Review page: http://127.0.0.1:{port}/  (localhost only; Ctrl-C to stop)")
