@@ -193,6 +193,8 @@
       "sub_earth_lat": -3.164,
       "sub_earth_lon": -8.261,
       "mirrored": false,
+      "sub_solar_lat": -1.334,
+      "sub_solar_lon": 82.877,
       "utc": "2026-12-17T04:33:16Z",
       "source": "the ephemeris (IAU 2009 rotation, seen from the site) and the limb's circle, then lined up crater by crater with the other Moon images by moon_composite.py: zenith up, corrected +0.0° by the bright limb; the anchor"
      },
@@ -399,6 +401,8 @@
       "sub_earth_lat": -3.151,
       "sub_earth_lon": -8.243,
       "mirrored": false,
+      "sub_solar_lat": -1.334,
+      "sub_solar_lon": 82.935,
       "utc": "2026-12-17T04:26:26Z",
       "source": "the ephemeris (IAU 2009 rotation, seen from the site) and the limb's circle, then lined up crater by crater with the other Moon images by moon_composite.py: matched to 2026-12-16_20-30 (5118 craters): turned -0.03°, size ×1.001, moved 3 px"
      },
@@ -600,6 +604,8 @@
       "sub_earth_lat": -3.124,
       "sub_earth_lon": -8.203,
       "mirrored": false,
+      "sub_solar_lat": -1.335,
+      "sub_solar_lon": 83.056,
       "utc": "2026-12-17T04:12:02Z",
       "source": "the ephemeris (IAU 2009 rotation, seen from the site) and the limb's circle, then lined up crater by crater with the other Moon images by moon_composite.py: matched to 2026-12-16_20-30 (4844 craters): turned +0.03°, size ×1.001, moved 2 px"
      },
@@ -659,6 +665,8 @@
       "sub_earth_lat": -2.839,
       "sub_earth_lon": -7.764,
       "mirrored": false,
+      "sub_solar_lat": -1.336,
+      "sub_solar_lon": 84.231,
       "utc": "2026-12-17T01:53:00Z",
       "source": "the ephemeris (IAU 2009 rotation, seen from the site) and the limb's circle, then lined up crater by crater with the other Moon images by moon_composite.py: matched to 2026-12-16_20-09 (502 craters): turned +1.99°, size ×1.005, moved 11 px"
      }
@@ -850,6 +858,8 @@
       "sub_earth_lat": -1.793,
       "sub_earth_lon": -7.585,
       "mirrored": false,
+      "sub_solar_lat": -1.351,
+      "sub_solar_lon": 95.237,
       "utc": "2026-12-16T04:09:43Z",
       "source": "the ephemeris (IAU 2009 rotation, seen from the site) and the limb's circle, then lined up crater by crater with the other Moon images by moon_composite.py: matched to 2026-12-16_20-09 (628 craters): turned +0.79°, size ×1.002, moved 7 px"
      },
@@ -1061,6 +1071,8 @@
       "sub_earth_lat": -1.784,
       "sub_earth_lon": -7.573,
       "mirrored": false,
+      "sub_solar_lat": -1.351,
+      "sub_solar_lon": 95.274,
       "utc": "2026-12-16T04:05:18Z",
       "source": "the ephemeris (IAU 2009 rotation, seen from the site) and the limb's circle, then lined up crater by crater with the other Moon images by moon_composite.py: matched to 2026-12-15_20-07 (2942 craters): turned +0.79°, size ×0.999, moved 1 px"
      },
@@ -1120,6 +1132,8 @@
       "sub_earth_lat": -1.571,
       "sub_earth_lon": -7.261,
       "mirrored": false,
+      "sub_solar_lat": -1.352,
+      "sub_solar_lon": 96.13,
       "utc": "2026-12-16T02:24:00Z",
       "source": "the ephemeris (IAU 2009 rotation, seen from the site) and the limb's circle, then lined up crater by crater with the other Moon images by moon_composite.py: matched to DWARF 3 2026-12-16 17:53 (1565 craters): turned +0.96°, size ×1.005, moved 9 px"
      }
@@ -1178,6 +1192,8 @@
       "sub_earth_lat": -0.125,
       "sub_earth_lon": -6.261,
       "mirrored": false,
+      "sub_solar_lat": -1.367,
+      "sub_solar_lon": 108.484,
       "utc": "2026-12-15T02:02:00Z",
       "source": "the ephemeris (IAU 2009 rotation, seen from the site) and the limb's circle, then lined up crater by crater with the other Moon images by moon_composite.py: matched to DWARF 3 2026-12-15 18:24 (993 craters): turned -0.96°, size ×1.005, moved 11 px"
      }
@@ -1236,6 +1252,8 @@
       "sub_earth_lat": 1.165,
       "sub_earth_lon": -5.268,
       "mirrored": false,
+      "sub_solar_lat": -1.381,
+      "sub_solar_lon": 120.227,
       "utc": "2026-12-14T02:53:00Z",
       "source": "the ephemeris (IAU 2009 rotation, seen from the site) and the limb's circle, then lined up crater by crater with the other Moon images by moon_composite.py: matched to DWARF 3 2026-12-14 18:02 (926 craters): turned +0.40°, size ×1.005, moved 12 px"
      }
@@ -1294,6 +1312,8 @@
       "sub_earth_lat": 2.721,
       "sub_earth_lon": -3.68,
       "mirrored": false,
+      "sub_solar_lat": -1.395,
+      "sub_solar_lon": 133.209,
       "utc": "2026-12-13T01:18:00Z",
       "source": "the ephemeris (IAU 2009 rotation, seen from the site) and the limb's circle, then lined up crater by crater with the other Moon images by moon_composite.py: matched to DWARF 3 2026-12-13 18:53 (275 craters): turned -3.19°, size ×1.006, moved 17 px"
      }
@@ -1512,6 +1532,8 @@
       "sub_earth_lat": -5.083,
       "sub_earth_lon": 1.371,
       "mirrored": false,
+      "sub_solar_lat": -1.506,
+      "sub_solar_lon": -21.605,
       "utc": "2026-11-26T04:42:55Z",
       "source": "the ephemeris (IAU 2009 rotation, seen from the site) and the limb's circle, then lined up crater by crater with the other Moon images by moon_composite.py: matched to 2026-11-25_20-11 (4367 craters): turned +2.25°, size ×1.000, moved 5 px"
      },
@@ -2145,6 +2167,8 @@
       "sub_earth_lat": -5.048,
       "sub_earth_lon": 1.346,
       "mirrored": false,
+      "sub_solar_lat": -1.506,
+      "sub_solar_lon": -21.3,
       "utc": "2026-11-26T04:06:44Z",
       "source": "the ephemeris (IAU 2009 rotation, seen from the site) and the limb's circle, then lined up crater by crater with the other Moon images by moon_composite.py: matched to 2026-11-23_19-03 (1119 craters): turned +3.78°, size ×0.999, moved 9 px"
      },
@@ -2175,7 +2199,7 @@
     "source": "composite: orthographic at the mean libration"
    },
    "lighting": "waxing",
-   "made_local": "2026-12-17 10:01",
+   "made_local": "2026-12-17 10:24",
    "image": "images/journal/composite_2026-12-17T18-01_eccc9510.jpg",
    "thumb": "images/journal/thumbs/composite_2026-12-17T18-01_eccc9510.jpg",
    "full": "images/journal/full/composite_2026-12-17T18-01_eccc9510.jpg",
@@ -2198,7 +2222,7 @@
      "local_time": "2026-11-23 19:10",
      "journal": "moon-mosaic:2026-11-23_19-03",
      "lit_percent": 99,
-     "colongitude_deg": 86.6,
+     "colongitude_deg": 86.57,
      "sun_altitude_median_deg": 35.8,
      "share_of_disc": 0.4356,
      "label_at": [
@@ -4629,7 +4653,7 @@
      "local_time": "2026-12-16 20:33",
      "journal": "moon-mosaic:2026-12-16_20-30",
      "lit_percent": 50,
-     "colongitude_deg": 7.1,
+     "colongitude_deg": 7.12,
      "sun_altitude_median_deg": 8.4,
      "share_of_disc": 0.133,
      "label_at": [
@@ -5578,7 +5602,7 @@
      "local_time": "2026-12-15 20:09",
      "journal": "moon-mosaic:2026-12-15_20-07",
      "lit_percent": 40,
-     "colongitude_deg": 354.8,
+     "colongitude_deg": 354.76,
      "sun_altitude_median_deg": 16.1,
      "share_of_disc": 0.2387,
      "label_at": [
@@ -6107,7 +6131,7 @@
      "local_time": "2026-11-19 19:02",
      "journal": null,
      "lit_percent": 76,
-     "colongitude_deg": 37.9,
+     "colongitude_deg": 37.94,
      "sun_altitude_median_deg": 10.9,
      "share_of_disc": 0.0778,
      "label_at": [
@@ -6664,7 +6688,7 @@
      "local_time": "2026-11-19 21:29",
      "journal": "moon-mosaic:2026-11-19_21-23",
      "lit_percent": 76,
-     "colongitude_deg": 39.2,
+     "colongitude_deg": 39.18,
      "sun_altitude_median_deg": 14.5,
      "share_of_disc": 0.0259,
      "label_at": [
@@ -7009,7 +7033,7 @@
      "local_time": "2026-12-13 18:53",
      "journal": "dwarf:2026-12-14T03:06:58Z",
      "lit_percent": 21,
-     "colongitude_deg": 329.8,
+     "colongitude_deg": 329.77,
      "sun_altitude_median_deg": 10.0,
      "share_of_disc": 0.0349,
      "label_at": [
@@ -7130,7 +7154,7 @@
      "local_time": "2026-12-12 17:18",
      "journal": "dwarf:2026-12-13T01:32:32Z",
      "lit_percent": 14,
-     "colongitude_deg": 316.8,
+     "colongitude_deg": 316.79,
      "sun_altitude_median_deg": 8.8,
      "share_of_disc": 0.0404,
      "label_at": [
@@ -7869,7 +7893,7 @@
      "local_time": "2026-11-23 19:16",
      "journal": null,
      "lit_percent": 99,
-     "colongitude_deg": 86.6,
+     "colongitude_deg": 86.61,
      "sun_altitude_median_deg": 10.5,
      "share_of_disc": 0.0135,
      "label_at": [
@@ -8195,7 +8219,7 @@
     "source": "composite: orthographic at the mean libration"
    },
    "lighting": "waning",
-   "made_local": "2026-12-17 10:01",
+   "made_local": "2026-12-17 10:24",
    "image": "images/journal/composite_2026-12-17T18-01_c2e06992.jpg",
    "thumb": "images/journal/thumbs/composite_2026-12-17T18-01_c2e06992.jpg",
    "full": "images/journal/full/composite_2026-12-17T18-01_c2e06992.jpg",
@@ -8218,7 +8242,7 @@
      "local_time": "2026-11-23 19:10",
      "journal": "moon-mosaic:2026-11-23_19-03",
      "lit_percent": 99,
-     "colongitude_deg": 86.6,
+     "colongitude_deg": 86.57,
      "sun_altitude_median_deg": 51.5,
      "share_of_disc": 0.7706,
      "label_at": [
@@ -10640,7 +10664,7 @@
      "local_time": "2026-11-25 20:15",
      "journal": "moon-mosaic:2026-11-25_20-11",
      "lit_percent": 96,
-     "colongitude_deg": 111.4,
+     "colongitude_deg": 111.37,
      "sun_altitude_median_deg": 19.4,
      "share_of_disc": 0.2233,
      "label_at": [
