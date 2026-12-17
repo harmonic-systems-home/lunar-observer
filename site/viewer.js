@@ -175,13 +175,21 @@ export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, su
       `From ${dms(a.lat, "N", "S")} ${dms(a.lon, "E", "W")} to ${dms(b.lat, "N", "S")} ${dms(b.lon, "E", "W")}`];
     const sun = sunFor(a.lat, a.lon, x1, y1);
     if (sun) {
-      const s = sunAt(a, sun);
-      if (s.alt > 0) {
-        const h = km * 1000 * Math.tan(s.alt * RAD);
-        rows.push(`Sun at the start: <strong>${s.alt.toFixed(2)}°</strong> up, local lunar time ${clock(s.hours)}`);
-        rows.push(`If the line runs from a peak to the tip of its shadow: height ≈ <strong>${h < 10000 ? Math.round(h / 10) * 10 : Math.round(h / 100) * 100} m</strong>`
-          + ` <span class="muted">(L·tan(Sun altitude); flat ground assumed)</span>`);
-      } else rows.push(`The Sun is below the horizon at the start (${s.alt.toFixed(1)}°): night there.`);
+      const s = sunAt(a, sun), e = sunAt(b, sunFor(b.lat, b.lon, x2, y2) || sun);
+      rows.push(`Sun at the start: <strong>${s.alt.toFixed(2)}°</strong> up, local lunar time ${clock(s.hours)}`
+        + ` · at the end: ${e.alt.toFixed(2)}°, ${clock(e.hours)}`);
+      // Shadow: whichever end has the lower Sun is the shadow's tip (shadows point away from the Sun). The
+      // grazing ray reaches the tip at the tip's Sun altitude; the peak's own ground lies L²/2R below the
+      // tip's horizon, so h = L·tan(alt at tip) + L²/2R (the same as L·tan(alt at peak) − L²/2R).
+      const tip = Math.min(s.alt, e.alt);
+      if (tip > 0) {
+        const L = km * 1000, h = L * Math.tan(tip * RAD) + L * L / (2 * MOON_KM * 1000);
+        const perPx = (km / Math.max(px, 1)) * 1000 * Math.tan(tip * RAD);   // m of height per image pixel of length
+        const r = v => v < 10000 ? Math.round(v / 10) * 10 : Math.round(v / 100) * 100;
+        rows.push(`If the line runs between a peak and the tip of its shadow (either way round): height ≈ <strong>${r(h)} m</strong>`
+          + ` <span class="muted">(L·tan(Sun at the tip) + L²/2R for the curve; ±${r(perPx)} m for each pixel of length)</span>`);
+        rows.push(`<span class="muted">Start at the summit: the edge where the sunlit slope meets the shadow, not the middle of the bright patch.</span>`);
+      } else rows.push(`The Sun is below the horizon at ${s.alt <= 0 ? "the start" : "the end"}: night there, so no shadow height.`);
       const dlon = Math.abs(((b.lon - a.lon + 540) % 360) - 180), hrs = dlon * 29.53 * 24 / 360;
       rows.push(`If the end is on the terminator: ${dlon.toFixed(2)}° of longitude from it, so sunrise (or sunset) at the start is `
         + `about <strong>${hrs < 48 ? hrs.toFixed(1) + " hours" : (hrs / 24).toFixed(1) + " days"}</strong> away: `
