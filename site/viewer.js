@@ -238,14 +238,16 @@ export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, su
       if ((yi > p[1]) !== (yj > p[1]) && p[0] < (xj - xi) * (p[1] - yi) / (yj - yi) + xi) ins = !ins; }
     return ins; };
   const rimDist = (p, c) => Math.min(...c.pts.map(q => Math.hypot(q[0] - p[0], q[1] - p[1])));
+  // What a press grabs. With a tool on, only that tool's own aids can be grabbed (so Measure can start on a
+  // guide crossing or circle centre instead of moving the guide); with no tool on, any aid can be.
   function hit(p) {                                      // handles first, then bodies
-    const T = tol(), near = q => Math.hypot(q[0] - p[0], q[1] - p[1]) < T;
-    for (const c of circles) if (near(side(c))) return { kind: "circle", obj: c, part: "move" };   // the centre is a snap point, not a handle
-    if (line) for (const k of ["a", "b"]) if (near(line[k])) return { kind: "line", obj: line, part: k };
-    for (const g of guides) for (const k of ["a", "b"]) if (near(g[k])) return { kind: "guide", obj: g, part: k };
-    if (line && segDist(p, line.a, line.b) < T) return { kind: "line", obj: line, part: "body" };
-    for (const g of guides) if (segDist(p, g.a, g.b) < T) return { kind: "guide", obj: g, part: "body" };
-    for (const c of circles) if (rimDist(p, c) < T || inPoly(p, c.pts)) return { kind: "circle", obj: c, part: "select" };
+    const T = tol(), near = q => Math.hypot(q[0] - p[0], q[1] - p[1]) < T, may = k => !mode || mode === k;
+    if (may("circle")) for (const c of circles) if (near(side(c))) return { kind: "circle", obj: c, part: "move" };   // the centre is a snap point, not a handle
+    if (may("measure") && line) for (const k of ["a", "b"]) if (near(line[k])) return { kind: "line", obj: line, part: k };
+    if (may("guide")) for (const g of guides) for (const k of ["a", "b"]) if (near(g[k])) return { kind: "guide", obj: g, part: k };
+    if (may("measure") && line && segDist(p, line.a, line.b) < T) return { kind: "line", obj: line, part: "body" };
+    if (may("guide")) for (const g of guides) if (segDist(p, g.a, g.b) < T) return { kind: "guide", obj: g, part: "body" };
+    if (may("circle")) for (const c of circles) if (rimDist(p, c) < T || inPoly(p, c.pts)) return { kind: "circle", obj: c, part: "select" };
     return null;
   }
   const extend = g => {
