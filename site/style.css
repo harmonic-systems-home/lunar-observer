@@ -79,3 +79,24 @@ body.wide header, body.wide main, body.wide footer { max-width: 1680px; }
 .jmark i { display: block; width: 14px; height: 14px; border: 2px solid #ffcc33; border-radius: 50%; box-shadow: 0 0 0 1px #000; }
 .jmark b { position: absolute; left: 12px; top: -6px; white-space: nowrap; font-size: 12px; font-weight: 600; color: #ffcc33;
   text-shadow: 0 0 3px #000, 0 0 3px #000; }
+
+/* Editing (password) */
+nav #editbtn { margin-left: auto; } nav #night { margin-left: 8px; }
+.editor { border-top: 1px dashed var(--line); margin-top: 8px; padding-top: 8px; }
+.editor h4 { font-size: .9rem; margin: 10px 0 4px; }
+.editor label { display: flex; flex-direction: column; font-size: .8rem; color: var(--muted); }
+.editor textarea, .editor input { width: 100%; box-sizing: border-box; }
+.editor table td { border-bottom: 1px solid var(--line); padding: 4px; vertical-align: top; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; } .grow { flex: 1 1 200px; }
+.warn { color: var(--pend); } .okc { color: var(--ok); }
+button { font: inherit; color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 2px 10px; cursor: pointer; }
+.jfig.marking .jimg img { cursor: crosshair; }
+.jmark.unconf i { border-style: dashed; }
+.jmark.pending i { border-color: #5fd0ff; } .jmark.pending b { color: #5fd0ff; }
+.jentry.removed, .jthumb.removed { opacity: .5; }
+.jnoimg { display: grid; place-items: center; aspect-ratio: 1; background: var(--bar); border-radius: 4px; font-size: .75rem; color: var(--muted); }
+body.busy { cursor: progress; }
+#toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--card); border: 1px solid var(--ok);
+  border-left-width: 4px; padding: 8px 14px; border-radius: 6px; z-index: 10; box-shadow: 0 2px 10px #0004; }
+#toast.bad { border-color: var(--bad); }
+.editor textarea, .editor input, .editor select { font: inherit; color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; }

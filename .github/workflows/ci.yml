@@ -14,5 +14,10 @@ jobs:
         run: uv run lunar-observer validate-catalog
       - name: Tests
         run: uv run --with pytest python -m pytest -q
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Rules tests (site/rules.js, shared with the Worker)
+        run: node --test tests/js/*.test.mjs
       - name: Public data parses
         run: for f in site/data/*.json; do python3 -m json.tool "$f" > /dev/null; done

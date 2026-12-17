@@ -9,14 +9,13 @@ import json
 import sys
 from pathlib import Path
 
-from . import approvals, evidence, review_page
+from . import approvals, edits
 from . import config as cfgmod
 from . import db
 from . import estimate as est
 from . import export
 from . import importers
 from .catalog import Catalog
-from .progress import COUNTING, path_modalities, path_progress
 
 SITES = [("home-backyard", "Home backyard patio", "Pleasanton, CA"),
          ("common-lawn", "Common lawn, a few houses from home", "Pleasanton, CA")]
@@ -108,9 +107,17 @@ def cmd_import(a, cfg):
     _auto(cfg, con)
 
 
-def _auto(cfg, con):
-    for rel in approvals.auto_publish(cfg, con):
+def _auto(cfg, con, doc=None):
+    """Apply online removals, then publish every new Moon image. Returns the edits document."""
+    if doc is None:
+        doc, src = edits.load(cfg)
+        print(f"online edits: {src}")
+    removed = edits.removed_sessions(doc)
+    for sid in approvals.apply_removals(cfg, con, removed):
+        print(f"removed online: session {sid} taken off the site")
+    for rel in approvals.auto_publish(cfg, con, removed_keys=removed):
         print(f"published site/{rel}")
+    return doc
 
 
 def cmd_sessions(a, cfg):
@@ -134,65 +141,6 @@ def cmd_session_set(a, cfg):
         n = con.execute(f"UPDATE sessions SET {', '.join(k + '=?' for k in fields)} WHERE id=?",
                         (*fields.values(), a.id)).rowcount
     print("updated" if n else "no such session")
-
-
-def cmd_session_add(a, cfg):
-    con = _con(cfg)
-    with con:
-        sid = con.execute("INSERT INTO sessions (site_id, start_utc, end_utc, instrument, sky, seeing, transparency, notes,"
-                          " source, created_utc) VALUES (?,?,?,?,?,?,?,?,?,?)",
-                          (a.site_id, _utc(a.start), _utc(a.end), a.instrument, a.sky, a.seeing, a.transparency, a.notes,
-                           "manual", db.now())).lastrowid
-    print(f"session {sid}")
-
-
-def cmd_observe(a, cfg):
-    cat = Catalog.load()
-    con = _con(cfg)
-    for f in a.feature or []:
-        if f not in cat.feature_by_name:
-            raise SystemExit(f"unknown feature {f!r} (see catalog/features.json)")
-    if not con.execute("SELECT 1 FROM sessions WHERE id=?", (a.session,)).fetchone():
-        raise SystemExit("no such session")
-    with con:
-        oid = con.execute("INSERT INTO observations (session_id, time_utc, modality, method, description, epoch_estimate,"
-                          " epoch_actual, epoch_reasoning, site_rationale, notes, created_utc) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
-                          (a.session, _utc(a.time), a.modality, a.method, a.description, a.epoch_estimate,
-                           a.epoch_actual, a.epoch_reasoning, a.site_rationale, a.notes, db.now())).lastrowid
-        for f in a.feature or []:
-            con.execute("INSERT INTO observation_features VALUES (?,?)", (oid, f))
-        for x in a.asset or []:
-            con.execute("INSERT INTO observation_assets VALUES (?,?)", (oid, x))
-    print(f"observation {oid}")
-
-
-def cmd_link(a, cfg):
-    try:
-        eid = evidence.link(_con(cfg), Catalog.load(), a.requirement, a.path, a.observation, a.asset)
-    except evidence.EvidenceError as e:
-        raise SystemExit(str(e))
-    print(f"evidence {eid}: captured, pending review")
-
-
-def cmd_review(a, cfg):
-    try:
-        evidence.review(_con(cfg), Catalog.load(), a.id, a.state, a.note)
-    except evidence.EvidenceError as e:
-        raise SystemExit(str(e))
-    print("reviewed")
-
-
-def cmd_status(a, cfg):
-    cat = Catalog.load()
-    con = _con(cfg)
-    for pid in ([a.path] if a.path else cat.paths):
-        p = path_progress(cat, con, pid)
-        st = ", ".join(f"{k} {v}" for k, v in sorted(p["states"].items()) if k != "none")
-        print(f"{pid:18} {p['total']:3}/{p['need']:<3} {'COMPLETE (not yet submitted)' if p['complete'] else ''}"
-              f"{'  [' + st + ']' if st else ''}")
-        if a.path and a.verbose:
-            for rid, s in p["requirements"].items():
-                print(f"   {'x' if s in COUNTING else ' '} {rid:34} {s:12} {cat.req[rid]['name']}")
 
 
 def cmd_approve(a, cfg):
@@ -223,22 +171,18 @@ def cmd_remove(a, cfg):
               else "no such session")
 
 
-def cmd_review_page(a, cfg):
-    review_page.serve(cfg, _con(cfg), a.port)
-
-
 def cmd_export(a, cfg):
     cat = Catalog.load()
     con = _con(cfg)
+    doc, src = edits.load(cfg)
+    print(f"online edits: {src}")
     if not a.dry_run:
-        _auto(cfg, con)
+        _auto(cfg, con, doc)
         for t in export.ensure_thumbs(con):
             print(f"thumbnail {t}")
         for f in export.ensure_rights():
             print(f"credit and licence added: {f}")
-        for f in export.ensure_annotated(con):
-            print(f"labelled copy: {f}")
-    files = export.build(cat, con, cfg.approx_location())
+    files = export.build(cat, con, cfg.approx_location(), doc if src != "none" else None)
     changed = export.write(files, dry_run=a.dry_run)
     verb = "would change" if a.dry_run else "wrote"
     print(f"{verb}: {', '.join(changed) if changed else 'nothing (up to date)'}")
@@ -269,35 +213,12 @@ def main(argv=None):
     p = sub.add_parser("session-set", help="set conditions or notes on a session")
     p.add_argument("id", type=int); p.add_argument("--site", dest="site_id"); p.add_argument("--sky")
     p.add_argument("--seeing"); p.add_argument("--transparency", type=int); p.add_argument("--notes")
-    p = sub.add_parser("session-add", help="add a manual (visual) session")
-    p.add_argument("--start", required=True, help="local 'YYYY-MM-DD HH:MM'"); p.add_argument("--end")
-    p.add_argument("--site", dest="site_id"); p.add_argument("--instrument")
-    p.add_argument("--sky"); p.add_argument("--seeing"); p.add_argument("--transparency", type=int); p.add_argument("--notes")
-    p = sub.add_parser("observe", help="record an observation")
-    p.add_argument("--session", type=int, required=True)
-    p.add_argument("--modality", required=True, choices=["eye", "binocular", "telescope", "imaging"])
-    p.add_argument("--method"); p.add_argument("--time", help="local 'YYYY-MM-DD HH:MM'")
-    p.add_argument("--feature", action="append"); p.add_argument("--asset", action="append", type=int)
-    p.add_argument("--description"); p.add_argument("--notes")
-    p.add_argument("--epoch-estimate"); p.add_argument("--epoch-actual"); p.add_argument("--epoch-reasoning")
-    p.add_argument("--site-rationale")
-    p = sub.add_parser("link", help="propose an observation as evidence for a requirement (pending review)")
-    p.add_argument("requirement"); p.add_argument("--path", required=True)
-    p.add_argument("--observation", type=int, required=True); p.add_argument("--asset", type=int)
-    p = sub.add_parser("review", help="review evidence")
-    p.add_argument("id", type=int)
-    p.add_argument("--state", required=True, choices=["captured", "insufficient", "verified", "submitted", "accepted"])
-    p.add_argument("--note")
-    p = sub.add_parser("status", help="progress per certification path")
-    p.add_argument("--path"); p.add_argument("-v", "--verbose", action="store_true")
     p = sub.add_parser("approve", help="approve a session or image for the public site")
     p.add_argument("kind", choices=["session", "asset"]); p.add_argument("id", type=int)
     p = sub.add_parser("withdraw", help="take a session or image off the public site")
     p.add_argument("kind", choices=["session", "asset"]); p.add_argument("id", type=int)
-    p = sub.add_parser("remove", help="keep a session and its images off the public site (duplicate, defective)")
+    p = sub.add_parser("remove", help="keep a session off the site from the Mac (normally: Remove on the website)")
     p.add_argument("id", type=int); p.add_argument("--reason"); p.add_argument("--restore", action="store_true")
-    p = sub.add_parser("review-page", help="local page to look at sessions and publish or withdraw them")
-    p.add_argument("--port", type=int, default=8792)
     p = sub.add_parser("export", help="write the public JSON for the site")
     p.add_argument("--dry-run", action="store_true")
     p = sub.add_parser("serve", help="preview the site on localhost")
@@ -305,9 +226,8 @@ def main(argv=None):
     a = ap.parse_args(argv)
     cfg = None if a.cmd in ("validate-catalog", "estimate", "serve") else cfgmod.load()
     {"init": cmd_init, "validate-catalog": cmd_validate, "estimate": cmd_estimate, "import": cmd_import,
-     "sessions": cmd_sessions, "session-set": cmd_session_set, "session-add": cmd_session_add,
-     "observe": cmd_observe, "link": cmd_link, "review": cmd_review, "status": cmd_status,
-     "approve": cmd_approve, "withdraw": cmd_withdraw, "remove": cmd_remove, "review-page": cmd_review_page, "export": cmd_export, "serve": cmd_serve}[a.cmd](a, cfg)
+     "sessions": cmd_sessions, "session-set": cmd_session_set, "approve": cmd_approve, "withdraw": cmd_withdraw,
+     "remove": cmd_remove, "export": cmd_export, "serve": cmd_serve}[a.cmd](a, cfg)
 
 
 if __name__ == "__main__":

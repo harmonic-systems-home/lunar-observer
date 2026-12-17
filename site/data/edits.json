@@ -1,0 +1,193 @@
+{
+ "schema": 1,
+ "next": 12,
+ "markers": [
+  {
+   "id": "m1",
+   "asset": "2aa296732ad33c47",
+   "session": "moon-mosaic:2026-12-15_20-07",
+   "x": 0.72103,
+   "y": 0.68105,
+   "feature": "Mare Tranquillitatis",
+   "label": null,
+   "note": null,
+   "confirmed": false,
+   "at": "2026-12-17T02:25:45Z",
+   "by": "Rick (local review page)"
+  },
+  {
+   "id": "m2",
+   "asset": "2aa296732ad33c47",
+   "session": "moon-mosaic:2026-12-15_20-07",
+   "x": 0.82884,
+   "y": 0.76865,
+   "feature": "Mare Crisium",
+   "label": null,
+   "note": null,
+   "confirmed": false,
+   "at": "2026-12-17T02:26:02Z",
+   "by": "Rick (local review page)"
+  },
+  {
+   "id": "m3",
+   "asset": "2aa296732ad33c47",
+   "session": "moon-mosaic:2026-12-15_20-07",
+   "x": 0.78055,
+   "y": 0.53505,
+   "feature": "Mare Serenitatis",
+   "label": null,
+   "note": null,
+   "confirmed": false,
+   "at": "2026-12-17T02:26:16Z",
+   "by": "Rick (local review page)"
+  },
+  {
+   "id": "m4",
+   "asset": "2aa296732ad33c47",
+   "session": "moon-mosaic:2026-12-15_20-07",
+   "x": 0.68621,
+   "y": 0.83491,
+   "feature": "Mare Fecunditatis",
+   "label": null,
+   "note": null,
+   "confirmed": false,
+   "at": "2026-12-17T02:26:44Z",
+   "by": "Rick (local review page)"
+  },
+  {
+   "id": "m5",
+   "asset": "2aa296732ad33c47",
+   "session": "moon-mosaic:2026-12-15_20-07",
+   "x": 0.55256,
+   "y": 0.79448,
+   "feature": "Mare Nectaris",
+   "label": null,
+   "note": null,
+   "confirmed": false,
+   "at": "2026-12-17T02:27:17Z",
+   "by": "Rick (local review page)"
+  },
+  {
+   "id": "m6",
+   "asset": "2aa296732ad33c47",
+   "session": "moon-mosaic:2026-12-15_20-07",
+   "x": 0.82772,
+   "y": 0.70014,
+   "feature": "Cleomedes",
+   "label": null,
+   "note": null,
+   "confirmed": false,
+   "at": "2026-12-17T02:28:24Z",
+   "by": "Rick (local review page)"
+  }
+ ],
+ "observations": [
+  {
+   "id": "o7",
+   "session": "moon-mosaic:2026-12-15_20-07",
+   "asset": "2aa296732ad33c47",
+   "modality": "imaging",
+   "method": "evolution-mosaic",
+   "time_utc": "2026-12-16T04:08:00Z",
+   "features": [
+    "Cleomedes",
+    "Mare Crisium",
+    "Mare Fecunditatis",
+    "Mare Nectaris",
+    "Mare Serenitatis",
+    "Mare Tranquillitatis"
+   ],
+   "description": null,
+   "epoch_estimate": null,
+   "epoch_actual": null,
+   "epoch_reasoning": null,
+   "site_rationale": null,
+   "notes": null,
+   "at": "2026-12-17T02:29:05Z",
+   "by": "Rick (local review page)"
+  }
+ ],
+ "evidence": [
+  {
+   "id": "e8",
+   "requirement": "lunar.ne.mare-crisium",
+   "path": "lunar.imaging",
+   "observation": "o7",
+   "asset": "2aa296732ad33c47",
+   "state": "captured",
+   "note": null,
+   "reviewed": null,
+   "at": "2026-12-17T02:30:03Z",
+   "by": "Rick (local review page)"
+  },
+  {
+   "id": "e9",
+   "requirement": "lunar.ne.mare-fecunditatis",
+   "path": "lunar.imaging",
+   "observation": "o7",
+   "asset": "2aa296732ad33c47",
+   "state": "captured",
+   "note": null,
+   "reviewed": null,
+   "at": "2026-12-17T02:30:12Z",
+   "by": "Rick (local review page)"
+  },
+  {
+   "id": "e10",
+   "requirement": "lunar.ne.mare-serenitatis",
+   "path": "lunar.imaging",
+   "observation": "o7",
+   "asset": "2aa296732ad33c47",
+   "state": "captured",
+   "note": null,
+   "reviewed": null,
+   "at": "2026-12-17T02:30:25Z",
+   "by": "Rick (local review page)"
+  },
+  {
+   "id": "e11",
+   "requirement": "lunar.ne.mare-tranquillitatis",
+   "path": "lunar.imaging",
+   "observation": "o7",
+   "asset": "2aa296732ad33c47",
+   "state": "captured",
+   "note": null,
+   "reviewed": null,
+   "at": "2026-12-17T02:30:29Z",
+   "by": "Rick (local review page)"
+  }
+ ],
+ "sessions": {
+  "moon-mosaic:2026-11-19_21-23": {
+   "removed": true,
+   "removed_reason": "software-error run, kept on the Express drive (Rick, 2026-12-16)",
+   "at": "2026-12-17T02:43:15Z"
+  },
+  "moon-mosaic:2026-11-20_23-29": {
+   "removed": true,
+   "removed_reason": "software-error run, kept on the Express drive (Rick, 2026-12-16)",
+   "at": "2026-12-17T02:43:15Z"
+  },
+  "moon-mosaic:2026-11-23_19-03": {
+   "removed": true,
+   "removed_reason": "software-error run, kept on the Express drive (Rick, 2026-12-16)",
+   "at": "2026-12-17T02:43:15Z"
+  },
+  "moon-mosaic:2026-11-23_19-17": {
+   "removed": true,
+   "removed_reason": "software-error run, kept on the Express drive (Rick, 2026-12-16)",
+   "at": "2026-12-17T02:43:15Z"
+  },
+  "moon-mosaic:2026-11-25_20-11": {
+   "removed": true,
+   "removed_reason": "software-error run, kept on the Express drive (Rick, 2026-12-16)",
+   "at": "2026-12-17T02:43:15Z"
+  },
+  "moon-mosaic:2026-11-25_20-37": {
+   "removed": true,
+   "removed_reason": "software-error run, kept on the Express drive (Rick, 2026-12-16)",
+   "at": "2026-12-17T02:43:15Z"
+  }
+ },
+ "updated": "2026-12-17T02:52:31Z"
+}

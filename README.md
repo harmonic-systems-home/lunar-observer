@@ -53,18 +53,13 @@ uv run lunar-observer import moon-mosaic "<Moon Mosaic>/2026-12-15_20-04"
 uv run lunar-observer import dwarf <stacked.jpg>...
 uv run lunar-observer sessions                  # list sessions and assets
 uv run lunar-observer session-set 1 --sky clear --seeing P
-uv run lunar-observer observe --session 1 --modality imaging --asset 1 --feature Copernicus --description "..."
-uv run lunar-observer link lunar.bn.copernicus --path lunar.imaging --observation 1 --asset 1
-uv run lunar-observer review 1 --state verified  # or insufficient --note "why"
-uv run lunar-observer status [--path lunar.imaging -v]
-uv run lunar-observer review-page              # local page: publish sessions; mark features, link and review evidence
 uv run lunar-observer import asistudio <stacked image> --telescope 'EdgeHD'   # ASIStudio capture + stack
 uv run lunar-observer import dwarf <DWARF capture folder>   # 16-bit stack + shotsInfo.json frame counts
-uv run lunar-observer approve session 1         # or from the command line: publish a journal entry
-uv run lunar-observer approve asset 1           # publish an image (capped size, location rounded to whole degrees)
-uv run lunar-observer withdraw session 1        # take it back off the public site
-uv run lunar-observer export [--dry-run]        # write site/data/*.json
+uv run lunar-observer export [--dry-run]        # publish new Moon images, apply online removals, write site/data/*.json
 uv run lunar-observer serve                     # preview on 127.0.0.1
+
+Marking features, linking and reviewing evidence, session notes, visual sessions and removing an image are done on
+the website: **Edit** (top right) and the password. See [docs/online-editing.md](docs/online-editing.md).
 ```
 
 Nothing counts until it is linked by hand and reviewed as verified; nothing is public until approved.

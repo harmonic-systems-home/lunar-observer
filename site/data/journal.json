@@ -3,6 +3,8 @@
  "sessions": [
   {
    "id": 15,
+   "key": "dwarf:2026-12-17T02:13:49Z",
+   "start_utc": "2026-12-17T01:53:36Z",
    "start_local": "2026-12-16T17:53:36-08:00",
    "end_local": "2026-12-16T18:13:49-08:00",
    "site": "Pleasanton, CA",
@@ -15,9 +17,11 @@
    "moon": null,
    "assets": [
     {
+     "key": "868c8e57320bcca4",
      "image": "images/journal/stack_2026-12-17T02-13_868c8e57.jpg",
      "thumb": "images/journal/thumbs/stack_2026-12-17T02-13_868c8e57.jpg",
      "kind": "stack",
+     "capture_utc": "2026-12-17T02:13:49Z",
      "capture_local": "2026-12-16T18:13:49-08:00",
      "camera": "DWARF 3 TELE",
      "telescope": "DWARF 3",
@@ -28,8 +32,6 @@
      "frames_stacked": 600,
      "width": 1920,
      "height": 1080,
-     "annotations": [],
-     "annotated": null,
      "processing": {
       "stacker": "DWARF on-device (software 1.5.4.1)",
       "format": "16-bit PNG from the DWARF"
@@ -46,6 +48,8 @@
   },
   {
    "id": 2,
+   "key": "moon-mosaic:2026-12-15_20-07",
+   "start_utc": "2026-12-16T04:08:00Z",
    "start_local": "2026-12-15T20:08:00-08:00",
    "end_local": "2026-12-15T20:10:00-08:00",
    "site": "Pleasanton, CA",
@@ -65,9 +69,11 @@
    },
    "assets": [
     {
+     "key": "2aa296732ad33c47",
      "image": "images/journal/mosaic_2026-12-16T04-08_2aa29673.jpg",
      "thumb": "images/journal/thumbs/mosaic_2026-12-16T04-08_2aa29673.jpg",
      "kind": "mosaic",
+     "capture_utc": "2026-12-16T04:08:00Z",
      "capture_local": "2026-12-15T20:08:00-08:00",
      "camera": "ZWO ASI482MC",
      "telescope": "Celestron NexStar Evolution 8 EdgeHD",
@@ -78,8 +84,6 @@
      "frames_stacked": null,
      "width": 3408,
      "height": 3408,
-     "annotations": [],
-     "annotated": null,
      "processing": {
       "stacker": "Planetary System Stacker",
       "tiles_stacked": 13,
@@ -241,6 +245,8 @@
   },
   {
    "id": 1,
+   "key": "moon-mosaic:2026-12-15_20-04",
+   "start_utc": "2026-12-16T04:04:00Z",
    "start_local": "2026-12-15T20:04:00-08:00",
    "end_local": "2026-12-15T20:06:00-08:00",
    "site": "Pleasanton, CA",
@@ -260,9 +266,11 @@
    },
    "assets": [
     {
+     "key": "e8c35abda4521a14",
      "image": "images/journal/mosaic_2026-12-16T04-04_e8c35abd.jpg",
      "thumb": "images/journal/thumbs/mosaic_2026-12-16T04-04_e8c35abd.jpg",
      "kind": "mosaic",
+     "capture_utc": "2026-12-16T04:04:00Z",
      "capture_local": "2026-12-15T20:04:00-08:00",
      "camera": "ZWO ASI482MC",
      "telescope": "Celestron NexStar Evolution 8 EdgeHD",
@@ -273,8 +281,6 @@
      "frames_stacked": null,
      "width": 3408,
      "height": 3408,
-     "annotations": [],
-     "annotated": null,
      "processing": {
       "stacker": "Planetary System Stacker",
       "tiles_stacked": 13,
@@ -417,6 +423,8 @@
   },
   {
    "id": 5,
+   "key": "dwarf:2026-12-16T02:44:34Z",
+   "start_utc": "2026-12-16T02:24:42Z",
    "start_local": "2026-12-15T18:24:42-08:00",
    "end_local": "2026-12-15T18:44:34-08:00",
    "site": "Pleasanton, CA",
@@ -429,9 +437,11 @@
    "moon": null,
    "assets": [
     {
+     "key": "cdb57a2db895b8d9",
      "image": "images/journal/stack_2026-12-16T02-44_cdb57a2d.jpg",
      "thumb": "images/journal/thumbs/stack_2026-12-16T02-44_cdb57a2d.jpg",
      "kind": "stack",
+     "capture_utc": "2026-12-16T02:44:34Z",
      "capture_local": "2026-12-15T18:44:34-08:00",
      "camera": "DWARF 3 TELE",
      "telescope": "DWARF 3",
@@ -442,8 +452,6 @@
      "frames_stacked": 600,
      "width": 1920,
      "height": 1080,
-     "annotations": [],
-     "annotated": null,
      "processing": {
       "stacker": "DWARF on-device (software 1.5.4.1)",
       "format": "16-bit PNG from the DWARF"
@@ -460,6 +468,8 @@
   },
   {
    "id": 4,
+   "key": "dwarf:2026-12-15T02:22:38Z",
+   "start_utc": "2026-12-15T02:02:33Z",
    "start_local": "2026-12-14T18:02:33-08:00",
    "end_local": "2026-12-14T18:22:38-08:00",
    "site": "Pleasanton, CA",
@@ -472,9 +482,11 @@
    "moon": null,
    "assets": [
     {
+     "key": "63004bfc2a65b5a8",
      "image": "images/journal/stack_2026-12-15T02-22_63004bfc.jpg",
      "thumb": "images/journal/thumbs/stack_2026-12-15T02-22_63004bfc.jpg",
      "kind": "stack",
+     "capture_utc": "2026-12-15T02:22:38Z",
      "capture_local": "2026-12-14T18:22:38-08:00",
      "camera": "DWARF 3 TELE",
      "telescope": "DWARF 3",
@@ -485,8 +497,6 @@
      "frames_stacked": 600,
      "width": 1920,
      "height": 1080,
-     "annotations": [],
-     "annotated": null,
      "processing": {
       "stacker": "DWARF on-device (software 1.5.4.1)",
       "format": "16-bit PNG from the DWARF"
@@ -503,6 +513,8 @@
   },
   {
    "id": 6,
+   "key": "dwarf:2026-12-14T03:06:58Z",
+   "start_utc": "2026-12-14T02:53:35Z",
    "start_local": "2026-12-13T18:53:35-08:00",
    "end_local": "2026-12-13T19:06:58-08:00",
    "site": "Pleasanton, CA",
@@ -515,9 +527,11 @@
    "moon": null,
    "assets": [
     {
+     "key": "d11969737f533a49",
      "image": "images/journal/stack_2026-12-14T03-06_d1196973.jpg",
      "thumb": "images/journal/thumbs/stack_2026-12-14T03-06_d1196973.jpg",
      "kind": "stack",
+     "capture_utc": "2026-12-14T03:06:58Z",
      "capture_local": "2026-12-13T19:06:58-08:00",
      "camera": "DWARF 3 TELE",
      "telescope": "DWARF 3",
@@ -528,8 +542,6 @@
      "frames_stacked": 400,
      "width": 1920,
      "height": 1080,
-     "annotations": [],
-     "annotated": null,
      "processing": {
       "stacker": "DWARF on-device (software 1.5.4.1)",
       "format": "16-bit PNG from the DWARF"
@@ -546,6 +558,8 @@
   },
   {
    "id": 3,
+   "key": "dwarf:2026-12-13T01:32:32Z",
+   "start_utc": "2026-12-13T01:18:04Z",
    "start_local": "2026-12-12T17:18:04-08:00",
    "end_local": "2026-12-12T17:32:32-08:00",
    "site": "Pleasanton, CA",
@@ -558,9 +572,11 @@
    "moon": null,
    "assets": [
     {
+     "key": "9994e9ee077304f9",
      "image": "images/journal/stack_2026-12-13T01-32_9994e9ee.jpg",
      "thumb": "images/journal/thumbs/stack_2026-12-13T01-32_9994e9ee.jpg",
      "kind": "stack",
+     "capture_utc": "2026-12-13T01:32:32Z",
      "capture_local": "2026-12-12T17:32:32-08:00",
      "camera": "DWARF 3 TELE",
      "telescope": "DWARF 3",
@@ -571,8 +587,6 @@
      "frames_stacked": 400,
      "width": 1920,
      "height": 1080,
-     "annotations": [],
-     "annotated": null,
      "processing": {
       "stacker": "DWARF on-device (software 1.5.4.1)",
       "format": "16-bit PNG from the DWARF"
@@ -589,6 +603,8 @@
   },
   {
    "id": 14,
+   "key": "moon-mosaic:2026-11-25_20-41",
+   "start_utc": "2026-11-26T04:41:00Z",
    "start_local": "2026-11-25T20:41:00-08:00",
    "end_local": "2026-11-25T20:43:00-08:00",
    "site": "Pleasanton, CA",
@@ -608,9 +624,11 @@
    },
    "assets": [
     {
+     "key": "7bed784180e72d28",
      "image": "images/journal/mosaic_2026-11-26T04-41_7bed7841.jpg",
      "thumb": "images/journal/thumbs/mosaic_2026-11-26T04-41_7bed7841.jpg",
      "kind": "mosaic",
+     "capture_utc": "2026-11-26T04:41:00Z",
      "capture_local": "2026-11-25T20:41:00-08:00",
      "camera": "ZWO ASI482MC",
      "telescope": "Celestron NexStar Evolution 8 EdgeHD",
@@ -621,8 +639,6 @@
      "frames_stacked": null,
      "width": 3650,
      "height": 3650,
-     "annotations": [],
-     "annotated": null,
      "processing": {
       "stacker": "Planetary System Stacker",
       "tiles_stacked": 16,
@@ -792,6 +808,8 @@
   },
   {
    "id": 11,
+   "key": "moon-mosaic:2026-11-25_20-03",
+   "start_utc": "2026-11-26T04:03:00Z",
    "start_local": "2026-11-25T20:03:00-08:00",
    "end_local": "2026-11-25T20:10:00-08:00",
    "site": "Pleasanton, CA",
@@ -811,9 +829,11 @@
    },
    "assets": [
     {
+     "key": "5377653e57aded24",
      "image": "images/journal/mosaic_2026-11-26T04-03_5377653e.jpg",
      "thumb": "images/journal/thumbs/mosaic_2026-11-26T04-03_5377653e.jpg",
      "kind": "mosaic",
+     "capture_utc": "2026-11-26T04:03:00Z",
      "capture_local": "2026-11-25T20:03:00-08:00",
      "camera": "ZWO ASI662MC",
      "telescope": "Celestron NexStar Evolution 8 EdgeHD",
@@ -824,8 +844,6 @@
      "frames_stacked": null,
      "width": 7512,
      "height": 7512,
-     "annotations": [],
-     "annotated": null,
      "processing": {
       "stacker": "Planetary System Stacker",
       "tiles_stacked": 62,

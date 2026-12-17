@@ -1,11 +1,12 @@
 {
  "schema": 1,
- "generated_utc": "2026-12-17T02:43:17Z",
+ "generated_utc": "2026-12-17T02:55:37Z",
  "mode": "live",
  "sessions_published": 9,
  "observer": "Rick Wilson",
  "region": "Pleasanton, CA",
  "approx_location": "38°N 122°W",
+ "edits_url": "https://lunar-observer-edits.popperbiz.workers.dev/edits",
  "image_license": {
   "creator": "Rick Wilson",
   "name": "CC BY 4.0",

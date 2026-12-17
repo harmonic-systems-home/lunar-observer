@@ -19,6 +19,14 @@ stop after each for review.
   observing setting still need his individual approval.
 - Ask Rick before installing launchd jobs, enabling paid APIs, or emailing coordinators.
 
+## Where records live
+
+- Captures and images: imported on the Mac into SQLite (`<data>/lunar-observer.sqlite`), published by `lunar-observer export`.
+- Hand-entered records (markers, observations, evidence links and reviews, session notes, removals, sessions logged
+  online): `edits.json` in the private repo `lunar-observer-data`, written only by the Worker (`worker/`) after
+  `site/rules.js` checks the edit. `site/rules.js` is the one implementation of the evidence and progress rules;
+  the browser uses the same file. Python only reads `edits.json` (removals, snapshot).
+
 ## Roadmap
 
 The roadmap for this project is `~/Library/Mobile Documents/com~apple~CloudDocs/Claude Roadmaps/lunar-observer/tasks.toml` (schema and rules: `~/Library/Mobile Documents/com~apple~CloudDocs/Claude Roadmaps/README.md`);

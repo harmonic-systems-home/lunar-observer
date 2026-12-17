@@ -1,5 +1,4 @@
 import json
-from conftest import evidence, observe
 from lunar_observer import export
 
 
@@ -8,8 +7,6 @@ def test_private_fields_never_exported(cat, con):
         con.execute("INSERT INTO assets (sha256, session_id, kind, original_path, provenance) VALUES"
                     " ('abc',1,'stack','/Users/someone/private/path.jpg','{\"secret\": 1}')")
         con.execute("UPDATE sessions SET public_approved_utc='2030-01-02T00:00:00Z'")
-    observe(con, "imaging", 1)
-    evidence(con, "lunar.bn.atlas", "lunar.imaging", 1, "verified")
     text = json.dumps(export.build(cat, con))
     for bad in ("/Users/", "original_path", "provenance", "Synthetic home", "secret"):
         assert bad not in text

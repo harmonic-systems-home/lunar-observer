@@ -1,5 +1,8 @@
-// Lunar Observer static site: reads data/*.json (made by `lunar-observer export`). No backend.
-"use strict";
+// Lunar Observer static site. Captures and images come from data/*.json (made on the Mac by
+// `lunar-observer export`); hand-entered records (markers, observations, evidence, session notes,
+// removals) come from the edits document via the Worker, with data/edits.json as the fallback copy.
+// Progress is computed here with the same rules the Worker enforces (rules.js).
+import * as R from "./rules.js";
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const STATE_LABEL = {none: "not observed", captured: "captured, pending review", insufficient: "insufficient",
@@ -7,9 +10,11 @@ const STATE_LABEL = {none: "not observed", captured: "captured, pending review",
 const PATH_ORDER = ["lunar.eyes-only", "lunar.binocular", "lunar.visual", "lunar.imaging",
   "lunar2.visual", "lunar2.imaging", "evo.visual", "evo.imaging"];
 let D = {};
+let EDIT = { pass: null, by: "Rick", marking: null, pending: null, busy: false };
+try { EDIT.pass = localStorage.getItem("lo-pass") || null; } catch {}
 
 async function load() {
-  const names = ["meta", "catalog", "progress", "journal"];
+  const names = ["meta", "catalog", "journal"];
   try {
     const res = await Promise.all(names.map(n => fetch(`data/${n}.json`, {cache: "no-cache"}).then(r => {
       if (!r.ok) throw new Error(`${n}.json: ${r.status}`); return r.json(); })));
@@ -17,6 +22,8 @@ async function load() {
   } catch (e) {
     $("#main").innerHTML = `<p>The data isn't available right now (${esc(e.message)}).</p>`; return;
   }
+  D.edits = await loadEdits();
+  derive();
   const m = D.meta;
   $("#who").innerHTML = `${esc(m.observer)}, ${esc(m.region)}, <a href="${esc(m.club.url)}">${esc(m.club.name)}</a>`;
   const age = (Date.now() - Date.parse(m.generated_utc)) / 864e5;
@@ -26,6 +33,68 @@ async function load() {
     (m.image_license ? ` · Images © ${esc(m.image_license.creator)}, <a href="${esc(m.image_license.url)}">${esc(m.image_license.name)}</a>` : "") +
     ` · Not affiliated with the Astronomical League. Progress shown is the observer's own review, not an award.`;
   route();
+}
+
+async function loadEdits() {
+  for (const url of [D.meta.edits_url, "data/edits.json"].filter(Boolean)) {
+    try {
+      const r = await fetch(url, {cache: "no-store"});
+      if (r.ok) { const j = await r.json(); D.editsSource = url === "data/edits.json" ? "snapshot" : "live"; return j.doc || j; }
+    } catch {}
+  }
+  D.editsSource = "none";
+  return R.emptyDoc();
+}
+
+// Everything shown is derived from catalog + journal + edits, so an edit only needs a re-render.
+function derive() {
+  const E = D.edits, J = D.journal;
+  D.progress = {paths: {}, certifications: {}};
+  for (const pid of PATH_ORDER) D.progress.paths[pid] = R.pathProgress(D.catalog, E, pid);
+  const removed = k => E.sessions?.[k]?.removed;
+  const sessions = J.sessions.map(s => {
+    const o = E.sessions?.[s.key] || {};
+    return {...s, sky: o.sky ?? s.sky, seeing: o.seeing ?? s.seeing, transparency: o.transparency ?? s.transparency,
+            notes: o.notes ?? s.notes, removed: Boolean(o.removed), removed_reason: o.removed_reason};
+  });
+  // Sessions logged online (visual work): no images, shown in the journal like the others.
+  for (const [k, v] of Object.entries(E.sessions || {})) {
+    if (!v.created) continue;
+    const start = v.start_utc;
+    sessions.push({id: k.replace(/[^a-z0-9]/gi, ""), key: k, start_local: start, start_utc: start, site: v.site,
+                   instrument: ({eye: "Naked eye", binocular: "Monarch M7 8×42 binoculars", telescope: "Evolution 8 EdgeHD, eyepiece"}[v.instrument] || v.instrument || ""),
+                   sky: v.sky, seeing: v.seeing, transparency: v.transparency, notes: v.notes, assets: [], removed: Boolean(v.removed),
+                   lunation: lunationOf(start), online: true});
+  }
+  sessions.sort((a, b) => Date.parse(b.start_utc || b.start_local) - Date.parse(a.start_utc || a.start_local));
+  D.sessions = sessions;
+  D.sessionByKey = Object.fromEntries(sessions.map(s => [s.key, s]));
+  D.evidence = E.evidence.map(e => {
+    const o = E.observations.find(x => x.id === e.observation) || {};
+    const s = D.sessionByKey[o.session];
+    return {...e, session: s && !removed(s.key) ? s : null, image: Boolean(o.asset)};
+  });
+}
+
+// Meeus lunation (Astronomical Algorithms ch. 49, main terms) for sessions logged online;
+// the Mac computes the same for captures.
+function newMoon(k) {
+  const T = k / 1236.85, rad = Math.PI / 180, sin = Math.sin;
+  let jde = 2451550.09766 + 29.530588861 * k + 0.00015437 * T * T;
+  const E = 1 - 0.002516 * T, M = (2.5534 + 29.1053567 * k) * rad, Mp = (201.5643 + 385.81693528 * k + 0.0107582 * T * T) * rad;
+  const F = (160.7108 + 390.67050284 * k) * rad, Om = (124.7746 - 1.56375588 * k) * rad;
+  jde += -0.4072 * sin(Mp) + 0.17241 * E * sin(M) + 0.01608 * sin(2 * Mp) + 0.01039 * sin(2 * F) + 0.00739 * E * sin(Mp - M)
+    - 0.00514 * E * sin(Mp + M) + 0.00208 * E * E * sin(2 * M) - 0.00111 * sin(Mp - 2 * F) - 0.00057 * sin(Mp + 2 * F)
+    + 0.00056 * E * sin(2 * Mp + M) - 0.00042 * sin(3 * Mp) + 0.00042 * E * sin(M + 2 * F) + 0.00038 * E * sin(M - 2 * F)
+    - 0.00024 * E * sin(2 * Mp - M) - 0.00017 * sin(Om);
+  return (jde - 2440587.5) * 864e5 - 69e3; // ms since 1970, TT -> UT
+}
+function lunationOf(iso) {
+  const t = Date.parse(iso);
+  let k = Math.floor((t - newMoon(0)) / (29.530588861 * 864e5));
+  while (newMoon(k) > t) k--;
+  while (newMoon(k + 1) <= t) k++;
+  return {ln: k, new_moon_utc: new Date(newMoon(k)).toISOString(), age_days: (t - newMoon(k)) / 864e5};
 }
 
 const paths = () => Object.fromEntries(D.catalog.programs.flatMap(p => p.paths.map(x => [x.id, {...x, program: p}])));
@@ -70,7 +139,7 @@ function renderReqTable() {
   const text = $("#f-text").value.trim().toLowerCase();
   const prog = paths()[path].program.id, states = D.progress.paths[path].requirements;
   const items = D.catalog.estimates[path]?.methods || {};
-  const ev = D.progress.evidence.filter(e => e.path_id === path);
+  const ev = D.evidence.filter(e => e.path === path && e.session);
   const rows = D.catalog.requirements.filter(r => r.program === prog && r.id in states)
     .filter(r => !state || states[r.id] === state)
     .filter(r => !method || items[r.id]?.method === method)
@@ -80,8 +149,8 @@ function renderReqTable() {
   $("#req-table").innerHTML = `<table><thead><tr><th>#</th><th>Requirement</th><th>Lighting</th><th>Suggested</th><th>Status</th></tr></thead><tbody>` +
     rows.map(r => {
       const it = items[r.id], m = it ? D.catalog.effort.methods[it.method] : null;
-      const links = ev.filter(e => e.requirement_id === r.id).map(e =>
-        `<a href="#journal-${e.session_id}">${e.image ? "image" : "log"}</a>`).join(" ");
+      const links = ev.filter(e => e.requirement === r.id).map(e =>
+        `<a href="#journal-${e.session.id}" title="${esc(STATE_LABEL[e.state])}">${e.image ? "image" : "log"}</a>`).join(" ");
       return `<tr><td>${esc(r.number ?? "")}</td><td><strong>${esc(r.name)}</strong>
         ${r.substitute ? `<span class="small muted"> · optional, counts ${r.substitute.credit}</span>` : ""}
         ${r.choose ? `<span class="small muted"> · any ${r.choose.count}</span>` : ""}
@@ -96,9 +165,16 @@ function renderReqTable() {
 const camShort = c => !c ? "" : /^DWARF/i.test(c) ? "DWARF3" : c.replace(/^ZWO\s+/i, "");
 const fmtDay = (iso, opts) => new Date(iso).toLocaleDateString(undefined, opts);
 
+const editing = () => Boolean(EDIT.pass);
+const featureList = () => `<datalist id="feats">${D.catalog.features.map(f => `<option value="${esc(f.name)}">`).join("")}</datalist>`;
+const markersOf = key => (D.edits.markers || []).filter(m => m.asset === key && (editing() || m.confirmed));
+const obsOfAsset = key => (D.edits.observations || []).find(o => o.asset === key && o.modality === "imaging");
+const obsOfSession = k => (D.edits.observations || []).filter(o => o.session === k && !o.asset);
+const PATH_NAME = pid => { const p = paths()[pid]; return `${p.program.name}: ${p.name}`; };
+
 function viewJournal() {
-  const S = D.journal.sessions;
-  if (!S.length) return `<p>No published sessions yet. Sessions appear here once reviewed and approved.</p>`;
+  const S = D.sessions.filter(s => editing() || !s.removed);
+  if (!S.length) return `<p>No published sessions yet.</p>${editing() ? logForm() : ""}`;
   // Group by Meeus Lunation Number (sessions arrive newest first).
   const groups = [];
   for (const s of S) {
@@ -108,35 +184,213 @@ function viewJournal() {
   }
   const lnTitle = g => g.ln == null ? "Lunation unknown"
     : `LN ${g.ln} <span class="muted">· new Moon ${esc(fmtDay(g.lun.new_moon_utc, {month: "short", day: "numeric", year: "numeric"}))}</span>`;
-  const rail = groups.map(g => `<div class="jgroup"><div class="jln">${lnTitle(g)}</div><div class="jthumbs">
-    ${g.sessions.map(s => s.assets.map(a => `<button type="button" class="jthumb" data-target="journal-${s.id}" title="${esc(s.instrument)}">
-      <img src="${esc(a.thumb || a.image)}" alt="" loading="lazy">
-      <span class="jcap"><span>${esc(fmtDay(s.start_local, {month: "short", day: "numeric"}))}</span><span class="jcam">${esc(camShort(a.camera))}</span></span>
+  const thumb = (s, a) => `<button type="button" class="jthumb${s.removed ? " removed" : ""}" data-target="journal-${s.id}" title="${esc(s.instrument)}">
+      ${a ? `<img src="${esc(a.thumb || a.image)}" alt="" loading="lazy">` : `<span class="jnoimg">${esc(s.instrument.split(" ")[0] || "log")}</span>`}
+      <span class="jcap"><span>${esc(fmtDay(s.start_local, {month: "short", day: "numeric"}))}</span><span class="jcam">${esc(a ? camShort(a.camera) : "visual")}</span></span>
       ${s.lunation ? `<span>day ${s.lunation.age_days.toFixed(1)}</span>` : ""}
-    </button>`).join("")).join("")}</div></div>`).join("");
-  const entries = groups.map(g => `<h2 class="jlnhead">${lnTitle(g)}</h2>` + g.sessions.map(s => {
-    const d = new Date(s.start_local);
-    const moon = s.moon ? `Moon ${s.moon.lit_percent}% lit (${esc(s.moon.phase)}), ${Math.round(s.moon.altitude_deg)}° up` : "";
-    const lun = s.lunation ? `LN ${s.lunation.ln}, day ${s.lunation.age_days.toFixed(1)} of the lunation` : "";
-    return `<article class="card jentry" id="journal-${s.id}">
-      <h3>${esc(d.toLocaleDateString(undefined, {weekday: "short", year: "numeric", month: "short", day: "numeric"}))}
-        <span class="muted small">${esc(d.toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"}))} · ${esc(s.instrument)} · ${esc([s.site, s.approx_location && `(${s.approx_location})`].filter(Boolean).join(" "))}</span></h3>
-      <p class="small">${[lun, moon, s.sky && `sky ${esc(s.sky)}`, s.seeing && `seeing ${esc(s.seeing)}`, s.transparency && `transparency ${s.transparency}/6`].filter(Boolean).join(" · ")}</p>
-      ${s.notes ? `<p class="note small">${esc(s.notes)}</p>` : ""}
-      ${s.assets.map(a => `<figure class="jfig${a.annotations?.length ? " has-marks" : ""}"><div class="jimg"><a href="${esc(a.image)}"><img src="${esc(a.image)}" loading="lazy"${a.width && a.height ? ` width="${a.width}" height="${a.height}"` : ""} alt="${esc(a.kind)} of the Moon, ${esc(s.start_local.slice(0, 10))}"></a>
-        ${(a.annotations || []).map(m => `<span class="jmark" style="left:${(m.x * 100).toFixed(3)}%;top:${(m.y * 100).toFixed(3)}%"><i></i><b>${esc(m.label)}</b></span>`).join("")}</div>
-        ${a.annotations?.length ? `<p class="small"><button type="button" class="jlabels" aria-pressed="false">Show ${a.annotations.length} labelled feature${a.annotations.length > 1 ? "s" : ""}</button>${a.annotated ? ` · <a href="${esc(a.annotated)}">labelled copy</a>` : ""}</p>` : ""}
-        <figcaption>${[a.telescope, a.camera, a.exposure_s != null && `${+(a.exposure_s * 1000).toFixed(2)} ms`, a.gain != null && `gain ${a.gain}`,
-          a.iso != null && `ISO ${a.iso}`, a.frames_captured != null && `${a.frames_captured} frames${a.processing?.frames_captured_is ? " " + esc(a.processing.frames_captured_is) : ""}`,
-          a.frames_stacked != null ? `stacked: ${a.frames_stacked}`
-            : a.processing?.frames_stacked_per_tile_setting ? `stacked: best 25% (${a.processing.frames_stacked_per_tile_setting} per tile, stacker setting)`
-            : "stacked: not recorded", a.processing?.stacker].filter(Boolean).map(esc).join(" · ")}</figcaption></figure>`).join("")}
-      ${s.observations.map(o => `<p class="small"><strong>${esc(o.modality)}</strong> ${esc(o.features.join(", "))}${o.description ? ": " + esc(o.description) : ""}</p>`).join("")}
-    </article>`;
-  }).join("")).join("");
+    </button>`;
+  const rail = groups.map(g => `<div class="jgroup"><div class="jln">${lnTitle(g)}</div><div class="jthumbs">
+    ${g.sessions.map(s => s.assets.length ? s.assets.map(a => thumb(s, a)).join("") : thumb(s, null)).join("")}</div></div>`).join("");
+  const entries = groups.map(g => `<h2 class="jlnhead">${lnTitle(g)}</h2>` + g.sessions.map(entry).join("")).join("");
   return `<p class="muted small">Grouped by Meeus Lunation Number (LN 0 began with the new Moon of 2000 January 6).
-    Day = days since that lunation's new Moon.</p>
+    Day = days since that lunation's new Moon.${editing() ? ` <strong>Editing</strong> as ${esc(EDIT.by)}.` : ""}</p>
+    ${editing() ? logForm() + featureList() : ""}
     <div class="journal"><aside class="jrail" aria-label="Sessions">${rail}</aside><div class="jentries">${entries}</div></div>`;
+}
+
+function entry(s) {
+  const d = new Date(s.start_local);
+  const moon = s.moon ? `Moon ${s.moon.lit_percent}% lit (${esc(s.moon.phase)}), ${Math.round(s.moon.altitude_deg)}° up` : "";
+  const lun = s.lunation ? `LN ${s.lunation.ln}, day ${s.lunation.age_days.toFixed(1)} of the lunation` : "";
+  const visual = obsOfSession(s.key);
+  return `<article class="card jentry${s.removed ? " removed" : ""}" id="journal-${s.id}" data-key="${esc(s.key)}">
+    <h3>${esc(d.toLocaleDateString(undefined, {weekday: "short", year: "numeric", month: "short", day: "numeric"}))}
+      <span class="muted small">${esc(d.toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"}))} · ${esc(s.instrument)} · ${esc([s.site, s.approx_location && `(${s.approx_location})`].filter(Boolean).join(" "))}</span></h3>
+    ${s.removed ? `<p class="small warn">Removed from the public site${s.removed_reason ? `: ${esc(s.removed_reason)}` : ""}.</p>` : ""}
+    <p class="small">${[lun, moon, s.sky && `sky ${esc(s.sky)}`, s.seeing && `seeing ${esc(s.seeing)}`, s.transparency && `transparency ${s.transparency}/6`].filter(Boolean).join(" · ")}</p>
+    ${s.notes ? `<p class="note small">${esc(s.notes)}</p>` : ""}
+    ${s.assets.map(a => figure(s, a)).join("")}
+    ${visual.map(o => `<div class="small"><strong>${esc(o.modality)}</strong> ${esc(o.features.join(", "))}${o.description ? ": " + esc(o.description) : ""}
+       ${editing() ? obsEditor(o) : ""}</div>`).join("")}
+    ${editing() ? sessionEditor(s) : ""}
+  </article>`;
+}
+
+function figure(s, a) {
+  const marks = markersOf(a.key);
+  const conf = marks.filter(m => m.confirmed);
+  const o = obsOfAsset(a.key);
+  const ed = editing();
+  return `<figure class="jfig${ed ? " show-marks" : ""}${EDIT.marking === a.key ? " marking" : ""}" data-asset="${esc(a.key)}">
+    <div class="jimg"><a href="${esc(a.image)}"><img src="${esc(a.image)}" loading="lazy"${a.width && a.height ? ` width="${a.width}" height="${a.height}"` : ""} alt="${esc(a.kind)} of the Moon, ${esc(s.start_local.slice(0, 10))}"></a>
+      ${marks.map(m => `<span class="jmark${m.confirmed ? "" : " unconf"}" style="left:${(m.x * 100).toFixed(3)}%;top:${(m.y * 100).toFixed(3)}%"><i></i><b>${esc(m.feature || m.label)}</b></span>`).join("")}
+      ${EDIT.pending?.asset === a.key ? `<span class="jmark pending" style="left:${(EDIT.pending.x * 100).toFixed(3)}%;top:${(EDIT.pending.y * 100).toFixed(3)}%"><i></i><b>new</b></span>` : ""}</div>
+    ${!ed && conf.length ? `<p class="small"><button type="button" class="jlabels" aria-pressed="false">Show ${conf.length} labelled feature${conf.length > 1 ? "s" : ""}</button></p>` : ""}
+    <figcaption>${[a.telescope, a.camera, a.exposure_s != null && `${+(a.exposure_s * 1000).toFixed(2)} ms`, a.gain != null && `gain ${a.gain}`,
+      a.iso != null && `ISO ${a.iso}`, a.frames_captured != null && `${a.frames_captured} frames${a.processing?.frames_captured_is ? " " + esc(a.processing.frames_captured_is) : ""}`,
+      a.frames_stacked != null ? `stacked: ${a.frames_stacked}`
+        : a.processing?.frames_stacked_per_tile_setting ? `stacked: best 25% (${a.processing.frames_stacked_per_tile_setting} per tile, stacker setting)`
+        : "stacked: not recorded", a.processing?.stacker].filter(Boolean).map(esc).join(" · ")}</figcaption>
+    ${!ed && o ? `<p class="small"><strong>Identified:</strong> ${esc(o.features.join(", "))}${o.description ? " — " + esc(o.description) : ""}</p>` : ""}
+    ${ed ? imageEditor(s, a, marks, o) : ""}
+  </figure>`;
+}
+
+// ---- editing (only with the password; every change goes through the Worker and rules.js) ----------
+function imageEditor(s, a, marks, o) {
+  const k = esc(a.key);
+  const pend = EDIT.pending?.asset === a.key;
+  const catalogued = [...new Set(marks.filter(m => m.feature).map(m => m.feature))];
+  const newer = o ? catalogued.filter(f => !o.features.includes(f)) : catalogued;
+  return `<div class="editor">
+    <p class="small"><button type="button" data-act="mark" data-asset="${k}">${EDIT.marking === a.key ? "Stop marking" : "Mark features"}</button>
+      ${EDIT.marking === a.key ? `<span class="muted">Click the image where the feature is.</span>` : ""}</p>
+    ${pend ? `<form class="row" data-form="marker" data-asset="${k}">
+      <label class="grow">Feature (pick from the list, or type any name)<input name="name" list="feats" autocomplete="off" required></label>
+      <label>Note<input name="note"></label><button>Save marker</button><button type="button" data-act="cancel">Cancel</button></form>` : ""}
+    ${marks.length ? `<table class="small"><tbody>${marks.map(m => `<tr><td>${esc(m.feature || m.label)}${m.feature ? "" : ' <span class="warn">(not in the catalogue)</span>'}${m.note ? `<div class="muted">${esc(m.note)}</div>` : ""}</td>
+      <td><button type="button" data-act="confirm" data-id="${m.id}" data-on="${m.confirmed ? 0 : 1}">${m.confirmed ? "✓ Confirmed (undo)" : "Confirm"}</button>
+      <button type="button" data-act="unmark" data-id="${m.id}">Remove</button></td></tr>`).join("")}</tbody></table>
+      <p class="small muted">Dashed rings aren't confirmed yet; only confirmed markers show to visitors.</p>` : ""}
+    ${newer.length ? `<p><button type="button" data-act="observe" data-asset="${k}">${o ? `Add ${newer.length} newly marked feature(s) to the observation` : `Record imaging observation of ${catalogued.length} marked feature(s)`}</button></p>`
+      : !o && marks.length ? `<p class="small warn">None of the markers is named after a catalogued feature yet.</p>` : ""}
+    ${o ? obsEditor(o) : ""}
+  </div>`;
+}
+
+function obsEditor(o) {
+  const ev = D.edits.evidence.filter(e => e.observation === o.id);
+  const linked = new Set(ev.map(e => e.requirement + "|" + e.path));
+  const cands = R.candidates(D.catalog, o.features, o.modality).filter(c => !linked.has(c.requirement + "|" + c.path));
+  const R_ = Object.fromEntries(D.catalog.requirements.map(r => [r.id, r]));
+  const f = (k, lbl, rows = 1) => `<label>${lbl}<textarea name="${k}" rows="${rows}">${esc(o[k] || "")}</textarea></label>`;
+  const okPaths = Object.keys(D.progress.paths).filter(p => R.pathModalities(D.catalog, p).includes(o.modality));
+  return `<div class="editor obs">
+    <h4>Observation (${esc(o.modality)}): ${esc(o.features.join(", ") || "no features")}</h4>
+    <form data-form="obs" data-id="${o.id}">${f("description", "Written description", 3)}${f("notes", "Notes")}
+      <details${o.epoch_estimate || o.epoch_actual || o.epoch_reasoning || o.site_rationale ? " open" : ""}><summary class="small">Epochs and site rationale (Lunar Evolution, some Lunar II tasks)</summary>
+      ${f("epoch_estimate", "Epoch estimate")}${f("epoch_actual", "Actual epoch")}${f("epoch_reasoning", "Epoch reasoning", 3)}${f("site_rationale", "Site rationale")}</details>
+      <button>Save observation details</button></form>
+    <h4>Linked evidence</h4>
+    ${ev.length ? `<table class="small"><tbody>${ev.map(e => {
+      const gaps = R.missing(D.catalog, D.edits, e);
+      return `<tr><td><b>${esc(e.requirement)}</b> ${esc(R_[e.requirement]?.name)}<div class="muted">${esc(PATH_NAME(e.path))}</div>
+        ${gaps.length ? `<div class="warn">Missing before it can count: ${esc(gaps.join(", "))}</div>` : `<div class="okc">Has what the requirement asks for</div>`}</td>
+        <td><form class="row" data-form="review" data-id="${e.id}"><select name="state">${["captured", "insufficient", "verified", "submitted", "accepted"].map(v => `<option${v === e.state ? " selected" : ""}>${v}</option>`).join("")}</select>
+          <input name="note" placeholder="note (needed if insufficient)" value="${esc(e.note || "")}"><button>Save</button>
+          <button type="button" data-act="unlink" data-id="${e.id}">Unlink</button></form></td></tr>`;
+    }).join("")}</tbody></table>` : `<p class="small muted">Nothing linked yet.</p>`}
+    <h4>Requirements naming these features</h4>
+    ${cands.length ? `<table class="small"><tbody>${cands.map(c => `<tr><td><b>${esc(c.requirement)}</b> ${esc(c.name)}<div class="muted">${esc(PATH_NAME(c.path))}
+        · lighting: ${esc(c.lighting.class || "")}${c.evidence.length ? " · asks for " + esc(c.evidence.map(v => R.EVIDENCE_LABELS[v] || v).join(", ")) : ""}</div></td>
+      <td><button type="button" data-act="link" data-obs="${o.id}" data-req="${esc(c.requirement)}" data-path="${esc(c.path)}">Link</button></td></tr>`).join("")}</tbody></table>`
+      : `<p class="small muted">No other requirements name these features.</p>`}
+    <form class="row" data-form="linkid" data-obs="${o.id}"><label class="grow">Other requirement (e.g. a whole-Moon task)<input name="req" list="reqs" placeholder="lunar2.001"></label>
+      <label>Path<select name="path">${okPaths.map(p => `<option value="${p}">${esc(PATH_NAME(p))}</option>`).join("")}</select></label><button>Link</button></form>
+    <datalist id="reqs">${D.catalog.requirements.map(r => `<option value="${esc(r.id)}">${esc(r.name)}</option>`).join("")}</datalist>
+  </div>`;
+}
+
+function sessionEditor(s) {
+  const k = esc(s.key);
+  return `<div class="editor">
+    <form class="row" data-form="session" data-key="${k}">
+      <label>Sky<input name="sky" value="${esc(s.sky || "")}" size="8"></label>
+      <label>Seeing<select name="seeing">${["", ...R.SEEING].map(v => `<option${v === (s.seeing || "") ? " selected" : ""}>${v}</option>`).join("")}</select></label>
+      <label>Transparency<select name="transparency">${["", 1, 2, 3, 4, 5, 6].map(v => `<option${String(v) === String(s.transparency ?? "") ? " selected" : ""}>${v}</option>`).join("")}</select></label>
+      <label class="grow">Notes<textarea name="notes" rows="2">${esc(s.notes || "")}</textarea></label><button>Save session</button></form>
+    ${s.online ? `<form class="row" data-form="visualobs" data-key="${k}">
+      <label>Seen with<select name="modality">${["eye", "binocular", "telescope"].map(v => `<option>${v}</option>`).join("")}</select></label>
+      <label class="grow">Features (comma-separated)<input name="features" list="feats"></label>
+      <label class="grow">Description<input name="description"></label><button>Add observation</button></form>` : ""}
+    <form class="row" data-form="${s.removed ? "restore" : "remove"}" data-key="${k}">
+      ${s.removed ? `<button>Restore to the public site</button>` : `<input name="reason" placeholder="reason (duplicate, defective…)"><button>Remove from the public site</button>`}</form>
+  </div>`;
+}
+
+function logForm() {
+  const now = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 16);
+  return `<details class="card editor"><summary><strong>Log a visual session</strong> <span class="small muted">(eye, binoculars or eyepiece)</span></summary>
+    <form class="row" data-form="newsession">
+      <label>When<input type="datetime-local" name="start" value="${now}" required></label>
+      <label>Instrument<select name="instrument"><option value="eye">Naked eye</option><option value="binocular" selected>Binoculars</option><option value="telescope">EdgeHD eyepiece</option></select></label>
+      <label>Site<select name="site"><option>Pleasanton, CA</option><option>Elsewhere</option></select></label>
+      <label>Sky<input name="sky" size="8" value="clear"></label>
+      <label>Seeing<select name="seeing">${["", ...R.SEEING].map(v => `<option>${v}</option>`).join("")}</select></label>
+      <label class="grow">Features seen (comma-separated)<input name="features" list="feats"></label>
+      <label class="grow">Description<input name="description"></label>
+      <label class="grow">Notes<input name="notes"></label><button>Save</button></form></details>`;
+}
+
+async function edit(op, args) {
+  if (EDIT.busy) return;
+  // Check locally first (same rules as the Worker) for an immediate answer.
+  try { R.applyEdit(D.edits, {op, args}, {catalog: D.catalog, journal: {sessions: D.journal.sessions}, by: EDIT.by}); }
+  catch (e) { if (e instanceof R.RuleError) { toast(e.message, true); return null; } throw e; }
+  EDIT.busy = true; document.body.classList.add("busy");
+  try {
+    const r = await fetch(D.meta.edits_url.replace(/\/edits$/, "/edit"), {method: "POST",
+      headers: {"Content-Type": "application/json", "X-Lunar-Auth": EDIT.pass}, body: JSON.stringify({op, args, by: EDIT.by})});
+    const j = await r.json().catch(() => ({}));
+    if (r.status === 401) { signOut(); toast("Wrong password; signed out.", true); return null; }
+    if (!r.ok) { toast(j.error || `Save failed (${r.status})`, true); return null; }
+    D.edits = j.doc; derive(); rerender(); toast("Saved.");
+    return j.result;
+  } catch (e) { toast("Couldn't reach the server: " + e.message, true); return null; }
+  finally { EDIT.busy = false; document.body.classList.remove("busy"); }
+}
+
+function rerender() { const y = window.scrollY; route(); window.scrollTo(0, y); }
+function toast(msg, bad) {
+  let t = $("#toast"); if (!t) { t = document.createElement("div"); t.id = "toast"; document.body.append(t); }
+  t.textContent = msg; t.className = bad ? "bad" : ""; t.hidden = false;
+  clearTimeout(toast.t); toast.t = setTimeout(() => { t.hidden = true; }, bad ? 6000 : 2000);
+}
+function signOut() { EDIT.pass = null; try { localStorage.removeItem("lo-pass"); } catch {} updateEditButton(); rerender(); }
+function updateEditButton() { const b = $("#editbtn"); if (b) b.textContent = EDIT.pass ? "Done editing" : "Edit"; }
+
+function wireEditing() {
+  const main = $("#main");
+  main.onclick = async ev => {
+    const img = ev.target.closest(".jfig.marking .jimg");
+    if (img) {
+      ev.preventDefault();
+      const r = img.querySelector("img").getBoundingClientRect();
+      EDIT.pending = {asset: img.closest("figure").dataset.asset, x: (ev.clientX - r.left) / r.width, y: (ev.clientY - r.top) / r.height};
+      rerender(); main.querySelector(`[data-form="marker"] input[name=name]`)?.focus(); return;
+    }
+    const b = ev.target.closest("button[data-act]"); if (!b) return;
+    const act = b.dataset.act, d = b.dataset;
+    if (act === "mark") { EDIT.marking = EDIT.marking === d.asset ? null : d.asset; EDIT.pending = null; rerender(); }
+    else if (act === "cancel") { EDIT.pending = null; rerender(); }
+    else if (act === "confirm") await edit("marker.confirm", {id: d.id, confirmed: d.on === "1"});
+    else if (act === "unmark") await edit("marker.delete", {id: d.id});
+    else if (act === "observe") await edit("observation.fromMarkers", {asset: d.asset});
+    else if (act === "link") await edit("evidence.link", {requirement: d.req, path: d.path, observation: d.obs});
+    else if (act === "unlink") { if (confirm("Unlink this evidence?")) await edit("evidence.unlink", {id: d.id}); }
+  };
+  main.onsubmit = async ev => {
+    const f = ev.target.closest("form[data-form]"); if (!f) return;
+    ev.preventDefault();
+    const v = Object.fromEntries(new FormData(f)), d = f.dataset;
+    const list = t => String(t || "").split(",").map(x => x.trim()).filter(Boolean);
+    switch (d.form) {
+      case "marker": if (await edit("marker.add", {asset: d.asset, x: EDIT.pending.x, y: EDIT.pending.y, name: v.name, note: v.note})) { EDIT.pending = null; rerender(); } break;
+      case "obs": await edit("observation.update", {id: d.id, ...v}); break;
+      case "review": await edit("evidence.review", {id: d.id, state: v.state, note: v.note}); break;
+      case "linkid": await edit("evidence.link", {requirement: v.req.trim(), path: v.path, observation: d.obs}); break;
+      case "session": await edit("session.update", {key: d.key, sky: v.sky, seeing: v.seeing, transparency: v.transparency, notes: v.notes}); break;
+      case "remove": await edit("session.remove", {key: d.key, reason: v.reason}); break;
+      case "restore": await edit("session.restore", {key: d.key}); break;
+      case "visualobs": await edit("observation.add", {session: d.key, modality: v.modality, features: list(v.features), description: v.description}); break;
+      case "newsession": {
+        const s = await edit("session.add", {start_utc: new Date(v.start).toISOString(), instrument: v.instrument, site: v.site, sky: v.sky, seeing: v.seeing, notes: v.notes});
+        if (s && (list(v.features).length || v.description))
+          await edit("observation.add", {session: s.key, modality: v.instrument, features: list(v.features), description: v.description});
+        break;
+      }
+    }
+  };
 }
 
 let journalScroll = null;
@@ -244,10 +498,19 @@ function route() {
     renderReqTable();
   }
   document.body.classList.toggle("wide", view === "journal");
-  if (view === "journal") wireJournal();
+  if (view === "journal") { wireJournal(); if (editing()) wireEditing(); }
   if (anchor) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
 window.addEventListener("hashchange", route);
+$("#editbtn").addEventListener("click", () => {
+  if (EDIT.pass) { signOut(); return; }
+  const p = prompt("Password to edit (markers, evidence reviews, session notes, removals):");
+  if (!p) return;
+  EDIT.pass = p; try { localStorage.setItem("lo-pass", p); } catch {}
+  updateEditButton();
+  if (!location.hash.startsWith("#journal")) location.hash = "#journal"; else rerender();
+});
+updateEditButton();
 $("#night").addEventListener("click", () => {
   const r = document.documentElement, on = r.dataset.theme === "night";
   if (on) delete r.dataset.theme; else r.dataset.theme = "night";

@@ -68,7 +68,6 @@ def withdraw_asset(cfg, con, aid: int, via: str, site_dir: Path = cfgmod.SITE) -
     if x["public_path"]:
         (site_dir / x["public_path"]).unlink(missing_ok=True)
         (site_dir / Path(x["public_path"]).parent / "thumbs" / Path(x["public_path"]).name).unlink(missing_ok=True)
-        (site_dir / Path(x["public_path"]).parent / "annotated" / (Path(x["public_path"]).stem + ".svg")).unlink(missing_ok=True)
     with con:
         con.execute("UPDATE assets SET public_approved_utc=NULL, public_path=NULL WHERE id=?", (aid,))
     _log(cfg, {"action": "withdraw-asset", "asset_id": aid, "removed_path": x["public_path"], "via": via})
@@ -99,15 +98,31 @@ def restore_session(cfg, con, sid: int, via: str) -> None:
     auto_publish(cfg, con)
 
 
-def auto_publish(cfg, con, site_dir: Path = cfgmod.SITE) -> list[str]:
-    """Publish every celestial image (and its session) not yet public and not removed."""
+def apply_removals(cfg, con, removed_keys: set[str], site_dir: Path = cfgmod.SITE) -> list[int]:
+    """Take sessions removed online off the site (files deleted); auto_publish skips them from then on."""
+    out = []
+    for r in con.execute("SELECT id, COALESCE(external_id, 'local:' || id) AS key FROM sessions"
+                         " WHERE public_approved_utc IS NOT NULL").fetchall():
+        if r["key"] in removed_keys:
+            withdraw_session(cfg, con, r["id"], "removed online")
+            for (aid,) in con.execute("SELECT id FROM assets WHERE session_id=? AND public_path IS NOT NULL", (r["id"],)).fetchall():
+                withdraw_asset(cfg, con, aid, "removed online", site_dir)
+            out.append(r["id"])
+    return out
+
+
+def auto_publish(cfg, con, site_dir: Path = cfgmod.SITE, removed_keys: set[str] = frozenset()) -> list[str]:
+    """Publish every celestial image (and its session) not yet public and not removed
+    (online, or `remove`d on the Mac)."""
     done = []
     rows = con.execute(
-        f"SELECT a.id, a.session_id FROM assets a JOIN sessions s ON s.id=a.session_id"
+        f"SELECT a.id, a.session_id, COALESCE(s.external_id, 'local:' || s.id) AS key FROM assets a JOIN sessions s ON s.id=a.session_id"
         f" WHERE a.kind IN ({','.join('?' * len(CELESTIAL_KINDS))}) AND a.public_path IS NULL"
         f" AND a.public_removed_utc IS NULL AND s.public_removed_utc IS NULL ORDER BY a.capture_utc",
         CELESTIAL_KINDS).fetchall()
     for r in rows:
+        if r["key"] in removed_keys:
+            continue
         if not con.execute("SELECT public_approved_utc FROM sessions WHERE id=?", (r["session_id"],)).fetchone()[0]:
             approve_session(cfg, con, r["session_id"], "auto")
         done.append(approve_asset(cfg, con, r["id"], "auto", site_dir))
