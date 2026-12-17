@@ -30,6 +30,12 @@ Mac: lunar-observer import/export ── reads edits.json: keeps removed session
   restoring brings them back on the following export.
 - The password is kept in the browser's local storage on that device; **Done editing** forgets it.
 
+## Status
+
+Deployed 2026-12-16: https://lunar-observer-edits.popperbiz.workers.dev. The token and the password are in
+1Password (item "GitHub Personal Access Token", username LUNAR_OBSERVER_DATA_WRITER, fields credential and
+web-edit-password) and in the login Keychain through family-computing's `secrets-sync`.
+
 ## One-time setup (Rick)
 
 1. Fine-grained token: github.com → Settings → Developer settings → Fine-grained tokens → Generate.
@@ -37,10 +43,10 @@ Mac: lunar-observer import/export ── reads edits.json: keeps removed session
    Permissions: **Contents → Read and write** (nothing else). Copy it.
 2. From `worker/` in this repo:
    ```
-   npx wrangler@latest login
-   npx wrangler@latest deploy
-   npx wrangler@latest secret put GH_TOKEN          # paste the token
-   npx wrangler@latest secret put EDIT_PASSPHRASE   # choose the editing password
+   npx wrangler@4.30.0 login           # 4.30 runs on this Mac's Node 22.11; newer needs 22.19+
+   npx wrangler@4.30.0 deploy
+   npx wrangler@4.30.0 secret put GH_TOKEN          # paste the token
+   npx wrangler@4.30.0 secret put EDIT_PASSPHRASE   # choose the editing password
    ```
 3. Check: `curl https://lunar-observer-edits.popperbiz.workers.dev/edits` returns the document.
 
