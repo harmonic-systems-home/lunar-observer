@@ -176,8 +176,10 @@ const obsOfSession = k => (D.edits.observations || []).filter(o => o.session ===
 const PATH_NAME = pid => { const p = paths()[pid]; return `${p.program.name}: ${p.name}`; };
 
 function viewJournal() {
-  const S = D.sessions.filter(s => editing() || !s.removed);
-  if (!S.length) return `<p>No published sessions yet.</p>${editing() ? logForm() : ""}`;
+  const onlyMarked = markedOnly();
+  const hasMarks = s => s.assets.some(a => markersOf(a.key).length);
+  const S = D.sessions.filter(s => (editing() || !s.removed) && (!onlyMarked || hasMarks(s)));
+  if (!S.length) return onlyMarked ? `${finderBar()}<p>No photos have marked features yet.</p>` : `<p>No published sessions yet.</p>${editing() ? logForm() : ""}`;
   // Group by Meeus Lunation Number (sessions arrive newest first).
   const groups = [];
   for (const s of S) {
@@ -192,7 +194,7 @@ function viewJournal() {
       <span class="jcap"><span>${esc(fmtDay(s.start_local, {month: "short", day: "numeric"}))}</span><span class="jcam">${esc(a ? camShort(a.camera) : "visual")}</span></span>
       ${s.lunation ? `<span>day ${s.lunation.age_days.toFixed(1)}</span>` : ""}
     </button>`;
-  const C = D.composites.filter(c => editing() || !c.removed);
+  const C = onlyMarked ? [] : D.composites.filter(c => editing() || !c.removed);
   const cthumb = c => `<button type="button" class="jthumb" data-target="journal-composite-${esc(c.lighting)}" title="Terminator composite, ${esc(c.lighting)}">
       <img src="${esc(c.thumb || c.image)}" alt="" loading="lazy">
       <span class="jcap"><span>${esc(c.lighting === "waxing" ? "Waxing" : "Waning")}</span><span class="jcam">${c.pieces.length} parts</span></span>
@@ -297,15 +299,15 @@ function drawFinds() {
   });
   const n = $("#findnote");
   if (n) n.textContent = !FIND ? "" : `${FIND.name}: shown on ${shown} photo${shown === 1 ? "" : "s"}${far ? `; on the far side in ${far}` : ""}.`
-    + (shown ? "" : " Photos need a coordinate reference to show it.");
+    + (shown ? "" : " It isn't on the visible side in any photo.");
 }
+function markedOnly() { try { return localStorage.getItem("lo-marked") === "1"; } catch { return false; } }
 function finderBar() {
-  const n = D.sessions.flatMap(s => s.assets).filter(a => a.geo).length + D.composites.filter(c => c.geo).length;
   return `<div class="finder small"><label>Find a feature on the photos
       <input id="findfeat" list="allfeats" placeholder="e.g. Copernicus" autocomplete="off" value="${esc(FIND?.name || "")}"></label>
     ${prefBox("grid", "Show lunar coordinates")}
+    <label><input type="checkbox" id="onlymarked"${markedOnly() ? " checked" : ""}> Only photos with marked features</label>
     <span id="findnote" class="muted"></span>
-    <span class="muted">${n} photo${n === 1 ? " has" : "s have"} a coordinate reference so far.</span>
     <datalist id="allfeats">${D.catalog.features.filter(f => f.sel_lat != null).map(f => `<option value="${esc(f.name)}">`).join("")}</datalist></div>`;
 }
 
@@ -566,6 +568,7 @@ function wireJournal() {
     e.preventDefault(); zoom(fig);
   }));
   document.querySelectorAll(".jfig [data-zoom]").forEach(b => b.addEventListener("click", () => zoom(b.closest(".jfig"))));
+  $("#onlymarked")?.addEventListener("change", e => { try { localStorage.setItem("lo-marked", e.target.checked ? "1" : "0"); } catch {} rerender(); });
   const ff = $("#findfeat");
   if (ff) ff.addEventListener("input", () => {
     const v = ff.value.trim().toLowerCase();
@@ -653,20 +656,22 @@ function viewAbout() {
   <li>Feature positions: USGS/IAU Gazetteer of Planetary Nomenclature (public domain)</li></ul>`;
 }
 
-const VIEWS = {progress: viewProgress, requirements: viewRequirements, journal: viewJournal, effort: viewEffort, about: viewAbout};
+// The gallery (photos and journal entries) is the landing page; "#journal" and its entry anchors
+// ("#journal-18") still lead to it.
+const VIEWS = {gallery: viewJournal, journal: viewJournal, progress: viewProgress, requirements: viewRequirements, effort: viewEffort, about: viewAbout};
 function route() {
   if (!D.meta) return;
   document.querySelector(".viewer")?.remove(); document.body.classList.remove("viewing");   // never left over a new view
-  const [name, anchor] = (location.hash.slice(1) || "progress").split("-");
-  const view = VIEWS[name] ? name : "progress";
+  const [name, anchor] = (location.hash.slice(1) || "gallery").split("-");
+  const view = name === "journal" ? "gallery" : VIEWS[name] ? name : "gallery";
   document.querySelectorAll("nav a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + view));
   $("#main").innerHTML = VIEWS[view]();
   if (view === "requirements") {
     ["#f-path", "#f-state", "#f-method", "#f-text"].forEach(s => $(s).addEventListener("input", renderReqTable));
     renderReqTable();
   }
-  document.body.classList.toggle("wide", view === "journal");
-  if (view === "journal") { wireJournal(); if (editing()) wireEditing(); }
+  document.body.classList.toggle("wide", view === "gallery");
+  if (view === "gallery") { wireJournal(); if (editing()) wireEditing(); }
   if (anchor) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
 window.addEventListener("hashchange", route);
@@ -676,7 +681,7 @@ $("#editbtn").addEventListener("click", () => {
   if (!p) return;
   EDIT.pass = p; try { localStorage.setItem("lo-pass", p); } catch {}
   updateEditButton();
-  if (!location.hash.startsWith("#journal")) location.hash = "#journal"; else rerender();
+  if (/^#(progress|requirements|effort|about)/.test(location.hash)) location.hash = "#gallery"; else rerender();
 });
 updateEditButton();
 $("#night").addEventListener("click", () => {
