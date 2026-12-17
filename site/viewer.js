@@ -291,11 +291,13 @@ export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, su
     const rows = [`Diameter <strong>${km < 10 ? km.toFixed(2) : km.toFixed(1)} km</strong> on the surface`
       + ` <span class="muted">(${pxAcross.toFixed(0)} px at its widest; ±${(km / Math.max(pxAcross, 1)).toFixed(2)} km per pixel)</span>`,
       `Centre ${dmsC(ctr.lat, "N", "S")} ${dmsC(ctr.lon, "E", "W")}`];
-    let best = null, bd = Infinity;
+    // The best catalogue match: close relative to its size, and of a similar size (so a big crater isn't
+    // matched to a small one on its rim).
+    let best = null, bd = Infinity, bs = Infinity;
     for (const f of features) {
       if (f.sel_lat == null || !f.diameter_km) continue;
-      const d = surfaceKm(ctr, { lat: f.sel_lat, lon: f.sel_lon });
-      if (d < bd) { bd = d; best = f; }
+      const d = surfaceKm(ctr, { lat: f.sel_lat, lon: f.sel_lon }), sc = d / (0.5 * f.diameter_km + 1) + 0.7 * Math.abs(Math.log(km / f.diameter_km));
+      if (sc < bs) { bs = sc; bd = d; best = f; }
     }
     if (best && km && bd < Math.max(km, best.diameter_km))
       rows.push(`Nearest catalogued: <strong>${best.name.replace(/[<&>]/g, "")}</strong>, ${best.diameter_km.toFixed(1)} km (IAU), centre ${bd.toFixed(1)} km away`);
