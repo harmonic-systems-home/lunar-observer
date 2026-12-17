@@ -345,8 +345,13 @@ export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, su
         }
         const L = km * 1000, h = L * Math.tan(tip * RAD) + L * L / (2 * MOON_KM * 1000);
         const perPx = (km / Math.max(px, 1)) * 1000 * Math.tan(tip * RAD);
+        // The Sun is a disc 0.53° across, so a shadow's tip is soft: the faint outer end is where the Sun's lower
+        // edge grazes the summit (Sun 0.27° lower), the fully dark end where its upper edge does (0.27° higher).
+        const hAt = alt => L * Math.tan(alt * RAD) + L * L / (2 * MOON_KM * 1000);
         return [`Height ≈ <strong>${r10(h)} m</strong> <span class="muted">±${r10(perPx)} m for each pixel of length</span>`,
           `Shadow ${dist}; Sun ${tip.toFixed(2)}° up at its tip`,
+          `If your tip is where the shadow <em>fades out</em>: <strong>${r10(hAt(tip - 0.267))} m</strong>; where it's <em>fully dark</em>: <strong>${r10(hAt(tip + 0.267))} m</strong>`
+          + ` <span class="muted">(the Sun's own width; ${r10(h)} m is the halfway point)</span>`,
           `<span class="muted">Drag between the summit (where the sunlit slope meets the shadow, not the middle of the bright patch)`
           + ` and the shadow's tip, either way round. For a soft tip, draw ⟋ Guides along the shadow's two edges:`
           + ` the measuring line snaps to where they cross. h = L·tan(Sun at the tip) + L²/2R for the Moon's curve.</span>`];
