@@ -18,6 +18,35 @@ export function project(geo, lat, lon) {
   return { x: geo.cx + geo.r * xr, y: geo.cy - geo.r * yr, z };
 }
 
+// Image pixels -> selenographic latitude/longitude (degrees), or null off the disc. The inverse of project().
+export function unproject(geo, px, py) {
+  const xr = (px - geo.cx) / geo.r, yr = (geo.cy - py) / geo.r, a = geo.north_deg * RAD;
+  let x = xr * Math.cos(a) + yr * Math.sin(a);
+  const y = -xr * Math.sin(a) + yr * Math.cos(a);
+  if (geo.mirrored) x = -x;
+  const q = 1 - x * x - y * y;
+  if (q < 0) return null;
+  const z = Math.sqrt(q), p0 = geo.sub_earth_lat * RAD;
+  const sinp = y * Math.cos(p0) + z * Math.sin(p0), z1 = -y * Math.sin(p0) + z * Math.cos(p0);
+  return { lat: Math.asin(Math.max(-1, Math.min(1, sinp))) / RAD,
+           lon: ((geo.sub_earth_lon + Math.atan2(x, z1) / RAD + 540) % 360) - 180 };
+}
+
+// Great-circle distance on the Moon, km.
+export function surfaceKm(a, b) {
+  const p1 = a.lat * RAD, p2 = b.lat * RAD, dp = p2 - p1, dl = (b.lon - a.lon) * RAD;
+  const h = Math.sin(dp / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2;
+  return 2 * MOON_KM * Math.asin(Math.min(1, Math.sqrt(h)));
+}
+
+// The Sun at a point, given the sub-solar point: altitude (degrees) and the local lunar time (a 24-hour
+// clock over one lunar day: 06:00 sunrise, 12:00 noon, 18:00 sunset).
+export function sunAt(pt, sun) {
+  const p = pt.lat * RAD, ps = sun.lat * RAD, hdeg = ((pt.lon - sun.lon + 540) % 360) - 180;
+  const alt = Math.asin(Math.sin(p) * Math.sin(ps) + Math.cos(p) * Math.cos(ps) * Math.cos(hdeg * RAD)) / RAD;
+  return { alt, hours: (12 + hdeg / 15 + 24) % 24 };
+}
+
 const f1 = v => v.toFixed(1);
 
 function polylines(pts) {           // split where the line goes behind the limb
@@ -66,15 +95,18 @@ export function findSVG(geo, W, f) {
 
 // ---- viewer -----------------------------------------------------------------------------------------------
 // fig: a .jfig with data-w, data-h, data-full. tools: HTML for the toolbar (the overlay checkboxes).
-export function openViewer(fig, { title = "", tools = "", onOpen } = {}) {
+// geo: the image's selenographic reference (or null); sunFor(lat, lon, px, py): the sub-solar point {lat, lon, how}
+// that applies there (or null).
+export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, sunFor = () => null } = {}) {
   const W = +fig.dataset.w, H = +fig.dataset.h, full = fig.dataset.full;
   const v = document.createElement("div");
   v.className = "viewer " + [...fig.classList].filter(c => c.startsWith("show-") || c === "always-marks").join(" ");
   v.setAttribute("role", "dialog"); v.setAttribute("aria-modal", "true"); v.setAttribute("aria-label", title || "Image viewer");
   v.innerHTML = `<div class="vbar"><strong class="vtitle"></strong><span class="vtools">${tools}</span>
+      <button type="button" class="vmeasure" aria-pressed="false" title="Drag a line to measure">📏 Measure</button>
       <span class="vzoom muted"></span>${full ? `<a href="${full}" target="_blank" rel="noopener">Open the file</a>` : ""}
       <button type="button" class="vclose" aria-label="Close">✕</button></div>
-    <div class="vstage"><div class="vcontent"></div></div>
+    <div class="vstage"><div class="vcontent"></div><div class="vread" hidden></div></div>
     <div class="vhint">Scroll or pinch to zoom · drag to move · double-click to zoom in or out · Esc to close</div>`;
   v.querySelector(".vtitle").textContent = title;
   const content = v.querySelector(".vcontent");
@@ -84,6 +116,9 @@ export function openViewer(fig, { title = "", tools = "", onOpen } = {}) {
   ["srcset", "sizes", "loading"].forEach(k => img.removeAttribute(k));
   if (full && !img.currentSrc?.endsWith(full)) { const pre = new Image(); pre.onload = () => { img.src = full; }; pre.src = full; }
   content.append(jimg);
+  const msvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  msvg.setAttribute("class", "vmline"); msvg.setAttribute("viewBox", `0 0 ${W} ${H}`); msvg.setAttribute("preserveAspectRatio", "none");
+  jimg.append(msvg);
   document.body.append(v); document.body.classList.add("viewing");
   const stage = v.querySelector(".vstage"), zl = v.querySelector(".vzoom");
 
@@ -113,14 +148,63 @@ export function openViewer(fig, { title = "", tools = "", onOpen } = {}) {
     const [x, y] = local(e);
     zoomAt(z * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0025)), x, y);   // ctrlKey: a trackpad pinch
   }, { passive: false });
+  // ---- measuring ----
+  let measuring = false, line = null, drawing = null;
+  const mbtn = v.querySelector(".vmeasure"), read = v.querySelector(".vread");
+  const toImage = e => { const r = stage.getBoundingClientRect();
+    return [(e.clientX - r.left - tx) / (base * z), (e.clientY - r.top - ty) / (base * z)]; };
+  mbtn.addEventListener("click", () => {
+    measuring = !measuring; mbtn.setAttribute("aria-pressed", measuring); stage.classList.toggle("measuring", measuring);
+    if (!measuring) { line = null; drawLine(); }
+  });
+  function drawLine() {
+    if (!line) { msvg.innerHTML = ""; read.hidden = true; return; }
+    const [[x1, y1], [x2, y2]] = line;
+    msvg.innerHTML = `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><circle cx="${x1}" cy="${y1}" r="1"/><circle cx="${x2}" cy="${y2}" r="1"/>`;
+    read.hidden = false; read.innerHTML = readout(x1, y1, x2, y2);
+  }
+  const dms = (v, p, n) => `${Math.abs(v).toFixed(2)}°${v >= 0 ? p : n}`;
+  const clock = h => `${String(Math.floor(h)).padStart(2, "0")}:${String(Math.floor((h % 1) * 60)).padStart(2, "0")}`;
+  function readout(x1, y1, x2, y2) {
+    const px = Math.hypot(x2 - x1, y2 - y1);
+    const a = geo && unproject(geo, x1, y1), b = geo && unproject(geo, x2, y2);
+    if (!a || !b) return `<strong>${px.toFixed(0)} px</strong> in the image`
+      + (geo ? " (an end is off the Moon)" : "<br><span class='muted'>This image has no coordinate reference, so no distances in km.</span>");
+    const km = surfaceKm(a, b);
+    const rows = [`<strong>${km < 10 ? km.toFixed(2) : km.toFixed(1)} km</strong> along the surface · ${px.toFixed(0)} px`,
+      `From ${dms(a.lat, "N", "S")} ${dms(a.lon, "E", "W")} to ${dms(b.lat, "N", "S")} ${dms(b.lon, "E", "W")}`];
+    const sun = sunFor(a.lat, a.lon, x1, y1);
+    if (sun) {
+      const s = sunAt(a, sun);
+      if (s.alt > 0) {
+        const h = km * 1000 * Math.tan(s.alt * RAD);
+        rows.push(`Sun at the start: <strong>${s.alt.toFixed(2)}°</strong> up, local lunar time ${clock(s.hours)}`);
+        rows.push(`If the line runs from a peak to the tip of its shadow: height ≈ <strong>${h < 10000 ? Math.round(h / 10) * 10 : Math.round(h / 100) * 100} m</strong>`
+          + ` <span class="muted">(L·tan(Sun altitude); flat ground assumed)</span>`);
+      } else rows.push(`The Sun is below the horizon at the start (${s.alt.toFixed(1)}°): night there.`);
+      const dlon = Math.abs(((b.lon - a.lon + 540) % 360) - 180), hrs = dlon * 29.53 * 24 / 360;
+      rows.push(`If the end is on the terminator: ${dlon.toFixed(2)}° of longitude from it, so sunrise (or sunset) at the start is `
+        + `about <strong>${hrs < 48 ? hrs.toFixed(1) + " hours" : (hrs / 24).toFixed(1) + " days"}</strong> away: `
+        + `${(dlon / 15).toFixed(2)} lunar hours, i.e. local lunar time ${clock(6 + dlon / 15)} after sunrise or ${clock(18 - dlon / 15)} before sunset`);
+      rows.push(`<span class="muted">Sun from ${sun.how}</span>`);
+    } else rows.push(`<span class="muted">No Sun position for this image yet, so no heights or times.</span>`);
+    return rows.join("<br>");
+  }
+
   const pts = new Map(); let last = null;
   const gesture = () => { const [a, b] = [...pts.values()];
     return b ? { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.hypot(a.x - b.x, a.y - b.y) } : { x: a.x, y: a.y, d: 0 }; };
   stage.addEventListener("pointerdown", e => {
-    stage.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    stage.setPointerCapture(e.pointerId);
+    if (measuring && pts.size === 0 && !e.target.closest(".vread")) {   // one finger/mouse draws; two still pinch
+      const p = toImage(e); drawing = e.pointerId; line = [p, p]; moved = 0; drawLine(); return;
+    }
+    if (drawing != null) { drawing = null; }                           // a second finger: switch to pinch
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
     last = gesture(); if (pts.size === 1) moved = 0; stage.classList.add("dragging");
   });
   stage.addEventListener("pointermove", e => {
+    if (e.pointerId === drawing) { line[1] = toImage(e); moved += 1; drawLine(); return; }
     if (!pts.has(e.pointerId)) return;
     pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
     const g = gesture();
@@ -130,7 +214,7 @@ export function openViewer(fig, { title = "", tools = "", onOpen } = {}) {
     else apply();
     last = g;
   });
-  const up = e => { pts.delete(e.pointerId); last = pts.size ? gesture() : null; if (!pts.size) stage.classList.remove("dragging"); };
+  const up = e => { if (e.pointerId === drawing) { drawing = null; moved = 10; return; } pts.delete(e.pointerId); last = pts.size ? gesture() : null; if (!pts.size) stage.classList.remove("dragging"); };
   stage.addEventListener("pointerup", up); stage.addEventListener("pointercancel", up);
   stage.addEventListener("dblclick", e => { const [x, y] = local(e); zoomAt(z < 1.5 ? Math.min(maxZ(), Math.max(2.5, 1 / base)) : 1, x, y); });
   // A drag shouldn't follow a link it started on; a real click on a link (a composite's night) closes the

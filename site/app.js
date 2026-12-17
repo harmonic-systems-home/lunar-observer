@@ -206,7 +206,7 @@ function viewJournal() {
     Day = days since that lunation's new Moon.${editing() ? ` <strong>Editing</strong> as ${esc(EDIT.by)}.` : ""}</p>
     ${editing() ? logForm() + featureList() : ""}
     ${finderBar()}
-    <div class="journal"><aside class="jrail" aria-label="Sessions">${crail}${rail}</aside><div class="jentries">${centries}${entries}</div></div>`;
+    <div class="journal"><aside class="jrail" aria-label="Sessions">${crail}${rail}</aside><div class="jentries">${entries}${centries}</div></div>`;
 }
 
 // ---- terminator composites: one full Moon from the low-Sun parts of many nights -----------------------
@@ -307,6 +307,30 @@ function finderBar() {
     <span id="findnote" class="muted"></span>
     <span class="muted">${n} photo${n === 1 ? " has" : "s have"} a coordinate reference so far.</span>
     <datalist id="allfeats">${D.catalog.features.filter(f => f.sel_lat != null).map(f => `<option value="${esc(f.name)}">`).join("")}</datalist></div>`;
+}
+
+// Where the Sun was for a point of an image: the image's sub-solar point, or for a composite, the colongitude
+// of the night whose part covers that point (sub-solar latitude taken as 0°, within about 1.5°).
+function inRings(rings, x, y) {
+  let inside = false;
+  for (const r of rings) for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
+    const [xi, yi] = r[i], [xj, yj] = r[j];
+    if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+function sunFinder(fig, geo) {
+  if (geo && geo.sub_solar_lat != null && geo.sub_solar_lon != null)
+    return () => ({lat: geo.sub_solar_lat, lon: geo.sub_solar_lon, how: "the ephemeris at the time of capture"});
+  const c = fig.classList.contains("cfig") && D.composites.find(c => fig.closest(`#journal-composite-${c.lighting}`));
+  if (!c) return () => null;
+  return (lat, lon, px, py) => {
+    const p = [...c.pieces].reverse().find(p => p.role !== "base" && inRings(p.outline, px, py))
+      || c.pieces.find(p => p.role === "base" && inRings(p.outline, px, py));
+    if (!p || p.colongitude_deg == null) return null;
+    return {lat: 0, lon: 90 - p.colongitude_deg,
+            how: `${p.night} ${p.kind === "dwarf" ? "DWARF 3" : p.camera || ""}'s colongitude ${p.colongitude_deg}° (Sun's latitude taken as 0°)`};
+  };
 }
 
 // The image with its overlay layers. item: an asset or a composite; extra: more layers (markers, parts).
@@ -530,8 +554,9 @@ function wireJournal() {
   const unpin = () => { pinned = null; };
   ["wheel", "touchstart", "keydown", "pointerdown"].forEach(ev => window.addEventListener(ev, unpin, {passive: true}));
   // Zoom: clicking a photo (or "Zoom") opens the viewer on the full-resolution file. Not while marking.
-  const zoom = fig => openViewer(fig, {title: fig.dataset.title || "",
-    tools: [...fig.querySelectorAll(".jtools .vt label")].map(l => l.outerHTML).join(" "), onOpen: applyPrefs});
+  const zoom = fig => { const geo = fig.dataset.geo ? JSON.parse(fig.dataset.geo) : null;
+    openViewer(fig, {title: fig.dataset.title || "", geo, sunFor: sunFinder(fig, geo),
+      tools: [...fig.querySelectorAll(".jtools .vt label")].map(l => l.outerHTML).join(" "), onOpen: applyPrefs}); };
   document.querySelectorAll(".jfig a.zoomable").forEach(a => a.addEventListener("click", e => {
     const fig = a.closest(".jfig");
     if (fig.classList.contains("marking") || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;

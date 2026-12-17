@@ -243,7 +243,8 @@ def _geo(raw: str | None) -> dict | None:
     sel = (json.loads(raw) if raw else {}).get("selenographic") or {}
     if not all(sel.get(k) is not None for k in GEO_FIELDS[:6]):
         return None
-    return {k: sel.get(k) for k in GEO_FIELDS} | {k: sel[k] for k in ("utc", "source", "note") if sel.get(k)}
+    return {k: sel.get(k) for k in GEO_FIELDS} | {k: sel[k] for k in ("sub_solar_lat", "sub_solar_lon", "utc", "source", "note")
+                                                  if sel.get(k) is not None}
 
 
 # ---- session reports (Moon Mosaic report.pdf), published beside the image -----------------------------
