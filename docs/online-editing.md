@@ -50,4 +50,11 @@ web-edit-password) and in the login Keychain through family-computing's `secrets
    ```
 3. Check: `curl https://lunar-observer-edits.popperbiz.workers.dev/edits` returns the document.
 
+Redeploy after changing `site/rules.js` or `worker/worker.js` (the Worker bundles rules.js):
+```
+export CLOUDFLARE_ACCOUNT_ID=<account id: Cloudflare dashboard, Workers> \
+  CLOUDFLARE_API_TOKEN=$(security find-generic-password -a "$USER" -s env/bridge-craftwork/CLOUDFLARE_API_TOKEN -w)
+npx -y wrangler@4.30.0 deploy
+```
+
 Rotate the token yearly with `secret put GH_TOKEN`. To change the password, `secret put EDIT_PASSPHRASE`.

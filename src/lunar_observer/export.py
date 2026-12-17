@@ -85,7 +85,8 @@ def journal_json(cat: Catalog, con: sqlite3.Connection, approx: tuple[int, int] 
             "camera": a["camera"], "telescope": a["telescope"], "exposure_s": a["exposure_s"], "gain": a["gain"],
             "iso": a["iso"], "frames_captured": a["frames_captured"], "frames_stacked": a["frames_stacked"],
             "width": a["width"], "height": a["height"],
-            "processing": json.loads(a["processing"]) if a["processing"] else None,
+            "processing": _public_processing(a["processing"]), "geo": _geo(a["processing"]),
+            **report_info(a["public_path"], site_dir),
         } for a in con.execute("SELECT * FROM assets WHERE session_id=? AND public_approved_utc IS NOT NULL"
                                " ORDER BY capture_utc", (s["id"],))]
         obs = [{
@@ -137,10 +138,15 @@ def composites_json(con: sqlite3.Connection, site_dir: Path = SITE) -> list[dict
                            "lit_percent": p.get("lit_percent"), "colongitude_deg": p.get("colongitude_deg"),
                            "sun_altitude_median_deg": sun.get("median"), "share_of_disc": p.get("share_of_disc"),
                            "label_at": [round(v, 1) for v in _centroid(big)] if big else None, "outline": rings})
-        out.append({"key": a["public_key"] or a["sha256"][:16], "lighting": c.get("lighting"), "made_local": c.get("made"),
+        disc = c.get("disc") or {}
+        geo = ({"cx": disc["cx"], "cy": disc["cy"], "r": disc["r"], "north_deg": 0.0, "sub_earth_lat": 0.0,
+                "sub_earth_lon": 0.0, "mirrored": False, "source": "composite: orthographic at the mean libration"}
+               if {"cx", "cy", "r"} <= set(disc) else None)
+        out.append({"key": a["public_key"] or a["sha256"][:16], "session_key": a["external_id"], "geo": geo,
+                    "lighting": c.get("lighting"), "made_local": c.get("made"),
                     "image": a["public_path"], "thumb": thumb_rel(a["public_path"], site_dir), **full_info(a["public_path"], site_dir),
                     "width": a["width"], "height": a["height"], "disc": c.get("disc"),
-                    "projection": c.get("projection"), "pieces": pieces})
+                    "projection": c.get("projection"), "pieces": pieces, **report_info(a["public_path"], site_dir)})
     return out
 
 
@@ -219,6 +225,86 @@ def thumb_rel(public_path: str | None, site_dir: Path = SITE) -> str | None:
         return None
     t = Path(public_path).parent / "thumbs" / Path(public_path).name
     return str(t) if (site_dir / t).exists() else public_path
+
+
+GEO_FIELDS = ("cx", "cy", "r", "north_deg", "sub_earth_lat", "sub_earth_lon", "mirrored")
+
+
+def _public_processing(raw: str | None) -> dict | None:
+    p = json.loads(raw) if raw else None
+    if p:
+        p = {k: v for k, v in p.items() if k != "selenographic"}   # published separately as "geo"
+    return p or None
+
+
+def _geo(raw: str | None) -> dict | None:
+    """Where the Moon sits in the image, for the coordinate grid: disc centre and radius (pixels of the
+    original), lunar north's angle from image-up (counterclockwise), and the libration (sub-Earth point)."""
+    sel = (json.loads(raw) if raw else {}).get("selenographic") or {}
+    if not all(sel.get(k) is not None for k in GEO_FIELDS[:6]):
+        return None
+    return {k: sel.get(k) for k in GEO_FIELDS} | {"source": sel.get("source")}
+
+
+# ---- session reports (Moon Mosaic report.pdf), published beside the image -----------------------------
+PDF_BLOCK = [r"\(\s*-?\d{1,3}\.\d{2,}\s*,\s*-?\d{1,3}\.\d{2,}\s*\)", r"(?i)\b(lat|latitude|lon|longitude)\b\s*[:=]?\s*-?\d{1,3}\.\d{2,}",
+             r"/Users/", r"/Volumes/", r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}"]
+
+
+def report_path(public_path: str) -> Path:
+    return Path(public_path).parent / "reports" / (Path(public_path).stem + ".pdf")
+
+
+def report_info(public_path: str | None, site_dir: Path = SITE) -> dict:
+    if not public_path or not (site_dir / report_path(public_path)).exists():
+        return {}
+    return {"report": str(report_path(public_path))}
+
+
+def pdf_problems(pdf: Path) -> list[str]:
+    """Private data in a PDF's text or metadata (coordinates, local paths, email addresses)."""
+    import re
+    if not shutil.which("pdftotext"):
+        raise SystemExit("Needs pdftotext (brew install poppler) to check PDFs before publishing.")
+    text = subprocess.run(["pdftotext", "-q", str(pdf), "-"], capture_output=True, text=True).stdout
+    meta = subprocess.run(["exiftool", "-q", "-q", "-a", "-s", "-PDF:all", "-XMP:all", str(pdf)], capture_output=True, text=True).stdout
+    return [f"{where}: {m.group(0)[:60]}" for where, t in (("text", text), ("metadata", meta))
+            for pat in PDF_BLOCK for m in re.finditer(pat, t)]
+
+
+def ensure_reports(con: sqlite3.Connection, site_dir: Path = SITE) -> list[str]:
+    """Publish (or update) the session report beside each public Moon Mosaic image, after checking it."""
+    done = []
+    for a in con.execute("SELECT public_path, original_path FROM assets WHERE kind='mosaic' AND public_path IS NOT NULL"):
+        src = Path(a["original_path"]).parent / "report.pdf"
+        dest = site_dir / report_path(a["public_path"])
+        if not src.exists() or (dest.exists() and _same_source(dest, src)):
+            continue
+        bad = pdf_problems(src)
+        if bad:
+            print(f"NOT publishing {src}: {'; '.join(bad[:3])}")
+            continue
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src, dest)
+        year = dt.date.today().year
+        subprocess.run(["exiftool", "-q", "-q", "-overwrite_original", f"-PDF:Author={CREATOR}",
+                        f"-PDF:Subject=© {year} {CREATOR}. Licensed under {LICENSE_NAME}: {LICENSE_URL}",
+                        f"-XMP-dc:Creator={CREATOR}", f"-XMP-dc:Rights=© {year} {CREATOR}. Licensed under {LICENSE_NAME}",
+                        f"-XMP-cc:License={LICENSE_URL}", f"-XMP-dc:Source=report.pdf sha256 {_sha(src)}", str(dest)],
+                       check=True)
+        done.append(str(dest))
+    return done
+
+
+def _sha(p: Path) -> str:
+    import hashlib
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def _same_source(dest: Path, src: Path) -> bool:
+    """The published report was made from this source (its hash is recorded in XMP dc:Source)."""
+    got = subprocess.run(["exiftool", "-q", "-q", "-s3", "-XMP-dc:Source", str(dest)], capture_output=True, text=True).stdout
+    return got.strip().endswith(_sha(src))
 
 
 def full_path(public_path: str) -> Path:

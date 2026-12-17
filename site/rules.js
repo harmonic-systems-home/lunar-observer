@@ -75,6 +75,7 @@ export function assetsByKey(journal) {
 }
 export function sessionKeys(journal, doc) {
   const keys = new Set((journal?.sessions || []).map((s) => s.key).filter(Boolean));
+  for (const c of journal?.composites || []) if (c.session_key) keys.add(c.session_key);   // removable like a session
   for (const k of Object.keys(doc.sessions || {})) if (doc.sessions[k].created) keys.add(k);
   return keys;
 }

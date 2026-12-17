@@ -123,3 +123,13 @@ test("edits are pure: the input document is never changed", () => {
   assert.deepEqual(doc, R.emptyDoc());
   throws(() => apply(doc, "nope", {}), /unknown edit/);
 });
+
+test("a composite can be removed and restored like a session", () => {
+  const journal = { sessions: [], composites: [{ session_key: "composite:waxing" }] };
+  let doc = R.emptyDoc();
+  ({ doc } = R.applyEdit(doc, { op: "session.remove", args: { key: "composite:waxing", reason: "test" } }, { catalog, journal }));
+  assert.equal(doc.sessions["composite:waxing"].removed, true);
+  ({ doc } = R.applyEdit(doc, { op: "session.restore", args: { key: "composite:waxing" } }, { catalog, journal }));
+  assert.equal(doc.sessions["composite:waxing"].removed, false);
+  assert.throws(() => R.applyEdit(doc, { op: "session.remove", args: { key: "composite:nope" } }, { catalog, journal }));
+});

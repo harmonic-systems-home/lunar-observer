@@ -48,3 +48,14 @@ def test_rights_metadata():
     assert "-EXIF:Artist=Rick Wilson" in args
     assert any(a.startswith("-XMP-cc:License=https://creativecommons.org/licenses/by/4.0/") for a in args)
     assert any("© 2026 Rick Wilson" in a for a in args)
+
+
+def test_geo_published_only_when_complete():
+    import json
+    from lunar_observer import export
+    full = {"cx": 10, "cy": 12, "r": 8, "north_deg": -3.5, "sub_earth_lat": -5.9, "sub_earth_lon": 2.1, "mirrored": False}
+    raw = json.dumps({"stacker": "PSS", "selenographic": full})
+    assert export._geo(raw)["north_deg"] == -3.5
+    assert "selenographic" not in export._public_processing(raw)
+    assert export._geo(json.dumps({"selenographic": {**full, "r": None}})) is None
+    assert export._geo(None) is None

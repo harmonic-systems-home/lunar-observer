@@ -186,6 +186,8 @@ def cmd_export(a, cfg):
             print(f"thumbnail {t}")
         for f in export.ensure_full(con, cfg.approx_location()):
             print(f"full resolution {f}")
+        for f in export.ensure_reports(con):
+            print(f"session report {f}")
         for f in export.ensure_rights():
             print(f"credit and licence added: {f}")
     files = export.build(cat, con, cfg.approx_location(), doc if src != "none" else None)

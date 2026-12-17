@@ -184,7 +184,9 @@
         "gain": 225
        }
       ]
-     }
+     },
+     "geo": null,
+     "report": "images/journal/reports/mosaic_2026-12-17T04-31_eb199bfd.pdf"
     }
    ],
    "observations": [],
@@ -378,7 +380,9 @@
         "gain": 225
        }
       ]
-     }
+     },
+     "geo": null,
+     "report": "images/journal/reports/mosaic_2026-12-17T04-24_35395812.pdf"
     }
    ],
    "observations": [],
@@ -567,7 +571,9 @@
         "gain": 195
        }
       ]
-     }
+     },
+     "geo": null,
+     "report": "images/journal/reports/mosaic_2026-12-17T04-09_253cdd42.pdf"
     }
    ],
    "observations": [],
@@ -614,7 +620,8 @@
      "processing": {
       "stacker": "DWARF on-device (software 1.5.4.1)",
       "format": "16-bit PNG from the DWARF"
-     }
+     },
+     "geo": null
     }
    ],
    "observations": [],
@@ -794,7 +801,9 @@
         "gain": 195
        }
       ]
-     }
+     },
+     "geo": null,
+     "report": "images/journal/reports/mosaic_2026-12-16T04-08_f05a6e69.pdf"
     }
    ],
    "observations": [
@@ -993,7 +1002,9 @@
         "gain": 195
        }
       ]
-     }
+     },
+     "geo": null,
+     "report": "images/journal/reports/mosaic_2026-12-16T04-04_bb541391.pdf"
     }
    ],
    "observations": [],
@@ -1040,7 +1051,8 @@
      "processing": {
       "stacker": "DWARF on-device (software 1.5.4.1)",
       "format": "16-bit PNG from the DWARF"
-     }
+     },
+     "geo": null
     }
    ],
    "observations": [],
@@ -1087,7 +1099,8 @@
      "processing": {
       "stacker": "DWARF on-device (software 1.5.4.1)",
       "format": "16-bit PNG from the DWARF"
-     }
+     },
+     "geo": null
     }
    ],
    "observations": [],
@@ -1134,7 +1147,8 @@
      "processing": {
       "stacker": "DWARF on-device (software 1.5.4.1)",
       "format": "16-bit PNG from the DWARF"
-     }
+     },
+     "geo": null
     }
    ],
    "observations": [],
@@ -1181,7 +1195,8 @@
      "processing": {
       "stacker": "DWARF on-device (software 1.5.4.1)",
       "format": "16-bit PNG from the DWARF"
-     }
+     },
+     "geo": null
     }
    ],
    "observations": [],
@@ -1388,7 +1403,9 @@
         "gain": null
        }
       ]
-     }
+     },
+     "geo": null,
+     "report": "images/journal/reports/mosaic_2026-11-26T04-41_7bed7841.pdf"
     }
    ],
    "observations": [],
@@ -2009,7 +2026,9 @@
         "gain": null
        }
       ]
-     }
+     },
+     "geo": null,
+     "report": "images/journal/reports/mosaic_2026-11-26T04-03_5377653e.pdf"
     }
    ],
    "observations": [],
@@ -2024,6 +2043,17 @@
  "composites": [
   {
    "key": "493ac7cb1b130400",
+   "session_key": "composite:waxing",
+   "geo": {
+    "cx": 1647.5,
+    "cy": 1647.5,
+    "r": 1600,
+    "north_deg": 0.0,
+    "sub_earth_lat": 0.0,
+    "sub_earth_lon": 0.0,
+    "mirrored": false,
+    "source": "composite: orthographic at the mean libration"
+   },
    "lighting": "waxing",
    "made_local": "2026-12-17 07:55",
    "image": "images/journal/composite_2026-12-17T15-55_493ac7cb.jpg",
@@ -10536,6 +10566,17 @@
   },
   {
    "key": "5ca7fd154fcb6c55",
+   "session_key": "composite:waning",
+   "geo": {
+    "cx": 1647.5,
+    "cy": 1647.5,
+    "r": 1600,
+    "north_deg": 0.0,
+    "sub_earth_lat": 0.0,
+    "sub_earth_lon": 0.0,
+    "mirrored": false,
+    "source": "composite: orthographic at the mean libration"
+   },
    "lighting": "waning",
    "made_local": "2026-12-17 07:55",
    "image": "images/journal/composite_2026-12-17T15-55_5ca7fd15.jpg",

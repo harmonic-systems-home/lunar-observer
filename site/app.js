@@ -3,6 +3,7 @@
 // removals) come from the edits document via the Worker, with data/edits.json as the fallback copy.
 // Progress is computed here with the same rules the Worker enforces (rules.js).
 import * as R from "./rules.js";
+import { openViewer, gridSVG, findSVG, project } from "./viewer.js";
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const STATE_LABEL = {none: "not observed", captured: "captured, pending review", insufficient: "insufficient",
@@ -68,7 +69,8 @@ function derive() {
   }
   sessions.sort((a, b) => Date.parse(b.start_utc || b.start_local) - Date.parse(a.start_utc || a.start_local));
   D.sessions = sessions;
-  D.composites = J.composites || [];
+  D.composites = (J.composites || []).map(c => { const o = E.sessions?.[c.session_key] || {};
+    return {...c, removed: Boolean(o.removed), removed_reason: o.removed_reason}; });
   D.sessionByKey = Object.fromEntries(sessions.map(s => [s.key, s]));
   D.evidence = E.evidence.map(e => {
     const o = E.observations.find(x => x.id === e.observation) || {};
@@ -190,7 +192,7 @@ function viewJournal() {
       <span class="jcap"><span>${esc(fmtDay(s.start_local, {month: "short", day: "numeric"}))}</span><span class="jcam">${esc(a ? camShort(a.camera) : "visual")}</span></span>
       ${s.lunation ? `<span>day ${s.lunation.age_days.toFixed(1)}</span>` : ""}
     </button>`;
-  const C = D.composites;
+  const C = D.composites.filter(c => editing() || !c.removed);
   const cthumb = c => `<button type="button" class="jthumb" data-target="journal-composite-${esc(c.lighting)}" title="Terminator composite, ${esc(c.lighting)}">
       <img src="${esc(c.thumb || c.image)}" alt="" loading="lazy">
       <span class="jcap"><span>${esc(c.lighting === "waxing" ? "Waxing" : "Waning")}</span><span class="jcam">${c.pieces.length} parts</span></span>
@@ -203,12 +205,11 @@ function viewJournal() {
   return `<p class="muted small">Grouped by Meeus Lunation Number (LN 0 began with the new Moon of 2000 January 6).
     Day = days since that lunation's new Moon.${editing() ? ` <strong>Editing</strong> as ${esc(EDIT.by)}.` : ""}</p>
     ${editing() ? logForm() + featureList() : ""}
+    ${finderBar()}
     <div class="journal"><aside class="jrail" aria-label="Sessions">${crail}${rail}</aside><div class="jentries">${centries}${entries}</div></div>`;
 }
 
 // ---- terminator composites: one full Moon from the low-Sun parts of many nights -----------------------
-function showPieces() { try { return localStorage.getItem("lo-pieces") !== "0"; } catch { return true; } }
-function setShowPieces(on) { try { localStorage.setItem("lo-pieces", on ? "1" : "0"); } catch {} }
 const PIECE_COLOUR = p => p.role === "base" ? "#c8c8d0" : p.kind === "dwarf" ? "#5fd0ff" : "#ffcc33";
 
 function composite(c) {
@@ -224,7 +225,7 @@ function composite(c) {
   const shapes = c.pieces.map(p => {
     const d = p.outline.map(r => "M" + r.map(([x, y]) => `${x},${y}`).join("L") + "Z").join("");
     const col = PIECE_COLOUR(p), href = link(p);
-    const body = `<path d="${d}" fill="${col}" fill-opacity="0.07" fill-rule="evenodd" stroke="${col}" stroke-width="${(W / 700).toFixed(1)}"${p.role === "base" ? ` stroke-dasharray="${W / 150} ${W / 150}"` : ""}/>
+    const body = `<path d="${d}" fill="${col}" fill-opacity="0.07" fill-rule="evenodd" stroke="${col}" stroke-width="2" vector-effect="non-scaling-stroke"${p.role === "base" ? ` stroke-dasharray="6 6"` : ""}/>
       ${p.label_at ? `<text x="${at(p)[0]}" y="${placed[placed.length - 1][1]}" font-size="${fs}" fill="${col}" text-anchor="middle" dominant-baseline="middle"
         stroke="#000" stroke-width="${fs / 5}" paint-order="stroke">${esc(p.role === "base" ? label(p) + " (base)" : label(p))}</text>` : ""}`;
     return href ? `<a href="${href}"><title>${esc(label(p))}: open that night's journal entry</title>${body}</a>` : `<g>${body}</g>`;
@@ -234,20 +235,22 @@ function composite(c) {
       <span class="muted">${[p.role === "base" ? "base (full Moon)" : "terminator", p.local_time && p.local_time.slice(11),
         p.lit_percent != null && `${p.lit_percent}% lit`, p.sun_altitude_median_deg != null && `Sun ${p.sun_altitude_median_deg}° up`,
         p.share_of_disc != null && `${(p.share_of_disc * 100).toFixed(p.share_of_disc < 0.01 ? 1 : 0)}% of the disc`].filter(Boolean).map(esc).join(" · ")}</span></li>`; };
-  const on = showPieces();
   const nights = new Set(c.pieces.filter(p => p.role !== "base").map(p => p.night)).size;
-  return `<article class="card jentry" id="journal-composite-${esc(c.lighting)}" data-key="${esc(c.key)}">
+  return `<article class="card jentry${c.removed ? " removed" : ""}" id="journal-composite-${esc(c.lighting)}" data-key="${esc(c.key)}">
     <h3>Terminator composite: ${c.lighting === "waxing" ? "waxing (morning light)" : "waning (evening light)"}
       <span class="muted small">updated ${esc(c.made_local || "")}</span></h3>
     <p class="small">One full Moon assembled from the low-Sun strips near the terminator on ${nights} night${nights === 1 ? "" : "s"},
       laid over a full-Moon mosaic. It grows as more nights are added. Lunar north up, Mare Crisium to the right.</p>
-    <figure class="jfig cfig${on ? " show-pieces" : ""}">
-      <div class="jimg"><a href="${esc(c.full || c.image)}"><img src="${esc(c.image)}" loading="lazy" width="${W}" height="${H}" alt="Terminator composite of the Moon, ${esc(c.lighting)}"></a>
-        <svg class="cpieces" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-label="Where each night's part is">${shapes}</svg></div>
-      <p class="small jtools"><label><input type="checkbox" class="cpieces-toggle"${on ? " checked" : ""}> Show each night's part</label>
-        ${c.full ? `<a href="${esc(c.full)}" download>Full resolution${fullSize(c)}</a>` : ""}</p>
+    ${c.removed ? `<p class="small warn">Removed from the public site${c.removed_reason ? `: ${esc(c.removed_reason)}` : ""}.</p>` : ""}
+    <figure class="jfig cfig ${prefClasses()}"${figAttrs(c)} data-title="Terminator composite, ${esc(c.lighting)}">
+      ${imageBlock(c, `Terminator composite of the Moon, ${c.lighting}`,
+        `<svg class="cpieces" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-label="Where each night's part is">${shapes}</svg>`)}
+      <p class="small jtools"><span class="vt">${prefBox("pieces", "Show each night's part")} ${prefBox("grid", "Lunar coordinates")}</span>
+        ${fileLinks(c)}</p>
       <ul class="cparts small">${c.pieces.map(row).join("")}</ul>
     </figure>
+    ${editing() ? `<form class="row editor" data-form="${c.removed ? "restore" : "remove"}" data-key="${esc(c.session_key)}">
+      ${c.removed ? `<button>Restore to the public site</button>` : `<input name="reason" placeholder="reason (duplicate, defective…)"><button>Remove from the public site</button>`}</form>` : ""}
   </article>`;
 }
 
@@ -269,9 +272,61 @@ function entry(s) {
   </article>`;
 }
 
-// Label overlay preference: one checkbox per photo, but it applies to every photo and is remembered.
-function showLabels() { try { return localStorage.getItem("lo-labels") === "1"; } catch { return false; } }
-function setShowLabels(on) { try { localStorage.setItem("lo-labels", on ? "1" : "0"); } catch {} }
+// ---- overlays: identified features, a composite's parts, the coordinate grid ----------------------------
+// One checkbox per photo, but each choice applies to every photo (and the viewer) and is remembered.
+const PREFS = {labels: ["lo-labels", false, "show-marks"], pieces: ["lo-pieces", true, "show-pieces"], grid: ["lo-grid", false, "show-grid"]};
+function pref(n) { try { const v = localStorage.getItem(PREFS[n][0]); return v == null ? PREFS[n][1] : v === "1"; } catch { return PREFS[n][1]; } }
+function setPref(n, on) { try { localStorage.setItem(PREFS[n][0], on ? "1" : "0"); } catch {} applyPrefs(); }
+function prefClasses() { return Object.keys(PREFS).filter(pref).map(n => PREFS[n][2]).join(" "); }
+function applyPrefs() {
+  document.querySelectorAll(".jfig, .viewer").forEach(f => { for (const n in PREFS) f.classList.toggle(PREFS[n][2], pref(n)); });
+  document.querySelectorAll("input[data-pref]").forEach(i => { i.checked = pref(i.dataset.pref); });
+}
+document.addEventListener("change", e => { const i = e.target.closest?.("input[data-pref]"); if (i) setPref(i.dataset.pref, i.checked); });
+const prefBox = (n, text) => `<label><input type="checkbox" data-pref="${n}"${pref(n) ? " checked" : ""}> ${text}</label>`;
+
+// Feature finder: the chosen catalogue feature, drawn on every photo that has a coordinate reference.
+let FIND = null;
+function drawFinds() {
+  let shown = 0, far = 0;
+  document.querySelectorAll(".jfig[data-geo]").forEach(fig => {
+    const svg = fig.querySelector("svg.cfind"); if (!svg) return;
+    const g = JSON.parse(fig.dataset.geo), W = +fig.dataset.w;
+    const out = FIND ? findSVG(g, W, FIND) : "";
+    svg.innerHTML = out; if (FIND) out ? shown++ : far++;
+  });
+  const n = $("#findnote");
+  if (n) n.textContent = !FIND ? "" : `${FIND.name}: shown on ${shown} photo${shown === 1 ? "" : "s"}${far ? `; on the far side in ${far}` : ""}.`
+    + (shown ? "" : " Photos need a coordinate reference to show it.");
+}
+function finderBar() {
+  const n = D.sessions.flatMap(s => s.assets).filter(a => a.geo).length + D.composites.filter(c => c.geo).length;
+  return `<div class="finder small"><label>Find a feature on the photos
+      <input id="findfeat" list="allfeats" placeholder="e.g. Copernicus" autocomplete="off" value="${esc(FIND?.name || "")}"></label>
+    ${prefBox("grid", "Show lunar coordinates")}
+    <span id="findnote" class="muted"></span>
+    <span class="muted">${n} photo${n === 1 ? " has" : "s have"} a coordinate reference so far.</span>
+    <datalist id="allfeats">${D.catalog.features.filter(f => f.sel_lat != null).map(f => `<option value="${esc(f.name)}">`).join("")}</datalist></div>`;
+}
+
+// The image with its overlay layers. item: an asset or a composite; extra: more layers (markers, parts).
+function imageBlock(item, alt, extra = "") {
+  const W = item.width, H = item.height;
+  const big = item.full && item.full !== item.image;
+  const k = Math.min(1, 2000 / Math.max(W || 1, H || 1));
+  const srcset = big && W ? ` srcset="${esc(item.image)} ${Math.round(W * k)}w, ${esc(item.full)} ${W}w" sizes="(min-width: 1100px) 62vw, 96vw"` : "";
+  return `<div class="jimg"><a class="zoomable" href="${esc(item.full || item.image)}" title="Zoom in"><img src="${esc(item.image)}"${srcset} loading="lazy"${W && H ? ` width="${W}" height="${H}"` : ""} alt="${esc(alt)}"></a>
+      ${extra}
+      ${item.geo ? `<svg class="cgrid" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${gridSVG(item.geo, W)}</svg>
+        <svg class="cfind" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"></svg>` : ""}</div>`;
+}
+const figAttrs = item => ` data-w="${item.width || ""}" data-h="${item.height || ""}" data-full="${esc(item.full || item.image)}"${item.geo ? ` data-geo='${esc(JSON.stringify(item.geo))}'` : ""}`;
+const REPORT_ICON = `<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 1h5l4 4v10H4z M9 1v4h4" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M6 8h5M6 10.5h5M6 13h3" stroke="currentColor" stroke-width="1.1"/></svg>`;
+function fileLinks(item, reportTitle) {
+  return `${item.full ? `<a href="${esc(item.full)}" download>Full resolution${fullSize(item)}</a>` : ""}
+    ${item.report ? `<a class="report" href="${esc(item.report)}" target="_blank" rel="noopener" title="${esc(reportTitle)}">${REPORT_ICON} Session report (PDF)</a>` : ""}
+    <button type="button" class="linkish" data-zoom>Zoom</button>`;
+}
 
 function fullSize(a) {
   // The original's size for a /full/ copy; otherwise the public image, which is capped at 2000 px.
@@ -288,13 +343,14 @@ function figure(s, a) {
   const unsure = marks.some(m => !m.confirmed);
   const o = obsOfAsset(a.key);
   const ed = editing();
-  return `<figure class="jfig${ed || (conf.length && showLabels()) ? " show-marks" : ""}${EDIT.marking === a.key ? " marking" : ""}" data-asset="${esc(a.key)}">
-    <div class="jimg"><a href="${esc(a.full || a.image)}"><img src="${esc(a.image)}" loading="lazy"${a.width && a.height ? ` width="${a.width}" height="${a.height}"` : ""} alt="${esc(a.kind)} of the Moon, ${esc(s.start_local.slice(0, 10))}"></a>
-      ${marks.map(m => `<span class="jmark${m.confirmed ? "" : " unconf"}" style="left:${(m.x * 100).toFixed(3)}%;top:${(m.y * 100).toFixed(3)}%"><i></i><b>${esc(m.feature || m.label)}</b></span>`).join("")}
-      ${EDIT.pending?.asset === a.key ? `<span class="jmark pending" style="left:${(EDIT.pending.x * 100).toFixed(3)}%;top:${(EDIT.pending.y * 100).toFixed(3)}%"><i></i><b>new</b></span>` : ""}</div>
-    ${!ed && (conf.length || a.full) ? `<p class="small jtools">${conf.length ? `<label><input type="checkbox" class="jlabels"${showLabels() ? " checked" : ""}>
-      Show ${conf.length} identified feature${conf.length > 1 ? "s" : ""}</label>${unsure ? `<span class="muted">(dashed: not yet confirmed)</span>` : ""}` : ""}
-      ${a.full ? `<a href="${esc(a.full)}" download>Full resolution${fullSize(a)}</a>` : ""}</p>` : ""}
+  const title = `${a.kind === "mosaic" ? "Mosaic" : "Stack"}, ${fmtDay(s.start_local, {month: "short", day: "numeric", year: "numeric"})} ${s.start_local.slice(11, 16)}`;
+  return `<figure class="jfig ${prefClasses()}${ed ? " always-marks" : ""}${EDIT.marking === a.key ? " marking" : ""}" data-asset="${esc(a.key)}"${figAttrs(a)} data-title="${esc(title)}">
+    ${imageBlock(a, `${a.kind} of the Moon, ${s.start_local.slice(0, 10)}`,
+      marks.map(m => `<span class="jmark${m.confirmed ? "" : " unconf"}" style="left:${(m.x * 100).toFixed(3)}%;top:${(m.y * 100).toFixed(3)}%"><i></i><b>${esc(m.feature || m.label)}</b></span>`).join("")
+      + (EDIT.pending?.asset === a.key ? `<span class="jmark pending" style="left:${(EDIT.pending.x * 100).toFixed(3)}%;top:${(EDIT.pending.y * 100).toFixed(3)}%"><i></i><b>new</b></span>` : ""))}
+    <p class="small jtools"><span class="vt">${!ed && conf.length ? `${prefBox("labels", `Show ${conf.length} identified feature${conf.length > 1 ? "s" : ""}`)}${unsure ? ` <span class="muted">(dashed: not yet confirmed)</span>` : ""}` : ""}
+      ${a.geo ? prefBox("grid", "Lunar coordinates") : ""}</span>
+      ${fileLinks(a, "Moon Mosaic's report for this run: plan, capture, processing")}</p>
     <figcaption>${[a.telescope, a.camera, a.exposure_s != null && `${+(a.exposure_s * 1000).toFixed(2)} ms`, a.gain != null && `gain ${a.gain}`,
       a.iso != null && `ISO ${a.iso}`, a.frames_captured != null && `${a.frames_captured} frames${a.processing?.frames_captured_is ? " " + esc(a.processing.frames_captured_is) : ""}`,
       a.frames_stacked != null ? `stacked: ${a.frames_stacked}`
@@ -394,7 +450,7 @@ function logForm() {
 async function edit(op, args) {
   if (EDIT.busy) return;
   // Check locally first (same rules as the Worker) for an immediate answer.
-  try { R.applyEdit(D.edits, {op, args}, {catalog: D.catalog, journal: {sessions: D.journal.sessions}, by: EDIT.by}); }
+  try { R.applyEdit(D.edits, {op, args}, {catalog: D.catalog, journal: {sessions: D.journal.sessions, composites: D.journal.composites || []}, by: EDIT.by}); }
   catch (e) { if (e instanceof R.RuleError) { toast(e.message, true); return null; } throw e; }
   EDIT.busy = true; document.body.classList.add("busy");
   try {
@@ -473,14 +529,22 @@ function wireJournal() {
   // until the reader scrolls by hand.
   const unpin = () => { pinned = null; };
   ["wheel", "touchstart", "keydown", "pointerdown"].forEach(ev => window.addEventListener(ev, unpin, {passive: true}));
-  document.querySelectorAll(".cpieces-toggle").forEach(b => b.addEventListener("change", () => {
-    setShowPieces(b.checked);
-    document.querySelectorAll(".cpieces-toggle").forEach(c => { c.checked = b.checked; c.closest("figure").classList.toggle("show-pieces", b.checked); });
+  // Zoom: clicking a photo (or "Zoom") opens the viewer on the full-resolution file. Not while marking.
+  const zoom = fig => openViewer(fig, {title: fig.dataset.title || "",
+    tools: [...fig.querySelectorAll(".jtools .vt label")].map(l => l.outerHTML).join(" "), onOpen: applyPrefs});
+  document.querySelectorAll(".jfig a.zoomable").forEach(a => a.addEventListener("click", e => {
+    const fig = a.closest(".jfig");
+    if (fig.classList.contains("marking") || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    e.preventDefault(); zoom(fig);
   }));
-  document.querySelectorAll(".jlabels").forEach(b => b.addEventListener("change", () => {
-    setShowLabels(b.checked);
-    document.querySelectorAll(".jlabels").forEach(c => { c.checked = b.checked; c.closest("figure").classList.toggle("show-marks", b.checked); });
-  }));
+  document.querySelectorAll(".jfig [data-zoom]").forEach(b => b.addEventListener("click", () => zoom(b.closest(".jfig"))));
+  const ff = $("#findfeat");
+  if (ff) ff.addEventListener("input", () => {
+    const v = ff.value.trim().toLowerCase();
+    FIND = D.catalog.features.find(f => f.name.toLowerCase() === v && f.sel_lat != null) || null;
+    drawFinds();
+  });
+  drawFinds();
   thumbs.forEach(t => t.addEventListener("click", () => {
     pinned = t.dataset.target;
     select(pinned);

@@ -33,7 +33,12 @@ Every published image (and thumbnail) carries the credit and licence in EXIF and
 Moon images (DWARF, Moon Mosaic and ASIStudio stacks) and their sessions are published automatically, at most
 2000 px on the long side, in `site/images/` (Rick's decision, 2026-12-16). A larger original also gets a
 full-resolution copy in `site/images/journal/full/` (same sanitizing, credit and rounded location; JPEG quality 92)
-for anyone who wants it as wallpaper; the journal links each image's largest copy. `lunar-observer remove <session>` keeps
+for anyone who wants it as wallpaper; the journal links each image's largest copy.
+Moon Mosaic's session report (`report.pdf`) is published beside a public mosaic in `site/images/journal/reports/`,
+only after its text and metadata pass a check for coordinates, local paths and email addresses (the
+2026-11-17 report, for one, prints the home site's coordinates and is never published); the privacy check
+scans committed PDFs the same way. The reports give the site as "Home" and the Moon's altitude and azimuth at
+the time, which places the observer only to about the town, the same as the published region. `lunar-observer remove <session>` keeps
 a duplicate or defective one off for good. Photos that show the neighbourhood or the observing setting are
 published only with Rick's individual approval.
 The privacy check accepts an image's latitude/longitude only when both are whole degrees, and blocks any

@@ -41,6 +41,24 @@ for f in "${files[@]}"; do
       continue ;;
   esac
 
+  # PDFs (session reports): scan their text and metadata for coordinates, local paths and email addresses.
+  case "$(printf '%s' "$f" | tr '[:upper:]' '[:lower:]')" in
+    *.pdf)
+      if command -v pdftotext >/dev/null 2>&1; then
+        hits="$( { pdftotext -q "$f" - 2>/dev/null; command -v exiftool >/dev/null && exiftool -q -q -a -s -PDF:all -XMP:all "$f"; } | perl -ne '
+          print "coordinates\n" if /\(\s*-?\d{1,3}\.\d{2,}\s*,\s*-?\d{1,3}\.\d{2,}\s*\)/ || /\b(lat|latitude|lon|longitude)\b\s*[:=]?\s*-?\d{1,3}\.\d{2,}/i;
+          print "local path\n" if m{/Users/|/Volumes/};
+          print "email address\n" if /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}/;' | sort -u | paste -sd, -)"
+        if [ -n "$hits" ]; then
+          echo "$f: PDF contains private data ($hits)"
+          status=1
+        fi
+      else
+        echo "$f: warning: pdftotext not installed; PDF not checked" >&2
+      fi
+      continue ;;
+  esac
+
   # Skip other binary files.
   if ! grep -Iq . "$f" 2>/dev/null; then continue; fi
 
