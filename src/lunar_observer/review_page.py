@@ -276,7 +276,7 @@ def _asset_page(cfg, con, cat: Catalog, token: str, aid: int, msg: str = "") -> 
     markers = "".join(
         f'<div class="mk{"" if x["verified"] else " unv"}" style="left:{x["x"] * 100:.3f}%;top:{x["y"] * 100:.3f}%">'
         f'<i></i><span>{e(x["feature"] or x["label"])}</span></div>' for x in anns)
-    ann_rows = "".join(f"""<tr><td>{e(x['feature'] or '')}{(' · ' + e(x['label'])) if x['label'] and x['feature'] else e(x['label'] if not x['feature'] else '')}
+    ann_rows = "".join(f"""<tr><td>{e(x['feature'] or x['label'])}{'' if x['feature'] else ' <span class="small warn">(not in the catalogue)</span>'}{(' · ' + e(x['label'])) if x['label'] and x['feature'] else ''}
       {f'<div class="muted small">{e(x["note"])}</div>' if x['note'] else ''}</td>
       <td class="small muted">{x['x']:.3f}, {x['y']:.3f}</td>
       <td><form class="inline" method="post" action="/asset/{aid}/ann/{x['id']}/verify">{hid}
@@ -290,7 +290,7 @@ def _asset_page(cfg, con, cat: Catalog, token: str, aid: int, msg: str = "") -> 
     marked = {x["feature"] for x in anns if x["feature"]}
     if not o:
         obs_html = f"""<p class="small">No observation recorded for this image yet. Mark the features you can identify,
-          then record them as an imaging observation.</p>
+          then record them as an imaging observation.{'' if marked or not anns else ' <span class="warn">None of the markers is named after a catalogued feature, so there is nothing to record yet.</span>'}</p>
           <form method="post" action="/asset/{aid}/observe">{hid}<button class="primary" {'disabled' if not marked else ''}>
           Record imaging observation of the {len(marked)} marked feature{'s' if len(marked) != 1 else ''}</button></form>"""
     else:
@@ -358,8 +358,7 @@ def _asset_page(cfg, con, cat: Catalog, token: str, aid: int, msg: str = "") -> 
   <h3>New marker</h3>
   <form method="post" action="/asset/{aid}/annotate" id="annform">{hid}
    <input type="hidden" name="x" id="fx"><input type="hidden" name="y" id="fy">
-   <label>Feature<input name="feature" list="feats" placeholder="click the image first" autocomplete="off"></label>
-   <label>Label (if not a catalogued feature)<input name="label"></label>
+   <label>Feature (pick from the list, or type any name)<input name="label" list="feats" placeholder="click the image first" autocomplete="off"></label>
    <label>Note<input name="note"></label>
    <button class="primary" id="savemk" disabled>Save marker</button></form>
   <datalist id="feats">{feat_opts}</datalist>
@@ -378,7 +377,7 @@ img.addEventListener("click", ev => {{
   document.getElementById("fx").value = x.toFixed(5); document.getElementById("fy").value = y.toFixed(5);
   pend.hidden = false; pend.style.left = (x * 100) + "%"; pend.style.top = (y * 100) + "%";
   document.getElementById("savemk").disabled = false;
-  document.querySelector("#annform input[name=feature]").focus();
+  document.querySelector("#annform input[name=label]").focus();
 }});
 document.getElementById("zoom").addEventListener("click", ev => {{
   const full = stage.classList.toggle("full"); ev.target.textContent = full ? "Fit" : "Full size";

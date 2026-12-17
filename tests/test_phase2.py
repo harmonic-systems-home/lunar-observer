@@ -138,3 +138,11 @@ def test_public_copy_refuses_exif_rotation(tmp_path, monkeypatch):
     monkeypatch.setattr(export.subprocess, "run", lambda *a, **k: sp.CompletedProcess(a, 0, stdout="6\n"))
     with pytest.raises(SystemExit, match="orientation"):
         export.make_public_image(tmp_path / "x.jpg", tmp_path / "out.jpg")
+
+
+def test_typed_catalogue_name_becomes_the_feature(con, cat, asset):
+    a = evidence.annotate(con, cat, asset, 0.5, 0.5, None, label="mare  crisium")
+    r = con.execute("SELECT feature, label FROM annotations WHERE id=?", (a,)).fetchone()
+    assert (r["feature"], r["label"]) == ("Mare Crisium", None)
+    b = evidence.annotate(con, cat, asset, 0.4, 0.4, None, label="bright ray")
+    assert con.execute("SELECT feature FROM annotations WHERE id=?", (b,)).fetchone()[0] is None

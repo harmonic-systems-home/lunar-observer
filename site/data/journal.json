@@ -35,8 +35,24 @@
      "frames_stacked": null,
      "width": 3408,
      "height": 3408,
-     "annotations": [],
-     "annotated": null,
+     "annotations": [
+      {
+       "x": 0.79178,
+       "y": 0.53168,
+       "label": "Mare Serenitatis"
+      },
+      {
+       "x": 0.83109,
+       "y": 0.75967,
+       "label": "Mare Crisium"
+      },
+      {
+       "x": 0.71429,
+       "y": 0.66982,
+       "label": "Mare Tranquillitatis"
+      }
+     ],
+     "annotated": "images/journal/annotated/mosaic_2026-12-16T04-08_2aa29673.svg",
      "processing": {
       "stacker": "Planetary System Stacker",
       "tiles_stacked": 13,

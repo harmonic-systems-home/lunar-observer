@@ -28,6 +28,13 @@ def annotate(con: sqlite3.Connection, cat: Catalog, asset_id: int, x: float, y: 
     """A marker at normalized (x, y) of the stored image: 0..1 from the left and top edges."""
     if not (0 <= x <= 1 and 0 <= y <= 1):
         raise EvidenceError("marker must be inside the image (0..1)")
+    feature, label = (feature or "").strip(), (label or "").strip()
+    if not feature and label:  # a catalogued name typed as a label still counts as that feature
+        feature = match_feature(cat, label) or ""
+        if feature:
+            label = ""
+    elif feature:
+        feature = match_feature(cat, feature) or feature
     if feature and feature not in cat.feature_by_name:
         raise EvidenceError(f"unknown feature {feature!r}")
     if not feature and not label:
@@ -38,6 +45,12 @@ def annotate(con: sqlite3.Connection, cat: Catalog, asset_id: int, x: float, y: 
         return con.execute("INSERT INTO annotations (asset_id, feature, x, y, label, note, verified, created_utc)"
                            " VALUES (?,?,?,?,?,?,0,?)", (asset_id, feature or None, round(x, 5), round(y, 5),
                                                          label or None, note or None, now())).lastrowid
+
+
+def match_feature(cat: Catalog, text: str) -> str | None:
+    """The catalogue name for `text`, ignoring case and extra spaces."""
+    key = " ".join(text.split()).casefold()
+    return next((n for n in cat.feature_by_name if n.casefold() == key), None)
 
 
 def set_annotation_verified(con, ann_id: int, verified: bool) -> None:
