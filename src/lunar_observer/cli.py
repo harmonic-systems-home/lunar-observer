@@ -9,7 +9,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import approvals, review_page
+from . import approvals, evidence, review_page
 from . import config as cfgmod
 from . import db
 from . import estimate as est
@@ -82,7 +82,8 @@ def cmd_estimate(a, cfg):
 
 def cmd_import(a, cfg):
     con = _con(cfg)
-    fn = {"moon-mosaic": importers.import_moon_mosaic, "dwarf": importers.import_dwarf}[a.source]
+    fn = {"moon-mosaic": importers.import_moon_mosaic, "dwarf": importers.import_dwarf,
+          "asistudio": importers.import_asistudio}[a.source]
     for p in a.paths:
         try:
             if a.source == "dwarf" and Path(p).is_dir():
@@ -93,7 +94,12 @@ def cmd_import(a, cfg):
                     print(f"  republished asset {was_public} -> site/"
                           f"{approvals.approve_asset(cfg, con, was_public, 'import (source replaced)')}")
                 continue
-            sid = fn(con, Path(p), a.site) if a.site else fn(con, Path(p))
+            if a.source == "asistudio":
+                sid = fn(con, Path(p), a.site or "home-backyard", telescope=a.telescope)
+            elif a.source == "moon-mosaic":
+                sid = fn(con, Path(p), a.site or "home-backyard", refresh=a.refresh)
+            else:
+                sid = fn(con, Path(p), a.site) if a.site else fn(con, Path(p))
             print(f"imported {p} -> session {sid}")
         except importers.Skip as s:
             print(f"skipped {p}: already imported ({s})")
@@ -144,9 +150,9 @@ def cmd_observe(a, cfg):
         raise SystemExit("no such session")
     with con:
         oid = con.execute("INSERT INTO observations (session_id, time_utc, modality, method, description, epoch_estimate,"
-                          " epoch_actual, epoch_reasoning, notes, created_utc) VALUES (?,?,?,?,?,?,?,?,?,?)",
+                          " epoch_actual, epoch_reasoning, site_rationale, notes, created_utc) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
                           (a.session, _utc(a.time), a.modality, a.method, a.description, a.epoch_estimate,
-                           a.epoch_actual, a.epoch_reasoning, a.notes, db.now())).lastrowid
+                           a.epoch_actual, a.epoch_reasoning, a.site_rationale, a.notes, db.now())).lastrowid
         for f in a.feature or []:
             con.execute("INSERT INTO observation_features VALUES (?,?)", (oid, f))
         for x in a.asset or []:
@@ -155,31 +161,19 @@ def cmd_observe(a, cfg):
 
 
 def cmd_link(a, cfg):
-    cat = Catalog.load()
-    con = _con(cfg)
-    if a.requirement not in cat.req:
-        raise SystemExit(f"unknown requirement {a.requirement}")
-    if a.path not in cat.paths or cat.req[a.requirement] not in cat.path_requirements(a.path):
-        raise SystemExit(f"{a.requirement} does not belong to path {a.path}")
-    o = con.execute("SELECT modality FROM observations WHERE id=?", (a.observation,)).fetchone()
-    if not o:
-        raise SystemExit("no such observation")
-    if o["modality"] not in path_modalities(cat, a.path):
-        raise SystemExit(f"a {o['modality']} observation cannot count toward {a.path}")
-    with con:
-        eid = con.execute("INSERT INTO evidence (requirement_id, path_id, observation_id, asset_id, created_utc)"
-                          " VALUES (?,?,?,?,?)", (a.requirement, a.path, a.observation, a.asset, db.now())).lastrowid
+    try:
+        eid = evidence.link(_con(cfg), Catalog.load(), a.requirement, a.path, a.observation, a.asset)
+    except evidence.EvidenceError as e:
+        raise SystemExit(str(e))
     print(f"evidence {eid}: captured, pending review")
 
 
 def cmd_review(a, cfg):
-    con = _con(cfg)
-    if a.state == "insufficient" and not a.note:
-        raise SystemExit("say why it is insufficient (--note)")
-    with con:
-        n = con.execute("UPDATE evidence SET state=?, review_note=?, reviewed_utc=? WHERE id=?",
-                        (a.state, a.note, db.now(), a.id)).rowcount
-    print("reviewed" if n else "no such evidence")
+    try:
+        evidence.review(_con(cfg), Catalog.load(), a.id, a.state, a.note)
+    except evidence.EvidenceError as e:
+        raise SystemExit(str(e))
+    print("reviewed")
 
 
 def cmd_status(a, cfg):
@@ -225,6 +219,8 @@ def cmd_export(a, cfg):
             print(f"thumbnail {t}")
         for f in export.ensure_rights():
             print(f"credit and licence added: {f}")
+        for f in export.ensure_annotated(con):
+            print(f"labelled copy: {f}")
     files = export.build(cat, con, cfg.approx_location())
     changed = export.write(files, dry_run=a.dry_run)
     verb = "would change" if a.dry_run else "wrote"
@@ -248,8 +244,10 @@ def main(argv=None):
     p = sub.add_parser("estimate", help="effort estimate per certification path")
     p.add_argument("--path"); p.add_argument("--json", action="store_true")
     p = sub.add_parser("import", help="import Moon Mosaic runs or DWARF stacks (a JPEG, or a capture folder copied from the DWARF)")
-    p.add_argument("source", choices=["moon-mosaic", "dwarf"]); p.add_argument("paths", nargs="+")
+    p.add_argument("source", choices=["moon-mosaic", "dwarf", "asistudio"]); p.add_argument("paths", nargs="+")
     p.add_argument("--site", help="site id (moon-mosaic defaults to home-backyard; dwarf has none)")
+    p.add_argument("--telescope", help="asistudio: the telescope (ASIStudio doesn't record it)")
+    p.add_argument("--refresh", action="store_true", help="moon-mosaic: re-read processing details of an imported run")
     sub.add_parser("sessions", help="list sessions and assets")
     p = sub.add_parser("session-set", help="set conditions or notes on a session")
     p.add_argument("id", type=int); p.add_argument("--site", dest="site_id"); p.add_argument("--sky")
@@ -265,6 +263,7 @@ def main(argv=None):
     p.add_argument("--feature", action="append"); p.add_argument("--asset", action="append", type=int)
     p.add_argument("--description"); p.add_argument("--notes")
     p.add_argument("--epoch-estimate"); p.add_argument("--epoch-actual"); p.add_argument("--epoch-reasoning")
+    p.add_argument("--site-rationale")
     p = sub.add_parser("link", help="propose an observation as evidence for a requirement (pending review)")
     p.add_argument("requirement"); p.add_argument("--path", required=True)
     p.add_argument("--observation", type=int, required=True); p.add_argument("--asset", type=int)

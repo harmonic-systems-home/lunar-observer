@@ -101,6 +101,8 @@ def journal_json(cat: Catalog, con: sqlite3.Connection, approx: tuple[int, int] 
             "camera": a["camera"], "telescope": a["telescope"], "exposure_s": a["exposure_s"], "gain": a["gain"],
             "iso": a["iso"], "frames_captured": a["frames_captured"], "frames_stacked": a["frames_stacked"],
             "width": a["width"], "height": a["height"],
+            "annotations": public_annotations(con, a["id"]),
+            "annotated": annotated_rel(a["public_path"], site_dir),
             "processing": json.loads(a["processing"]) if a["processing"] else None,
         } for a in con.execute("SELECT * FROM assets WHERE session_id=? AND public_approved_utc IS NOT NULL"
                                " ORDER BY capture_utc", (s["id"],))]
@@ -184,6 +186,62 @@ def ensure_rights(site_dir: Path = SITE) -> list[str]:
         subprocess.run(["exiftool", "-q", "-q", "-overwrite_original", *rights_args(year), str(f)], check=True)
         done.append(str(f))
     return done
+
+
+def public_annotations(con: sqlite3.Connection, asset_id: int) -> list[dict]:
+    """Confirmed markers only, as fractions of the image (valid for every scaled copy)."""
+    return [{"x": r["x"], "y": r["y"], "label": r["feature"] or r["label"]} for r in con.execute(
+        "SELECT x, y, feature, label FROM annotations WHERE asset_id=? AND verified=1 ORDER BY id", (asset_id,))]
+
+
+def annotated_rel(public_path: str | None, site_dir: Path = SITE) -> str | None:
+    if not public_path:
+        return None
+    t = Path(public_path).parent / "annotated" / (Path(public_path).stem + ".svg")
+    return str(t) if (site_dir / t).exists() else None
+
+
+def annotated_svg(image_href: str, width: int, height: int, marks: list[dict]) -> str:
+    """A labelled derivative: the public JPEG by reference plus vector markers (original pixels untouched)."""
+    from xml.sax.saxutils import escape, quoteattr
+    r = max(width, height) / 160
+    fs = max(width, height) / 70
+    items = "".join(
+        f'<g><circle cx="{m["x"] * width:.1f}" cy="{m["y"] * height:.1f}" r="{r:.1f}" fill="none" stroke="#ffcc33" '
+        f'stroke-width="{r / 4:.1f}"/><text x="{m["x"] * width + r * 1.4:.1f}" y="{m["y"] * height - r * 0.6:.1f}" '
+        f'font-size="{fs:.0f}" fill="#ffcc33" stroke="#000" stroke-width="{fs / 12:.1f}" paint-order="stroke">'
+        f'{escape(m["label"])}</text></g>' for m in marks)
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
+            f'viewBox="0 0 {width} {height}" font-family="Helvetica, Arial, sans-serif">'
+            f'<title>Labelled features: {escape(", ".join(m["label"] for m in marks))}</title>'
+            f'<image href={quoteattr(image_href)} xlink:href={quoteattr(image_href)} width="{width}" height="{height}"/>'
+            f'{items}<text x="{width - fs * 0.5:.0f}" y="{height - fs * 0.5:.0f}" font-size="{fs * 0.7:.0f}" fill="#bbb" '
+            f'text-anchor="end">© {escape(CREATOR)} · {escape(LICENSE_NAME)}</text></svg>\n')
+
+
+def ensure_annotated(con: sqlite3.Connection, site_dir: Path = SITE) -> list[str]:
+    """Write (or remove) the labelled SVG next to each published image with confirmed markers."""
+    changed = []
+    for a in con.execute("SELECT id, public_path FROM assets WHERE public_approved_utc IS NOT NULL AND public_path IS NOT NULL"):
+        pp = Path(a["public_path"])
+        svg = site_dir / pp.parent / "annotated" / (pp.stem + ".svg")
+        marks = public_annotations(con, a["id"])
+        if not marks:
+            if svg.exists():
+                svg.unlink()
+                changed.append(str(svg))
+            continue
+        src = site_dir / pp
+        if not src.exists():
+            continue
+        dims = subprocess.run(["sips", "-g", "pixelWidth", "-g", "pixelHeight", str(src)], capture_output=True, text=True).stdout
+        w, h = (int(l.split()[-1]) for l in dims.splitlines() if l.strip().startswith("pixel"))
+        text = annotated_svg(f"../{pp.name}", w, h, marks)
+        if not svg.exists() or svg.read_text() != text:
+            svg.parent.mkdir(parents=True, exist_ok=True)
+            svg.write_text(text)
+            changed.append(str(svg))
+    return changed
 
 
 def thumb_rel(public_path: str | None, site_dir: Path = SITE) -> str | None:

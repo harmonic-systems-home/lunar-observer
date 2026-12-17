@@ -53,8 +53,65 @@ def _existing(con: sqlite3.Connection, external_id: str, digest: str) -> bool:
                 or con.execute("SELECT 1 FROM assets WHERE sha256=?", (digest,)).fetchone())
 
 
-def import_moon_mosaic(con: sqlite3.Connection, run: Path, site_id: str | None = "home-backyard") -> int:
-    """One Moon Mosaic run folder (after moon_finish.py) -> session + mosaic asset. Returns the session id."""
+def mosaic_tiles(run: Path) -> list[dict]:
+    """Per-tile capture and stacking settings from the app's session.ndjson (last plan, last line per tile).
+
+    The app records `captured` frames per tile and saves only the sharpest `frames` of them (since
+    2026-12-02); Celestron-Workbench's moon_process.py then has PSS stack the share that equals the
+    best quarter of the recorded frames: -s round(100 * min(1, 0.25 * captured / frames)). That is the
+    documented setting; PSS does not report the count it actually stacked.
+    """
+    nd = run / "captures" / "session.ndjson"
+    if not nd.exists():
+        return []
+    latest: dict[int, dict] = {}
+    for line in nd.read_text().splitlines():
+        if not line.strip():
+            continue
+        r = json.loads(line)
+        if r.get("type") == "plan":
+            latest = {}
+        elif r.get("type") == "tile":
+            latest[r["id"]] = r
+    out = []
+    for tid, r in sorted(latest.items()):
+        if r.get("state") != "done":
+            continue
+        saved = r.get("frames")
+        recorded = r.get("captured") or saved
+        share = min(1.0, 0.25 * (recorded or 1) / max(1, saved or 1))
+        pct = max(1, min(100, round(share * 100)))
+        out.append({"id": tid, "frames_recorded": recorded, "frames_saved": saved, "pss_percent": pct,
+                    "frames_stacked_setting": round(pct / 100 * saved) if saved else None,
+                    "exposure_us": r.get("exposureUs"), "gain": r.get("gain")})
+    return out
+
+
+def _uniform(values: list):
+    """The common value when every tile agrees, else None."""
+    v = {x for x in values if x is not None}
+    return v.pop() if len(v) == 1 else None
+
+
+def _mosaic_processing(st: dict, tiles: list[dict]) -> dict:
+    rec = sorted({t["frames_recorded"] for t in tiles if t["frames_recorded"]})
+    stk = sorted({t["frames_stacked_setting"] for t in tiles if t["frames_stacked_setting"]})
+    span = lambda v: None if not v else (str(v[0]) if v[0] == v[-1] else f"{v[0]}-{v[-1]}")
+    return {"stacker": st.get("stacker"), "tiles_stacked": st.get("tiles_stacked"),
+            "frames_captured_is": "per tile", "stitch": "Hugin", "orientation": st.get("orientation"),
+            "quick_stacked_tiles": st.get("quick_stacked") or [],
+            "stack_rule": ("PSS Surface mode, best 25% of each tile's recorded frames (setting from moon_process.py;"
+                           " PSS does not report the count it stacked)") if tiles else None,
+            "frames_recorded_per_tile": span(rec), "frames_stacked_per_tile_setting": span(stk),
+            "tiles": tiles or None}
+
+
+def import_moon_mosaic(con: sqlite3.Connection, run: Path, site_id: str | None = "home-backyard",
+                       refresh: bool = False) -> int:
+    """One Moon Mosaic run folder (after moon_finish.py) -> session + mosaic asset. Returns the session id.
+
+    With refresh=True an already-imported run has its asset's processing details re-read (nothing else changes).
+    """
     run = run.resolve()
     name = run.name
     jpeg = run / f"Moon_{name}.jpg"
@@ -68,11 +125,24 @@ def import_moon_mosaic(con: sqlite3.Connection, run: Path, site_id: str | None =
     rec = json.loads(rec_path.read_text()) if rec_path.exists() else {}
     digest = sha256(jpeg)
     external = f"moon-mosaic:{name}"
+    st = entry.get("stitch") or {}
+    stitch_path = run / "processing" / "stitch.json"
+    if stitch_path.exists():
+        st = {**json.loads(stitch_path.read_text()), **st}
+    tiles = mosaic_tiles(run)
     if _existing(con, external, digest):
+        if refresh:
+            row = con.execute("SELECT id FROM sessions WHERE external_id=?", (external,)).fetchone()
+            if row:
+                with con:
+                    con.execute("UPDATE assets SET processing=?, frames_captured=COALESCE(?, frames_captured)"
+                                " WHERE session_id=? AND kind='mosaic'",
+                                (json.dumps(_mosaic_processing(st, tiles)), _uniform([t["frames_recorded"] for t in tiles]),
+                                 row["id"]))
+                return row["id"]
         raise Skip(external)
     fmt = "%Y-%m-%d %H:%M"
     start, end = local_to_utc(entry["started"], fmt), local_to_utc(entry["ended"], fmt)
-    st = entry.get("stitch") or {}
     details = {"moon_start": entry.get("moon_start"), "moon_end": entry.get("moon_end"),
                "tiles_planned": entry.get("tiles_planned"), "tiles_captured": entry.get("tiles_captured"),
                "app_version": entry.get("version"), "outcome": entry.get("outcome") or None}
@@ -91,10 +161,8 @@ def import_moon_mosaic(con: sqlite3.Connection, run: Path, site_id: str | None =
             (digest, sid, "mosaic", str(jpeg), start, meta.get("ImageWidth"), meta.get("ImageHeight"),
              entry.get("camera"), "Celestron NexStar Evolution 8 EdgeHD",
              entry["exposure_ms"] / 1000 if entry.get("exposure_ms") is not None else None, entry.get("gain"),
-             entry.get("frames_per_tile"), None, 2032,
-             json.dumps({"stacker": st.get("stacker"), "tiles_stacked": st.get("tiles_stacked"),
-                         "frames_captured_is": "per tile", "frames_stacked": "not recorded by PSS output",
-                         "stitch": "Hugin", "orientation": st.get("orientation")}),
+             _uniform([t["frames_recorded"] for t in tiles]) or entry.get("frames_per_tile"), None, 2032,
+             json.dumps(_mosaic_processing(st, tiles)),
              json.dumps({"importer": "moon-mosaic", "run_log": str(log_path), "run_record": str(rec_path) if rec else None,
                          "tiff": str(run / st["image"]) if st.get("image") else None,
                          "times": "Run log local start/end, America/Los_Angeles"})))
@@ -190,3 +258,104 @@ def import_dwarf_folder(con: sqlite3.Connection, folder: Path, site_id: str | No
                     (sid, "stack", stacked, f"DWARF 3 {meta.get('LensModel', '')}".strip(), "DWARF 3",
                      meta.get("FocalLength"), *values.values()))
     return sid, None
+
+
+# ---- ASIStudio (ASICap capture + ASIVideoStack or other stacker output) ------------------------
+_ASI_PREFIX = r"(\d{4}-\d{2}-\d{2}-\d{4}_\d)-CapObj"
+
+
+def asi_settings(txt: Path) -> dict:
+    """The `key = value` capture settings ASICap writes beside each video (camera in the [header])."""
+    out: dict = {}
+    for line in txt.read_text(errors="replace").splitlines():
+        line = line.strip()
+        if line.startswith("[") and line.endswith("]"):
+            out["Camera"] = line[1:-1]
+        elif "=" in line:
+            k, _, v = line.partition("=")
+            out[k.strip()] = v.strip()
+    return out
+
+
+def _seconds(v: str | None) -> float | None:
+    """'1s', '22ms', '1500us' -> seconds."""
+    import re
+    m = re.fullmatch(r"([\d.]+)\s*(s|ms|us|µs)", (v or "").strip())
+    if not m:
+        return None
+    return float(m.group(1)) * {"s": 1, "ms": 1e-3, "us": 1e-6, "µs": 1e-6}[m.group(2)]
+
+
+def asi_capture_utc(settings: dict, prefix: str) -> tuple[str, str]:
+    """UTC capture start, and how it was read. ASICap's StartCapture carries a 'Z' but is local
+    time (TimeZone gives the offset in hours); the file name prefix is UTC to the minute."""
+    import re
+    name_utc = dt.datetime.strptime(prefix[:15], "%Y-%m-%d-%H%M").replace(tzinfo=dt.timezone.utc)
+    raw, tz = settings.get("StartCapture"), settings.get("TimeZone")
+    if raw and tz and re.fullmatch(r"-?\d+(\.\d+)?", tz):
+        local = dt.datetime.fromisoformat(raw.rstrip("Z")[:19])
+        utc = (local - dt.timedelta(hours=float(tz))).replace(tzinfo=dt.timezone.utc)
+        if abs((utc - name_utc).total_seconds()) <= 120:
+            return utc_iso(utc), "StartCapture (local, despite its 'Z') minus TimeZone; agrees with the UTC file name"
+    return utc_iso(name_utc), "UTC file name prefix (to the minute)"
+
+
+def import_asistudio(con: sqlite3.Connection, image: Path, site_id: str | None = "home-backyard",
+                     telescope: str | None = None) -> int:
+    """A processed ASIStudio image (e.g. ASIVideoStack_Output/<prefix>-CapObj_Surface_50_....jpg) -> session + asset.
+
+    Capture settings come from the matching <prefix>-CapObj.<ext>.txt; the stack percent from the
+    output name or the stacker's FITS header. Nothing about the target is assumed: identify features
+    on the review page. The telescope isn't recorded by ASIStudio, so it stays empty unless given.
+    """
+    import re
+    image = image.resolve()
+    if image.suffix.lower() not in (".jpg", ".jpeg", ".png", ".tif", ".tiff"):
+        raise ValueError(f"{image}: use a JPEG, PNG or TIFF output (browsers can't show {image.suffix})")
+    m = re.search(_ASI_PREFIX, image.name)
+    if not m:
+        raise ValueError(f"{image}: name doesn't start with an ASICap capture prefix (YYYY-MM-DD-HHMM_N-CapObj)")
+    prefix = m.group(1)
+    txts = [t for d in (image.parent, image.parent.parent) for t in sorted(d.glob(f"{prefix}-CapObj.*.txt"))]
+    if not txts:
+        raise ValueError(f"{image}: no {prefix}-CapObj.*.txt capture settings next to it or one folder up")
+    settings = asi_settings(txts[0])
+    start, how = asi_capture_utc(settings, prefix)
+    pm = re.search(r"_(Planet|Surface)_(\d{1,3})", image.name)
+    stack = {"stacker": None, "stack_percent": None}
+    fits = image.parent / f"{prefix}-CapObj_{pm.group(1)}_{pm.group(2)}.fit" if pm else None
+    if pm:
+        stack = {"stacker": "ASIVideoStack", "mode": pm.group(1), "stack_percent": int(pm.group(2))}
+    if fits and fits.exists():
+        hdr = fits.read_bytes()[:2880 * 4].decode("ascii", "replace")
+        cards = {hdr[i:i + 8].strip(): hdr[i + 10:i + 80].split("/")[0].strip().strip("'").strip()
+                 for i in range(0, len(hdr), 80)}
+        if cards.get("PERCENT"):
+            stack["stack_percent"] = int(float(cards["PERCENT"]))
+        if cards.get("SWCREATE"):
+            stack["stacker"] = cards["SWCREATE"]
+    frames = int(settings["FrameCount"]) if settings.get("FrameCount", "").isdigit() else None
+    w, h = (int(x) for x in re.findall(r"\d+", settings.get("Capture Area Size", ""))[:2]) if settings.get("Capture Area Size") else (None, None)
+    meta = exif(image)
+    digest = sha256(image)
+    external = f"asistudio:{prefix}"
+    if _existing(con, external, digest):
+        raise Skip(external)
+    with con:
+        sid = con.execute(
+            "INSERT INTO sessions (external_id, site_id, start_utc, instrument, source, created_utc) VALUES (?,?,?,?,?,?)",
+            (external, site_id, start, "evolution-single", "asistudio", now())).lastrowid
+        con.execute(
+            "INSERT INTO assets (sha256, session_id, kind, original_path, capture_utc, width, height, camera, telescope,"
+            " exposure_s, gain, frames_captured, frames_stacked, processing, provenance)"
+            " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (digest, sid, "stack", str(image), start, meta.get("ImageWidth") or w, meta.get("ImageHeight") or h,
+             settings.get("Camera"), telescope, _seconds(settings.get("Exposure")),
+             float(settings["Gain"]) if settings.get("Gain", "").replace(".", "").isdigit() else None, frames, None,
+             json.dumps({**stack, "frames_stacked_setting": round(frames * stack["stack_percent"] / 100)
+                         if frames and stack.get("stack_percent") else None,
+                         "colour_format": settings.get("Colour Format"), "flip": settings.get("Flip"),
+                         "orientation": f"camera flip: {settings.get('Flip') or 'not recorded'}"}),
+             json.dumps({"importer": "asistudio", "settings_file": str(txts[0]), "settings": settings,
+                         "time": how, "telescope": "given" if telescope else "not recorded by ASIStudio"})))
+    return sid

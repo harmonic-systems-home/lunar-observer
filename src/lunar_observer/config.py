@@ -8,7 +8,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 CATALOG = REPO / "catalog"
-SITE = REPO / "site"
+SITE = Path(os.environ.get("LUNAR_OBSERVER_SITE", REPO / "site"))  # tests point this elsewhere
 
 
 @dataclass

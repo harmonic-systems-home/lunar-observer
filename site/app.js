@@ -123,10 +123,14 @@ function viewJournal() {
         <span class="muted small">${esc(d.toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"}))} · ${esc(s.instrument)} · ${esc([s.site, s.approx_location && `(${s.approx_location})`].filter(Boolean).join(" "))}</span></h3>
       <p class="small">${[lun, moon, s.sky && `sky ${esc(s.sky)}`, s.seeing && `seeing ${esc(s.seeing)}`, s.transparency && `transparency ${s.transparency}/6`].filter(Boolean).join(" · ")}</p>
       ${s.notes ? `<p class="note small">${esc(s.notes)}</p>` : ""}
-      ${s.assets.map(a => `<figure><a href="${esc(a.image)}"><img src="${esc(a.image)}" loading="lazy"${a.width && a.height ? ` width="${a.width}" height="${a.height}"` : ""} alt="${esc(a.kind)} of the Moon, ${esc(s.start_local.slice(0, 10))}"></a>
+      ${s.assets.map(a => `<figure class="jfig${a.annotations?.length ? " has-marks" : ""}"><div class="jimg"><a href="${esc(a.image)}"><img src="${esc(a.image)}" loading="lazy"${a.width && a.height ? ` width="${a.width}" height="${a.height}"` : ""} alt="${esc(a.kind)} of the Moon, ${esc(s.start_local.slice(0, 10))}"></a>
+        ${(a.annotations || []).map(m => `<span class="jmark" style="left:${(m.x * 100).toFixed(3)}%;top:${(m.y * 100).toFixed(3)}%"><i></i><b>${esc(m.label)}</b></span>`).join("")}</div>
+        ${a.annotations?.length ? `<p class="small"><button type="button" class="jlabels" aria-pressed="false">Show ${a.annotations.length} labelled feature${a.annotations.length > 1 ? "s" : ""}</button>${a.annotated ? ` · <a href="${esc(a.annotated)}">labelled copy</a>` : ""}</p>` : ""}
         <figcaption>${[a.telescope, a.camera, a.exposure_s != null && `${+(a.exposure_s * 1000).toFixed(2)} ms`, a.gain != null && `gain ${a.gain}`,
           a.iso != null && `ISO ${a.iso}`, a.frames_captured != null && `${a.frames_captured} frames${a.processing?.frames_captured_is ? " " + esc(a.processing.frames_captured_is) : ""}`,
-          `stacked: ${a.frames_stacked ?? "not recorded"}`, a.processing?.stacker].filter(Boolean).map(esc).join(" · ")}</figcaption></figure>`).join("")}
+          a.frames_stacked != null ? `stacked: ${a.frames_stacked}`
+            : a.processing?.frames_stacked_per_tile_setting ? `stacked: best 25% (${a.processing.frames_stacked_per_tile_setting} per tile, stacker setting)`
+            : "stacked: not recorded", a.processing?.stacker].filter(Boolean).map(esc).join(" · ")}</figcaption></figure>`).join("")}
       ${s.observations.map(o => `<p class="small"><strong>${esc(o.modality)}</strong> ${esc(o.features.join(", "))}${o.description ? ": " + esc(o.description) : ""}</p>`).join("")}
     </article>`;
   }).join("")).join("");
@@ -146,6 +150,10 @@ function wireJournal() {
   // until the reader scrolls by hand.
   const unpin = () => { pinned = null; };
   ["wheel", "touchstart", "keydown", "pointerdown"].forEach(ev => window.addEventListener(ev, unpin, {passive: true}));
+  document.querySelectorAll(".jlabels").forEach(b => b.addEventListener("click", () => {
+    const fig = b.closest("figure"), on = fig.classList.toggle("show-marks");
+    b.setAttribute("aria-pressed", on); b.textContent = (on ? "Hide " : "Show ") + b.textContent.replace(/^(Show|Hide) /, "");
+  }));
   thumbs.forEach(t => t.addEventListener("click", () => {
     pinned = t.dataset.target;
     select(pinned);

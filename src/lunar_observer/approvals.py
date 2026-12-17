@@ -63,6 +63,7 @@ def withdraw_asset(cfg, con, aid: int, via: str, site_dir: Path = cfgmod.SITE) -
     if x["public_path"]:
         (site_dir / x["public_path"]).unlink(missing_ok=True)
         (site_dir / Path(x["public_path"]).parent / "thumbs" / Path(x["public_path"]).name).unlink(missing_ok=True)
+        (site_dir / Path(x["public_path"]).parent / "annotated" / (Path(x["public_path"]).stem + ".svg")).unlink(missing_ok=True)
     with con:
         con.execute("UPDATE assets SET public_approved_utc=NULL, public_path=NULL WHERE id=?", (aid,))
     _log(cfg, {"action": "withdraw-asset", "asset_id": aid, "removed_path": x["public_path"], "via": via})
