@@ -50,6 +50,7 @@ def approve_asset(cfg, con, aid: int, via: str, site_dir: Path = cfgmod.SITE) ->
     export.make_public_image(Path(x["original_path"]), site_dir / rel, cfg.approx_location())
     with con:
         con.execute("UPDATE assets SET public_approved_utc=?, public_path=? WHERE id=?", (now(), str(rel), aid))
+    export.ensure_thumbs(con, site_dir)
     _log(cfg, {"action": "approve-asset", "asset_id": aid, "published_path": f"site/{rel}",
                "source": x["original_path"], "via": via})
     return str(rel)
@@ -61,6 +62,7 @@ def withdraw_asset(cfg, con, aid: int, via: str, site_dir: Path = cfgmod.SITE) -
         raise SystemExit("no such asset")
     if x["public_path"]:
         (site_dir / x["public_path"]).unlink(missing_ok=True)
+        (site_dir / Path(x["public_path"]).parent / "thumbs" / Path(x["public_path"]).name).unlink(missing_ok=True)
     with con:
         con.execute("UPDATE assets SET public_approved_utc=NULL, public_path=NULL WHERE id=?", (aid,))
     _log(cfg, {"action": "withdraw-asset", "asset_id": aid, "removed_path": x["public_path"], "via": via})

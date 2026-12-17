@@ -220,6 +220,9 @@ def cmd_review_page(a, cfg):
 def cmd_export(a, cfg):
     cat = Catalog.load()
     con = _con(cfg)
+    if not a.dry_run:
+        for t in export.ensure_thumbs(con):
+            print(f"thumbnail {t}")
     files = export.build(cat, con, cfg.approx_location())
     changed = export.write(files, dry_run=a.dry_run)
     verb = "would change" if a.dry_run else "wrote"

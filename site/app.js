@@ -91,24 +91,79 @@ function renderReqTable() {
     }).join("") + `</tbody></table><p class="small muted">${rows.length} shown</p>`;
 }
 
+const fmtDay = (iso, opts) => new Date(iso).toLocaleDateString(undefined, opts);
+
 function viewJournal() {
   const S = D.journal.sessions;
   if (!S.length) return `<p>No published sessions yet. Sessions appear here once reviewed and approved.</p>`;
-  return S.map(s => {
+  // Group by Meeus Lunation Number (sessions arrive newest first).
+  const groups = [];
+  for (const s of S) {
+    const ln = s.lunation ? s.lunation.ln : null;
+    if (!groups.length || groups[groups.length - 1].ln !== ln) groups.push({ln, lun: s.lunation, sessions: []});
+    groups[groups.length - 1].sessions.push(s);
+  }
+  const lnTitle = g => g.ln == null ? "Lunation unknown"
+    : `LN ${g.ln} <span class="muted">· new Moon ${esc(fmtDay(g.lun.new_moon_utc, {month: "short", day: "numeric", year: "numeric"}))}</span>`;
+  const rail = groups.map(g => `<div class="jgroup"><div class="jln">${lnTitle(g)}</div>
+    ${g.sessions.map(s => s.assets.map(a => `<button type="button" class="jthumb" data-target="journal-${s.id}" title="${esc(s.instrument)}">
+      <img src="${esc(a.thumb || a.image)}" alt="" loading="lazy">
+      <span>${esc(fmtDay(s.start_local, {month: "short", day: "numeric"}))}${s.lunation ? ` · day ${s.lunation.age_days.toFixed(1)}` : ""}</span>
+    </button>`).join("")).join("")}</div>`).join("");
+  const entries = groups.map(g => `<h2 class="jlnhead">${lnTitle(g)}</h2>` + g.sessions.map(s => {
     const d = new Date(s.start_local);
     const moon = s.moon ? `Moon ${s.moon.lit_percent}% lit (${esc(s.moon.phase)}), ${Math.round(s.moon.altitude_deg)}° up` : "";
-    return `<article class="card" id="journal-${s.id}" style="margin-bottom:12px">
+    const lun = s.lunation ? `LN ${s.lunation.ln}, day ${s.lunation.age_days.toFixed(1)} of the lunation` : "";
+    return `<article class="card jentry" id="journal-${s.id}">
       <h3>${esc(d.toLocaleDateString(undefined, {weekday: "short", year: "numeric", month: "short", day: "numeric"}))}
         <span class="muted small">${esc(d.toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"}))} · ${esc(s.instrument)} · ${esc([s.site, s.approx_location && `(${s.approx_location})`].filter(Boolean).join(" "))}</span></h3>
-      <p class="small">${[moon, s.sky && `sky ${esc(s.sky)}`, s.seeing && `seeing ${esc(s.seeing)}`, s.transparency && `transparency ${s.transparency}/6`].filter(Boolean).join(" · ")}</p>
+      <p class="small">${[lun, moon, s.sky && `sky ${esc(s.sky)}`, s.seeing && `seeing ${esc(s.seeing)}`, s.transparency && `transparency ${s.transparency}/6`].filter(Boolean).join(" · ")}</p>
       ${s.notes ? `<p class="note small">${esc(s.notes)}</p>` : ""}
-      ${s.assets.map(a => `<figure><a href="${esc(a.image)}"><img src="${esc(a.image)}" loading="lazy" alt="${esc(a.kind)} of the Moon, ${esc(s.start_local.slice(0, 10))}"></a>
+      ${s.assets.map(a => `<figure><a href="${esc(a.image)}"><img src="${esc(a.image)}" loading="lazy"${a.width && a.height ? ` width="${a.width}" height="${a.height}"` : ""} alt="${esc(a.kind)} of the Moon, ${esc(s.start_local.slice(0, 10))}"></a>
         <figcaption>${[a.telescope, a.camera, a.exposure_s != null && `${+(a.exposure_s * 1000).toFixed(2)} ms`, a.gain != null && `gain ${a.gain}`,
           a.iso != null && `ISO ${a.iso}`, a.frames_captured != null && `${a.frames_captured} frames${a.processing?.frames_captured_is ? " " + esc(a.processing.frames_captured_is) : ""}`,
           `stacked: ${a.frames_stacked ?? "not recorded"}`, a.processing?.stacker].filter(Boolean).map(esc).join(" · ")}</figcaption></figure>`).join("")}
       ${s.observations.map(o => `<p class="small"><strong>${esc(o.modality)}</strong> ${esc(o.features.join(", "))}${o.description ? ": " + esc(o.description) : ""}</p>`).join("")}
     </article>`;
-  }).join("");
+  }).join("")).join("");
+  return `<p class="muted small">Grouped by Meeus Lunation Number (LN 0 began with the new Moon of 2000 January 6).
+    Day = days since that lunation's new Moon.</p>
+    <div class="journal"><aside class="jrail" aria-label="Sessions">${rail}</aside><div class="jentries">${entries}</div></div>`;
+}
+
+let journalScroll = null;
+function wireJournal() {
+  const rail = $(".jrail");
+  if (!rail) return;
+  const thumbs = [...rail.querySelectorAll(".jthumb")];
+  const entries = [...document.querySelectorAll(".jentry")];
+  thumbs.forEach(t => t.addEventListener("click", () => {
+    document.getElementById(t.dataset.target)?.scrollIntoView({behavior: "smooth", block: "start"});
+    history.replaceState(null, "", "#" + t.dataset.target);
+  }));
+  let current = null, queued = false;
+  const update = () => {
+    queued = false;
+    if (!document.body.contains(rail)) return;
+    const line = window.innerHeight * 0.3;
+    let active = entries[0];
+    for (const e of entries) { if (e.getBoundingClientRect().top <= line) active = e; else break; }
+    if (!active || active.id === current) return;
+    current = active.id;
+    thumbs.forEach(t => t.classList.toggle("on", t.dataset.target === current));
+    const t = thumbs.find(x => x.dataset.target === current);
+    if (!t) return;
+    // Keep the active thumbnail visible inside the rail without moving the page.
+    const r = rail.getBoundingClientRect(), b = t.getBoundingClientRect();
+    if (rail.scrollHeight > rail.clientHeight + 1 && (b.top < r.top || b.bottom > r.bottom))
+      rail.scrollTop += b.top - r.top - (rail.clientHeight - b.height) / 2;
+    if (rail.scrollWidth > rail.clientWidth + 1 && (b.left < r.left || b.right > r.right))
+      rail.scrollLeft += b.left - r.left - (rail.clientWidth - b.width) / 2;
+  };
+  if (journalScroll) window.removeEventListener("scroll", journalScroll);
+  journalScroll = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  window.addEventListener("scroll", journalScroll, {passive: true});
+  update();
 }
 
 function viewEffort() {
@@ -167,6 +222,7 @@ function route() {
     ["#f-path", "#f-state", "#f-method", "#f-text"].forEach(s => $(s).addEventListener("input", renderReqTable));
     renderReqTable();
   }
+  if (view === "journal") wireJournal();
   if (anchor) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
 window.addEventListener("hashchange", route);

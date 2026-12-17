@@ -14,6 +14,7 @@ import tempfile
 from pathlib import Path
 
 from . import estimate as est
+from . import lunation
 from .catalog import Catalog
 from .config import SITE
 from .db import now
@@ -24,6 +25,7 @@ SCHEMA_VERSION = 1
 REQ_FIELDS = ("id", "program", "number", "name", "section", "level", "kind", "credit", "choose", "substitute",
               "lighting", "evidence", "together", "repeat_of", "repeats", "features", "summary", "bonus")
 MAX_EDGE = 2000
+THUMB_EDGE = 360
 
 
 def _local(utc: str | None) -> str | None:
@@ -73,7 +75,8 @@ def progress_json(cat: Catalog, con: sqlite3.Connection) -> dict:
     return out
 
 
-def journal_json(cat: Catalog, con: sqlite3.Connection, approx: tuple[int, int] | None = None) -> dict:
+def journal_json(cat: Catalog, con: sqlite3.Connection, approx: tuple[int, int] | None = None,
+                 site_dir: Path = SITE) -> dict:
     labels = {k: m["label"] for k, m in cat.effort["methods"].items()}
     sessions = []
     for s in con.execute(
@@ -81,7 +84,7 @@ def journal_json(cat: Catalog, con: sqlite3.Connection, approx: tuple[int, int] 
             " WHERE s.public_approved_utc IS NOT NULL ORDER BY s.start_utc DESC"):
         details = json.loads(s["details"]) if s["details"] else {}
         assets = [{
-            "image": a["public_path"], "kind": a["kind"], "capture_local": _local(a["capture_utc"]),
+            "image": a["public_path"], "thumb": thumb_rel(a["public_path"], site_dir), "kind": a["kind"], "capture_local": _local(a["capture_utc"]),
             "camera": a["camera"], "telescope": a["telescope"], "exposure_s": a["exposure_s"], "gain": a["gain"],
             "iso": a["iso"], "frames_captured": a["frames_captured"], "frames_stacked": a["frames_stacked"],
             "width": a["width"], "height": a["height"],
@@ -98,7 +101,8 @@ def journal_json(cat: Catalog, con: sqlite3.Connection, approx: tuple[int, int] 
             "id": s["id"], "start_local": _local(s["start_utc"]), "end_local": _local(s["end_utc"]),
             "site": s["public_label"], "approx_location": approx_label(approx), "instrument": labels.get(s["instrument"], s["instrument"]),
             "sky": s["sky"], "seeing": s["seeing"], "transparency": s["transparency"], "notes": s["notes"],
-            "moon": details.get("moon_start"), "assets": assets, "observations": obs})
+            "moon": details.get("moon_start"), "assets": assets, "observations": obs,
+            "lunation": lunation.lunation(dt.datetime.fromisoformat(s["start_utc"].replace("Z", "+00:00")))})
     return {"schema": SCHEMA_VERSION, "sessions": sessions}
 
 
@@ -140,6 +144,28 @@ def gps_args(approx: tuple[int, int] | None) -> list[str]:
     lat, lon = approx
     return [f"-GPSLatitude={abs(lat)}", f"-GPSLatitudeRef={'N' if lat >= 0 else 'S'}",
             f"-GPSLongitude={abs(lon)}", f"-GPSLongitudeRef={'E' if lon >= 0 else 'W'}"]
+
+
+def thumb_rel(public_path: str | None, site_dir: Path = SITE) -> str | None:
+    """Thumbnail path (relative to site/) for a public image, if the thumbnail exists."""
+    if not public_path:
+        return None
+    t = Path(public_path).parent / "thumbs" / Path(public_path).name
+    return str(t) if (site_dir / t).exists() else public_path
+
+
+def ensure_thumbs(con: sqlite3.Connection, site_dir: Path = SITE) -> list[str]:
+    """Make missing thumbnails for approved images, from the already-sanitized public copy."""
+    made = []
+    for (pp,) in con.execute("SELECT public_path FROM assets WHERE public_approved_utc IS NOT NULL AND public_path IS NOT NULL"):
+        src, t = site_dir / pp, site_dir / Path(pp).parent / "thumbs" / Path(pp).name
+        if src.exists() and not t.exists():
+            t.parent.mkdir(parents=True, exist_ok=True)
+            subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "80", "-Z", str(THUMB_EDGE), str(src),
+                            "--out", str(t)], check=True, capture_output=True)
+            subprocess.run(["exiftool", "-q", "-overwrite_original", "-all=", "--ICC_Profile:all", str(t)], check=True)
+            made.append(str(t))
+    return made
 
 
 def make_public_image(src: Path, dest: Path, approx: tuple[int, int] | None = None) -> None:
