@@ -146,8 +146,8 @@ body.viewing { overflow: hidden; }
 .viewer .vcontent .jimg img { width: 100%; height: 100%; max-width: none; max-height: none; border-radius: 0; display: block; user-select: none; -webkit-user-drag: none; }
 .viewer .vhint { font-size: 12px; color: #999; padding: 4px 14px 8px; }
 /* Labels keep their size while the image is zoomed */
-.viewer .jmark { transform: translate(-50%, -50%) scale(calc(1 / var(--z))); }
-.viewer svg text { transform-box: fill-box; transform-origin: center; transform: scale(calc(1.4 / var(--z))); }
+.viewer .jmark { transform: translate(-50%, -50%) rotate(calc(-1 * var(--rot, 0deg))) scale(calc(1 / var(--z))); }
+.viewer svg text { transform-box: fill-box; transform-origin: center; transform: rotate(calc(-1 * var(--rot, 0deg))) scale(calc(1.4 / var(--z))); }
 /* non-scaling strokes ignore the viewer's CSS zoom, so undo it here */
 .viewer .cpieces path { stroke-width: calc(2px / var(--z)); }
 .viewer .cgrid .gminor, .viewer .cgrid .glimb { stroke-width: calc(1px / var(--z)); }
@@ -159,10 +159,6 @@ body.viewing { overflow: hidden; }
 .viewer .vmeasure[aria-pressed=true] { background: #ffcc33; color: #000; border-color: #ffcc33; }
 .viewer .vstage.measuring { cursor: crosshair; }
 .viewer .vmline { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: hidden; }
-.viewer .vmline line.meas { stroke: #ffcc33; stroke-width: calc(2px / var(--z)); }
-.viewer .vmline line.guide { stroke: #7fdcff; stroke-width: calc(1.6px / var(--z)); stroke-dasharray: calc(10px / var(--z)) calc(5px / var(--z)); }
-.viewer .vmline circle.cross { fill: none; stroke: #5fd0ff; stroke-width: calc(1.5px / var(--z)); r: calc(6px / var(--z)); }
-.viewer .vmline circle.end { fill: none; stroke: #ffcc33; stroke-width: calc(2px / var(--z)); r: calc(5px / var(--z)); }
 .viewer .vread { position: absolute; left: 12px; bottom: 12px; max-width: min(560px, calc(100% - 24px)); background: rgba(10, 10, 12, .88);
   border: 1px solid #444; border-radius: 8px; padding: 8px 12px; font-size: 13px; line-height: 1.45; color: #eee; }
 .viewer .vread .muted { color: #9a9a9a; }
@@ -172,3 +168,17 @@ body.viewing { overflow: hidden; }
 .viewer .vmodes { display: inline-flex; gap: 6px; }
 .viewer .vmeasure[data-mode=guide][aria-pressed=true] { background: #5fd0ff; border-color: #5fd0ff; color: #000; }
 .viewer .vclear { background: none; border: 1px solid #666; color: #ccc; border-radius: 6px; padding: 2px 8px; cursor: pointer; font: inherit; font-size: 12px; }
+
+/* Viewer aids: measuring line, guide segments (with their extensions), circles; handles keep their size */
+.viewer .vrotor { position: absolute; inset: 0; transform-origin: 50% 50%; }
+.viewer .vmline line.meas { stroke: #ffcc33; stroke-width: calc(2px / var(--k)); }
+.viewer .vmline line.guide { stroke: #7fdcff; stroke-width: calc(1.8px / var(--k)); }
+.viewer .vmline line.gext { stroke: #7fdcff; stroke-opacity: .55; stroke-width: calc(1px / var(--k)); stroke-dasharray: calc(8px / var(--k)) calc(6px / var(--k)); }
+.viewer .vmline path.circ { fill: none; stroke: #ff9ad5; stroke-width: calc(1.8px / var(--k)); }
+.viewer .vmline .sel { stroke-width: calc(3px / var(--k)); }
+.viewer .vmline circle.ctr { fill: #ff9ad5; stroke: #000; stroke-width: calc(1px / var(--k)); r: calc(3.5px / var(--k)); }
+.viewer .vmline circle.cross { fill: none; stroke: #7fdcff; stroke-width: calc(1.5px / var(--k)); r: calc(6px / var(--k)); }
+.viewer .vmline circle.h { fill: rgba(0,0,0,.35); stroke: #ffcc33; stroke-width: calc(2px / var(--k)); r: calc(6px / var(--k)); }
+.viewer .vmline circle.h.g { stroke: #7fdcff; }
+.viewer .vmline circle.h.c { stroke: #ff9ad5; }
+.viewer .vmeasure[data-mode=circle][aria-pressed=true] { background: #ff9ad5; border-color: #ff9ad5; color: #000; }

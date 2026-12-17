@@ -558,7 +558,7 @@ function wireJournal() {
   ["wheel", "touchstart", "keydown", "pointerdown"].forEach(ev => window.addEventListener(ev, unpin, {passive: true}));
   // Zoom: clicking a photo (or "Zoom") opens the viewer on the full-resolution file. Not while marking.
   const zoom = fig => { const geo = fig.dataset.geo ? JSON.parse(fig.dataset.geo) : null;
-    openViewer(fig, {title: fig.dataset.title || "", geo, sunFor: sunFinder(fig, geo),
+    openViewer(fig, {title: fig.dataset.title || "", geo, sunFor: sunFinder(fig, geo), features: D.catalog.features,
       tools: [...fig.querySelectorAll(".jtools .vt label")].map(l => l.outerHTML).join(" "), onOpen: applyPrefs}); };
   document.querySelectorAll(".jfig a.zoomable").forEach(a => a.addEventListener("click", e => {
     const fig = a.closest(".jfig");

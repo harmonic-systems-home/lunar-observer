@@ -32,6 +32,19 @@ export function unproject(geo, px, py) {
            lon: ((geo.sub_earth_lon + Math.atan2(x, z1) / RAD + 540) % 360) - 180 };
 }
 
+// Points on the sphere: the great-circle midpoint, the angle between two points (radians), and the point a
+// given angle away on a bearing (degrees clockwise from north).
+const vec = p => [Math.cos(p.lat * RAD) * Math.cos(p.lon * RAD), Math.cos(p.lat * RAD) * Math.sin(p.lon * RAD), Math.sin(p.lat * RAD)];
+const unvec = ([x, y, z]) => { const n = Math.hypot(x, y, z) || 1; return { lat: Math.asin(z / n) / RAD, lon: Math.atan2(y, x) / RAD }; };
+export const midpoint = (a, b) => { const u = vec(a), w = vec(b); return unvec([u[0] + w[0], u[1] + w[1], u[2] + w[2]]); };
+export const angleBetween = (a, b) => surfaceKm(a, b) / MOON_KM;
+export function destination(p, bearingDeg, rho) {
+  const p1 = p.lat * RAD, l1 = p.lon * RAD, br = bearingDeg * RAD;
+  const p2 = Math.asin(Math.sin(p1) * Math.cos(rho) + Math.cos(p1) * Math.sin(rho) * Math.cos(br));
+  const l2 = l1 + Math.atan2(Math.sin(br) * Math.sin(rho) * Math.cos(p1), Math.cos(rho) - Math.sin(p1) * Math.sin(p2));
+  return { lat: p2 / RAD, lon: ((l2 / RAD + 540) % 360) - 180 };
+}
+
 // Great-circle distance on the Moon, km.
 export function surfaceKm(a, b) {
   const p1 = a.lat * RAD, p2 = b.lat * RAD, dp = p2 - p1, dl = (b.lon - a.lon) * RAD;
@@ -96,47 +109,58 @@ export function findSVG(geo, W, f) {
 // ---- viewer -----------------------------------------------------------------------------------------------
 // fig: a .jfig with data-w, data-h, data-full. tools: HTML for the toolbar (the overlay checkboxes).
 // geo: the image's selenographic reference (or null); sunFor(lat, lon, px, py): the sub-solar point {lat, lon, how}
-// that applies there (or null).
-export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, sunFor = () => null } = {}) {
+// that applies there (or null); features: catalogue features [{name, sel_lat, sel_lon, diameter_km}] for the
+// circle tool's "nearest crater".
+export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, sunFor = () => null, features = [] } = {}) {
   const W = +fig.dataset.w, H = +fig.dataset.h, full = fig.dataset.full;
   const v = document.createElement("div");
   v.className = "viewer " + [...fig.classList].filter(c => c.startsWith("show-") || c === "always-marks").join(" ");
   v.setAttribute("role", "dialog"); v.setAttribute("aria-modal", "true"); v.setAttribute("aria-label", title || "Image viewer");
   v.innerHTML = `<div class="vbar"><strong class="vtitle"></strong><span class="vtools">${tools}</span>
-      <span class="vmodes"><button type="button" class="vmeasure" data-mode="measure" aria-pressed="false" title="Drag a line to measure; its ends snap to guide-line crossings">📏 Measure</button>
-      <button type="button" class="vmeasure" data-mode="guide" aria-pressed="false" title="Drag guide lines along edges (shadow sides); where two cross, measuring snaps to the crossing">⟋ Guide lines</button>
-      <button type="button" class="vclear" hidden>Clear guides</button></span>
+      ${geo ? `<label title="Turn the image so lunar north is up"><input type="checkbox" class="vnorth"> North up</label>` : ""}
+      <span class="vmodes"><button type="button" class="vmeasure" data-mode="measure" aria-pressed="false" title="Drag a line to measure; its ends snap to guide crossings and circle centres">📏 Measure</button>
+      <button type="button" class="vmeasure" data-mode="guide" aria-pressed="false" title="Drag guide segments along edges (a shadow's sides); measuring snaps to where their lines cross">⟋ Guides</button>
+      <button type="button" class="vmeasure" data-mode="circle" aria-pressed="false" title="Drag across a crater from rim to rim; scroll over it (or Shift+scroll) to resize">◯ Circle</button>
+      <button type="button" class="vclear" hidden>Clear</button></span>
       <span class="vzoom muted"></span>${full ? `<a href="${full}" target="_blank" rel="noopener">Open the file</a>` : ""}
       <button type="button" class="vclose" aria-label="Close">✕</button></div>
-    <div class="vstage"><div class="vcontent"></div><div class="vread" hidden></div></div>
-    <div class="vhint">Scroll or pinch to zoom · drag to move · double-click to zoom in or out · Esc to close</div>`;
+    <div class="vstage"><div class="vcontent"><div class="vrotor"></div></div><div class="vread" hidden></div></div>
+    <div class="vhint">Scroll or pinch to zoom · drag to move · double-click to zoom · drag a handle to adjust, the middle of a line to move it · Delete removes the selected aid · Esc closes</div>`;
   v.querySelector(".vtitle").textContent = title;
-  const content = v.querySelector(".vcontent");
+  const content = v.querySelector(".vcontent"), rotor = v.querySelector(".vrotor");
   const jimg = fig.querySelector(".jimg").cloneNode(true);
   const link = jimg.querySelector("a.zoomable"), img = link.querySelector("img");
   link.replaceWith(img);
   ["srcset", "sizes", "loading"].forEach(k => img.removeAttribute(k));
   if (full && !img.currentSrc?.endsWith(full)) { const pre = new Image(); pre.onload = () => { img.src = full; }; pre.src = full; }
-  content.append(jimg);
+  rotor.append(jimg);
   const msvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   msvg.setAttribute("class", "vmline"); msvg.setAttribute("viewBox", `0 0 ${W} ${H}`); msvg.setAttribute("preserveAspectRatio", "none");
   jimg.append(msvg);
   document.body.append(v); document.body.classList.add("viewing");
   const stage = v.querySelector(".vstage"), zl = v.querySelector(".vzoom");
 
-  let z = 1, tx = 0, ty = 0, base = 1, moved = 0;
-  const maxZ = () => Math.max(4, 3 / base);                    // well past one image pixel per screen pixel
-  const fit = () => { base = Math.min(stage.clientWidth / W, stage.clientHeight / H);
+  // ---- view: translate + zoom on .vcontent, rotation (north up) on .vrotor about the image centre ----
+  let z = 1, tx = 0, ty = 0, base = 1, moved = 0, rot = 0;
+  const bw = () => Math.abs(W * Math.cos(rot * RAD)) + Math.abs(H * Math.sin(rot * RAD));   // rotated bounding box
+  const bh = () => Math.abs(W * Math.sin(rot * RAD)) + Math.abs(H * Math.cos(rot * RAD));
+  const maxZ = () => Math.max(4, 3 / base);
+  const fit = () => { base = Math.min(stage.clientWidth / bw(), stage.clientHeight / bh());
     content.style.width = `${W * base}px`; content.style.height = `${H * base}px`; };
   const clamp = () => {
-    const sw = stage.clientWidth, sh = stage.clientHeight, cw = W * base * z, ch = H * base * z;
-    tx = cw <= sw ? (sw - cw) / 2 : Math.min(0, Math.max(sw - cw, tx));
-    ty = ch <= sh ? (sh - ch) / 2 : Math.min(0, Math.max(sh - ch, ty));
+    const sw = stage.clientWidth, sh = stage.clientHeight, k = z * base;
+    const cx = tx + k * W / 2, cy = ty + k * H / 2, w = k * bw(), h = k * bh();
+    const ncx = w <= sw ? sw / 2 : Math.min(w / 2, Math.max(sw - w / 2, cx));
+    const ncy = h <= sh ? sh / 2 : Math.min(h / 2, Math.max(sh - h / 2, cy));
+    tx = ncx - k * W / 2; ty = ncy - k * H / 2;
   };
   const apply = () => {
     clamp();
     content.style.transform = `translate(${tx}px, ${ty}px) scale(${z})`;
     content.style.setProperty("--z", z);
+    content.style.setProperty("--k", z * base);                       // screen px per image px, for the aids' strokes
+    rotor.style.transform = `rotate(${rot}deg)`;
+    content.style.setProperty("--rot", `${rot}deg`);
     zl.textContent = `${Math.round(z * base * devicePixelRatio * 100)}% of full size`;
   };
   const zoomAt = (nz, px, py) => {
@@ -144,29 +168,35 @@ export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, su
     tx = px - (px - tx) * nz / z; ty = py - (py - ty) * nz / z; z = nz; apply();
   };
   const local = e => { const r = stage.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  const toImage = e => {                                 // screen -> image pixels, undoing zoom, pan and rotation
+    const [sx, sy] = local(e), k = z * base, t = rot * RAD;
+    const u = (sx - tx) / k - W / 2, w = (sy - ty) / k - H / 2;
+    return [u * Math.cos(t) + w * Math.sin(t) + W / 2, -u * Math.sin(t) + w * Math.cos(t) + H / 2];
+  };
+  const north = v.querySelector(".vnorth");
+  if (north) {
+    try { north.checked = localStorage.getItem("lo-northup") === "1"; } catch {}
+    const setRot = () => { rot = north.checked ? geo.north_deg : 0; z = 1; fit(); apply(); };
+    north.addEventListener("change", () => { try { localStorage.setItem("lo-northup", north.checked ? "1" : "0"); } catch {} setRot(); });
+    if (north.checked) rot = geo.north_deg;
+  }
 
-  stage.addEventListener("wheel", e => {
-    e.preventDefault();
-    const [x, y] = local(e);
-    zoomAt(z * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0025)), x, y);   // ctrlKey: a trackpad pinch
-  }, { passive: false });
-  // ---- measuring, with graphical alignment aids: guide lines drawn along edges (a shadow's two sides,
-  // say), extended across the image; measuring snaps to where two of them cross ----
-  let mode = null, line = null, guides = [], drawing = null, drawingGuide = null;
+  // ---- aids: a measuring line, guide segments (graphical alignment aids) and circles, all in image pixels.
+  // Handles at the ends adjust; the middle of a line moves it; a circle has a centre and a side handle. ----
+  let mode = null, line = null, guides = [], circles = [], sel = null, drag = null;
   const read = v.querySelector(".vread"), clearBtn = v.querySelector(".vclear");
-  const toImage = e => { const r = stage.getBoundingClientRect();
-    return [(e.clientX - r.left - tx) / (base * z), (e.clientY - r.top - ty) / (base * z)]; };
   v.querySelectorAll("[data-mode]").forEach(b => b.addEventListener("click", () => {
     mode = mode === b.dataset.mode ? null : b.dataset.mode;
     v.querySelectorAll("[data-mode]").forEach(x => x.setAttribute("aria-pressed", x.dataset.mode === mode));
     stage.classList.toggle("measuring", Boolean(mode));
-    drawLine();
+    draw();
   }));
-  clearBtn.addEventListener("click", () => { guides = []; drawLine(); });
+  clearBtn.addEventListener("click", () => { line = null; guides = []; circles = []; sel = null; draw(); });
+  const tol = () => 12 / (base * z);
   const crossings = () => {
     const out = [];
     for (let i = 0; i < guides.length; i++) for (let j = i + 1; j < guides.length; j++) {
-      const [[x1, y1], [x2, y2]] = guides[i], [[x3, y3], [x4, y4]] = guides[j];
+      const [x1, y1] = guides[i].a, [x2, y2] = guides[i].b, [x3, y3] = guides[j].a, [x4, y4] = guides[j].b;
       const d = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4);
       if (Math.abs(d) < 1e-9) continue;
       const t = ((x1 - x3) * (y3 - y4) - (y1 - y3) * (x3 - x4)) / d;
@@ -175,26 +205,96 @@ export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, su
     }
     return out;
   };
-  const snap = p => {                                    // to a crossing within ~14 screen pixels
-    const tol = 14 / (base * z);
-    let best = null, bd = tol;
-    for (const c of crossings()) { const d = Math.hypot(c[0] - p[0], c[1] - p[1]); if (d < bd) { bd = d; best = c; } }
+  const snap = p => {                                    // to a guide crossing or a circle's centre
+    let best = null, bd = 14 / (base * z);
+    for (const c of [...crossings(), ...circles.map(c => c.c)]) {
+      const d = Math.hypot(c[0] - p[0], c[1] - p[1]); if (d < bd) { bd = d; best = c; }
+    }
     return best ? [...best] : p;
   };
-  const extend = ([[x1, y1], [x2, y2]]) => {             // a guide's line across the whole image
-    const L = Math.hypot(x2 - x1, y2 - y1) || 1, k = (W + H) * 2 / L;
+  const segDist = (p, a, b) => {
+    const dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy || 1;
+    const t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L));
+    return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy);
+  };
+  // A circle is a circle on the Moon (centre and angular radius) drawn as it projects: an ellipse toward the
+  // limb, so it fits a crater or a whole mare. Without a coordinate reference it's a plain image circle.
+  function shape(c) {
+    if (c.s) {
+      const q = project(geo, c.s.lat, c.s.lon); c.c = [q.x, q.y];
+      const ring = []; for (let k = 0; k <= 120; k++) { const d = destination(c.s, k * 3, c.s.rho), r = project(geo, d.lat, d.lon); ring.push(r); }
+      c.pts = ring.filter(r => r.z > 0).map(r => [r.x, r.y]);
+      c.path = polylines(ring);
+      const e = destination(c.s, 90, c.s.rho), r = project(geo, e.lat, e.lon); c.sideP = [r.x, r.y];
+    } else {
+      c.pts = []; for (let k = 0; k <= 120; k++) c.pts.push([c.c[0] + c.r * Math.cos(k * 3 * RAD), c.c[1] + c.r * Math.sin(k * 3 * RAD)]);
+      c.path = "M" + c.pts.map(q => q.map(n => n.toFixed(1)).join(",")).join("L"); c.sideP = [c.c[0] + c.r, c.c[1]];
+    }
+    return c;
+  }
+  const side = c => c.sideP;
+  const inPoly = (p, poly) => { let ins = false;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [xi, yi] = poly[i], [xj, yj] = poly[j];
+      if ((yi > p[1]) !== (yj > p[1]) && p[0] < (xj - xi) * (p[1] - yi) / (yj - yi) + xi) ins = !ins; }
+    return ins; };
+  const rimDist = (p, c) => Math.min(...c.pts.map(q => Math.hypot(q[0] - p[0], q[1] - p[1])));
+  function hit(p) {                                      // handles first, then bodies
+    const T = tol(), near = q => Math.hypot(q[0] - p[0], q[1] - p[1]) < T;
+    for (const c of circles) if (near(side(c))) return { kind: "circle", obj: c, part: "move" };   // the centre is a snap point, not a handle
+    if (line) for (const k of ["a", "b"]) if (near(line[k])) return { kind: "line", obj: line, part: k };
+    for (const g of guides) for (const k of ["a", "b"]) if (near(g[k])) return { kind: "guide", obj: g, part: k };
+    if (line && segDist(p, line.a, line.b) < T) return { kind: "line", obj: line, part: "body" };
+    for (const g of guides) if (segDist(p, g.a, g.b) < T) return { kind: "guide", obj: g, part: "body" };
+    for (const c of circles) if (rimDist(p, c) < T || inPoly(p, c.pts)) return { kind: "circle", obj: c, part: "select" };
+    return null;
+  }
+  const extend = g => {
+    const [x1, y1] = g.a, [x2, y2] = g.b, L = Math.hypot(x2 - x1, y2 - y1) || 1, k = (W + H) * 2 / L;
     return [x1 - (x2 - x1) * k, y1 - (y2 - y1) * k, x2 + (x2 - x1) * k, y2 + (y2 - y1) * k].map(n => n.toFixed(1));
   };
-  function drawLine() {
-    clearBtn.hidden = !guides.length;
-    let h = guides.map(g => { const [a, b, c, d] = extend(g); return `<line class="guide" x1="${a}" y1="${b}" x2="${c}" y2="${d}"/>`; }).join("")
-      + crossings().map(([x, y]) => `<circle class="cross" cx="${x}" cy="${y}" r="1"/>`).join("");
-    if (line) {
-      const [[x1, y1], [x2, y2]] = line;
-      h += `<line class="meas" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><circle class="end" cx="${x1}" cy="${y1}" r="1"/><circle class="end" cx="${x2}" cy="${y2}" r="1"/>`;
-      read.hidden = false; read.innerHTML = readout(x1, y1, x2, y2);
-    } else read.hidden = true;
+  const handle = (p, cls = "") => `<circle class="h ${cls}" cx="${p[0]}" cy="${p[1]}" r="1"/>`;
+  function draw() {
+    clearBtn.hidden = !(line || guides.length || circles.length);
+    let h = "";
+    for (const g of guides) {
+      const [a, b, c, d] = extend(g), on = sel?.obj === g ? " sel" : "";
+      h += `<line class="gext" x1="${a}" y1="${b}" x2="${c}" y2="${d}"/>`
+        + `<line class="guide${on}" x1="${g.a[0]}" y1="${g.a[1]}" x2="${g.b[0]}" y2="${g.b[1]}"/>` + handle(g.a, "g") + handle(g.b, "g");
+    }
+    h += crossings().map(([x, y]) => `<circle class="cross" cx="${x}" cy="${y}" r="1"/>`).join("");
+    for (const c of circles) {
+      const on = sel?.obj === c ? " sel" : "";
+      h += `<path class="circ${on}" d="${c.path}"/><circle class="ctr" cx="${c.c[0]}" cy="${c.c[1]}" r="1"/>` + handle(side(c), "c");
+    }
+    if (line) h += `<line class="meas${sel?.obj === line ? " sel" : ""}" x1="${line.a[0]}" y1="${line.a[1]}" x2="${line.b[0]}" y2="${line.b[1]}"/>` + handle(line.a) + handle(line.b);
     msvg.innerHTML = h;
+    const showCircle = sel?.kind === "circle" ? sel.obj : (!line && circles.length ? circles[circles.length - 1] : null);
+    if (showCircle) { read.hidden = false; read.innerHTML = circleReadout(showCircle); }
+    else if (line) { read.hidden = false; read.innerHTML = readout(line.a[0], line.a[1], line.b[0], line.b[1]); }
+    else read.hidden = true;
+  }
+  const drawLine = draw;                                 // the readout's tabs redraw through this
+  const dmsC = (v, p, n) => `${Math.abs(v).toFixed(2)}°${v >= 0 ? p : n}`;
+  function circleReadout(c) {
+    if (!c.s) return `Circle: <strong>${(2 * c.r).toFixed(0)} px</strong> across<br><span class="muted">`
+      + (geo ? "Draw it with both ends on the Moon to get km." : "This image has no coordinate reference, so no km.") + `</span>`;
+    const ctr = { lat: c.s.lat, lon: c.s.lon }, km = 2 * c.s.rho * MOON_KM;
+    const pxAcross = Math.max(...c.pts.map(q => Math.hypot(q[0] - c.c[0], q[1] - c.c[1]))) * 2;
+    const rows = [`Diameter <strong>${km < 10 ? km.toFixed(2) : km.toFixed(1)} km</strong> on the surface`
+      + ` <span class="muted">(${pxAcross.toFixed(0)} px at its widest; ±${(km / Math.max(pxAcross, 1)).toFixed(2)} km per pixel)</span>`,
+      `Centre ${dmsC(ctr.lat, "N", "S")} ${dmsC(ctr.lon, "E", "W")}`];
+    let best = null, bd = Infinity;
+    for (const f of features) {
+      if (f.sel_lat == null || !f.diameter_km) continue;
+      const d = surfaceKm(ctr, { lat: f.sel_lat, lon: f.sel_lon });
+      if (d < bd) { bd = d; best = f; }
+    }
+    if (best && km && bd < Math.max(km, best.diameter_km))
+      rows.push(`Nearest catalogued: <strong>${best.name.replace(/[<&>]/g, "")}</strong>, ${best.diameter_km.toFixed(1)} km (IAU), centre ${bd.toFixed(1)} km away`);
+    rows.push(`<span class="muted">A circle on the Moon's surface, drawn as it projects (an ellipse toward the limb). Drag rim to rim to make one;`
+      + ` scroll over it (or Shift+scroll) to resize; drag its side handle to move it. Its centre is a snap point for 📏 Measure,`
+      + ` so you can measure between two craters' or maria's centres.</span>`);
+    return rows.join("<br>");
   }
   const dms = (v, p, n) => `${Math.abs(v).toFixed(2)}°${v >= 0 ? p : n}`;
   const clock = h => `${String(Math.floor(h)).padStart(2, "0")}:${String(Math.floor((h % 1) * 60)).padStart(2, "0")}`;
@@ -246,7 +346,7 @@ export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, su
         return [`Height ≈ <strong>${r10(h)} m</strong> <span class="muted">±${r10(perPx)} m for each pixel of length</span>`,
           `Shadow ${dist}; Sun ${tip.toFixed(2)}° up at its tip`,
           `<span class="muted">Drag between the summit (where the sunlit slope meets the shadow, not the middle of the bright patch)`
-          + ` and the shadow's tip, either way round. For a soft tip, draw ⟋ Guide lines along the shadow's two edges:`
+          + ` and the shadow's tip, either way round. For a soft tip, draw ⟋ Guides along the shadow's two edges:`
           + ` the measuring line snaps to where they cross. h = L·tan(Sun at the tip) + L²/2R for the Moon's curve.</span>`];
       },
       terminator: () => {
@@ -265,29 +365,56 @@ export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, su
       + tabs[tab]().join("<br>") + (sunA ? `<br><span class="muted">Sun from ${sunA.how}</span>` : "");
   }
 
+  // ---- pointers: one pointer edits an aid or draws a new one (when a tool is on) or pans; two pinch ----
   const pts = new Map(); let last = null;
   const gesture = () => { const [a, b] = [...pts.values()];
     return b ? { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.hypot(a.x - b.x, a.y - b.y) } : { x: a.x, y: a.y, d: 0 }; };
+  const copy = o => JSON.parse(JSON.stringify(o));
   stage.addEventListener("pointerdown", e => {
     if (e.target.closest(".vread")) return;                            // the readout's tabs are ordinary buttons
     stage.setPointerCapture(e.pointerId);
-    if (mode && pts.size === 0) {        // one finger/mouse draws; two still pinch
-      drawing = e.pointerId; moved = 0;
-      if (mode === "guide") { const p = toImage(e); drawingGuide = [p, p]; guides.push(drawingGuide); }
-      else { const p = snap(toImage(e)); line = [p, p]; }
-      drawLine(); return;
+    if (pts.size === 0 && !drag) {
+      const p = toImage(e), h = hit(p);
+      if (h && !(mode && h.part === "select")) {                      // with a tool on, clicking inside a circle starts a new aid
+        sel = { kind: h.kind, obj: h.obj }; moved = 0;
+        if (h.part !== "select") { drag = { id: e.pointerId, ...h, start: p, orig: copy(h.obj) }; draw(); return; }
+        draw();
+      } else if (mode) {
+        if (h) sel = { kind: h.kind, obj: h.obj };
+        moved = 0;
+        if (mode === "measure") { const q = snap(p); line = { a: q, b: [...q] }; sel = { kind: "line", obj: line }; drag = { id: e.pointerId, kind: "line", obj: line, part: "b", isNew: true }; }
+        if (mode === "guide") { const g = { a: p, b: [...p] }; guides.push(g); sel = { kind: "guide", obj: g }; drag = { id: e.pointerId, kind: "guide", obj: g, part: "b", isNew: true }; }
+        if (mode === "circle") { const c = shape({ c: p, r: 0, s: null }); circles.push(c); sel = { kind: "circle", obj: c }; drag = { id: e.pointerId, kind: "circle", obj: c, part: "new", start: p, isNew: true }; }
+        draw(); return;
+      } else if (sel) { sel = null; draw(); }
     }
-    if (drawing != null) {                                             // a second finger: switch to pinch
-      if (drawingGuide) { guides = guides.filter(g => g !== drawingGuide); drawingGuide = null; }
-      drawing = null;
+    if (drag) {                                                        // a second finger: drop the edit, pinch instead
+      if (drag.isNew) { guides = guides.filter(g => g !== drag.obj); circles = circles.filter(c => c !== drag.obj); if (drag.obj === line && drag.isNew) line = null; }
+      else { Object.assign(drag.obj, drag.orig); if (drag.kind === "circle") shape(drag.obj); }
+      drag = null; draw();
     }
     pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
     last = gesture(); if (pts.size === 1) moved = 0; stage.classList.add("dragging");
   });
   stage.addEventListener("pointermove", e => {
-    if (e.pointerId === drawing) {
-      if (drawingGuide) drawingGuide[1] = toImage(e); else line[1] = snap(toImage(e));
-      moved += 1; drawLine(); return;
+    if (drag && e.pointerId === drag.id) {
+      const p = toImage(e), o = drag.obj; moved += 1;
+      if (drag.part === "a" || drag.part === "b") o[drag.part] = drag.kind === "line" ? snap(p) : p;
+      else if (drag.part === "body") { const dx = p[0] - drag.start[0], dy = p[1] - drag.start[1];
+        o.a = [drag.orig.a[0] + dx, drag.orig.a[1] + dy]; o.b = [drag.orig.b[0] + dx, drag.orig.b[1] + dy]; }
+      else if (drag.part === "move") {
+        const dx = p[0] - drag.start[0], dy = p[1] - drag.start[1], np = [drag.orig.c[0] + dx, drag.orig.c[1] + dy];
+        const g = o.s && unproject(geo, np[0], np[1]);
+        if (o.s && g) { o.s = { ...o.s, lat: g.lat, lon: g.lon }; } else if (!o.s) o.c = np;
+        shape(o);
+      }
+      else if (drag.part === "new") {
+        const a = geo && unproject(geo, drag.start[0], drag.start[1]), b = geo && unproject(geo, p[0], p[1]);
+        if (a && b) { const m = midpoint(a, b); o.s = { lat: m.lat, lon: m.lon, rho: angleBetween(a, b) / 2 }; }
+        else { o.s = null; o.c = [(drag.start[0] + p[0]) / 2, (drag.start[1] + p[1]) / 2]; o.r = Math.hypot(p[0] - drag.start[0], p[1] - drag.start[1]) / 2; }
+        shape(o);
+      }
+      draw(); return;
     }
     if (!pts.has(e.pointerId)) return;
     pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -298,20 +425,37 @@ export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, su
     else apply();
     last = g;
   });
-  const up = e => { if (e.pointerId === drawing) {
-      if (drawingGuide) {                                              // a click, not a drag: no guide
-        const [[x1, y1], [x2, y2]] = drawingGuide;
-        if (Math.hypot(x2 - x1, y2 - y1) * base * z < 8) guides = guides.filter(g => g !== drawingGuide);
-        drawingGuide = null; drawLine();
-      }
-      drawing = null; moved = 10; return; } pts.delete(e.pointerId); last = pts.size ? gesture() : null; if (!pts.size) stage.classList.remove("dragging"); };
+  const up = e => {
+    if (drag && e.pointerId === drag.id) {
+      const o = drag.obj, small = 8 / (base * z);                      // a click, not a drag: no new aid
+      if (drag.isNew && drag.kind === "guide" && Math.hypot(o.b[0] - o.a[0], o.b[1] - o.a[1]) < small) { guides = guides.filter(g => g !== o); sel = null; }
+      if (drag.isNew && drag.kind === "circle" && Math.max(0, ...o.pts.map(q => Math.hypot(q[0] - o.c[0], q[1] - o.c[1]))) * 2 < small) { circles = circles.filter(c => c !== o); sel = null; }
+      drag = null; moved = 10; draw(); return;
+    }
+    pts.delete(e.pointerId); last = pts.size ? gesture() : null; if (!pts.size) stage.classList.remove("dragging");
+  };
   stage.addEventListener("pointerup", up); stage.addEventListener("pointercancel", up);
-  stage.addEventListener("dblclick", e => { const [x, y] = local(e); zoomAt(z < 1.5 ? Math.min(maxZ(), Math.max(2.5, 1 / base)) : 1, x, y); });
+  stage.addEventListener("wheel", e => {
+    e.preventDefault();
+    const c = sel?.kind === "circle" ? sel.obj : null;
+    if (c && !e.ctrlKey) {                                             // resize the selected circle: over it, or with Shift/Alt
+      const p = toImage(e);
+      if (e.shiftKey || e.altKey || inPoly(p, c.pts) || rimDist(p, c) < tol()) {
+        const d = e.deltaY || e.deltaX;                                // Shift+wheel turns into deltaX on some systems
+        const f = Math.exp(-d * 0.0006);                             // about 6% per wheel notch
+        if (c.s) c.s.rho = Math.max(1e-5, Math.min(1.5, c.s.rho * f)); else c.r = Math.max(1 / (base * z), c.r * f);
+        shape(c); draw(); return;
+      }
+    }
+    const [x, y] = local(e);
+    zoomAt(z * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0025)), x, y);   // ctrlKey: a trackpad pinch
+  }, { passive: false });
+  stage.addEventListener("dblclick", e => { if (hit(toImage(e))) return; const [x, y] = local(e); zoomAt(z < 1.5 ? Math.min(maxZ(), Math.max(2.5, 1 / base)) : 1, x, y); });
   // A drag shouldn't follow a link it started on; a real click on a link (a composite's night) closes the
   // viewer, then follows the link.
   stage.addEventListener("click", e => {
     if (e.target.closest(".vread")) return;
-    if (moved > 6) { e.preventDefault(); e.stopPropagation(); return; }
+    if (moved > 6 || mode) { e.preventDefault(); e.stopPropagation(); return; }
     const a = e.target.closest("a");
     if (a) { e.preventDefault(); const href = a.getAttribute("href"); close(() => { location.hash = href; }); }
   }, true);
@@ -321,7 +465,15 @@ export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, su
   let after = null, open = true;
   const pop = () => { if (open) teardown(); const f = after; after = null; f?.(); };
   window.addEventListener("popstate", pop);
-  const key = e => { if (e.key === "Escape") close(); };
+  const key = e => {
+    if (e.key === "Escape") { close(); return; }
+    if ((e.key === "Delete" || e.key === "Backspace") && sel && !e.target.closest("input, textarea")) {
+      e.preventDefault();
+      if (sel.kind === "line") line = null;
+      guides = guides.filter(g => g !== sel.obj); circles = circles.filter(c => c !== sel.obj);
+      sel = null; draw();
+    }
+  };
   const resize = () => { const k = base; fit(); tx *= base / k; ty *= base / k; apply(); };
   function teardown() {
     open = false;
