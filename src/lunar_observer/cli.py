@@ -197,7 +197,7 @@ def cmd_approve(a, cfg):
     if not x:
         raise SystemExit("no such asset")
     rel = Path("images") / "journal" / f"{x['kind']}_{x['capture_utc'][:16].replace(':', '-')}_{x['sha256'][:8]}.jpg"
-    export.make_public_image(Path(x["original_path"]), cfgmod.SITE / rel)
+    export.make_public_image(Path(x["original_path"]), cfgmod.SITE / rel, cfg.approx_location())
     with con:
         con.execute("UPDATE assets SET public_approved_utc=?, public_path=? WHERE id=?", (db.now(), str(rel), a.id))
     log = cfg.data_dir / "approvals" / "published.json"
@@ -211,7 +211,7 @@ def cmd_approve(a, cfg):
 def cmd_export(a, cfg):
     cat = Catalog.load()
     con = _con(cfg)
-    files = export.build(cat, con)
+    files = export.build(cat, con, cfg.approx_location())
     changed = export.write(files, dry_run=a.dry_run)
     verb = "would change" if a.dry_run else "wrote"
     print(f"{verb}: {', '.join(changed) if changed else 'nothing (up to date)'}")

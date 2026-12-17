@@ -24,6 +24,9 @@ This repository and its GitHub Pages site are public. The observing data behind 
 Public derivatives follow Celestron-Workbench's 2026-11-20 rule for the owner's own Moon images:
 location rounded to whole degrees (or removed) in every metadata field, altitude removed,
 serial numbers and unique identifiers removed, capture time and stacking details kept.
+`approve asset` removes the original location and writes back the home site rounded to whole degrees
+(38°N 122°W, about 100 km), and the journal shows the same rounded position, so viewers can tell where the
+Moon was seen from and how it was oriented. Altitude, GPS time and finer digits are never published.
 Only images Rick approves one by one are published, at most 2000 px on the long side, in `site/images/`.
 The privacy check accepts an image's latitude/longitude only when both are whole degrees, and blocks any
 other location field (altitude, GPS time, accuracy, XMP/IPTC places). The compass heading is allowed.

@@ -99,7 +99,7 @@ function viewJournal() {
     const moon = s.moon ? `Moon ${s.moon.lit_percent}% lit (${esc(s.moon.phase)}), ${Math.round(s.moon.altitude_deg)}° up` : "";
     return `<article class="card" id="journal-${s.id}" style="margin-bottom:12px">
       <h3>${esc(d.toLocaleDateString(undefined, {weekday: "short", year: "numeric", month: "short", day: "numeric"}))}
-        <span class="muted small">${esc(d.toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"}))} · ${esc(s.instrument)} · ${esc(s.site || "")}</span></h3>
+        <span class="muted small">${esc(d.toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"}))} · ${esc(s.instrument)} · ${esc([s.site, s.approx_location && `(${s.approx_location})`].filter(Boolean).join(" "))}</span></h3>
       <p class="small">${[moon, s.sky && `sky ${esc(s.sky)}`, s.seeing && `seeing ${esc(s.seeing)}`, s.transparency && `transparency ${s.transparency}/6`].filter(Boolean).join(" · ")}</p>
       ${s.notes ? `<p class="note small">${esc(s.notes)}</p>` : ""}
       ${s.assets.map(a => `<figure><a href="${esc(a.image)}"><img src="${esc(a.image)}" loading="lazy" alt="${esc(a.kind)} of the Moon, ${esc(s.start_local.slice(0, 10))}"></a>

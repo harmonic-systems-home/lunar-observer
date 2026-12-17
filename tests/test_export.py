@@ -23,3 +23,24 @@ def test_unapproved_sessions_hidden(cat, con):
 def test_dry_run_writes_nothing(cat, con, tmp_path):
     changed = export.write(export.build(cat, con), dest=tmp_path / "data", dry_run=True)
     assert changed and not (tmp_path / "data").exists()
+
+
+def test_location_only_whole_degrees(cat, con):
+    assert export.approx_label((38, -122)) == "38°N 122°W"
+    assert export.approx_label(None) is None
+    args = export.gps_args((38, -122))
+    assert "-GPSLatitude=38" in args and "-GPSLongitude=122" in args and "-GPSLongitudeRef=W" in args
+    assert not any("Altitude" in a for a in args)
+    with con:
+        con.execute("UPDATE sessions SET public_approved_utc='2030-01-02T00:00:00Z'")
+    files = export.build(cat, con, (38, -122))
+    assert files["journal.json"]["sessions"][0]["approx_location"] == "38°N 122°W"
+    assert files["meta.json"]["approx_location"] == "38°N 122°W"
+
+
+def test_config_rounds_site(tmp_path):
+    from lunar_observer.config import Config
+    site = tmp_path / "site.toml"
+    site.write_text("latitude = 37.6\nlongitude = -121.6\n")  # synthetic  privacy-check: allow
+    assert Config(data_dir=tmp_path, site_file=site).approx_location() == (38, -122)
+    assert Config(data_dir=tmp_path).approx_location() is None

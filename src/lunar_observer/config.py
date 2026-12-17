@@ -22,6 +22,15 @@ class Config:
     def db_path(self) -> Path:
         return self.data_dir / "lunar-observer.sqlite"
 
+    def approx_location(self) -> tuple[int, int] | None:
+        """Home site rounded to whole degrees (about 100 km): the only precision that is ever published."""
+        if not (self.site_file and self.site_file.exists()):
+            return None
+        raw = tomllib.loads(self.site_file.read_text())
+        if "latitude" not in raw or "longitude" not in raw:
+            return None
+        return round(float(raw["latitude"])), round(float(raw["longitude"]))
+
 
 def load(path: Path | None = None) -> Config:
     """Read the local config. LUNAR_OBSERVER_CONFIG overrides the default path (tests use it)."""

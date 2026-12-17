@@ -32,6 +32,14 @@ def _local(utc: str | None) -> str | None:
     return dt.datetime.fromisoformat(utc.replace("Z", "+00:00")).astimezone(HOME_TZ).isoformat()
 
 
+def approx_label(approx: tuple[int, int] | None) -> str | None:
+    """Whole-degree position as text, e.g. 38°N 122°W."""
+    if not approx:
+        return None
+    lat, lon = approx
+    return f"{abs(lat)}°{'N' if lat >= 0 else 'S'} {abs(lon)}°{'E' if lon >= 0 else 'W'}"
+
+
 def catalog_json(cat: Catalog) -> dict:
     return {
         "schema": SCHEMA_VERSION,
@@ -65,7 +73,7 @@ def progress_json(cat: Catalog, con: sqlite3.Connection) -> dict:
     return out
 
 
-def journal_json(cat: Catalog, con: sqlite3.Connection) -> dict:
+def journal_json(cat: Catalog, con: sqlite3.Connection, approx: tuple[int, int] | None = None) -> dict:
     labels = {k: m["label"] for k, m in cat.effort["methods"].items()}
     sessions = []
     for s in con.execute(
@@ -88,18 +96,19 @@ def journal_json(cat: Catalog, con: sqlite3.Connection) -> dict:
         } for o in con.execute("SELECT * FROM observations WHERE session_id=? ORDER BY time_utc", (s["id"],))]
         sessions.append({
             "id": s["id"], "start_local": _local(s["start_utc"]), "end_local": _local(s["end_utc"]),
-            "site": s["public_label"], "instrument": labels.get(s["instrument"], s["instrument"]),
+            "site": s["public_label"], "approx_location": approx_label(approx), "instrument": labels.get(s["instrument"], s["instrument"]),
             "sky": s["sky"], "seeing": s["seeing"], "transparency": s["transparency"], "notes": s["notes"],
             "moon": details.get("moon_start"), "assets": assets, "observations": obs})
     return {"schema": SCHEMA_VERSION, "sessions": sessions}
 
 
-def build(cat: Catalog, con: sqlite3.Connection) -> dict[str, dict]:
+def build(cat: Catalog, con: sqlite3.Connection, approx: tuple[int, int] | None = None) -> dict[str, dict]:
     files = {"catalog.json": catalog_json(cat), "progress.json": progress_json(cat, con),
-             "journal.json": journal_json(cat, con)}
+             "journal.json": journal_json(cat, con, approx)}
     files["meta.json"] = {"schema": SCHEMA_VERSION, "generated_utc": now(), "mode": "live",
                           "sessions_published": len(files["journal.json"]["sessions"]),
                           "observer": "Rick Wilson", "region": "Pleasanton, CA",
+                          "approx_location": approx_label(approx),
                           "club": {"name": "Tri-Valley Stargazers", "url": "https://trivalleystargazers.org/"}}
     return files
 
@@ -124,8 +133,21 @@ def write(files: dict[str, dict], dest: Path = SITE / "data", dry_run: bool = Fa
     return changed
 
 
-def make_public_image(src: Path, dest: Path) -> None:
-    """A capped-size JPEG with location, maker notes and identifiers removed (macOS sips + exiftool)."""
+def gps_args(approx: tuple[int, int] | None) -> list[str]:
+    """exiftool arguments that write a whole-degree position (and nothing finer)."""
+    if not approx:
+        return []
+    lat, lon = approx
+    return [f"-GPSLatitude={abs(lat)}", f"-GPSLatitudeRef={'N' if lat >= 0 else 'S'}",
+            f"-GPSLongitude={abs(lon)}", f"-GPSLongitudeRef={'E' if lon >= 0 else 'W'}"]
+
+
+def make_public_image(src: Path, dest: Path, approx: tuple[int, int] | None = None) -> None:
+    """A capped-size JPEG with maker notes and identifiers removed (macOS sips + exiftool).
+
+    Any original location is removed; when `approx` is given, a whole-degree position is
+    written back so viewers can tell roughly where (and so how oriented) the Moon was seen.
+    """
     if not (shutil.which("sips") and shutil.which("exiftool")):
         raise SystemExit("Needs sips (macOS) and exiftool to make public images.")
     o = subprocess.run(["exiftool", "-n", "-s3", "-Orientation", str(src)], capture_output=True, text=True).stdout.strip()
@@ -135,4 +157,5 @@ def make_public_image(src: Path, dest: Path) -> None:
     subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "90", "-Z", str(MAX_EDGE), str(src),
                     "--out", str(dest)], check=True, capture_output=True)
     subprocess.run(["exiftool", "-q", "-overwrite_original", "-gps:all=", "-xmp:all=", "-iptc:all=", "-makernotes:all=",
-                    "-SerialNumber=", "-LensSerialNumber=", "-ImageUniqueID=", "-OwnerName=", str(dest)], check=True)
+                    "-SerialNumber=", "-LensSerialNumber=", "-ImageUniqueID=", "-OwnerName=", *gps_args(approx),
+                    str(dest)], check=True)
