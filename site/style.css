@@ -158,12 +158,17 @@ body.viewing { overflow: hidden; }
 .viewer .vmeasure { background: none; border: 1px solid #666; color: #eee; border-radius: 6px; padding: 2px 10px; cursor: pointer; font: inherit; }
 .viewer .vmeasure[aria-pressed=true] { background: #ffcc33; color: #000; border-color: #ffcc33; }
 .viewer .vstage.measuring { cursor: crosshair; }
-.viewer .vmline { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
-.viewer .vmline line { stroke: #ffcc33; stroke-width: calc(2px / var(--z)); vector-effect: non-scaling-stroke; }
-.viewer .vmline circle { fill: none; stroke: #ffcc33; stroke-width: calc(2px / var(--z)); r: calc(5px / var(--z)); }
+.viewer .vmline { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: hidden; }
+.viewer .vmline line.meas { stroke: #ffcc33; stroke-width: calc(2px / var(--z)); }
+.viewer .vmline line.guide { stroke: #7fdcff; stroke-width: calc(1.6px / var(--z)); stroke-dasharray: calc(10px / var(--z)) calc(5px / var(--z)); }
+.viewer .vmline circle.cross { fill: none; stroke: #5fd0ff; stroke-width: calc(1.5px / var(--z)); r: calc(6px / var(--z)); }
+.viewer .vmline circle.end { fill: none; stroke: #ffcc33; stroke-width: calc(2px / var(--z)); r: calc(5px / var(--z)); }
 .viewer .vread { position: absolute; left: 12px; bottom: 12px; max-width: min(560px, calc(100% - 24px)); background: rgba(10, 10, 12, .88);
   border: 1px solid #444; border-radius: 8px; padding: 8px 12px; font-size: 13px; line-height: 1.45; color: #eee; }
 .viewer .vread .muted { color: #9a9a9a; }
 .viewer .mtabs { display: flex; gap: 4px; margin: -2px 0 6px; }
 .viewer .mtabs button { background: none; border: 1px solid #555; color: #ccc; border-radius: 6px; padding: 2px 10px; cursor: pointer; font: inherit; font-size: 12px; }
 .viewer .mtabs button[aria-selected=true] { background: #ffcc33; border-color: #ffcc33; color: #000; }
+.viewer .vmodes { display: inline-flex; gap: 6px; }
+.viewer .vmeasure[data-mode=guide][aria-pressed=true] { background: #5fd0ff; border-color: #5fd0ff; color: #000; }
+.viewer .vclear { background: none; border: 1px solid #666; color: #ccc; border-radius: 6px; padding: 2px 8px; cursor: pointer; font: inherit; font-size: 12px; }

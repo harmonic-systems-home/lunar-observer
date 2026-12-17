@@ -103,7 +103,9 @@ export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, su
   v.className = "viewer " + [...fig.classList].filter(c => c.startsWith("show-") || c === "always-marks").join(" ");
   v.setAttribute("role", "dialog"); v.setAttribute("aria-modal", "true"); v.setAttribute("aria-label", title || "Image viewer");
   v.innerHTML = `<div class="vbar"><strong class="vtitle"></strong><span class="vtools">${tools}</span>
-      <button type="button" class="vmeasure" aria-pressed="false" title="Drag a line to measure">📏 Measure</button>
+      <span class="vmodes"><button type="button" class="vmeasure" data-mode="measure" aria-pressed="false" title="Drag a line to measure; its ends snap to guide-line crossings">📏 Measure</button>
+      <button type="button" class="vmeasure" data-mode="guide" aria-pressed="false" title="Drag guide lines along edges (shadow sides); where two cross, measuring snaps to the crossing">⟋ Guide lines</button>
+      <button type="button" class="vclear" hidden>Clear guides</button></span>
       <span class="vzoom muted"></span>${full ? `<a href="${full}" target="_blank" rel="noopener">Open the file</a>` : ""}
       <button type="button" class="vclose" aria-label="Close">✕</button></div>
     <div class="vstage"><div class="vcontent"></div><div class="vread" hidden></div></div>
@@ -148,20 +150,51 @@ export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, su
     const [x, y] = local(e);
     zoomAt(z * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0025)), x, y);   // ctrlKey: a trackpad pinch
   }, { passive: false });
-  // ---- measuring ----
-  let measuring = false, line = null, drawing = null;
-  const mbtn = v.querySelector(".vmeasure"), read = v.querySelector(".vread");
+  // ---- measuring, with graphical alignment aids: guide lines drawn along edges (a shadow's two sides,
+  // say), extended across the image; measuring snaps to where two of them cross ----
+  let mode = null, line = null, guides = [], drawing = null, drawingGuide = null;
+  const read = v.querySelector(".vread"), clearBtn = v.querySelector(".vclear");
   const toImage = e => { const r = stage.getBoundingClientRect();
     return [(e.clientX - r.left - tx) / (base * z), (e.clientY - r.top - ty) / (base * z)]; };
-  mbtn.addEventListener("click", () => {
-    measuring = !measuring; mbtn.setAttribute("aria-pressed", measuring); stage.classList.toggle("measuring", measuring);
-    if (!measuring) { line = null; drawLine(); }
-  });
+  v.querySelectorAll("[data-mode]").forEach(b => b.addEventListener("click", () => {
+    mode = mode === b.dataset.mode ? null : b.dataset.mode;
+    v.querySelectorAll("[data-mode]").forEach(x => x.setAttribute("aria-pressed", x.dataset.mode === mode));
+    stage.classList.toggle("measuring", Boolean(mode));
+    drawLine();
+  }));
+  clearBtn.addEventListener("click", () => { guides = []; drawLine(); });
+  const crossings = () => {
+    const out = [];
+    for (let i = 0; i < guides.length; i++) for (let j = i + 1; j < guides.length; j++) {
+      const [[x1, y1], [x2, y2]] = guides[i], [[x3, y3], [x4, y4]] = guides[j];
+      const d = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4);
+      if (Math.abs(d) < 1e-9) continue;
+      const t = ((x1 - x3) * (y3 - y4) - (y1 - y3) * (x3 - x4)) / d;
+      const p = [x1 + t * (x2 - x1), y1 + t * (y2 - y1)];
+      if (p[0] >= 0 && p[0] <= W && p[1] >= 0 && p[1] <= H) out.push(p);
+    }
+    return out;
+  };
+  const snap = p => {                                    // to a crossing within ~14 screen pixels
+    const tol = 14 / (base * z);
+    let best = null, bd = tol;
+    for (const c of crossings()) { const d = Math.hypot(c[0] - p[0], c[1] - p[1]); if (d < bd) { bd = d; best = c; } }
+    return best ? [...best] : p;
+  };
+  const extend = ([[x1, y1], [x2, y2]]) => {             // a guide's line across the whole image
+    const L = Math.hypot(x2 - x1, y2 - y1) || 1, k = (W + H) * 2 / L;
+    return [x1 - (x2 - x1) * k, y1 - (y2 - y1) * k, x2 + (x2 - x1) * k, y2 + (y2 - y1) * k].map(n => n.toFixed(1));
+  };
   function drawLine() {
-    if (!line) { msvg.innerHTML = ""; read.hidden = true; return; }
-    const [[x1, y1], [x2, y2]] = line;
-    msvg.innerHTML = `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><circle cx="${x1}" cy="${y1}" r="1"/><circle cx="${x2}" cy="${y2}" r="1"/>`;
-    read.hidden = false; read.innerHTML = readout(x1, y1, x2, y2);
+    clearBtn.hidden = !guides.length;
+    let h = guides.map(g => { const [a, b, c, d] = extend(g); return `<line class="guide" x1="${a}" y1="${b}" x2="${c}" y2="${d}"/>`; }).join("")
+      + crossings().map(([x, y]) => `<circle class="cross" cx="${x}" cy="${y}" r="1"/>`).join("");
+    if (line) {
+      const [[x1, y1], [x2, y2]] = line;
+      h += `<line class="meas" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><circle class="end" cx="${x1}" cy="${y1}" r="1"/><circle class="end" cx="${x2}" cy="${y2}" r="1"/>`;
+      read.hidden = false; read.innerHTML = readout(x1, y1, x2, y2);
+    } else read.hidden = true;
+    msvg.innerHTML = h;
   }
   const dms = (v, p, n) => `${Math.abs(v).toFixed(2)}°${v >= 0 ? p : n}`;
   const clock = h => `${String(Math.floor(h)).padStart(2, "0")}:${String(Math.floor((h % 1) * 60)).padStart(2, "0")}`;
@@ -191,13 +224,30 @@ export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, su
         // Whichever end has the lower Sun is the shadow's tip (shadows point away from the Sun). The grazing ray
         // reaches the tip at the tip's Sun altitude, and the peak's own ground lies L²/2R below the tip's horizon.
         const tip = Math.min(s.alt, e.alt);
-        if (tip <= 0) return [dist, `The Sun is below the horizon at ${s.alt <= 0 ? "the start" : "the end"}: night there, so no shadow.`];
+        if (tip <= 0) {
+          // A summit lit beyond the terminator: its base is in night, so it must rise at least far enough to see
+          // the Sun's upper edge over the horizon: h ≥ R(1/cos(d − 0.27°) − 1), d = the Sun's depression there.
+          const kmPx = MOON_KM / geo.r;
+          const bound = d => d <= 0 ? 0 : MOON_KM * 1000 * (1 / Math.cos(d * RAD) - 1);
+          const one = (pt, sAlt, which) => {
+            const d = -sAlt, lim = bound(d - 0.267), ctr = bound(d), step = bound(d - 0.267 + kmPx / MOON_KM / RAD) - lim;
+            return `Lit summit at ${which}, ${d.toFixed(2)}° into the night: higher than <strong>${r10(lim)} m</strong>`
+              + ` <span class="muted">(${r10(ctr)} m if the whole Sun is up there; ±${r10(Math.abs(step))} m for each pixel of position)</span>`;
+          };
+          const rows = [];
+          if (s.alt <= 0) rows.push(one(a, s.alt, "the start"));
+          if (e.alt <= 0 && px > 1) rows.push(one(b, e.alt, "the end"));
+          rows.push(`<span class="muted">Click (or drag to) the bright point of a peak standing out of the shadow; it must be at least this high`
+            + ` to catch the Sun's upper edge, so this is a lower bound: the peak may well be taller.</span>`);
+          return rows;
+        }
         const L = km * 1000, h = L * Math.tan(tip * RAD) + L * L / (2 * MOON_KM * 1000);
         const perPx = (km / Math.max(px, 1)) * 1000 * Math.tan(tip * RAD);
         return [`Height ≈ <strong>${r10(h)} m</strong> <span class="muted">±${r10(perPx)} m for each pixel of length</span>`,
           `Shadow ${dist}; Sun ${tip.toFixed(2)}° up at its tip`,
           `<span class="muted">Drag between the summit (where the sunlit slope meets the shadow, not the middle of the bright patch)`
-          + ` and the shadow's tip, either way round. h = L·tan(Sun at the tip) + L²/2R for the Moon's curve.</span>`];
+          + ` and the shadow's tip, either way round. For a soft tip, draw ⟋ Guide lines along the shadow's two edges:`
+          + ` the measuring line snaps to where they cross. h = L·tan(Sun at the tip) + L²/2R for the Moon's curve.</span>`];
       },
       terminator: () => {
         const dlon = Math.abs(((b.lon - a.lon + 540) % 360) - 180), hrs = dlon * 29.53 * 24 / 360;
@@ -221,15 +271,24 @@ export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, su
   stage.addEventListener("pointerdown", e => {
     if (e.target.closest(".vread")) return;                            // the readout's tabs are ordinary buttons
     stage.setPointerCapture(e.pointerId);
-    if (measuring && pts.size === 0) {   // one finger/mouse draws; two still pinch
-      const p = toImage(e); drawing = e.pointerId; line = [p, p]; moved = 0; drawLine(); return;
+    if (mode && pts.size === 0) {        // one finger/mouse draws; two still pinch
+      drawing = e.pointerId; moved = 0;
+      if (mode === "guide") { const p = toImage(e); drawingGuide = [p, p]; guides.push(drawingGuide); }
+      else { const p = snap(toImage(e)); line = [p, p]; }
+      drawLine(); return;
     }
-    if (drawing != null) { drawing = null; }                           // a second finger: switch to pinch
+    if (drawing != null) {                                             // a second finger: switch to pinch
+      if (drawingGuide) { guides = guides.filter(g => g !== drawingGuide); drawingGuide = null; }
+      drawing = null;
+    }
     pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
     last = gesture(); if (pts.size === 1) moved = 0; stage.classList.add("dragging");
   });
   stage.addEventListener("pointermove", e => {
-    if (e.pointerId === drawing) { line[1] = toImage(e); moved += 1; drawLine(); return; }
+    if (e.pointerId === drawing) {
+      if (drawingGuide) drawingGuide[1] = toImage(e); else line[1] = snap(toImage(e));
+      moved += 1; drawLine(); return;
+    }
     if (!pts.has(e.pointerId)) return;
     pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
     const g = gesture();
@@ -239,7 +298,13 @@ export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, su
     else apply();
     last = g;
   });
-  const up = e => { if (e.pointerId === drawing) { drawing = null; moved = 10; return; } pts.delete(e.pointerId); last = pts.size ? gesture() : null; if (!pts.size) stage.classList.remove("dragging"); };
+  const up = e => { if (e.pointerId === drawing) {
+      if (drawingGuide) {                                              // a click, not a drag: no guide
+        const [[x1, y1], [x2, y2]] = drawingGuide;
+        if (Math.hypot(x2 - x1, y2 - y1) * base * z < 8) guides = guides.filter(g => g !== drawingGuide);
+        drawingGuide = null; drawLine();
+      }
+      drawing = null; moved = 10; return; } pts.delete(e.pointerId); last = pts.size ? gesture() : null; if (!pts.size) stage.classList.remove("dragging"); };
   stage.addEventListener("pointerup", up); stage.addEventListener("pointercancel", up);
   stage.addEventListener("dblclick", e => { const [x, y] = local(e); zoomAt(z < 1.5 ? Math.min(maxZ(), Math.max(2.5, 1 / base)) : 1, x, y); });
   // A drag shouldn't follow a link it started on; a real click on a link (a composite's night) closes the
