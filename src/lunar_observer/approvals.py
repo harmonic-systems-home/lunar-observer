@@ -75,7 +75,7 @@ def withdraw_asset(cfg, con, aid: int, via: str, site_dir: Path = cfgmod.SITE) -
     _log(cfg, {"action": "withdraw-asset", "asset_id": aid, "removed_path": x["public_path"], "via": via})
 
 
-CELESTIAL_KINDS = ("stack", "mosaic")
+CELESTIAL_KINDS = ("stack", "mosaic", "composite")
 
 
 def remove_session(cfg, con, sid: int, via: str, reason: str | None = None) -> bool:

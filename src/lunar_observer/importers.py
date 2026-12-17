@@ -368,3 +368,65 @@ def import_asistudio(con: sqlite3.Connection, image: Path, site_id: str | None =
              json.dumps({"importer": "asistudio", "settings_file": str(txts[0]), "settings": settings,
                          "time": how, "telescope": "given" if telescope else "not recorded by ASIStudio"})))
     return sid
+
+
+# ---- terminator composite (Celestron-Workbench scripts/moon_composite.py) ---------------------------
+COMPOSITE_PIECE_FIELDS = ("id", "role", "kind", "camera", "night", "local_time", "utc", "journal", "run", "lit_percent",
+                          "waxing", "colongitude_deg", "libration_deg", "sun_altitude_deg", "share_of_disc", "outline")
+
+
+def import_composite(con: sqlite3.Connection, folder: Path, site_id: str | None = "home-backyard") -> list[tuple[str, int, str]]:
+    """The waxing and waning terminator composites in `folder` ("Moon composite <lighting>.jpg" + ".json").
+
+    One session per lighting (external id composite:<lighting>, source 'composite'); its single 'composite'
+    asset is updated in place when the script re-runs (new sha256, same public key). A lighting whose files
+    are missing is skipped. Returns [(lighting, session id, 'new' | 'replaced' | 'details' | 'unchanged')].
+    """
+    out = []
+    for lighting in ("waxing", "waning"):
+        jpeg, meta_path = folder / f"Moon composite {lighting}.jpg", folder / f"Moon composite {lighting}.json"
+        if not (jpeg.exists() and meta_path.exists()):
+            continue
+        m = json.loads(meta_path.read_text())
+        if m.get("lighting") != lighting or not m.get("pieces"):
+            raise ValueError(f"{meta_path}: not a {lighting} composite description")
+        pieces = [{k: p.get(k) for k in COMPOSITE_PIECE_FIELDS} for p in m["pieces"]]   # no source file names
+        processing = {"composite": {"lighting": lighting, "made": m.get("made"), "width": m["width"], "height": m["height"],
+                                    "disc": m.get("disc"), "projection": m.get("projection"), "how": m.get("how"),
+                                    "pieces": pieces}}
+        digest = sha256(jpeg)
+        made = dt.datetime.strptime(m["made"], "%Y-%m-%d %H:%M").replace(tzinfo=HOME_TZ) if m.get("made") else dt.datetime.now(HOME_TZ)
+        times = sorted(p["utc"] for p in pieces if p.get("utc"))
+        start = times[0] if times else utc_iso(made)
+        external = f"composite:{lighting}"
+        with con:
+            s = con.execute("SELECT id FROM sessions WHERE external_id=?", (external,)).fetchone()
+            if s:
+                a = con.execute("SELECT id, sha256, processing FROM assets WHERE session_id=? AND kind='composite'",
+                                (s["id"],)).fetchone()
+                state = "unchanged"
+                if a["sha256"] != digest:
+                    con.execute("UPDATE assets SET public_key=COALESCE(public_key, substr(sha256, 1, 16)), sha256=?,"
+                                " original_path=?, width=?, height=? WHERE id=?",
+                                (digest, str(jpeg), m["width"], m["height"], a["id"]))
+                    state = "replaced"
+                if json.loads(a["processing"] or "{}") != processing:
+                    con.execute("UPDATE assets SET processing=?, capture_utc=? WHERE id=?",
+                                (json.dumps(processing), utc_iso(made), a["id"]))
+                    state = state if state == "replaced" else "details"
+                con.execute("UPDATE sessions SET start_utc=?, end_utc=? WHERE id=?", (start, utc_iso(made), s["id"]))
+                out.append((lighting, s["id"], state))
+                continue
+            sid = con.execute(
+                "INSERT INTO sessions (external_id, site_id, start_utc, end_utc, instrument, details, source, created_utc)"
+                " VALUES (?,?,?,?,?,?,?,?)",
+                (external, site_id, start, utc_iso(made), "composite", json.dumps({"lighting": lighting}), "composite", now())).lastrowid
+            con.execute(
+                "INSERT INTO assets (sha256, session_id, kind, original_path, capture_utc, width, height, camera, telescope,"
+                " processing, provenance) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                (digest, sid, "composite", str(jpeg), utc_iso(made), m["width"], m["height"], None, None,
+                 json.dumps(processing), json.dumps({"importer": "composite", "description": str(meta_path)})))
+            out.append((lighting, sid, "new"))
+    if not out:
+        raise ValueError(f"{folder}: no 'Moon composite waxing/waning' .jpg + .json pairs")
+    return out

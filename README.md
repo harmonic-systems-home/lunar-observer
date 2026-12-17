@@ -55,6 +55,8 @@ uv run lunar-observer sessions                  # list sessions and assets
 uv run lunar-observer session-set 1 --sky clear --seeing P
 uv run lunar-observer import asistudio <stacked image> --telescope 'EdgeHD'   # ASIStudio capture + stack
 uv run lunar-observer import dwarf <DWARF capture folder>   # 16-bit stack + shotsInfo.json frame counts
+uv run lunar-observer import composite "<Moon Mosaic>/Composite"   # terminator composites (waxing, waning); re-run after each rebuild
+uv run lunar-observer import moon-mosaic --refresh "<run>"   # a re-finished run: new JPEG and details, same public key
 uv run lunar-observer export [--dry-run]        # publish new Moon images, apply online removals, write site/data/*.json
 uv run lunar-observer serve                     # preview on 127.0.0.1
 

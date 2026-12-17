@@ -81,3 +81,22 @@ def test_moon_mosaic_refresh_replaces_changed_jpeg_keeping_key(con, tmp_path, mo
     (run / "Moon_2030-01-01_20-00.jpg").write_bytes(b"finished again")
     importers.import_moon_mosaic(con, run, refresh=True)                     # the key stays the first one
     assert con.execute("SELECT public_key FROM assets WHERE id=?", (old["id"],)).fetchone()[0] == old["sha256"][:16]
+
+
+def test_composite_import_updates_in_place(con, tmp_path):
+    d = tmp_path / "Composite"
+    d.mkdir()
+    piece = {"id": "p", "role": "terminator", "kind": "dwarf", "camera": "DWARF 3", "night": "2030-01-01",
+             "utc": "2030-01-02T03:00:00Z", "journal": None, "source": "private-name.png", "outline": [[[0, 0], [9, 0], [9, 9]]]}
+    meta = {"lighting": "waxing", "made": "2030-01-03 07:00", "width": 10, "height": 10, "pieces": [piece]}
+    (d / "Moon composite waxing.jpg").write_bytes(b"one")
+    (d / "Moon composite waxing.json").write_text(json.dumps(meta))
+    [(lighting, sid, state)] = importers.import_composite(con, d)            # waning is missing: skipped
+    assert (lighting, state) == ("waxing", "new")
+    a = con.execute("SELECT * FROM assets WHERE session_id=?", (sid,)).fetchone()
+    assert a["kind"] == "composite" and "private-name" not in a["processing"]
+    assert importers.import_composite(con, d) == [("waxing", sid, "unchanged")]
+    (d / "Moon composite waxing.jpg").write_bytes(b"two")
+    assert importers.import_composite(con, d) == [("waxing", sid, "replaced")]
+    b = con.execute("SELECT * FROM assets WHERE id=?", (a["id"],)).fetchone()
+    assert b["public_key"] == a["sha256"][:16] and b["sha256"] != a["sha256"]

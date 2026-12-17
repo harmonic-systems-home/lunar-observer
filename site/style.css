@@ -102,3 +102,13 @@ body.busy { cursor: progress; }
 .editor textarea, .editor input, .editor select { font: inherit; color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; }
 .jtools { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; }
 .jtools label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+
+/* Terminator composites: each night's part outlined over the image */
+.cpieces { position: absolute; inset: 0; width: 100%; height: 100%; display: none; pointer-events: none; }
+.show-pieces .cpieces { display: block; }
+.cpieces a { pointer-events: auto; cursor: pointer; }
+.cpieces a path { pointer-events: visibleStroke; }
+.cpieces a text { pointer-events: auto; }
+.cparts { list-style: none; padding: 0; columns: 2 280px; margin: 6px 0 0; }
+.cparts li { break-inside: avoid; margin: 2px 0; }
+.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: baseline; box-shadow: 0 0 0 1px #0006; }

@@ -76,7 +76,7 @@ def journal_json(cat: Catalog, con: sqlite3.Connection, approx: tuple[int, int] 
     sessions = []
     for s in con.execute(
             "SELECT s.*, t.public_label FROM sessions s LEFT JOIN sites t ON t.id = s.site_id"
-            " WHERE s.public_approved_utc IS NOT NULL ORDER BY s.start_utc DESC"):
+            " WHERE s.public_approved_utc IS NOT NULL AND s.source != 'composite' ORDER BY s.start_utc DESC"):
         details = json.loads(s["details"]) if s["details"] else {}
         assets = [{
             "key": a["public_key"] or a["sha256"][:16], "image": a["public_path"], "thumb": thumb_rel(a["public_path"], site_dir), "kind": a["kind"],
@@ -101,7 +101,47 @@ def journal_json(cat: Catalog, con: sqlite3.Connection, approx: tuple[int, int] 
             "sky": s["sky"], "seeing": s["seeing"], "transparency": s["transparency"], "notes": s["notes"],
             "moon": details.get("moon_start"), "assets": assets, "observations": obs,
             "lunation": lunation.lunation(dt.datetime.fromisoformat(s["start_utc"].replace("Z", "+00:00")))})
-    return {"schema": SCHEMA_VERSION, "sessions": sessions}
+    return {"schema": SCHEMA_VERSION, "sessions": sessions, "composites": composites_json(con, site_dir)}
+
+
+def _centroid(ring: list) -> tuple[float, float]:
+    """Area-weighted centroid of a ring (falls back to the mean of its points)."""
+    a = cx = cy = 0.0
+    for (x0, y0), (x1, y1) in zip(ring, ring[1:] + ring[:1]):
+        c = x0 * y1 - x1 * y0
+        a += c; cx += (x0 + x1) * c; cy += (y0 + y1) * c
+    if abs(a) < 1e-9:
+        return sum(p[0] for p in ring) / len(ring), sum(p[1] for p in ring) / len(ring)
+    return cx / (3 * a), cy / (3 * a)
+
+
+def _ring_area(ring: list) -> float:
+    return abs(sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(ring, ring[1:] + ring[:1]))) / 2
+
+
+def composites_json(con: sqlite3.Connection, site_dir: Path = SITE) -> list[dict]:
+    """The terminator composites: image, and each piece's outline (pixels of the original, which the public
+    copies keep the proportions of) with its night, camera and journal key."""
+    out = []
+    for a in con.execute("SELECT a.*, s.external_id, s.public_removed_utc AS s_removed FROM assets a"
+                         " JOIN sessions s ON s.id=a.session_id WHERE a.kind='composite' AND a.public_path IS NOT NULL"
+                         " AND s.public_approved_utc IS NOT NULL ORDER BY s.external_id DESC"):
+        c = (json.loads(a["processing"]) or {}).get("composite") or {}
+        pieces = []
+        for p in c.get("pieces", []):
+            rings = [[[round(x, 1), round(y, 1)] for x, y in r] for r in (p.get("outline") or []) if len(r) >= 3]
+            big = max(rings, key=_ring_area) if rings else None
+            sun = p.get("sun_altitude_deg") or {}
+            pieces.append({"id": p.get("id"), "role": p.get("role"), "kind": p.get("kind"), "camera": p.get("camera"),
+                           "night": p.get("night"), "local_time": p.get("local_time"), "journal": p.get("journal"),
+                           "lit_percent": p.get("lit_percent"), "colongitude_deg": p.get("colongitude_deg"),
+                           "sun_altitude_median_deg": sun.get("median"), "share_of_disc": p.get("share_of_disc"),
+                           "label_at": [round(v, 1) for v in _centroid(big)] if big else None, "outline": rings})
+        out.append({"key": a["public_key"] or a["sha256"][:16], "lighting": c.get("lighting"), "made_local": c.get("made"),
+                    "image": a["public_path"], "thumb": thumb_rel(a["public_path"], site_dir), **full_info(a["public_path"], site_dir),
+                    "width": a["width"], "height": a["height"], "disc": c.get("disc"),
+                    "projection": c.get("projection"), "pieces": pieces})
+    return out
 
 
 def build(cat: Catalog, con: sqlite3.Connection, approx: tuple[int, int] | None = None,

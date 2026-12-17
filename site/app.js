@@ -68,6 +68,7 @@ function derive() {
   }
   sessions.sort((a, b) => Date.parse(b.start_utc || b.start_local) - Date.parse(a.start_utc || a.start_local));
   D.sessions = sessions;
+  D.composites = J.composites || [];
   D.sessionByKey = Object.fromEntries(sessions.map(s => [s.key, s]));
   D.evidence = E.evidence.map(e => {
     const o = E.observations.find(x => x.id === e.observation) || {};
@@ -189,13 +190,65 @@ function viewJournal() {
       <span class="jcap"><span>${esc(fmtDay(s.start_local, {month: "short", day: "numeric"}))}</span><span class="jcam">${esc(a ? camShort(a.camera) : "visual")}</span></span>
       ${s.lunation ? `<span>day ${s.lunation.age_days.toFixed(1)}</span>` : ""}
     </button>`;
+  const C = D.composites;
+  const cthumb = c => `<button type="button" class="jthumb" data-target="journal-composite-${esc(c.lighting)}" title="Terminator composite, ${esc(c.lighting)}">
+      <img src="${esc(c.thumb || c.image)}" alt="" loading="lazy">
+      <span class="jcap"><span>${esc(c.lighting === "waxing" ? "Waxing" : "Waning")}</span><span class="jcam">${c.pieces.length} parts</span></span>
+      <span>composite</span></button>`;
+  const crail = C.length ? `<div class="jgroup"><div class="jln">Terminator composites</div><div class="jthumbs">${C.map(cthumb).join("")}</div></div>` : "";
+  const centries = C.length ? `<h2 class="jlnhead">Terminator composites</h2>` + C.map(composite).join("") : "";
   const rail = groups.map(g => `<div class="jgroup"><div class="jln">${lnTitle(g)}</div><div class="jthumbs">
     ${g.sessions.map(s => s.assets.length ? s.assets.map(a => thumb(s, a)).join("") : thumb(s, null)).join("")}</div></div>`).join("");
   const entries = groups.map(g => `<h2 class="jlnhead">${lnTitle(g)}</h2>` + g.sessions.map(entry).join("")).join("");
   return `<p class="muted small">Grouped by Meeus Lunation Number (LN 0 began with the new Moon of 2000 January 6).
     Day = days since that lunation's new Moon.${editing() ? ` <strong>Editing</strong> as ${esc(EDIT.by)}.` : ""}</p>
     ${editing() ? logForm() + featureList() : ""}
-    <div class="journal"><aside class="jrail" aria-label="Sessions">${rail}</aside><div class="jentries">${entries}</div></div>`;
+    <div class="journal"><aside class="jrail" aria-label="Sessions">${crail}${rail}</aside><div class="jentries">${centries}${entries}</div></div>`;
+}
+
+// ---- terminator composites: one full Moon from the low-Sun parts of many nights -----------------------
+function showPieces() { try { return localStorage.getItem("lo-pieces") !== "0"; } catch { return true; } }
+function setShowPieces(on) { try { localStorage.setItem("lo-pieces", on ? "1" : "0"); } catch {} }
+const PIECE_COLOUR = p => p.role === "base" ? "#c8c8d0" : p.kind === "dwarf" ? "#5fd0ff" : "#ffcc33";
+
+function composite(c) {
+  const W = c.width, H = c.height, fs = Math.round(W / 70);
+  const cam = p => p.kind === "dwarf" ? "DWARF3" : camShort(p.camera || "");
+  const label = p => `${fmtDay(p.night + "T12:00", {month: "short", day: "numeric"})} ${cam(p)}`;  // a local date, not UTC midnight
+  // Nudge labels that would print on top of each other.
+  const placed = [];
+  const at = p => { let [x, y] = p.label_at; const w = label(p).length * fs * 0.55;
+    while (placed.some(([u, v, ww]) => Math.abs(v - y) < fs * 1.1 && Math.abs(u - x) < (w + ww) / 2)) y += fs * 1.25;
+    placed.push([x, y, w]); return [x, y]; };
+  const link = p => { const s = p.journal && D.sessionByKey[p.journal]; return s && !s.removed ? `#journal-${s.id}` : null; };
+  const shapes = c.pieces.map(p => {
+    const d = p.outline.map(r => "M" + r.map(([x, y]) => `${x},${y}`).join("L") + "Z").join("");
+    const col = PIECE_COLOUR(p), href = link(p);
+    const body = `<path d="${d}" fill="${col}" fill-opacity="0.07" fill-rule="evenodd" stroke="${col}" stroke-width="${(W / 700).toFixed(1)}"${p.role === "base" ? ` stroke-dasharray="${W / 150} ${W / 150}"` : ""}/>
+      ${p.label_at ? `<text x="${at(p)[0]}" y="${placed[placed.length - 1][1]}" font-size="${fs}" fill="${col}" text-anchor="middle" dominant-baseline="middle"
+        stroke="#000" stroke-width="${fs / 5}" paint-order="stroke">${esc(p.role === "base" ? label(p) + " (base)" : label(p))}</text>` : ""}`;
+    return href ? `<a href="${href}"><title>${esc(label(p))}: open that night's journal entry</title>${body}</a>` : `<g>${body}</g>`;
+  }).join("");
+  const row = p => { const href = link(p);
+    return `<li><span class="swatch" style="background:${PIECE_COLOUR(p)}"></span>${href ? `<a href="${href}">${esc(label(p))}</a>` : esc(label(p))}
+      <span class="muted">${[p.role === "base" ? "base (full Moon)" : "terminator", p.local_time && p.local_time.slice(11),
+        p.lit_percent != null && `${p.lit_percent}% lit`, p.sun_altitude_median_deg != null && `Sun ${p.sun_altitude_median_deg}° up`,
+        p.share_of_disc != null && `${(p.share_of_disc * 100).toFixed(p.share_of_disc < 0.01 ? 1 : 0)}% of the disc`].filter(Boolean).map(esc).join(" · ")}</span></li>`; };
+  const on = showPieces();
+  const nights = new Set(c.pieces.filter(p => p.role !== "base").map(p => p.night)).size;
+  return `<article class="card jentry" id="journal-composite-${esc(c.lighting)}" data-key="${esc(c.key)}">
+    <h3>Terminator composite: ${c.lighting === "waxing" ? "waxing (morning light)" : "waning (evening light)"}
+      <span class="muted small">updated ${esc(c.made_local || "")}</span></h3>
+    <p class="small">One full Moon assembled from the low-Sun strips near the terminator on ${nights} night${nights === 1 ? "" : "s"},
+      laid over a full-Moon mosaic. It grows as more nights are added. Lunar north up, Mare Crisium to the right.</p>
+    <figure class="jfig cfig${on ? " show-pieces" : ""}">
+      <div class="jimg"><a href="${esc(c.full || c.image)}"><img src="${esc(c.image)}" loading="lazy" width="${W}" height="${H}" alt="Terminator composite of the Moon, ${esc(c.lighting)}"></a>
+        <svg class="cpieces" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-label="Where each night's part is">${shapes}</svg></div>
+      <p class="small jtools"><label><input type="checkbox" class="cpieces-toggle"${on ? " checked" : ""}> Show each night's part</label>
+        ${c.full ? `<a href="${esc(c.full)}" download>Full resolution${fullSize(c)}</a>` : ""}</p>
+      <ul class="cparts small">${c.pieces.map(row).join("")}</ul>
+    </figure>
+  </article>`;
 }
 
 function entry(s) {
@@ -420,6 +473,10 @@ function wireJournal() {
   // until the reader scrolls by hand.
   const unpin = () => { pinned = null; };
   ["wheel", "touchstart", "keydown", "pointerdown"].forEach(ev => window.addEventListener(ev, unpin, {passive: true}));
+  document.querySelectorAll(".cpieces-toggle").forEach(b => b.addEventListener("change", () => {
+    setShowPieces(b.checked);
+    document.querySelectorAll(".cpieces-toggle").forEach(c => { c.checked = b.checked; c.closest("figure").classList.toggle("show-pieces", b.checked); });
+  }));
   document.querySelectorAll(".jlabels").forEach(b => b.addEventListener("change", () => {
     setShowLabels(b.checked);
     document.querySelectorAll(".jlabels").forEach(c => { c.checked = b.checked; c.closest("figure").classList.toggle("show-marks", b.checked); });

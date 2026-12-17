@@ -82,9 +82,13 @@ def cmd_estimate(a, cfg):
 def cmd_import(a, cfg):
     con = _con(cfg)
     fn = {"moon-mosaic": importers.import_moon_mosaic, "dwarf": importers.import_dwarf,
-          "asistudio": importers.import_asistudio}[a.source]
+          "asistudio": importers.import_asistudio, "composite": importers.import_composite}[a.source]
     for p in a.paths:
         try:
+            if a.source == "composite":
+                for lighting, sid, state in importers.import_composite(con, Path(p), a.site or "home-backyard"):
+                    print(f"composite {lighting} -> session {sid} ({state})")
+                continue
             if a.source == "dwarf" and Path(p).is_dir():
                 sid, was_public = importers.import_dwarf_folder(con, Path(p), a.site)
                 print(f"imported {p} -> session {sid}")
@@ -206,8 +210,9 @@ def main(argv=None):
     sub.add_parser("validate-catalog", help="check the catalog and its counts")
     p = sub.add_parser("estimate", help="effort estimate per certification path")
     p.add_argument("--path"); p.add_argument("--json", action="store_true")
-    p = sub.add_parser("import", help="import Moon Mosaic runs or DWARF stacks (a JPEG, or a capture folder copied from the DWARF)")
-    p.add_argument("source", choices=["moon-mosaic", "dwarf", "asistudio"]); p.add_argument("paths", nargs="+")
+    p = sub.add_parser("import", help="import Moon Mosaic runs, DWARF stacks (a JPEG, or a capture folder copied from the DWARF),"
+                       " ASIStudio stacks, or the terminator composites (their folder; re-run to update)")
+    p.add_argument("source", choices=["moon-mosaic", "dwarf", "asistudio", "composite"]); p.add_argument("paths", nargs="+")
     p.add_argument("--site", help="site id (moon-mosaic defaults to home-backyard; dwarf has none)")
     p.add_argument("--telescope", help="asistudio: the telescope (ASIStudio doesn't record it)")
     p.add_argument("--refresh", action="store_true", help="moon-mosaic: re-read processing details of an imported run")
