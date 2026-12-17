@@ -90,7 +90,7 @@ def _page(cfg, con, token: str, msg: str = "") -> str:
         assets = con.execute("SELECT * FROM assets WHERE session_id=? ORDER BY capture_utc", (s["id"],)).fetchall()
         public = bool(s["public_approved_utc"])
         all_imgs = assets and all(a["public_approved_utc"] for a in assets)
-        state = ("Public" if public and all_imgs else "Partly public" if public or any(a["public_approved_utc"] for a in assets)
+        state = ("Removed" if s["public_removed_utc"] else "Public" if public and all_imgs else "Partly public" if public or any(a["public_approved_utc"] for a in assets)
                  else "Private")
         figs = "".join(
             f'<figure><a href="/original/{a["id"]}" target="_blank"><img src="/original/{a["id"]}" alt=""></a>'
@@ -115,11 +115,12 @@ def _page(cfg, con, token: str, msg: str = "") -> str:
     <label class="grow">Notes <textarea name="notes" rows="4">{e(s['notes'])}</textarea></label>
     <button>Save details</button>
   </form>
-  <p class="small muted">If published, the journal shows: date and time, instrument, {e(s['public_label'] or 'no site label')}
+  <p class="small muted">Moon images publish automatically. The journal shows: date and time, instrument, {e(s['public_label'] or 'no site label')}
     ({e(approx)}), sky, seeing and notes as above, and the image(s) at up to 2000 px with location rounded to {e(approx)}.</p>
-  <form method="post" action="/{'withdraw' if public else 'publish'}/{s['id']}">
+  <form method="post" action="/{'restore' if s['public_removed_utc'] else 'remove'}/{s['id']}" class="row">
     <input type="hidden" name="token" value="{token}">
-    <button class="{'secondary' if public else 'primary'}">{'Withdraw from public site' if public else 'Publish this session and its image' + ('s' if len(assets) > 1 else '')}</button>
+    {f'<span class="small muted">Removed: {e(s["public_removed_reason"] or "no reason given")}</span><button>Restore to the public site</button>'
+     if s['public_removed_utc'] else '<input name="reason" placeholder="reason (duplicate, defective…)"><button>Remove from the public site</button>'}
   </form>
 </article>""")
     body = f"""<h1>Review for the public journal</h1>
@@ -180,7 +181,13 @@ def serve(cfg, con, port: int) -> None:
             except ValueError:
                 return self._send(404, b"not found", "text/plain")
             assets = [r["id"] for r in con.execute("SELECT id FROM assets WHERE session_id=?", (sid,))]
-            if action == "publish":
+            if action == "remove":
+                approvals.remove_session(cfg, con, sid, "review-page", f("reason") or None)
+                state["msg"] = f"Session {sid} removed from the public site."
+            elif action == "restore":
+                approvals.restore_session(cfg, con, sid, "review-page")
+                state["msg"] = f"Session {sid} restored to the public site."
+            elif action == "publish":
                 approvals.approve_session(cfg, con, sid, "review-page")
                 paths = [approvals.approve_asset(cfg, con, a, "review-page") for a in assets]
                 state["msg"] = f"Session {sid} published locally ({len(paths)} image(s))."

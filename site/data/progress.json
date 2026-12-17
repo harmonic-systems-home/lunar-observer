@@ -274,7 +274,8 @@
    "total": 0,
    "complete": false,
    "states": {
-    "none": 108
+    "none": 104,
+    "captured": 4
    },
    "prerequisites": [],
    "requirements": {
@@ -294,16 +295,16 @@
     "lunar.ne.figure-frog": "none",
     "lunar.ne.figure-jack-and-jill": "none",
     "lunar.ne.figure-hands": "none",
-    "lunar.ne.mare-crisium": "none",
-    "lunar.ne.mare-fecunditatis": "none",
+    "lunar.ne.mare-crisium": "captured",
+    "lunar.ne.mare-fecunditatis": "captured",
     "lunar.ne.mare-frigoris": "none",
     "lunar.ne.mare-humorum": "none",
     "lunar.ne.mare-imbrium": "none",
     "lunar.ne.mare-nectaris": "none",
     "lunar.ne.mare-nubium": "none",
     "lunar.ne.oceanus-procellarum": "none",
-    "lunar.ne.mare-serenitatis": "none",
-    "lunar.ne.mare-tranquillitatis": "none",
+    "lunar.ne.mare-serenitatis": "captured",
+    "lunar.ne.mare-tranquillitatis": "captured",
     "lunar.bn.rays": "none",
     "lunar.bn.mare-vaporum": "none",
     "lunar.bn.palus-epidemiarum": "none",
@@ -784,6 +785,39 @@
    }
   }
  },
- "evidence": [],
+ "evidence": [
+  {
+   "requirement_id": "lunar.ne.mare-crisium",
+   "path_id": "lunar.imaging",
+   "state": "captured",
+   "observation_id": 1,
+   "session_id": 2,
+   "image": "images/journal/mosaic_2026-12-16T04-08_2aa29673.jpg"
+  },
+  {
+   "requirement_id": "lunar.ne.mare-fecunditatis",
+   "path_id": "lunar.imaging",
+   "state": "captured",
+   "observation_id": 1,
+   "session_id": 2,
+   "image": "images/journal/mosaic_2026-12-16T04-08_2aa29673.jpg"
+  },
+  {
+   "requirement_id": "lunar.ne.mare-serenitatis",
+   "path_id": "lunar.imaging",
+   "state": "captured",
+   "observation_id": 1,
+   "session_id": 2,
+   "image": "images/journal/mosaic_2026-12-16T04-08_2aa29673.jpg"
+  },
+  {
+   "requirement_id": "lunar.ne.mare-tranquillitatis",
+   "path_id": "lunar.imaging",
+   "state": "captured",
+   "observation_id": 1,
+   "session_id": 2,
+   "image": "images/journal/mosaic_2026-12-16T04-08_2aa29673.jpg"
+  }
+ ],
  "certifications": {}
 }

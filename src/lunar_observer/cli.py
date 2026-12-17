@@ -105,6 +105,12 @@ def cmd_import(a, cfg):
             print(f"skipped {p}: already imported ({s})")
         except ValueError as e:
             print(f"FAILED {p}: {e}")
+    _auto(cfg, con)
+
+
+def _auto(cfg, con):
+    for rel in approvals.auto_publish(cfg, con):
+        print(f"published site/{rel}")
 
 
 def cmd_sessions(a, cfg):
@@ -207,6 +213,16 @@ def cmd_withdraw(a, cfg):
         print(f"asset {a.id} withdrawn and its public file removed")
 
 
+def cmd_remove(a, cfg):
+    con = _con(cfg)
+    if a.restore:
+        approvals.restore_session(cfg, con, a.id, "cli")
+        print(f"session {a.id} restored (published again)")
+    else:
+        print(f"session {a.id} removed from the site" if approvals.remove_session(cfg, con, a.id, "cli", a.reason)
+              else "no such session")
+
+
 def cmd_review_page(a, cfg):
     review_page.serve(cfg, _con(cfg), a.port)
 
@@ -215,6 +231,7 @@ def cmd_export(a, cfg):
     cat = Catalog.load()
     con = _con(cfg)
     if not a.dry_run:
+        _auto(cfg, con)
         for t in export.ensure_thumbs(con):
             print(f"thumbnail {t}")
         for f in export.ensure_rights():
@@ -277,6 +294,8 @@ def main(argv=None):
     p.add_argument("kind", choices=["session", "asset"]); p.add_argument("id", type=int)
     p = sub.add_parser("withdraw", help="take a session or image off the public site")
     p.add_argument("kind", choices=["session", "asset"]); p.add_argument("id", type=int)
+    p = sub.add_parser("remove", help="keep a session and its images off the public site (duplicate, defective)")
+    p.add_argument("id", type=int); p.add_argument("--reason"); p.add_argument("--restore", action="store_true")
     p = sub.add_parser("review-page", help="local page to look at sessions and publish or withdraw them")
     p.add_argument("--port", type=int, default=8792)
     p = sub.add_parser("export", help="write the public JSON for the site")
@@ -288,7 +307,7 @@ def main(argv=None):
     {"init": cmd_init, "validate-catalog": cmd_validate, "estimate": cmd_estimate, "import": cmd_import,
      "sessions": cmd_sessions, "session-set": cmd_session_set, "session-add": cmd_session_add,
      "observe": cmd_observe, "link": cmd_link, "review": cmd_review, "status": cmd_status,
-     "approve": cmd_approve, "withdraw": cmd_withdraw, "review-page": cmd_review_page, "export": cmd_export, "serve": cmd_serve}[a.cmd](a, cfg)
+     "approve": cmd_approve, "withdraw": cmd_withdraw, "remove": cmd_remove, "review-page": cmd_review_page, "export": cmd_export, "serve": cmd_serve}[a.cmd](a, cfg)
 
 
 if __name__ == "__main__":

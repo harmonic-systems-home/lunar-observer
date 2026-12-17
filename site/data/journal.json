@@ -2,6 +2,49 @@
  "schema": 1,
  "sessions": [
   {
+   "id": 15,
+   "start_local": "2026-12-16T17:53:36-08:00",
+   "end_local": "2026-12-16T18:13:49-08:00",
+   "site": "Pleasanton, CA",
+   "approx_location": "38°N 122°W",
+   "instrument": "DWARF 3 (whole-disk stack)",
+   "sky": "clear",
+   "seeing": null,
+   "transparency": null,
+   "notes": "Common lawn a few houses from home. Sky clear but turbulent (operator, 2026-12-16); a short DWARF video shows the turbulence. Two earlier attempts that evening (17:47, 17:50) were stopped early (151 and 42 frames) and are kept on the Express drive only.",
+   "moon": null,
+   "assets": [
+    {
+     "image": "images/journal/stack_2026-12-17T02-13_868c8e57.jpg",
+     "thumb": "images/journal/thumbs/stack_2026-12-17T02-13_868c8e57.jpg",
+     "kind": "stack",
+     "capture_local": "2026-12-16T18:13:49-08:00",
+     "camera": "DWARF 3 TELE",
+     "telescope": "DWARF 3",
+     "exposure_s": 0.00625,
+     "gain": 0.0,
+     "iso": null,
+     "frames_captured": 600,
+     "frames_stacked": 600,
+     "width": 1920,
+     "height": 1080,
+     "annotations": [],
+     "annotated": null,
+     "processing": {
+      "stacker": "DWARF on-device (software 1.5.4.1)",
+      "format": "16-bit PNG from the DWARF"
+     }
+    }
+   ],
+   "observations": [],
+   "lunation": {
+    "ln": 333,
+    "new_moon_utc": "2026-12-09T00:52Z",
+    "next_new_moon_utc": "2027-01-07T20:24Z",
+    "age_days": 8.0
+   }
+  },
+  {
    "id": 2,
    "start_local": "2026-12-15T20:08:00-08:00",
    "end_local": "2026-12-15T20:10:00-08:00",
@@ -35,24 +78,8 @@
      "frames_stacked": null,
      "width": 3408,
      "height": 3408,
-     "annotations": [
-      {
-       "x": 0.79178,
-       "y": 0.53168,
-       "label": "Mare Serenitatis"
-      },
-      {
-       "x": 0.83109,
-       "y": 0.75967,
-       "label": "Mare Crisium"
-      },
-      {
-       "x": 0.71429,
-       "y": 0.66982,
-       "label": "Mare Tranquillitatis"
-      }
-     ],
-     "annotated": "images/journal/annotated/mosaic_2026-12-16T04-08_2aa29673.svg",
+     "annotations": [],
+     "annotated": null,
      "processing": {
       "stacker": "Planetary System Stacker",
       "tiles_stacked": 13,
@@ -185,7 +212,26 @@
      }
     }
    ],
-   "observations": [],
+   "observations": [
+    {
+     "id": 1,
+     "modality": "imaging",
+     "method": "evolution-mosaic",
+     "time_local": "2026-12-15T20:08:00-08:00",
+     "features": [
+      "Cleomedes",
+      "Mare Crisium",
+      "Mare Fecunditatis",
+      "Mare Nectaris",
+      "Mare Serenitatis",
+      "Mare Tranquillitatis"
+     ],
+     "description": null,
+     "epoch_estimate": null,
+     "epoch_actual": null,
+     "epoch_reasoning": null
+    }
+   ],
    "lunation": {
     "ln": 333,
     "new_moon_utc": "2026-12-09T00:52Z",

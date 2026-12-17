@@ -14,7 +14,10 @@ stop after each for review.
 - Official AL documents are in `<data>/reference/astroleague/` with `SOURCES.json`. Don't commit them or quote them at length.
 - Never mark a requirement complete, sufficient or awarded automatically; never invent measurements or past observations.
 - No automatic telescope steering to features or automatic feature identification.
-- Ask Rick before publishing observations or images, installing launchd jobs, enabling paid APIs, or emailing coordinators.
+- Moon images (DWARF, Moon Mosaic, ASIStudio stacks) and their sessions publish automatically (Rick, 2026-12-16);
+  he removes the odd duplicate or defective one (`lunar-observer remove`). Photos of the neighbourhood or the
+  observing setting still need his individual approval.
+- Ask Rick before installing launchd jobs, enabling paid APIs, or emailing coordinators.
 
 ## Roadmap
 

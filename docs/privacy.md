@@ -30,7 +30,10 @@ Moon was seen from and how it was oriented. Altitude, GPS time and finer digits 
 Every published image (and thumbnail) carries the credit and licence in EXIF and XMP: Artist and creator
 "Rick Wilson", copyright notice, and CC BY 4.0 (`XMP-cc:License`, `xmpRights:WebStatement`).
 
-Only images Rick approves one by one are published, at most 2000 px on the long side, in `site/images/`.
+Moon images (DWARF, Moon Mosaic and ASIStudio stacks) and their sessions are published automatically, at most
+2000 px on the long side, in `site/images/` (Rick's decision, 2026-12-16); `lunar-observer remove <session>` keeps
+a duplicate or defective one off for good. Photos that show the neighbourhood or the observing setting are
+published only with Rick's individual approval.
 The privacy check accepts an image's latitude/longitude only when both are whole degrees, and blocks any
 other location field (altitude, GPS time, accuracy, XMP/IPTC places). The compass heading is allowed.
 

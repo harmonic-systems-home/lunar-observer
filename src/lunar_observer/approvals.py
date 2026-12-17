@@ -1,4 +1,9 @@
-"""Publishing approvals: the only path by which a session or image becomes public.
+"""Publishing: Moon images go public automatically; removing one keeps it off for good.
+
+Policy (Rick, 2026-12-16): every celestial image (DWARF stacks, mosaics, ASIStudio stacks) and its
+session are published without asking. Rick removes the odd duplicate or defective one. Photos of
+the neighbourhood or the observing setting are different: they need his individual approval and
+never go through here automatically.
 
 Used by `lunar-observer approve` and by the local review page (`lunar-observer review-page`).
 Every approval and withdrawal is appended to <data>/approvals/published.json.
@@ -67,3 +72,43 @@ def withdraw_asset(cfg, con, aid: int, via: str, site_dir: Path = cfgmod.SITE) -
     with con:
         con.execute("UPDATE assets SET public_approved_utc=NULL, public_path=NULL WHERE id=?", (aid,))
     _log(cfg, {"action": "withdraw-asset", "asset_id": aid, "removed_path": x["public_path"], "via": via})
+
+
+CELESTIAL_KINDS = ("stack", "mosaic")
+
+
+def remove_session(cfg, con, sid: int, via: str, reason: str | None = None) -> bool:
+    """Take a session and its images off the site and keep them off (auto-publish skips them)."""
+    if not con.execute("SELECT 1 FROM sessions WHERE id=?", (sid,)).fetchone():
+        return False
+    withdraw_session(cfg, con, sid, via)
+    for (aid,) in con.execute("SELECT id FROM assets WHERE session_id=?", (sid,)).fetchall():
+        withdraw_asset(cfg, con, aid, via)
+    with con:
+        con.execute("UPDATE sessions SET public_removed_utc=?, public_removed_reason=? WHERE id=?", (now(), reason, sid))
+        con.execute("UPDATE assets SET public_removed_utc=? WHERE session_id=?", (now(), sid))
+    _log(cfg, {"action": "remove-session", "session_id": sid, "reason": reason, "via": via})
+    return True
+
+
+def restore_session(cfg, con, sid: int, via: str) -> None:
+    with con:
+        con.execute("UPDATE sessions SET public_removed_utc=NULL, public_removed_reason=NULL WHERE id=?", (sid,))
+        con.execute("UPDATE assets SET public_removed_utc=NULL WHERE session_id=?", (sid,))
+    _log(cfg, {"action": "restore-session", "session_id": sid, "via": via})
+    auto_publish(cfg, con)
+
+
+def auto_publish(cfg, con, site_dir: Path = cfgmod.SITE) -> list[str]:
+    """Publish every celestial image (and its session) not yet public and not removed."""
+    done = []
+    rows = con.execute(
+        f"SELECT a.id, a.session_id FROM assets a JOIN sessions s ON s.id=a.session_id"
+        f" WHERE a.kind IN ({','.join('?' * len(CELESTIAL_KINDS))}) AND a.public_path IS NULL"
+        f" AND a.public_removed_utc IS NULL AND s.public_removed_utc IS NULL ORDER BY a.capture_utc",
+        CELESTIAL_KINDS).fetchall()
+    for r in rows:
+        if not con.execute("SELECT public_approved_utc FROM sessions WHERE id=?", (r["session_id"],)).fetchone()[0]:
+            approve_session(cfg, con, r["session_id"], "auto")
+        done.append(approve_asset(cfg, con, r["id"], "auto", site_dir))
+    return done
