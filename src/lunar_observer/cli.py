@@ -85,6 +85,14 @@ def cmd_import(a, cfg):
     fn = {"moon-mosaic": importers.import_moon_mosaic, "dwarf": importers.import_dwarf}[a.source]
     for p in a.paths:
         try:
+            if a.source == "dwarf" and Path(p).is_dir():
+                sid, was_public = importers.import_dwarf_folder(con, Path(p), a.site)
+                print(f"imported {p} -> session {sid}")
+                if was_public:  # the public copy was made from the old source: rebuild it from the new one
+                    approvals.withdraw_asset(cfg, con, was_public, "import (source replaced)")
+                    print(f"  republished asset {was_public} -> site/"
+                          f"{approvals.approve_asset(cfg, con, was_public, 'import (source replaced)')}")
+                continue
             sid = fn(con, Path(p), a.site) if a.site else fn(con, Path(p))
             print(f"imported {p} -> session {sid}")
         except importers.Skip as s:
@@ -234,7 +242,7 @@ def main(argv=None):
     sub.add_parser("validate-catalog", help="check the catalog and its counts")
     p = sub.add_parser("estimate", help="effort estimate per certification path")
     p.add_argument("--path"); p.add_argument("--json", action="store_true")
-    p = sub.add_parser("import", help="import Moon Mosaic runs or DWARF stacks")
+    p = sub.add_parser("import", help="import Moon Mosaic runs or DWARF stacks (a JPEG, or a capture folder copied from the DWARF)")
     p.add_argument("source", choices=["moon-mosaic", "dwarf"]); p.add_argument("paths", nargs="+")
     p.add_argument("--site", help="site id (moon-mosaic defaults to home-backyard; dwarf has none)")
     sub.add_parser("sessions", help="list sessions and assets")

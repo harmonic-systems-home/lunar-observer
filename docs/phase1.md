@@ -1,6 +1,6 @@
 # Phase 1: catalog, local log, static site
 
-Status 2026-12-16: built and tested; waiting for Rick's review. GitHub Pages is not enabled yet.
+Status 2026-12-16: built, reviewed and live at https://harmonic-systems-home.github.io/lunar-observer/ (GitHub Pages, deployed by `.github/workflows/pages.yml` after the privacy check).
 
 ## What exists
 
@@ -42,14 +42,15 @@ approximate lunar age from each feature's longitude until Phase 3 brings real ge
 
 "At the instrument" includes writing descriptions, sketches and epoch reasoning. Weather is not included.
 
-## Real data imported (private)
+## Real data imported
 
-Sessions 1–2: the two 2026-12-15 Moon Mosaic runs (sky clear, seeing P). Sessions 3–5: DWARF stacks of
-2026-12-12, -14, -15 (site and frame counts not yet known). No observations, evidence or approvals yet.
+Sessions 1–2: the two 2026-12-15 Moon Mosaic runs (sky clear, seeing P). Sessions 3–6: DWARF 3 stacks of
+2026-12-12, -14, -15 (backyard patio) and -13 (common lawn), imported from the capture folders copied off the
+DWARF: 16-bit stacked PNGs, with frame counts, gain and exposure from `shotsInfo.json` (400, 600, 600, 400 frames).
+Published by Rick on the review page: sessions 1, 2 and 5. Sessions 3, 4 and 6 are private.
+No observations or evidence yet.
 
-## For Rick to decide
+## Still open
 
-- Approve the 2026-12-15 mosaic(s) and the DWARF stacks for the public journal (`approve session` / `approve asset`).
-- Which site the DWARF stacks came from, and their frame counts if the DWARF folders show them.
-- Enable GitHub Pages (Actions deploy of `site/`) once the local preview looks right.
-- Whether to import the November Moon Mosaic runs too.
+- Publish the 12-12, -13 and -14 DWARF stacks?
+- Import the November Moon Mosaic runs too?

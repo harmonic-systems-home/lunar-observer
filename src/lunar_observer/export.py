@@ -154,7 +154,10 @@ def make_public_image(src: Path, dest: Path, approx: tuple[int, int] | None = No
     if o not in ("", "1"):
         raise SystemExit(f"{src}: EXIF orientation {o}; rotate it first so markers stay correct.")
     dest.parent.mkdir(parents=True, exist_ok=True)
-    subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "90", "-Z", str(MAX_EDGE), str(src),
+    dims = subprocess.run(["sips", "-g", "pixelWidth", "-g", "pixelHeight", str(src)], capture_output=True, text=True).stdout
+    longest = max((int(l.split()[-1]) for l in dims.splitlines() if l.strip().startswith("pixel")), default=0)
+    resize = ["-Z", str(MAX_EDGE)] if longest > MAX_EDGE else []  # shrink only; never upscale
+    subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "90", *resize, str(src),
                     "--out", str(dest)], check=True, capture_output=True)
     subprocess.run(["exiftool", "-q", "-overwrite_original", "-gps:all=", "-xmp:all=", "-iptc:all=", "-makernotes:all=",
                     "-SerialNumber=", "-LensSerialNumber=", "-ImageUniqueID=", "-OwnerName=", *gps_args(approx),

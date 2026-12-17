@@ -34,3 +34,32 @@ def test_failed_import_changes_nothing(con, tmp_path):
     with pytest.raises(ValueError):
         importers.import_moon_mosaic(con, run)
     assert con.execute("SELECT count(*) FROM sessions").fetchone()[0] == before
+
+
+def _dwarf_folder(tmp_path, name="DWARF_RAW_TELE_Moon_EXP_0.01_GAIN_10_2030-01-01-17-18-04-390", png=b"A"):
+    import struct
+    d = tmp_path / name
+    d.mkdir()
+    (d / "stacked-16_x.png").write_bytes(b"\x89PNG\r\n\x1a\n" + b"\0\0\0\rIHDR" + struct.pack(">II", 1920, 1080) + png)
+    (d / "stacked.jpg").write_bytes(b"jpg")
+    (d / "shotsInfo.json").write_text('{"exp": "1/100", "gain": 10, "shotsTaken": 400, "shotsStacked": 380}')
+    return d
+
+
+def test_dwarf_folder_import_and_replace(con, tmp_path, monkeypatch):
+    from lunar_observer import importers
+    monkeypatch.setattr(importers, "exif", lambda p: {"Make": "DWARFLAB", "DateTimeOriginal": "2030:01:01 17:32:32"})
+    d = _dwarf_folder(tmp_path)
+    sid, was_public = importers.import_dwarf_folder(con, d, "home-backyard")
+    a = con.execute("SELECT * FROM assets WHERE session_id=?", (sid,)).fetchone()
+    s = con.execute("SELECT * FROM sessions WHERE id=?", (sid,)).fetchone()
+    assert (a["width"], a["height"], a["frames_captured"], a["frames_stacked"], a["exposure_s"]) == (1920, 1080, 400, 380, 0.01)
+    assert s["start_utc"] == "2030-01-02T01:18:04Z" and s["end_utc"] == "2030-01-02T01:32:32Z" and was_public is None
+    with pytest.raises(importers.Skip):
+        importers.import_dwarf_folder(con, d)
+    # A new PNG for the same stack replaces the asset and reports that it had been public.
+    with con:
+        con.execute("UPDATE assets SET public_approved_utc='x' WHERE id=?", (a["id"],))
+    (d / "stacked-16_x.png").write_bytes((d / "stacked-16_x.png").read_bytes() + b"B")
+    sid2, was_public = importers.import_dwarf_folder(con, d)
+    assert sid2 == sid and was_public == a["id"]

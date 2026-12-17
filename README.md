@@ -3,7 +3,7 @@
 A planner and photographic journal for the Astronomical League's **Lunar**,
 **Lunar II** and **Lunar Evolution** observing programs. It keeps a local log
 of observations and images, tracks progress separately for each certification
-path (visual and imaging), and publishes a static journal to GitHub Pages.
+path (visual and imaging), and publishes a static journal to GitHub Pages: <https://harmonic-systems-home.github.io/lunar-observer/>.
 Later it will suggest which outstanding targets to try, and when, from the
 Moon's geometry and the weather forecast.
 
@@ -58,6 +58,7 @@ uv run lunar-observer link lunar.bn.copernicus --path lunar.imaging --observatio
 uv run lunar-observer review 1 --state verified  # or insufficient --note "why"
 uv run lunar-observer status [--path lunar.imaging -v]
 uv run lunar-observer review-page              # local page: look at each session, publish or withdraw it
+uv run lunar-observer import dwarf <DWARF capture folder>   # 16-bit stack + shotsInfo.json frame counts
 uv run lunar-observer approve session 1         # or from the command line: publish a journal entry
 uv run lunar-observer approve asset 1           # publish an image (capped size, location rounded to whole degrees)
 uv run lunar-observer withdraw session 1        # take it back off the public site
