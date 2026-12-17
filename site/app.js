@@ -599,14 +599,16 @@ function viewAbout() {
   return `<h2>About</h2>
   <p>A practical log of working through the Astronomical League's lunar observing programs from home, by
   ${esc(D.meta.observer)} (${esc(D.meta.region)}), a member of <a href="${esc(D.meta.club.url)}">${esc(D.meta.club.name)}</a>.</p>
-  <p>You don't need a dark site or an open horizon for this. Both observing spots are in a townhouse
+  <p>You don't need a dark site or an open horizon for this. All three observing spots are in a townhouse
   community, with trees and rooflines blocking the sky up to about 20–28° toward the southwest, and the Moon is
-  still a fine target from either.</p>
+  still a fine target from each.</p>
   <div class="pair">
     <figure><img src="images/setting/setting_home-backyard_2026-12-12.jpg" alt="DWARF 3 smart telescope on a townhouse patio at dusk, crescent Moon above the trees" loading="lazy">
       <figcaption>Backyard patio, 12 Dec 2026: the crescent Moon in a gap in the trees.</figcaption></figure>
     <figure><img src="images/setting/setting_common-lawn_2026-12-13.jpg" alt="DWARF 3 on a tripod on a shared lawn at night, Moon above the trees" loading="lazy">
       <figcaption>Common lawn a few doors away, 13 Dec 2026.</figcaption></figure>
+    <figure><img src="images/setting/setting_home-balcony_2026-11-19.jpg" alt="DWARF 3 and the Evolution 8 on tripods on a narrow back balcony at night, laptop and iPad on a table, Moon above tall trees" loading="lazy">
+      <figcaption>Back balcony, 19 Nov 2026: the DWARF 3 (run from the iPad) and the Evolution 8 (run from the Mac) side by side.</figcaption></figure>
   </div>
   <h2>Equipment</h2>
   <ul><li>Naked eye</li><li>Nikon Monarch M7 8×42 binoculars (8.3° field)</li>

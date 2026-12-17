@@ -36,7 +36,7 @@ th { font-weight: 600; color: var(--muted); }
 select, input { font: inherit; color: var(--fg); background: var(--card); border:1px solid var(--line); border-radius:6px; padding: 4px 8px; }
 figure { margin: 0; } figure img { width:100%; height:auto; border-radius:6px; display:block; }
 figcaption { font-size: .85rem; color: var(--muted); margin-top: 4px; }
-.pair { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pair { display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; align-items: start; }
 @media (max-width: 560px) { .pair { grid-template-columns: 1fr; } th, td { padding: 6px 4px; } }
 .note { border-left: 3px solid var(--line); padding-left: 10px; color: var(--muted); }
 footer { border-top: 1px solid var(--line); padding: 12px 16px 24px; color: var(--muted); font-size: .85rem; }

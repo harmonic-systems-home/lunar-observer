@@ -18,7 +18,8 @@ from . import importers
 from .catalog import Catalog
 
 SITES = [("home-backyard", "Home backyard patio", "Pleasanton, CA"),
-         ("common-lawn", "Common lawn, a few houses from home", "Pleasanton, CA")]
+         ("common-lawn", "Common lawn, a few houses from home", "Pleasanton, CA"),
+         ("home-balcony", "Home back balcony", "Pleasanton, CA")]
 
 
 def _con(cfg):
