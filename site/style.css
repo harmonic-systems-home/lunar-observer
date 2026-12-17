@@ -182,3 +182,10 @@ body.viewing { overflow: hidden; }
 .viewer .vmline circle.h.g { stroke: #7fdcff; }
 .viewer .vmline circle.h.c { stroke: #ff9ad5; }
 .viewer .vmeasure[data-mode=circle][aria-pressed=true] { background: #ff9ad5; border-color: #ff9ad5; color: #000; }
+.viewer .mprof { display: block; width: 100%; height: 90px; margin: 4px 0; background: #050507; border: 1px solid #333; border-radius: 4px; }
+.viewer .mprof polyline { fill: none; stroke: #ddd; stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.viewer .mprof line { stroke-width: 1; vector-effect: non-scaling-stroke; }
+.viewer .mprof .tick { stroke: #555; stroke-dasharray: 3 3; }
+.viewer .mprof .m-sum { stroke: #8be28b; fill: #8be28b; } .viewer .mprof .m-dark { stroke: #5fd0ff; fill: #5fd0ff; } .viewer .mprof .m-half { stroke: #ffcc33; fill: #ffcc33; } .viewer .mprof .m-fade { stroke: #ff9ad5; fill: #ff9ad5; }
+.viewer .mprof text { font-size: 9px; stroke: none; transform: none !important; text-anchor: middle; }
+.viewer .vread button.linkish { color: #9fd3ff; }

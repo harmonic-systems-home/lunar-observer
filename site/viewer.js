@@ -38,6 +38,10 @@ const vec = p => [Math.cos(p.lat * RAD) * Math.cos(p.lon * RAD), Math.cos(p.lat 
 const unvec = ([x, y, z]) => { const n = Math.hypot(x, y, z) || 1; return { lat: Math.asin(z / n) / RAD, lon: Math.atan2(y, x) / RAD }; };
 export const midpoint = (a, b) => { const u = vec(a), w = vec(b); return unvec([u[0] + w[0], u[1] + w[1], u[2] + w[2]]); };
 export const angleBetween = (a, b) => surfaceKm(a, b) / MOON_KM;
+export function bearing(a, b) {                          // initial great-circle bearing from a to b, degrees from north
+  const p1 = a.lat * RAD, p2 = b.lat * RAD, dl = (b.lon - a.lon) * RAD;
+  return Math.atan2(Math.sin(dl) * Math.cos(p2), Math.cos(p1) * Math.sin(p2) - Math.sin(p1) * Math.cos(p2) * Math.cos(dl)) / RAD;
+}
 export function destination(p, bearingDeg, rho) {
   const p1 = p.lat * RAD, l1 = p.lon * RAD, br = bearingDeg * RAD;
   const p2 = Math.asin(Math.sin(p1) * Math.cos(rho) + Math.cos(p1) * Math.sin(rho) * Math.cos(br));
@@ -129,9 +133,11 @@ export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, su
   v.querySelector(".vtitle").textContent = title;
   const content = v.querySelector(".vcontent"), rotor = v.querySelector(".vrotor");
   const jimg = fig.querySelector(".jimg").cloneNode(true);
-  const link = jimg.querySelector("a.zoomable"), img = link.querySelector("img");
+  // A fresh <img> (not the page's): one chosen from a srcset reports a density-scaled natural size, which
+  // would throw off reading its pixels for the brightness profile.
+  const link = jimg.querySelector("a.zoomable"), old = link.querySelector("img"), img = document.createElement("img");
+  img.src = old.currentSrc || old.src; img.alt = old.alt;
   link.replaceWith(img);
-  ["srcset", "sizes", "loading"].forEach(k => img.removeAttribute(k));
   if (full && !img.currentSrc?.endsWith(full)) { const pre = new Image(); pre.onload = () => { img.src = full; }; pre.src = full; }
   rotor.append(jimg);
   const msvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -302,7 +308,67 @@ export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, su
   const clock = h => `${String(Math.floor(h)).padStart(2, "0")}:${String(Math.floor((h % 1) * 60)).padStart(2, "0")}`;
   // The readout: tabs for the plain measurement, a shadow's height, and the time from the terminator.
   let tab = (() => { try { return localStorage.getItem("lo-mtab") || "basic"; } catch { return "basic"; } })();
+  // Brightness along the measuring line, from the summit out past the shadow's tip: the image (the full file
+  // once it has loaded) is sampled in a small crop, averaging 3 pixels across the line (a peak's shadow tapers
+  // to a point, so a wider band would wash out its tip).
+  let prof = null;                                       // the last profile, for the "move the tip" buttons
+  function profileAlong(sum, tipP) {
+    if (!img.complete || !img.naturalWidth) return null;
+    const k = img.naturalWidth / W;                      // image px -> file px
+    const L = Math.hypot(tipP[0] - sum[0], tipP[1] - sum[1]);
+    if (L * k < 6) return null;
+    const ux = (tipP[0] - sum[0]) / L, uy = (tipP[1] - sum[1]) / L, from = -0.3 * L, to = 1.5 * L, rr = Math.max(4, 0.25 * L);
+    const ends = [[sum[0] + ux * from, sum[1] + uy * from], [sum[0] + ux * to, sum[1] + uy * to]];
+    const x0 = Math.max(0, Math.floor((Math.min(ends[0][0], ends[1][0]) - rr) * k) - 4), y0 = Math.max(0, Math.floor((Math.min(ends[0][1], ends[1][1]) - rr) * k) - 4);
+    const x1 = Math.min(img.naturalWidth, Math.ceil((Math.max(ends[0][0], ends[1][0]) + rr) * k) + 4), y1 = Math.min(img.naturalHeight, Math.ceil((Math.max(ends[0][1], ends[1][1]) + rr) * k) + 4);
+    const cw = x1 - x0, ch = y1 - y0; if (cw < 2 || ch < 2) return null;
+    const cv = document.createElement("canvas"); cv.width = cw; cv.height = ch;
+    const cx = cv.getContext("2d", { willReadFrequently: true }); cx.drawImage(img, x0, y0, cw, ch, 0, 0, cw, ch);
+    let data; try { data = cx.getImageData(0, 0, cw, ch).data; } catch { return null; }
+    const at = (x, y) => { const xi = Math.round(x * k - x0), yi = Math.round(y * k - y0);
+      if (xi < 0 || yi < 0 || xi >= cw || yi >= ch) return null; const o = (yi * cw + xi) * 4; return (data[o] + data[o + 1] + data[o + 2]) / 3; };
+    // Centre the axis on the shadow: slide it sideways (up to a quarter of the line's length) to where the run
+    // from 15% to 90% of the line is darkest, so it goes down the middle of a tapering shadow.
+    let bestJ = 0, bestV = Infinity;
+    for (let jj = -rr; jj <= rr; jj += 0.5 / k) {
+      let a = 0, n = 0;
+      for (let t = 0.15 * L; t <= 0.9 * L; t += 1 / k) { const v = at(sum[0] + ux * t - uy * jj, sum[1] + uy * t + ux * jj); if (v != null) { a += v; n++; } }
+      if (n && a / n + Math.abs(jj) * 1e-3 < bestV) { bestV = a / n + Math.abs(jj) * 1e-3; bestJ = jj; }
+    }
+    sum = [sum[0] - uy * bestJ, sum[1] + ux * bestJ];
+    const step = 0.5 / k, out = [];
+    for (let t = from; t <= to; t += step) {
+      let sumv = 0, n = 0;
+      for (let j = -1; j <= 1; j++) { const v = at(sum[0] + ux * t - uy * j / k, sum[1] + uy * t + ux * j / k); if (v != null) { sumv += v; n++; } }
+      if (n) out.push([t / L, sumv / n]);                // position as a fraction of the line (0 summit, 1 current tip)
+    }
+    // smooth over about 1.5 file pixels
+    const sm = out.map((q, i) => { let a = 0, n = 0; for (let j = i - 1; j <= i + 1; j++) if (out[j]) { a += out[j][1]; n++; } return [q[0], a / n]; });
+    // levels: the shadow's floor (darkest from the summit to just past the tip) and the lit ground beyond the tip
+    // The summit: where the sunlit face (brightest near the line's start) drops halfway to the shadow's floor.
+    // The tip: where, past the darkest point, it climbs back 20%, 50% and 80% of the way to the lit ground.
+    const face = sm.filter(q => q[0] >= -0.3 && q[0] <= 0.3), beyond = sm.filter(q => q[0] >= 1.2).map(q => q[1]).sort((a, b) => a - b);
+    const inner = sm.filter(q => q[0] >= 0 && q[0] <= 1.2);
+    if (!face.length || !inner.length || beyond.length < 3) return null;
+    let iPeak = 0; face.forEach((q, i) => { if (q[1] > face[iPeak][1]) iPeak = i; });
+    let iMin = 0; inner.forEach((q, i) => { if (q[1] < inner[iMin][1]) iMin = i; });
+    const floor = inner[iMin][1], peak = face[iPeak][1], lit = beyond[Math.floor(beyond.length / 2)], span = lit - floor;
+    let summit = null;
+    if (peak - floor > 8) for (let i = sm.indexOf(face[iPeak]); i < sm.length; i++) if (sm[i][1] <= floor + 0.5 * (peak - floor)) { summit = sm[i][0]; break; }
+    const start = sm.indexOf(inner[iMin]);
+    const cross = f => { for (let i = start; i < sm.length; i++) if (sm[i][1] >= floor + f * span) return sm[i][0]; return null; };
+    return { sm, floor, lit, span, peak, summit, dark: cross(0.2), half: cross(0.5), fade: cross(0.8), sum, ux, uy, L };
+  }
   read.addEventListener("click", e => {
+    const mv = e.target.closest("[data-tipto]");
+    if (mv && prof && line) {                            // move the line's ends to profile markers (along the shadow's axis)
+      const at = f => [prof.sum[0] + prof.ux * prof.L * f, prof.sum[1] + prof.uy * prof.L * f];
+      const sumKey = Math.hypot(line.a[0] - prof.sum[0], line.a[1] - prof.sum[1]) < 1e-6 ? "a" : "b", tipKey = sumKey === "a" ? "b" : "a";
+      const which = mv.dataset.tipto, s0 = prof.summit ?? 0;
+      if (which === "fit") { if (prof.half == null) return; line[tipKey] = at(prof.half); line[sumKey] = at(s0); }
+      else { const f = prof[which]; if (f == null) return; line[tipKey] = at(f); }
+      drawLine(); return;
+    }
     const t = e.target.closest("[data-mtab]"); if (!t) return;
     tab = t.dataset.mtab; try { localStorage.setItem("lo-mtab", tab); } catch {}
     drawLine();
@@ -347,8 +413,35 @@ export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, su
         const perPx = (km / Math.max(px, 1)) * 1000 * Math.tan(tip * RAD);
         // The Sun is a disc 0.53° across, so a shadow's tip is soft: the faint outer end is where the Sun's lower
         // edge grazes the summit (Sun 0.27° lower), the fully dark end where its upper edge does (0.27° higher).
-        const hAt = alt => L * Math.tan(alt * RAD) + L * L / (2 * MOON_KM * 1000);
-        return [`Height ≈ <strong>${r10(h)} m</strong> <span class="muted">±${r10(perPx)} m for each pixel of length</span>`,
+        const hAt = (alt, Lm = L) => Lm * Math.tan(alt * RAD) + Lm * Lm / (2 * MOON_KM * 1000);
+        // the summit is the end with the higher Sun
+        const [sumP, tipP] = s.alt >= e.alt ? [[x1, y1], [x2, y2]] : [[x2, y2], [x1, y1]];
+        // A shadow points straight away from the Sun, so profile along that direction from the summit (the line's
+        // length, not its angle, sets how far): a line a few degrees off the axis would leave the narrow shadow early.
+        const sumG = s.alt >= e.alt ? a : b, sunG = s.alt >= e.alt ? sunA : sunB;
+        const away = destination(sumG, bearing(sumG, sunG) + 180, 0.002), q = project(geo, away.lat, away.lon);
+        const len = Math.hypot(tipP[0] - sumP[0], tipP[1] - sumP[1]), dl = Math.hypot(q.x - sumP[0], q.y - sumP[1]) || 1;
+        const axisTip = [sumP[0] + (q.x - sumP[0]) / dl * len, sumP[1] + (q.y - sumP[1]) / dl * len];
+        const offDeg = Math.abs(((Math.atan2(tipP[1] - sumP[1], tipP[0] - sumP[0]) - Math.atan2(axisTip[1] - sumP[1], axisTip[0] - sumP[0])) / RAD + 540) % 360 - 180);
+        prof = profileAlong(sumP, axisTip);
+        let profRows = [];
+        if (prof && prof.span > 8) {
+          const Wd = 420, Hd = 90, lo = Math.min(prof.floor, prof.lit), hi = Math.max(prof.lit, prof.peak) , rng = (hi - lo) || 1;
+          const xs = f => ((f + 0.3) / 1.8 * Wd).toFixed(1), ys = v => (Hd - 4 - (Math.min(hi, Math.max(lo, v)) - lo) / rng * (Hd - 16)).toFixed(1);
+          const pl = prof.sm.map(q => `${xs(q[0])},${ys(q[1])}`).join(" ");
+          const mk = (f, cls, lab) => f == null ? "" : `<line class="${cls}" x1="${xs(f)}" x2="${xs(f)}" y1="12" y2="${Hd - 2}"/><text x="${xs(f)}" y="10" class="${cls}">${lab}</text>`;
+          const s0 = prof.summit ?? 0;
+          const hFor = f => f == null ? "—" : `${r10(hAt(tip, L * (f - s0)))} m`;
+          profRows = [`<svg class="mprof" viewBox="0 0 ${Wd} ${Hd}" preserveAspectRatio="none" aria-label="Brightness along the shadow">`
+            + mk(prof.summit, "m-sum", "summit") + mk(prof.dark, "m-dark", "20%") + mk(prof.half, "m-half", "½") + mk(prof.fade, "m-fade", "80%")
+            + `<polyline points="${pl}"/></svg>`,
+            `From the profile: height ≈ <strong>${hFor(prof.half)}</strong>, from the summit's edge to the tip's halfway point`
+            + ` (${(L * (prof.half - s0) / 1000).toFixed(1)} km) <span class="muted">· ${hFor(prof.dark)} to ${hFor(prof.fade)} between 20% and 80%`
+            + ` of the way back to the lit ground (the tip's softness: the Sun's width plus the seeing)${prof.summit == null ? "; no sunlit face found, so measured from your start" : ""}</span>`,
+            (offDeg > 3 ? `<span class="muted">Your line is ${offDeg.toFixed(0)}° off the shadow's axis (straight away from the Sun); the profile follows the axis.</span><br>` : "")
+            + `<button type="button" class="linkish" data-tipto="fit">Fit the line to the profile</button> <span class="muted">(summit edge to halfway, along the axis)</span>`];
+        } else if (prof) profRows = [`<span class="muted">The profile shows no clear shadow along this line.</span>`];
+        return [...profRows, `Height ≈ <strong>${r10(h)} m</strong> <span class="muted">±${r10(perPx)} m for each pixel of length</span>`,
           `Shadow ${dist}; Sun ${tip.toFixed(2)}° up at its tip`,
           `If your tip is where the shadow <em>fades out</em>: <strong>${r10(hAt(tip - 0.267))} m</strong>; where it's <em>fully dark</em>: <strong>${r10(hAt(tip + 0.267))} m</strong>`
           + ` <span class="muted">(the Sun's own width; ${r10(h)} m is the halfway point)</span>`,
