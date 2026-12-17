@@ -185,7 +185,17 @@
        }
       ]
      },
-     "geo": null,
+     "geo": {
+      "cx": 1947.5,
+      "cy": 1312.7,
+      "r": 1591.9,
+      "north_deg": -61.0,
+      "sub_earth_lat": -3.164,
+      "sub_earth_lon": -8.261,
+      "mirrored": false,
+      "utc": "2026-12-17T04:33:16Z",
+      "source": "the ephemeris (IAU 2009 rotation, seen from the site) and the limb's circle, then lined up crater by crater with the other Moon images by moon_composite.py: zenith up, corrected +0.0° by the bright limb; the anchor"
+     },
      "report": "images/journal/reports/mosaic_2026-12-17T04-31_eb199bfd.pdf"
     }
    ],
@@ -381,7 +391,17 @@
        }
       ]
      },
-     "geo": null,
+     "geo": {
+      "cx": 1842.2,
+      "cy": 1341.4,
+      "r": 1590.9,
+      "north_deg": -59.93,
+      "sub_earth_lat": -3.151,
+      "sub_earth_lon": -8.243,
+      "mirrored": false,
+      "utc": "2026-12-17T04:26:26Z",
+      "source": "the ephemeris (IAU 2009 rotation, seen from the site) and the limb's circle, then lined up crater by crater with the other Moon images by moon_composite.py: matched to 2026-12-16_20-30 (5118 craters): turned -0.03°, size ×1.001, moved 3 px"
+     },
      "report": "images/journal/reports/mosaic_2026-12-17T04-24_35395812.pdf"
     }
    ],
@@ -572,7 +592,17 @@
        }
       ]
      },
-     "geo": null,
+     "geo": {
+      "cx": 1918.9,
+      "cy": 1372.5,
+      "r": 1592.6,
+      "north_deg": -57.47,
+      "sub_earth_lat": -3.124,
+      "sub_earth_lon": -8.203,
+      "mirrored": false,
+      "utc": "2026-12-17T04:12:02Z",
+      "source": "the ephemeris (IAU 2009 rotation, seen from the site) and the limb's circle, then lined up crater by crater with the other Moon images by moon_composite.py: matched to 2026-12-16_20-30 (4844 craters): turned +0.03°, size ×1.001, moved 2 px"
+     },
      "report": "images/journal/reports/mosaic_2026-12-17T04-09_253cdd42.pdf"
     }
    ],
@@ -621,7 +651,17 @@
       "stacker": "DWARF on-device (software 1.5.4.1)",
       "format": "16-bit PNG from the DWARF"
      },
-     "geo": null
+     "geo": {
+      "cx": 1008.8,
+      "cy": 559.8,
+      "r": 332.8,
+      "north_deg": -17.69,
+      "sub_earth_lat": -2.839,
+      "sub_earth_lon": -7.764,
+      "mirrored": false,
+      "utc": "2026-12-17T01:53:00Z",
+      "source": "the ephemeris (IAU 2009 rotation, seen from the site) and the limb's circle, then lined up crater by crater with the other Moon images by moon_composite.py: matched to 2026-12-16_20-09 (502 craters): turned +1.99°, size ×1.005, moved 11 px"
+     }
     }
    ],
    "observations": [],
@@ -802,7 +842,17 @@
        }
       ]
      },
-     "geo": null,
+     "geo": {
+      "cx": 1757.0,
+      "cy": 1671.1,
+      "r": 1567.0,
+      "north_deg": -59.02,
+      "sub_earth_lat": -1.793,
+      "sub_earth_lon": -7.585,
+      "mirrored": false,
+      "utc": "2026-12-16T04:09:43Z",
+      "source": "the ephemeris (IAU 2009 rotation, seen from the site) and the limb's circle, then lined up crater by crater with the other Moon images by moon_composite.py: matched to 2026-12-16_20-09 (628 craters): turned +0.79°, size ×1.002, moved 7 px"
+     },
      "report": "images/journal/reports/mosaic_2026-12-16T04-08_f05a6e69.pdf"
     }
    ],
@@ -1003,7 +1053,17 @@
        }
       ]
      },
-     "geo": null,
+     "geo": {
+      "cx": 1736.7,
+      "cy": 1633.0,
+      "r": 1569.4,
+      "north_deg": -58.34,
+      "sub_earth_lat": -1.784,
+      "sub_earth_lon": -7.573,
+      "mirrored": false,
+      "utc": "2026-12-16T04:05:18Z",
+      "source": "the ephemeris (IAU 2009 rotation, seen from the site) and the limb's circle, then lined up crater by crater with the other Moon images by moon_composite.py: matched to 2026-12-15_20-07 (2942 craters): turned +0.79°, size ×0.999, moved 1 px"
+     },
      "report": "images/journal/reports/mosaic_2026-12-16T04-04_bb541391.pdf"
     }
    ],
@@ -1052,7 +1112,17 @@
       "stacker": "DWARF on-device (software 1.5.4.1)",
       "format": "16-bit PNG from the DWARF"
      },
-     "geo": null
+     "geo": {
+      "cx": 962.8,
+      "cy": 556.7,
+      "r": 327.9,
+      "north_deg": -35.59,
+      "sub_earth_lat": -1.571,
+      "sub_earth_lon": -7.261,
+      "mirrored": false,
+      "utc": "2026-12-16T02:24:00Z",
+      "source": "the ephemeris (IAU 2009 rotation, seen from the site) and the limb's circle, then lined up crater by crater with the other Moon images by moon_composite.py: matched to DWARF 3 2026-12-16 17:53 (1565 craters): turned +0.96°, size ×1.005, moved 9 px"
+     }
     }
    ],
    "observations": [],
@@ -1100,7 +1170,17 @@
       "stacker": "DWARF on-device (software 1.5.4.1)",
       "format": "16-bit PNG from the DWARF"
      },
-     "geo": null
+     "geo": {
+      "cx": 977.7,
+      "cy": 531.4,
+      "r": 324.0,
+      "north_deg": -38.93,
+      "sub_earth_lat": -0.125,
+      "sub_earth_lon": -6.261,
+      "mirrored": false,
+      "utc": "2026-12-15T02:02:00Z",
+      "source": "the ephemeris (IAU 2009 rotation, seen from the site) and the limb's circle, then lined up crater by crater with the other Moon images by moon_composite.py: matched to DWARF 3 2026-12-15 18:24 (993 craters): turned -0.96°, size ×1.005, moved 11 px"
+     }
     }
    ],
    "observations": [],
@@ -1148,7 +1228,17 @@
       "stacker": "DWARF on-device (software 1.5.4.1)",
       "format": "16-bit PNG from the DWARF"
      },
-     "geo": null
+     "geo": {
+      "cx": 970.8,
+      "cy": 586.1,
+      "r": 320.4,
+      "north_deg": -53.83,
+      "sub_earth_lat": 1.165,
+      "sub_earth_lon": -5.268,
+      "mirrored": false,
+      "utc": "2026-12-14T02:53:00Z",
+      "source": "the ephemeris (IAU 2009 rotation, seen from the site) and the limb's circle, then lined up crater by crater with the other Moon images by moon_composite.py: matched to DWARF 3 2026-12-14 18:02 (926 craters): turned +0.40°, size ×1.005, moved 12 px"
+     }
     }
    ],
    "observations": [],
@@ -1196,7 +1286,17 @@
       "stacker": "DWARF on-device (software 1.5.4.1)",
       "format": "16-bit PNG from the DWARF"
      },
-     "geo": null
+     "geo": {
+      "cx": 980.6,
+      "cy": 563.7,
+      "r": 319.0,
+      "north_deg": -37.22,
+      "sub_earth_lat": 2.721,
+      "sub_earth_lon": -3.68,
+      "mirrored": false,
+      "utc": "2026-12-13T01:18:00Z",
+      "source": "the ephemeris (IAU 2009 rotation, seen from the site) and the limb's circle, then lined up crater by crater with the other Moon images by moon_composite.py: matched to DWARF 3 2026-12-13 18:53 (275 craters): turned -3.19°, size ×1.006, moved 17 px"
+     }
     }
    ],
    "observations": [],
@@ -1404,7 +1504,17 @@
        }
       ]
      },
-     "geo": null,
+     "geo": {
+      "cx": 1926.0,
+      "cy": 1892.9,
+      "r": 1724.1,
+      "north_deg": 60.0,
+      "sub_earth_lat": -5.083,
+      "sub_earth_lon": 1.371,
+      "mirrored": false,
+      "utc": "2026-11-26T04:42:55Z",
+      "source": "the ephemeris (IAU 2009 rotation, seen from the site) and the limb's circle, then lined up crater by crater with the other Moon images by moon_composite.py: matched to 2026-11-25_20-11 (4367 craters): turned +2.25°, size ×1.000, moved 5 px"
+     },
      "report": "images/journal/reports/mosaic_2026-11-26T04-41_7bed7841.pdf"
     }
    ],
@@ -2027,7 +2137,17 @@
        }
       ]
      },
-     "geo": null,
+     "geo": {
+      "cx": 3637.9,
+      "cy": 3893.9,
+      "r": 3544.9,
+      "north_deg": 59.4,
+      "sub_earth_lat": -5.048,
+      "sub_earth_lon": 1.346,
+      "mirrored": false,
+      "utc": "2026-11-26T04:06:44Z",
+      "source": "the ephemeris (IAU 2009 rotation, seen from the site) and the limb's circle, then lined up crater by crater with the other Moon images by moon_composite.py: matched to 2026-11-23_19-03 (1119 craters): turned +3.78°, size ×0.999, moved 9 px"
+     },
      "report": "images/journal/reports/mosaic_2026-11-26T04-03_5377653e.pdf"
     }
    ],

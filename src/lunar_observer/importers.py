@@ -93,7 +93,13 @@ def _uniform(values: list):
     return v.pop() if len(v) == 1 else None
 
 
-def _mosaic_processing(st: dict, tiles: list[dict]) -> dict:
+def _selenographic(run: Path) -> dict | None:
+    """The image's coordinate reference from moon_finish/moon_composite (processing/finish.json)."""
+    f = run / "processing" / "finish.json"
+    return (json.loads(f.read_text()).get("selenographic") or None) if f.exists() else None
+
+
+def _mosaic_processing(st: dict, tiles: list[dict], run: Path | None = None) -> dict:
     rec = sorted({t["frames_recorded"] for t in tiles if t["frames_recorded"]})
     stk = sorted({t["frames_stacked_setting"] for t in tiles if t["frames_stacked_setting"]})
     span = lambda v: None if not v else (str(v[0]) if v[0] == v[-1] else f"{v[0]}-{v[-1]}")
@@ -103,7 +109,7 @@ def _mosaic_processing(st: dict, tiles: list[dict]) -> dict:
             "stack_rule": ("PSS Surface mode, best 25% of each tile's recorded frames (setting from moon_process.py;"
                            " PSS does not report the count it stacked)") if tiles else None,
             "frames_recorded_per_tile": span(rec), "frames_stacked_per_tile_setting": span(stk),
-            "tiles": tiles or None}
+            "tiles": tiles or None, "selenographic": _selenographic(run) if run else None}
 
 
 def import_moon_mosaic(con: sqlite3.Connection, run: Path, site_id: str | None = "home-backyard",
@@ -145,7 +151,7 @@ def import_moon_mosaic(con: sqlite3.Connection, run: Path, site_id: str | None =
                                     (digest, str(jpeg), meta.get("ImageWidth"), meta.get("ImageHeight"), a["id"]))
                     con.execute("UPDATE assets SET processing=?, frames_captured=COALESCE(?, frames_captured)"
                                 " WHERE session_id=? AND kind='mosaic'",
-                                (json.dumps(_mosaic_processing(st, tiles)), _uniform([t["frames_recorded"] for t in tiles]),
+                                (json.dumps(_mosaic_processing(st, tiles, run)), _uniform([t["frames_recorded"] for t in tiles]),
                                  row["id"]))
                 return row["id"]
         raise Skip(external)
@@ -170,7 +176,7 @@ def import_moon_mosaic(con: sqlite3.Connection, run: Path, site_id: str | None =
              entry.get("camera"), "Celestron NexStar Evolution 8 EdgeHD",
              entry["exposure_ms"] / 1000 if entry.get("exposure_ms") is not None else None, entry.get("gain"),
              _uniform([t["frames_recorded"] for t in tiles]) or entry.get("frames_per_tile"), None, 2032,
-             json.dumps(_mosaic_processing(st, tiles)),
+             json.dumps(_mosaic_processing(st, tiles, run)),
              json.dumps({"importer": "moon-mosaic", "run_log": str(log_path), "run_record": str(rec_path) if rec else None,
                          "tiff": str(run / st["image"]) if st.get("image") else None,
                          "times": "Run log local start/end, America/Los_Angeles"})))
@@ -429,4 +435,26 @@ def import_composite(con: sqlite3.Connection, folder: Path, site_id: str | None 
             out.append((lighting, sid, "new"))
     if not out:
         raise ValueError(f"{folder}: no 'Moon composite waxing/waning' .jpg + .json pairs")
+    _attach_selenographic(con, folder / "selenographic.json")
     return out
+
+
+def _attach_selenographic(con: sqlite3.Connection, path: Path) -> int:
+    """Coordinate references for images other than the mosaics (DWARF stacks), keyed by journal key, from
+    moon_composite.py's selenographic.json. Stored in each asset's processing; returns how many changed."""
+    if not path.exists():
+        return 0
+    n = 0
+    with con:
+        for key, ref in (json.loads(path.read_text()).get("images") or {}).items():
+            a = con.execute("SELECT a.id, a.processing FROM assets a JOIN sessions s ON s.id=a.session_id"
+                            " WHERE s.external_id=? AND a.kind IN ('stack', 'mosaic')", (key,)).fetchone()
+            if not a:
+                continue
+            p = json.loads(a["processing"] or "{}")
+            ref = {k: v for k, v in ref.items() if k != "image"}        # the private file name stays here
+            if p.get("selenographic") != ref:
+                p["selenographic"] = ref
+                con.execute("UPDATE assets SET processing=? WHERE id=?", (json.dumps(p), a["id"]))
+                n += 1
+    return n
