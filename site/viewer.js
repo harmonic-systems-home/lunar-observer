@@ -165,46 +165,63 @@ export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, su
   }
   const dms = (v, p, n) => `${Math.abs(v).toFixed(2)}°${v >= 0 ? p : n}`;
   const clock = h => `${String(Math.floor(h)).padStart(2, "0")}:${String(Math.floor((h % 1) * 60)).padStart(2, "0")}`;
+  // The readout: tabs for the plain measurement, a shadow's height, and the time from the terminator.
+  let tab = (() => { try { return localStorage.getItem("lo-mtab") || "basic"; } catch { return "basic"; } })();
+  read.addEventListener("click", e => {
+    const t = e.target.closest("[data-mtab]"); if (!t) return;
+    tab = t.dataset.mtab; try { localStorage.setItem("lo-mtab", tab); } catch {}
+    drawLine();
+  });
+  const r10 = v => v < 10000 ? Math.round(v / 10) * 10 : Math.round(v / 100) * 100;
   function readout(x1, y1, x2, y2) {
     const px = Math.hypot(x2 - x1, y2 - y1);
     const a = geo && unproject(geo, x1, y1), b = geo && unproject(geo, x2, y2);
     if (!a || !b) return `<strong>${px.toFixed(0)} px</strong> in the image`
       + (geo ? " (an end is off the Moon)" : "<br><span class='muted'>This image has no coordinate reference, so no distances in km.</span>");
     const km = surfaceKm(a, b);
-    const rows = [`<strong>${km < 10 ? km.toFixed(2) : km.toFixed(1)} km</strong> along the surface · ${px.toFixed(0)} px`,
-      `From ${dms(a.lat, "N", "S")} ${dms(a.lon, "E", "W")} to ${dms(b.lat, "N", "S")} ${dms(b.lon, "E", "W")}`];
-    const sun = sunFor(a.lat, a.lon, x1, y1);
-    if (sun) {
-      const s = sunAt(a, sun), e = sunAt(b, sunFor(b.lat, b.lon, x2, y2) || sun);
-      rows.push(`Sun at the start: <strong>${s.alt.toFixed(2)}°</strong> up, local lunar time ${clock(s.hours)}`
-        + ` · at the end: ${e.alt.toFixed(2)}°, ${clock(e.hours)}`);
-      // Shadow: whichever end has the lower Sun is the shadow's tip (shadows point away from the Sun). The
-      // grazing ray reaches the tip at the tip's Sun altitude; the peak's own ground lies L²/2R below the
-      // tip's horizon, so h = L·tan(alt at tip) + L²/2R (the same as L·tan(alt at peak) − L²/2R).
-      const tip = Math.min(s.alt, e.alt);
-      if (tip > 0) {
+    const sunA = sunFor(a.lat, a.lon, x1, y1), sunB = sunFor(b.lat, b.lon, x2, y2) || sunA;
+    const s = sunA && sunAt(a, sunA), e = sunB && sunAt(b, sunB);
+    const dist = `<strong>${km < 10 ? km.toFixed(2) : km.toFixed(1)} km</strong> along the surface · ${px.toFixed(0)} px`;
+    const tabs = {
+      basic: () => [dist, `From ${dms(a.lat, "N", "S")} ${dms(a.lon, "E", "W")} to ${dms(b.lat, "N", "S")} ${dms(b.lon, "E", "W")}`,
+        s ? `Sun at the start: <strong>${s.alt.toFixed(2)}°</strong> up, local lunar time ${clock(s.hours)}`
+          + ` · at the end: ${e.alt.toFixed(2)}°, ${clock(e.hours)}` : `<span class="muted">No Sun position for this image.</span>`],
+      shadow: () => {
+        if (!s) return [dist, `<span class="muted">No Sun position for this image, so no heights.</span>`];
+        // Whichever end has the lower Sun is the shadow's tip (shadows point away from the Sun). The grazing ray
+        // reaches the tip at the tip's Sun altitude, and the peak's own ground lies L²/2R below the tip's horizon.
+        const tip = Math.min(s.alt, e.alt);
+        if (tip <= 0) return [dist, `The Sun is below the horizon at ${s.alt <= 0 ? "the start" : "the end"}: night there, so no shadow.`];
         const L = km * 1000, h = L * Math.tan(tip * RAD) + L * L / (2 * MOON_KM * 1000);
-        const perPx = (km / Math.max(px, 1)) * 1000 * Math.tan(tip * RAD);   // m of height per image pixel of length
-        const r = v => v < 10000 ? Math.round(v / 10) * 10 : Math.round(v / 100) * 100;
-        rows.push(`If the line runs between a peak and the tip of its shadow (either way round): height ≈ <strong>${r(h)} m</strong>`
-          + ` <span class="muted">(L·tan(Sun at the tip) + L²/2R for the curve; ±${r(perPx)} m for each pixel of length)</span>`);
-        rows.push(`<span class="muted">Start at the summit: the edge where the sunlit slope meets the shadow, not the middle of the bright patch.</span>`);
-      } else rows.push(`The Sun is below the horizon at ${s.alt <= 0 ? "the start" : "the end"}: night there, so no shadow height.`);
-      const dlon = Math.abs(((b.lon - a.lon + 540) % 360) - 180), hrs = dlon * 29.53 * 24 / 360;
-      rows.push(`If the end is on the terminator: ${dlon.toFixed(2)}° of longitude from it, so sunrise (or sunset) at the start is `
-        + `about <strong>${hrs < 48 ? hrs.toFixed(1) + " hours" : (hrs / 24).toFixed(1) + " days"}</strong> away: `
-        + `${(dlon / 15).toFixed(2)} lunar hours, i.e. local lunar time ${clock(6 + dlon / 15)} after sunrise or ${clock(18 - dlon / 15)} before sunset`);
-      rows.push(`<span class="muted">Sun from ${sun.how}</span>`);
-    } else rows.push(`<span class="muted">No Sun position for this image yet, so no heights or times.</span>`);
-    return rows.join("<br>");
+        const perPx = (km / Math.max(px, 1)) * 1000 * Math.tan(tip * RAD);
+        return [`Height ≈ <strong>${r10(h)} m</strong> <span class="muted">±${r10(perPx)} m for each pixel of length</span>`,
+          `Shadow ${dist}; Sun ${tip.toFixed(2)}° up at its tip`,
+          `<span class="muted">Drag between the summit (where the sunlit slope meets the shadow, not the middle of the bright patch)`
+          + ` and the shadow's tip, either way round. h = L·tan(Sun at the tip) + L²/2R for the Moon's curve.</span>`];
+      },
+      terminator: () => {
+        const dlon = Math.abs(((b.lon - a.lon + 540) % 360) - 180), hrs = dlon * 29.53 * 24 / 360;
+        return [`${dlon.toFixed(2)}° of longitude to the terminator: sunrise or sunset is about `
+          + `<strong>${hrs < 48 ? hrs.toFixed(1) + " hours" : (hrs / 24).toFixed(1) + " days"}</strong> away (${(dlon / 15).toFixed(2)} lunar hours)`,
+          `Local lunar time ${clock(6 + dlon / 15)} if the terminator is the sunrise one, ${clock(18 - dlon / 15)} if it's the sunset one`,
+          s ? `<span class="muted">Check, from the ephemeris: ${clock(s.hours)} at the start</span>` : "",
+          `<span class="muted">Drag from the point to the terminator along its parallel (east-west).</span>`].filter(Boolean);
+      },
+    };
+    if (!tabs[tab]) tab = "basic";
+    const names = {basic: "Basic", shadow: "Shadow height", terminator: "Terminator time"};
+    return `<div class="mtabs" role="tablist">${Object.keys(names).map(k =>
+        `<button type="button" role="tab" data-mtab="${k}" aria-selected="${k === tab}">${names[k]}</button>`).join("")}</div>`
+      + tabs[tab]().join("<br>") + (sunA ? `<br><span class="muted">Sun from ${sunA.how}</span>` : "");
   }
 
   const pts = new Map(); let last = null;
   const gesture = () => { const [a, b] = [...pts.values()];
     return b ? { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.hypot(a.x - b.x, a.y - b.y) } : { x: a.x, y: a.y, d: 0 }; };
   stage.addEventListener("pointerdown", e => {
+    if (e.target.closest(".vread")) return;                            // the readout's tabs are ordinary buttons
     stage.setPointerCapture(e.pointerId);
-    if (measuring && pts.size === 0 && !e.target.closest(".vread")) {   // one finger/mouse draws; two still pinch
+    if (measuring && pts.size === 0) {   // one finger/mouse draws; two still pinch
       const p = toImage(e); drawing = e.pointerId; line = [p, p]; moved = 0; drawLine(); return;
     }
     if (drawing != null) { drawing = null; }                           // a second finger: switch to pinch
@@ -228,6 +245,7 @@ export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, su
   // A drag shouldn't follow a link it started on; a real click on a link (a composite's night) closes the
   // viewer, then follows the link.
   stage.addEventListener("click", e => {
+    if (e.target.closest(".vread")) return;
     if (moved > 6) { e.preventDefault(); e.stopPropagation(); return; }
     const a = e.target.closest("a");
     if (a) { e.preventDefault(); const href = a.getAttribute("href"); close(() => { location.hash = href; }); }
