@@ -626,6 +626,7 @@ function viewAbout() {
 const VIEWS = {progress: viewProgress, requirements: viewRequirements, journal: viewJournal, effort: viewEffort, about: viewAbout};
 function route() {
   if (!D.meta) return;
+  document.querySelector(".viewer")?.remove(); document.body.classList.remove("viewing");   // never left over a new view
   const [name, anchor] = (location.hash.slice(1) || "progress").split("-");
   const view = VIEWS[name] ? name : "progress";
   document.querySelectorAll("nav a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + view));

@@ -133,19 +133,35 @@ export function openViewer(fig, { title = "", tools = "", onOpen } = {}) {
   const up = e => { pts.delete(e.pointerId); last = pts.size ? gesture() : null; if (!pts.size) stage.classList.remove("dragging"); };
   stage.addEventListener("pointerup", up); stage.addEventListener("pointercancel", up);
   stage.addEventListener("dblclick", e => { const [x, y] = local(e); zoomAt(z < 1.5 ? Math.min(maxZ(), Math.max(2.5, 1 / base)) : 1, x, y); });
-  // A drag shouldn't follow a link it started on; a real click on a link (a composite's night) closes the viewer.
+  // A drag shouldn't follow a link it started on; a real click on a link (a composite's night) closes the
+  // viewer, then follows the link.
   stage.addEventListener("click", e => {
     if (moved > 6) { e.preventDefault(); e.stopPropagation(); return; }
-    if (e.target.closest("a")) close();
+    const a = e.target.closest("a");
+    if (a) { e.preventDefault(); const href = a.getAttribute("href"); close(() => { location.hash = href; }); }
   }, true);
 
+  // The viewer is a history entry of its own, so the browser's Back button closes it (and nothing else).
+  history.pushState({ viewer: true }, "", location.href);
+  let after = null, open = true;
+  const pop = () => { if (open) teardown(); const f = after; after = null; f?.(); };
+  window.addEventListener("popstate", pop);
   const key = e => { if (e.key === "Escape") close(); };
   const resize = () => { const k = base; fit(); tx *= base / k; ty *= base / k; apply(); };
-  function close() {
+  function teardown() {
+    open = false;
     v.remove(); document.body.classList.remove("viewing");
     document.removeEventListener("keydown", key); window.removeEventListener("resize", resize);
   }
-  v.querySelector(".vclose").addEventListener("click", close);
+  // Close from the page (✕, Esc, a link): step back over the viewer's history entry; popstate tears down.
+  function close(then) {
+    if (!open) { then?.(); return; }
+    after = then || null;
+    if (history.state?.viewer) history.back();
+    else { teardown(); window.removeEventListener("popstate", pop); after?.(); after = null; }
+  }
+  v.close = close;
+  v.querySelector(".vclose").addEventListener("click", () => close());
   document.addEventListener("keydown", key); window.addEventListener("resize", resize);
   fit(); apply();
   v.querySelector(".vclose").focus();
