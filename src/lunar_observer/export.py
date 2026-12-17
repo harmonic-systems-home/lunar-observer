@@ -80,6 +80,7 @@ def journal_json(cat: Catalog, con: sqlite3.Connection, approx: tuple[int, int] 
         details = json.loads(s["details"]) if s["details"] else {}
         assets = [{
             "key": a["sha256"][:16], "image": a["public_path"], "thumb": thumb_rel(a["public_path"], site_dir), "kind": a["kind"],
+            **full_info(a["public_path"], site_dir),
             "capture_utc": a["capture_utc"], "capture_local": _local(a["capture_utc"]),
             "camera": a["camera"], "telescope": a["telescope"], "exposure_s": a["exposure_s"], "gain": a["gain"],
             "iso": a["iso"], "frames_captured": a["frames_captured"], "frames_stacked": a["frames_stacked"],
@@ -180,6 +181,38 @@ def thumb_rel(public_path: str | None, site_dir: Path = SITE) -> str | None:
     return str(t) if (site_dir / t).exists() else public_path
 
 
+def full_path(public_path: str) -> Path:
+    """Where the full-resolution copy of a public image lives (relative to site/)."""
+    return Path(public_path).parent / "full" / Path(public_path).name
+
+
+def full_info(public_path: str | None, site_dir: Path = SITE) -> dict:
+    """The download link: the full-resolution copy when there is one, else the public image itself
+    (already full size when the original is no bigger than MAX_EDGE)."""
+    if not public_path:
+        return {}
+    f = full_path(public_path)
+    p = f if (site_dir / f).exists() else Path(public_path)
+    if not (site_dir / p).exists():
+        return {}
+    return {"full": str(p), "full_bytes": (site_dir / p).stat().st_size}
+
+
+def ensure_full(con: sqlite3.Connection, approx: tuple[int, int] | None, site_dir: Path = SITE) -> list[str]:
+    """Make missing full-resolution copies (same sanitizing as the public image, no resize) for public
+    images whose original is larger than MAX_EDGE, for people who want them as wallpaper."""
+    made = []
+    for a in con.execute("SELECT public_path, original_path, width, height FROM assets"
+                         " WHERE public_approved_utc IS NOT NULL AND public_path IS NOT NULL"):
+        if max(a["width"] or 0, a["height"] or 0) <= MAX_EDGE or not a["original_path"]:
+            continue
+        src, dest = Path(a["original_path"]), site_dir / full_path(a["public_path"])
+        if src.exists() and not dest.exists():
+            make_public_image(src, dest, approx, max_edge=None, quality=92)
+            made.append(str(dest))
+    return made
+
+
 def ensure_thumbs(con: sqlite3.Connection, site_dir: Path = SITE) -> list[str]:
     """Make missing thumbnails for approved images, from the already-sanitized public copy."""
     made = []
@@ -200,7 +233,8 @@ def _year(src: Path) -> str:
     return y if y.isdigit() else str(dt.date.today().year)
 
 
-def make_public_image(src: Path, dest: Path, approx: tuple[int, int] | None = None) -> None:
+def make_public_image(src: Path, dest: Path, approx: tuple[int, int] | None = None,
+                      max_edge: int | None = MAX_EDGE, quality: int = 90) -> None:
     """A capped-size JPEG with maker notes and identifiers removed (macOS sips + exiftool).
 
     Any original location is removed; when `approx` is given, a whole-degree position is
@@ -214,8 +248,8 @@ def make_public_image(src: Path, dest: Path, approx: tuple[int, int] | None = No
     dest.parent.mkdir(parents=True, exist_ok=True)
     dims = subprocess.run(["sips", "-g", "pixelWidth", "-g", "pixelHeight", str(src)], capture_output=True, text=True).stdout
     longest = max((int(l.split()[-1]) for l in dims.splitlines() if l.strip().startswith("pixel")), default=0)
-    resize = ["-Z", str(MAX_EDGE)] if longest > MAX_EDGE else []  # shrink only; never upscale
-    subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "90", *resize, str(src),
+    resize = ["-Z", str(max_edge)] if max_edge and longest > max_edge else []  # shrink only; never upscale
+    subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", str(quality), *resize, str(src),
                     "--out", str(dest)], check=True, capture_output=True)
     subprocess.run(["exiftool", "-q", "-overwrite_original", "-gps:all=", "-xmp:all=", "-iptc:all=", "-makernotes:all=",
                     "-SerialNumber=", "-LensSerialNumber=", "-ImageUniqueID=", "-OwnerName=", *gps_args(approx),

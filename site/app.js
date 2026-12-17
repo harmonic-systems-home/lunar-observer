@@ -167,7 +167,7 @@ const fmtDay = (iso, opts) => new Date(iso).toLocaleDateString(undefined, opts);
 
 const editing = () => Boolean(EDIT.pass);
 const featureList = () => `<datalist id="feats">${D.catalog.features.map(f => `<option value="${esc(f.name)}">`).join("")}</datalist>`;
-const markersOf = key => (D.edits.markers || []).filter(m => m.asset === key && (editing() || m.confirmed));
+const markersOf = key => (D.edits.markers || []).filter(m => m.asset === key);
 const obsOfAsset = key => (D.edits.observations || []).find(o => o.asset === key && o.modality === "imaging");
 const obsOfSession = k => (D.edits.observations || []).filter(o => o.session === k && !o.asset);
 const PATH_NAME = pid => { const p = paths()[pid]; return `${p.program.name}: ${p.name}`; };
@@ -216,16 +216,32 @@ function entry(s) {
   </article>`;
 }
 
+// Label overlay preference: one checkbox per photo, but it applies to every photo and is remembered.
+function showLabels() { try { return localStorage.getItem("lo-labels") === "1"; } catch { return false; } }
+function setShowLabels(on) { try { localStorage.setItem("lo-labels", on ? "1" : "0"); } catch {} }
+
+function fullSize(a) {
+  // The original's size for a /full/ copy; otherwise the public image, which is capped at 2000 px.
+  const k = a.full.includes("/full/") ? 1 : Math.min(1, 2000 / Math.max(a.width || 1, a.height || 1));
+  const dims = a.width && a.height ? `${Math.round(a.width * k)}×${Math.round(a.height * k)}` : "";
+  const mb = a.full_bytes ? `${(a.full_bytes / 1e6).toFixed(1)} MB` : "";
+  const t = [dims, mb].filter(Boolean).join(", ");
+  return t ? ` (${t})` : "";
+}
+
 function figure(s, a) {
   const marks = markersOf(a.key);
-  const conf = marks.filter(m => m.confirmed);
+  const conf = marks;                       // the overlay shows every marker; unconfirmed ones are dashed
+  const unsure = marks.some(m => !m.confirmed);
   const o = obsOfAsset(a.key);
   const ed = editing();
-  return `<figure class="jfig${ed ? " show-marks" : ""}${EDIT.marking === a.key ? " marking" : ""}" data-asset="${esc(a.key)}">
-    <div class="jimg"><a href="${esc(a.image)}"><img src="${esc(a.image)}" loading="lazy"${a.width && a.height ? ` width="${a.width}" height="${a.height}"` : ""} alt="${esc(a.kind)} of the Moon, ${esc(s.start_local.slice(0, 10))}"></a>
+  return `<figure class="jfig${ed || (conf.length && showLabels()) ? " show-marks" : ""}${EDIT.marking === a.key ? " marking" : ""}" data-asset="${esc(a.key)}">
+    <div class="jimg"><a href="${esc(a.full || a.image)}"><img src="${esc(a.image)}" loading="lazy"${a.width && a.height ? ` width="${a.width}" height="${a.height}"` : ""} alt="${esc(a.kind)} of the Moon, ${esc(s.start_local.slice(0, 10))}"></a>
       ${marks.map(m => `<span class="jmark${m.confirmed ? "" : " unconf"}" style="left:${(m.x * 100).toFixed(3)}%;top:${(m.y * 100).toFixed(3)}%"><i></i><b>${esc(m.feature || m.label)}</b></span>`).join("")}
       ${EDIT.pending?.asset === a.key ? `<span class="jmark pending" style="left:${(EDIT.pending.x * 100).toFixed(3)}%;top:${(EDIT.pending.y * 100).toFixed(3)}%"><i></i><b>new</b></span>` : ""}</div>
-    ${!ed && conf.length ? `<p class="small"><button type="button" class="jlabels" aria-pressed="false">Show ${conf.length} labelled feature${conf.length > 1 ? "s" : ""}</button></p>` : ""}
+    ${!ed && (conf.length || a.full) ? `<p class="small jtools">${conf.length ? `<label><input type="checkbox" class="jlabels"${showLabels() ? " checked" : ""}>
+      Show ${conf.length} identified feature${conf.length > 1 ? "s" : ""}</label>${unsure ? `<span class="muted">(dashed: not yet confirmed)</span>` : ""}` : ""}
+      ${a.full ? `<a href="${esc(a.full)}" download>Full resolution${fullSize(a)}</a>` : ""}</p>` : ""}
     <figcaption>${[a.telescope, a.camera, a.exposure_s != null && `${+(a.exposure_s * 1000).toFixed(2)} ms`, a.gain != null && `gain ${a.gain}`,
       a.iso != null && `ISO ${a.iso}`, a.frames_captured != null && `${a.frames_captured} frames${a.processing?.frames_captured_is ? " " + esc(a.processing.frames_captured_is) : ""}`,
       a.frames_stacked != null ? `stacked: ${a.frames_stacked}`
@@ -404,9 +420,9 @@ function wireJournal() {
   // until the reader scrolls by hand.
   const unpin = () => { pinned = null; };
   ["wheel", "touchstart", "keydown", "pointerdown"].forEach(ev => window.addEventListener(ev, unpin, {passive: true}));
-  document.querySelectorAll(".jlabels").forEach(b => b.addEventListener("click", () => {
-    const fig = b.closest("figure"), on = fig.classList.toggle("show-marks");
-    b.setAttribute("aria-pressed", on); b.textContent = (on ? "Hide " : "Show ") + b.textContent.replace(/^(Show|Hide) /, "");
+  document.querySelectorAll(".jlabels").forEach(b => b.addEventListener("change", () => {
+    setShowLabels(b.checked);
+    document.querySelectorAll(".jlabels").forEach(c => { c.checked = b.checked; c.closest("figure").classList.toggle("show-marks", b.checked); });
   }));
   thumbs.forEach(t => t.addEventListener("click", () => {
     pinned = t.dataset.target;

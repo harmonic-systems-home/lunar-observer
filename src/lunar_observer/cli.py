@@ -180,6 +180,8 @@ def cmd_export(a, cfg):
         _auto(cfg, con, doc)
         for t in export.ensure_thumbs(con):
             print(f"thumbnail {t}")
+        for f in export.ensure_full(con, cfg.approx_location()):
+            print(f"full resolution {f}")
         for f in export.ensure_rights():
             print(f"credit and licence added: {f}")
     files = export.build(cat, con, cfg.approx_location(), doc if src != "none" else None)

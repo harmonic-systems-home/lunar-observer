@@ -31,7 +31,9 @@ Every published image (and thumbnail) carries the credit and licence in EXIF and
 "Rick Wilson", copyright notice, and CC BY 4.0 (`XMP-cc:License`, `xmpRights:WebStatement`).
 
 Moon images (DWARF, Moon Mosaic and ASIStudio stacks) and their sessions are published automatically, at most
-2000 px on the long side, in `site/images/` (Rick's decision, 2026-12-16); `lunar-observer remove <session>` keeps
+2000 px on the long side, in `site/images/` (Rick's decision, 2026-12-16). A larger original also gets a
+full-resolution copy in `site/images/journal/full/` (same sanitizing, credit and rounded location; JPEG quality 92)
+for anyone who wants it as wallpaper; the journal links each image's largest copy. `lunar-observer remove <session>` keeps
 a duplicate or defective one off for good. Photos that show the neighbourhood or the observing setting are
 published only with Rick's individual approval.
 The privacy check accepts an image's latitude/longitude only when both are whole degrees, and blocks any
