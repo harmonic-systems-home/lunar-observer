@@ -427,6 +427,7 @@ export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, su
         const offDeg = Math.abs(((Math.atan2(tipP[1] - sumP[1], tipP[0] - sumP[0]) - Math.atan2(axisTip[1] - sumP[1], axisTip[0] - sumP[0])) / RAD + 540) % 360 - 180);
         prof = profileAlong(sumP, axisTip);
         let profRows = [];
+        if (prof && prof.half != null && prof.half <= (prof.summit ?? 0)) prof = null;   // no shadow beyond the summit along this line
         if (prof && prof.span > 8) {
           const Wd = 420, Hd = 90, lo = Math.min(prof.floor, prof.lit), hi = Math.max(prof.lit, prof.peak) , rng = (hi - lo) || 1;
           const xs = f => ((f + 0.3) / 1.8 * Wd).toFixed(1), ys = v => (Hd - 4 - (Math.min(hi, Math.max(lo, v)) - lo) / rng * (Hd - 16)).toFixed(1);
