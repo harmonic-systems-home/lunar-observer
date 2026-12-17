@@ -476,7 +476,7 @@ function logForm() {
       <label class="grow">Notes<input name="notes"></label><button>Save</button></form></details>`;
 }
 
-async function edit(op, args) {
+async function edit(op, args, opts = {}) {
   if (EDIT.busy) return;
   // Check locally first (same rules as the Worker) for an immediate answer.
   try { R.applyEdit(D.edits, {op, args}, {catalog: D.catalog, journal: {sessions: D.journal.sessions, composites: D.journal.composites || []}, by: EDIT.by}); }
@@ -488,13 +488,13 @@ async function edit(op, args) {
     const j = await r.json().catch(() => ({}));
     if (r.status === 401) { signOut(); toast("Wrong password; signed out.", true); return null; }
     if (!r.ok) { toast(j.error || `Save failed (${r.status})`, true); return null; }
-    D.edits = j.doc; derive(); rerender(); toast("Saved.");
+    D.edits = j.doc; derive(); rerender(opts.keepViewer); toast("Saved.");
     return j.result;
   } catch (e) { toast("Couldn't reach the server: " + e.message, true); return null; }
   finally { EDIT.busy = false; document.body.classList.remove("busy"); }
 }
 
-function rerender() { const y = window.scrollY; route(); window.scrollTo(0, y); }
+function rerender(keepViewer = false) { const y = window.scrollY; route(keepViewer === true); window.scrollTo(0, y); }
 function toast(msg, bad) {
   let t = $("#toast"); if (!t) { t = document.createElement("div"); t.id = "toast"; document.body.append(t); }
   t.textContent = msg; t.className = bad ? "bad" : ""; t.hidden = false;
@@ -560,7 +560,9 @@ function wireJournal() {
   ["wheel", "touchstart", "keydown", "pointerdown"].forEach(ev => window.addEventListener(ev, unpin, {passive: true}));
   // Zoom: clicking a photo (or "Zoom") opens the viewer on the full-resolution file. Not while marking.
   const zoom = fig => { const geo = fig.dataset.geo ? JSON.parse(fig.dataset.geo) : null;
+    const asset = fig.dataset.asset;
     openViewer(fig, {title: fig.dataset.title || "", geo, sunFor: sunFinder(fig, geo), features: D.catalog.features,
+      onMarker: editing() && asset ? (x, y, name, note) => edit("marker.add", {asset, x, y, name, note}, {keepViewer: true}) : null,
       tools: [...fig.querySelectorAll(".jtools .vt label")].map(l => l.outerHTML).join(" "), onOpen: applyPrefs}); };
   document.querySelectorAll(".jfig a.zoomable").forEach(a => a.addEventListener("click", e => {
     const fig = a.closest(".jfig");
@@ -659,9 +661,9 @@ function viewAbout() {
 // The gallery (photos and journal entries) is the landing page; "#journal" and its entry anchors
 // ("#journal-18") still lead to it.
 const VIEWS = {gallery: viewJournal, journal: viewJournal, progress: viewProgress, requirements: viewRequirements, effort: viewEffort, about: viewAbout};
-function route() {
+function route(keepViewer) {
   if (!D.meta) return;
-  document.querySelector(".viewer")?.remove(); document.body.classList.remove("viewing");   // never left over a new view
+  if (keepViewer !== true) { document.querySelector(".viewer")?.remove(); document.body.classList.remove("viewing"); }   // never left over a new view
   const [name, anchor] = (location.hash.slice(1) || "gallery").split("-");
   const view = name === "journal" ? "gallery" : VIEWS[name] ? name : "gallery";
   document.querySelectorAll("nav a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + view));

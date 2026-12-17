@@ -115,7 +115,9 @@ export function findSVG(geo, W, f) {
 // geo: the image's selenographic reference (or null); sunFor(lat, lon, px, py): the sub-solar point {lat, lon, how}
 // that applies there (or null); features: catalogue features [{name, sel_lat, sel_lon, diameter_km}] for the
 // circle tool's "nearest crater".
-export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, sunFor = () => null, features = [] } = {}) {
+// onMarker(x, y, name, note): when signed in to edit, saves a circle's centre as a feature marker (x, y as
+// fractions of the image); resolves to the saved marker or null.
+export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, sunFor = () => null, features = [], onMarker = null } = {}) {
   const W = +fig.dataset.w, H = +fig.dataset.h, full = fig.dataset.full;
   const v = document.createElement("div");
   v.className = "viewer " + [...fig.classList].filter(c => c.startsWith("show-") || c === "always-marks").join(" ");
@@ -131,6 +133,8 @@ export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, su
     <div class="vstage"><div class="vcontent"><div class="vrotor"></div></div><div class="vread" hidden></div></div>
     <div class="vhint">Scroll or pinch to zoom · drag to move · double-click to zoom · drag a handle to adjust, the middle of a line to move it · Delete removes the selected aid · Esc closes</div>`;
   v.querySelector(".vtitle").textContent = title;
+  if (onMarker) { const dl = document.createElement("datalist"); dl.id = "vfeats";
+    dl.innerHTML = features.map(f => `<option value="${f.name.replace(/["<&>]/g, "")}">`).join(""); v.append(dl); }
   const content = v.querySelector(".vcontent"), rotor = v.querySelector(".vrotor");
   const jimg = fig.querySelector(".jimg").cloneNode(true);
   // A fresh <img> (not the page's): one chosen from a srcset reports a density-scaled natural size, which
@@ -299,8 +303,13 @@ export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, su
       const d = surfaceKm(ctr, { lat: f.sel_lat, lon: f.sel_lon }), sc = d / (0.5 * f.diameter_km + 1) + 0.7 * Math.abs(Math.log(km / f.diameter_km));
       if (sc < bs) { bs = sc; bd = d; best = f; }
     }
-    if (best && km && bd < Math.max(km, best.diameter_km))
-      rows.push(`Nearest catalogued: <strong>${best.name.replace(/[<&>]/g, "")}</strong>, ${best.diameter_km.toFixed(1)} km (IAU), centre ${bd.toFixed(1)} km away`);
+    const match = best && km && bd < Math.max(km, best.diameter_km) ? best : null;
+    if (match) rows.push(`Nearest catalogued: <strong>${match.name.replace(/[<&>]/g, "")}</strong>, ${match.diameter_km.toFixed(1)} km (IAU), centre ${bd.toFixed(1)} km away`);
+    if (onMarker) {
+      if (c.markName == null) c.markName = match ? match.name : "";
+      rows.push(`<span class="vmark">Feature <input class="mname" list="vfeats" autocomplete="off" value="${c.markName.replace(/["<&>]/g, "")}">`
+        + ` <button type="button" class="vbtn" data-mark>Save as a marker</button></span>`);
+    }
     rows.push(`<span class="muted">A circle on the Moon's surface, drawn as it projects (an ellipse toward the limb). Drag rim to rim to make one;`
       + ` scroll over it (or Shift+scroll) to resize; drag its side handle to move it. Its centre is a snap point for 📏 Measure,`
       + ` so you can measure between two craters' or maria's centres.</span>`);
@@ -361,7 +370,27 @@ export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, su
     const cross = f => { for (let i = start; i < sm.length; i++) if (sm[i][1] >= floor + f * span) return sm[i][0]; return null; };
     return { sm, floor, lit, span, peak, summit, dark: cross(0.2), half: cross(0.5), fade: cross(0.8), sum, ux, uy, L };
   }
-  read.addEventListener("click", e => {
+  read.addEventListener("input", e => { const c = sel?.kind === "circle" ? sel.obj : null; if (c && e.target.matches(".mname")) c.markName = e.target.value; });
+  read.addEventListener("click", async e => {
+    const mk = e.target.closest("[data-mark]");
+    const mc = sel?.kind === "circle" ? sel.obj : (!line && circles.length ? circles[circles.length - 1] : null);
+    if (mk && onMarker && mc) {
+      const name = (read.querySelector(".mname")?.value || "").trim();
+      if (!name) { read.querySelector(".mname")?.focus(); return; }
+      const ctr = mc.s ? ` at ${dmsC(mc.s.lat, "N", "S")} ${dmsC(mc.s.lon, "E", "W")}` : "";
+      const note = mc.s ? `circle ${(2 * mc.s.rho * MOON_KM).toFixed(1)} km across${ctr}` : "";
+      mk.disabled = true;
+      const m = await onMarker(mc.c[0] / W, mc.c[1] / H, name, note);
+      mk.disabled = false;
+      if (m) {                                           // show it here too
+        const sp = document.createElement("span");
+        sp.className = "jmark unconf"; sp.style.left = `${(m.x * 100).toFixed(3)}%`; sp.style.top = `${(m.y * 100).toFixed(3)}%`;
+        sp.innerHTML = "<i></i><b></b>"; sp.querySelector("b").textContent = m.feature || m.label; jimg.append(sp);
+        v.classList.add("show-marks");
+        circles = circles.filter(x => x !== mc); sel = null; draw();
+      }
+      return;
+    }
     const mv = e.target.closest("[data-tipto]");
     if (mv && prof && line) {                            // move the line's ends to profile markers (along the shadow's axis)
       const at = f => [prof.sum[0] + prof.ux * prof.L * f, prof.sum[1] + prof.uy * prof.L * f];

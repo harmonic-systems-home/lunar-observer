@@ -189,3 +189,6 @@ body.viewing { overflow: hidden; }
 .viewer .mprof .m-sum { stroke: #8be28b; fill: #8be28b; } .viewer .mprof .m-dark { stroke: #5fd0ff; fill: #5fd0ff; } .viewer .mprof .m-half { stroke: #ffcc33; fill: #ffcc33; } .viewer .mprof .m-fade { stroke: #ff9ad5; fill: #ff9ad5; }
 .viewer .mprof text { font-size: 9px; stroke: none; transform: none !important; text-anchor: middle; }
 .viewer .vread button.linkish { color: #9fd3ff; }
+.viewer .vmark { display: inline-flex; gap: 6px; align-items: center; flex-wrap: wrap; margin: 2px 0; }
+.viewer .vmark input { background: #111; color: #eee; border: 1px solid #555; border-radius: 4px; padding: 2px 6px; font: inherit; min-width: 12em; }
+.viewer .vbtn { background: #ff9ad5; color: #000; border: 0; border-radius: 6px; padding: 3px 10px; cursor: pointer; font: inherit; }
