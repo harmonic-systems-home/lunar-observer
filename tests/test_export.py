@@ -44,3 +44,10 @@ def test_config_rounds_site(tmp_path):
     site.write_text("latitude = 37.6\nlongitude = -121.6\n")  # synthetic  privacy-check: allow
     assert Config(data_dir=tmp_path, site_file=site).approx_location() == (38, -122)
     assert Config(data_dir=tmp_path).approx_location() is None
+
+
+def test_rights_metadata():
+    args = export.rights_args(2026)
+    assert "-EXIF:Artist=Rick Wilson" in args
+    assert any(a.startswith("-XMP-cc:License=https://creativecommons.org/licenses/by/4.0/") for a in args)
+    assert any("© 2026 Rick Wilson" in a for a in args)

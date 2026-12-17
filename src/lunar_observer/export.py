@@ -25,6 +25,11 @@ SCHEMA_VERSION = 1
 REQ_FIELDS = ("id", "program", "number", "name", "section", "level", "kind", "credit", "choose", "substitute",
               "lighting", "evidence", "together", "repeat_of", "repeats", "features", "summary", "bonus")
 MAX_EDGE = 2000
+# Credit and licence written into every published image (and shown on the site).
+CREATOR = "Rick Wilson"
+LICENSE_NAME = "CC BY 4.0"
+LICENSE_URL = "https://creativecommons.org/licenses/by/4.0/"
+SITE_URL = "https://harmonic-systems-home.github.io/lunar-observer/"
 THUMB_EDGE = 360
 
 
@@ -122,6 +127,7 @@ def build(cat: Catalog, con: sqlite3.Connection, approx: tuple[int, int] | None 
                           "sessions_published": len(files["journal.json"]["sessions"]),
                           "observer": "Rick Wilson", "region": "Pleasanton, CA",
                           "approx_location": approx_label(approx),
+                          "image_license": {"creator": CREATOR, "name": LICENSE_NAME, "url": LICENSE_URL},
                           "club": {"name": "Tri-Valley Stargazers", "url": "https://trivalleystargazers.org/"}}
     return files
 
@@ -155,6 +161,31 @@ def gps_args(approx: tuple[int, int] | None) -> list[str]:
             f"-GPSLongitude={abs(lon)}", f"-GPSLongitudeRef={'E' if lon >= 0 else 'W'}"]
 
 
+def rights_args(year: int | str) -> list[str]:
+    """exiftool arguments for creator, copyright and licence (EXIF and XMP)."""
+    notice = f"© {year} {CREATOR}. Licensed under {LICENSE_NAME}: {LICENSE_URL}"
+    return [f"-EXIF:Artist={CREATOR}", f"-EXIF:Copyright={notice}",
+            f"-XMP-dc:Creator={CREATOR}", f"-XMP-dc:Rights={notice}",
+            "-XMP-xmpRights:Marked=True", f"-XMP-xmpRights:WebStatement={LICENSE_URL}",
+            f"-XMP-xmpRights:UsageTerms=This work is licensed under {LICENSE_NAME}. Credit: {CREATOR}.",
+            f"-XMP-cc:License={LICENSE_URL}", f"-XMP-cc:AttributionName={CREATOR}", f"-XMP-cc:AttributionURL={SITE_URL}",
+            f"-XMP-photoshop:Credit={CREATOR}"]
+
+
+def ensure_rights(site_dir: Path = SITE) -> list[str]:
+    """Add creator/licence metadata to any published JPEG that lacks it (pixels untouched)."""
+    done = []
+    for f in sorted((site_dir / "images").rglob("*.jpg")):
+        out = subprocess.run(["exiftool", "-s3", "-XMP-cc:License", "-DateTimeOriginal", "-FileModifyDate", str(f)],
+                             capture_output=True, text=True).stdout.split("\n")
+        if out and out[0].strip() == LICENSE_URL:
+            continue
+        year = next((l[:4] for l in out if l[:4].isdigit()), dt.date.today().year)
+        subprocess.run(["exiftool", "-q", "-q", "-overwrite_original", *rights_args(year), str(f)], check=True)
+        done.append(str(f))
+    return done
+
+
 def thumb_rel(public_path: str | None, site_dir: Path = SITE) -> str | None:
     """Thumbnail path (relative to site/) for a public image, if the thumbnail exists."""
     if not public_path:
@@ -172,9 +203,15 @@ def ensure_thumbs(con: sqlite3.Connection, site_dir: Path = SITE) -> list[str]:
             t.parent.mkdir(parents=True, exist_ok=True)
             subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "80", "-Z", str(THUMB_EDGE), str(src),
                             "--out", str(t)], check=True, capture_output=True)
-            subprocess.run(["exiftool", "-q", "-overwrite_original", "-all=", "--ICC_Profile:all", str(t)], check=True)
+            subprocess.run(["exiftool", "-q", "-overwrite_original", "-all=", "--ICC_Profile:all",
+                            *rights_args(_year(src)), str(t)], check=True)
             made.append(str(t))
     return made
+
+
+def _year(src: Path) -> str:
+    y = subprocess.run(["exiftool", "-s3", "-d", "%Y", "-DateTimeOriginal", str(src)], capture_output=True, text=True).stdout.strip()
+    return y if y.isdigit() else str(dt.date.today().year)
 
 
 def make_public_image(src: Path, dest: Path, approx: tuple[int, int] | None = None) -> None:
@@ -196,4 +233,5 @@ def make_public_image(src: Path, dest: Path, approx: tuple[int, int] | None = No
                     "--out", str(dest)], check=True, capture_output=True)
     subprocess.run(["exiftool", "-q", "-overwrite_original", "-gps:all=", "-xmp:all=", "-iptc:all=", "-makernotes:all=",
                     "-SerialNumber=", "-LensSerialNumber=", "-ImageUniqueID=", "-OwnerName=", *gps_args(approx),
+                    *rights_args(_year(src)),
                     str(dest)], check=True)

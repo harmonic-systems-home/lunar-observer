@@ -223,6 +223,8 @@ def cmd_export(a, cfg):
     if not a.dry_run:
         for t in export.ensure_thumbs(con):
             print(f"thumbnail {t}")
+        for f in export.ensure_rights():
+            print(f"credit and licence added: {f}")
     files = export.build(cat, con, cfg.approx_location())
     changed = export.write(files, dry_run=a.dry_run)
     verb = "would change" if a.dry_run else "wrote"

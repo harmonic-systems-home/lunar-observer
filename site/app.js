@@ -23,6 +23,7 @@ async function load() {
   $("#foot").innerHTML = `Data updated ${esc(new Date(m.generated_utc).toLocaleString())}` +
     (age > 3 ? ` <strong>(${Math.floor(age)} days old)</strong>` : "") +
     (m.mode !== "live" ? ` · <strong>DEMO DATA, not real progress</strong>` : "") +
+    (m.image_license ? ` · Images © ${esc(m.image_license.creator)}, <a href="${esc(m.image_license.url)}">${esc(m.image_license.name)}</a>` : "") +
     ` · Not affiliated with the Astronomical League. Progress shown is the observer's own review, not an award.`;
   route();
 }

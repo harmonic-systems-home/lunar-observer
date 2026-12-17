@@ -94,3 +94,5 @@ Astronomical League.
 ## License
 
 MIT
+
+Images in `site/images/` © Rick Wilson, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Code under the MIT licence.

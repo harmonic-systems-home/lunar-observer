@@ -1,11 +1,16 @@
 {
  "schema": 1,
- "generated_utc": "2026-12-17T01:13:56Z",
+ "generated_utc": "2026-12-17T01:17:40Z",
  "mode": "live",
  "sessions_published": 8,
  "observer": "Rick Wilson",
  "region": "Pleasanton, CA",
  "approx_location": "38°N 122°W",
+ "image_license": {
+  "creator": "Rick Wilson",
+  "name": "CC BY 4.0",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
  "club": {
   "name": "Tri-Valley Stargazers",
   "url": "https://trivalleystargazers.org/"
