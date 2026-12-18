@@ -661,6 +661,11 @@ function viewAbout() {
   <li>DWARF 3 smart telescope: quick whole-Moon stacks</li>
   <li>Celestron NexStar Evolution 8 EdgeHD with eyepieces, and a ZWO ASI482MC camera for single-feature captures
   and full-Moon mosaics</li></ul>
+  <h2>Learn the features</h2>
+  <p>A flash-card deck of the Lunar program's 90 features, each ringed on a NASA-rendered view of the Moon with
+  its named neighbours for context, is free for the <a href="https://kennit.app">Kennit</a> app:
+  <a href="https://kennit.app/decks/moon-features-lunar.kennitdeck">download the Moon: Lunar Program Features deck</a>
+  (12 MB; open it in Kennit), or browse <a href="https://kennit.app/decks/">all Kennit decks</a>.</p>
   <h2>How this works</h2>
   <p>Requirements are summarized from the official program documents (linked on the Progress page), which are
   authoritative. An observation counts only after it has been linked to a requirement by hand and reviewed;
