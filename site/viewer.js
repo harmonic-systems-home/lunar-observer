@@ -215,6 +215,17 @@ export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, su
     }
     return out;
   };
+  // Shadow mode option: keep the measuring line along the Sun's direction (a shadow's axis), pivoting on the
+  // end that isn't being dragged.
+  let sunAxisOn = (() => { try { return localStorage.getItem("lo-sunaxis") === "1"; } catch { return false; } })();
+  function sunAxis(p) {
+    const g = geo && unproject(geo, p[0], p[1]), sun = g && sunFor(g.lat, g.lon, p[0], p[1]);
+    if (!sun) return null;
+    const away = destination(g, bearing(g, sun) + 180, 0.002), q = project(geo, away.lat, away.lon), d = Math.hypot(q.x - p[0], q.y - p[1]);
+    return d ? [(q.x - p[0]) / d, (q.y - p[1]) / d] : null;
+  }
+  const alongSun = (fixed, p) => { const u = sunAxis(fixed); if (!u) return p;
+    const t = (p[0] - fixed[0]) * u[0] + (p[1] - fixed[1]) * u[1]; return [fixed[0] + u[0] * t, fixed[1] + u[1] * t]; };
   const snap = p => {                                    // to a guide crossing or a circle's centre
     let best = null, bd = 14 / (base * z);
     for (const c of [...crossings(), ...circles.map(c => c.c)]) {
@@ -360,16 +371,31 @@ export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, su
     // The tip: where, past the darkest point, it climbs back 20%, 50% and 80% of the way to the lit ground.
     const face = sm.filter(q => q[0] >= -0.3 && q[0] <= 0.3), beyond = sm.filter(q => q[0] >= 1.2).map(q => q[1]).sort((a, b) => a - b);
     const inner = sm.filter(q => q[0] >= 0 && q[0] <= 1.2);
-    if (!face.length || !inner.length || beyond.length < 3) return null;
+    const vals = sm.map(q => q[1]), vmin = Math.min(...vals), vmax = Math.max(...vals);
+    if (!face.length || !inner.length || beyond.length < 3) return { sm, vmin, vmax, ok: false, sum, ux, uy, L };
     let iPeak = 0; face.forEach((q, i) => { if (q[1] > face[iPeak][1]) iPeak = i; });
     let iMin = 0; inner.forEach((q, i) => { if (q[1] < inner[iMin][1]) iMin = i; });
     const floor = inner[iMin][1], peak = face[iPeak][1], lit = beyond[Math.floor(beyond.length / 2)], span = lit - floor;
-    let summit = null;
-    if (peak - floor > 8) for (let i = sm.indexOf(face[iPeak]); i < sm.length; i++) if (sm[i][1] <= floor + 0.5 * (peak - floor)) { summit = sm[i][0]; break; }
+    // The summit edge: walking back from the shadow's darkest point, the first place the brightness is back up
+    // halfway to the lit face (so with several bright bumps near the start, the one right before the shadow).
     const start = sm.indexOf(inner[iMin]);
+    let summit = null;
+    if (peak - floor > 8) for (let i = start; i >= 0 && sm[i][0] >= -0.3; i--) if (sm[i][1] >= floor + 0.5 * (peak - floor)) { summit = sm[i + 1]?.[0] ?? sm[i][0]; break; }
     const cross = f => { for (let i = start; i < sm.length; i++) if (sm[i][1] >= floor + f * span) return sm[i][0]; return null; };
-    return { sm, floor, lit, span, peak, summit, dark: cross(0.2), half: cross(0.5), fade: cross(0.8), sum, ux, uy, L };
+    const half = cross(0.5);
+    // Found a shadow only if there's real contrast and its tip lies beyond the summit.
+    const ok = span > 8 && half != null && half > (summit ?? 0);
+    return { sm, vmin, vmax, ok, floor, lit, span, peak, summit, dark: cross(0.2), half, fade: cross(0.8), sum, ux, uy, L };
   }
+  read.addEventListener("change", e => {
+    if (!e.target.matches("[data-sunaxis]")) return;
+    sunAxisOn = e.target.checked; try { localStorage.setItem("lo-sunaxis", sunAxisOn ? "1" : "0"); } catch {}
+    if (sunAxisOn && line) { const [sP, tP] = (() => { const ga = unproject(geo, ...line.a), gb = unproject(geo, ...line.b);
+        const sa = ga && sunFor(ga.lat, ga.lon, ...line.a), sb = gb && sunFor(gb.lat, gb.lon, ...line.b);
+        return sa && sb && sunAt(ga, sa).alt < sunAt(gb, sb).alt ? ["b", "a"] : ["a", "b"]; })();
+      line[tP] = alongSun(line[sP], line[tP]); }                     // line it up now, pivoting on the summit end
+    drawLine();
+  });
   read.addEventListener("input", e => { const c = sel?.kind === "circle" ? sel.obj : null; if (c && e.target.matches(".mname")) c.markName = e.target.value; });
   read.addEventListener("click", async e => {
     const mk = e.target.closest("[data-mark]");
@@ -392,7 +418,7 @@ export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, su
       return;
     }
     const mv = e.target.closest("[data-tipto]");
-    if (mv && prof && line) {                            // move the line's ends to profile markers (along the shadow's axis)
+    if (mv && prof?.ok && line) {                            // move the line's ends to profile markers (along the shadow's axis)
       const at = f => [prof.sum[0] + prof.ux * prof.L * f, prof.sum[1] + prof.uy * prof.L * f];
       const sumKey = Math.hypot(line.a[0] - prof.sum[0], line.a[1] - prof.sum[1]) < 1e-6 ? "a" : "b", tipKey = sumKey === "a" ? "b" : "a";
       const which = mv.dataset.tipto, s0 = prof.summit ?? 0;
@@ -456,12 +482,11 @@ export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, su
         const offDeg = Math.abs(((Math.atan2(tipP[1] - sumP[1], tipP[0] - sumP[0]) - Math.atan2(axisTip[1] - sumP[1], axisTip[0] - sumP[0])) / RAD + 540) % 360 - 180);
         prof = profileAlong(sumP, axisTip);
         let profRows = [];
-        if (prof && prof.half != null && prof.half <= (prof.summit ?? 0)) prof = null;   // no shadow beyond the summit along this line
-        if (prof && prof.span > 8) {
-          const Wd = 420, Hd = 90, lo = Math.min(prof.floor, prof.lit), hi = Math.max(prof.lit, prof.peak) , rng = (hi - lo) || 1;
+        if (prof) {                                       // always chart the brightness; mark the shadow only if one was found
+          const Wd = 420, Hd = 90, lo = prof.vmin, hi = prof.vmax, rng = (hi - lo) || 1;
           const xs = f => ((f + 0.3) / 1.8 * Wd).toFixed(1), ys = v => (Hd - 4 - (Math.min(hi, Math.max(lo, v)) - lo) / rng * (Hd - 16)).toFixed(1);
           const pl = prof.sm.map(q => `${xs(q[0])},${ys(q[1])}`).join(" ");
-          const mk = (f, cls, lab, ty = 10) => f == null ? "" : `<line class="${cls}" x1="${xs(f)}" x2="${xs(f)}" y1="${ty + 2}" y2="${Hd - 2}"/><text x="${xs(f)}" y="${ty}" class="${cls}">${lab}</text>`;
+          const mk = (f, cls, lab, ty = 10) => f == null || !prof.ok ? "" : `<line class="${cls}" x1="${xs(f)}" x2="${xs(f)}" y1="${ty + 2}" y2="${Hd - 2}"/><text x="${xs(f)}" y="${ty}" class="${cls}">${lab}</text>`;
           const s0 = prof.summit ?? 0;
           const hFor = f => f == null ? "—" : `${r10(hAt(tip, L * (f - s0)))} m`;
           // The chart's position axis follows your line: the grey dashes are its two ends (projected onto the
@@ -471,12 +496,15 @@ export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, su
           profRows = [`<svg class="mprof" viewBox="0 0 ${Wd} ${Hd}" preserveAspectRatio="none" aria-label="Brightness along the shadow">`
             + ends + mk(prof.summit, "m-sum", "summit") + mk(prof.dark, "m-dark", "20%", 21) + mk(prof.half, "m-half", "½") + mk(prof.fade, "m-fade", "80%", 32)
             + `<polyline points="${pl}"/></svg>`,
-            `<strong>Profile</strong>: ${(L * (prof.half - s0) / 1000).toFixed(1)} km from the summit's edge to the tip's halfway point → height ≈ <strong>${hFor(prof.half)}</strong>`
+            prof.ok ? `<strong>Profile</strong>: ${(L * (prof.half - s0) / 1000).toFixed(1)} km from the summit's edge to the tip's halfway point → height ≈ <strong>${hFor(prof.half)}</strong>`
             + ` <span class="muted">(${hFor(prof.dark)}–${hFor(prof.fade)} at the 20% and 80% points)${prof.summit == null ? " · no sunlit face found near your start" : ""}</span>`
-            + ` · <button type="button" class="linkish" data-tipto="fit">Fit the line to it</button>`,
+            + ` · <button type="button" class="linkish" data-tipto="fit">Fit the line to it</button>`
+            : `<strong>Profile</strong>: <span class="muted">no single shadow found along the axis (a lit face, then dark, then lit ground);`
+            + ` read the curve and place the ends by eye.</span>`,
             ...(offDeg > 3 ? [`<span class="muted">Your line is ${offDeg.toFixed(0)}° off the shadow's axis (straight away from the Sun); the profile follows the axis.</span>`] : [])];
-        } else if (prof) profRows = [`<span class="muted">The profile shows no clear shadow along this line.</span>`];
-        return [...profRows,
+        }
+        return [`<label class="small"><input type="checkbox" data-sunaxis${sunAxisOn ? " checked" : ""}> Keep the line along the Sun's direction</label>`
+          + ` <span class="muted">(drag an end; the line pivots on the other one)</span>`, ...profRows,
           `<strong>Your line</strong>: ${dist} → height ≈ <strong>${r10(h)} m</strong> <span class="muted">(±${r10(perPx)} m per pixel;`
           + ` ${r10(hAt(tip - 0.267))} m if your tip is where the shadow fades out, ${r10(hAt(tip + 0.267))} m if where it's fully dark)</span>`,
           `<span class="muted">Sun ${tip.toFixed(2)}° up at the tip. Start the line at the peak, end it past the shadow's tip; the profile then finds`
@@ -533,7 +561,10 @@ export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, su
   stage.addEventListener("pointermove", e => {
     if (drag && e.pointerId === drag.id) {
       const p = toImage(e), o = drag.obj; moved += 1;
-      if (drag.part === "a" || drag.part === "b") o[drag.part] = drag.kind === "line" ? snap(p) : p;
+      if (drag.part === "a" || drag.part === "b") {
+        o[drag.part] = drag.kind === "line" ? snap(p) : p;
+        if (drag.kind === "line" && sunAxisOn) o[drag.part] = alongSun(o[drag.part === "a" ? "b" : "a"], o[drag.part]);
+      }
       else if (drag.part === "body") { const dx = p[0] - drag.start[0], dy = p[1] - drag.start[1];
         o.a = [drag.orig.a[0] + dx, drag.orig.a[1] + dy]; o.b = [drag.orig.b[0] + dx, drag.orig.b[1] + dy]; }
       else if (drag.part === "move") {
