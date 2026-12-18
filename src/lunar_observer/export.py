@@ -86,7 +86,7 @@ def journal_json(cat: Catalog, con: sqlite3.Connection, approx: tuple[int, int] 
             "iso": a["iso"], "frames_captured": a["frames_captured"], "frames_stacked": a["frames_stacked"],
             "width": a["width"], "height": a["height"],
             "processing": _public_processing(a["processing"]), "geo": _geo(a["processing"]),
-            **report_info(a["public_path"], site_dir),
+            **report_info(a["public_path"], site_dir), **maps_info(a["public_path"], site_dir),
         } for a in con.execute("SELECT * FROM assets WHERE session_id=? AND public_approved_utc IS NOT NULL"
                                " ORDER BY capture_utc", (s["id"],))]
         obs = [{
@@ -234,7 +234,7 @@ GEO_FIELDS = ("cx", "cy", "r", "north_deg", "sub_earth_lat", "sub_earth_lon", "m
 def _public_processing(raw: str | None) -> dict | None:
     p = json.loads(raw) if raw else None
     if p:
-        p = {k: v for k, v in p.items() if k != "selenographic"}   # published separately as "geo"
+        p = {k: v for k, v in p.items() if k not in ("selenographic", "companions")}   # geo and maps are published separately
     return p or None
 
 
@@ -307,6 +307,86 @@ def _same_source(dest: Path, src: Path) -> bool:
     """The published report was made from this source (its hash is recorded in XMP dc:Source)."""
     got = subprocess.run(["exiftool", "-q", "-q", "-s3", "-XMP-dc:Source", str(dest)], capture_output=True, text=True).stdout
     return got.strip().endswith(_sha(src))
+
+
+MAP_LAYERS = ("render", "elevation")
+
+
+def map_path(public_path: str, layer: str) -> Path:
+    """Where a published companion map (maptool's render or elevation view of the photo) lives (relative to site/)."""
+    if layer == "info":
+        return Path(public_path).parent / "maps" / (Path(public_path).stem + ".json")
+    return Path(public_path).parent / layer / Path(public_path).name
+
+
+def map_sources(asset) -> dict | None:
+    """The companion files for an asset ({"render", "elevation", "info"} -> absolute Path), or None.
+
+    Mosaics list them in the run's processing/finish.json (names relative to the run folder); DWARF images
+    get them from the composite's selenographic.json, stored as absolute paths in processing["companions"].
+    The key's absence means there are none (or the old ones are stale)."""
+    comp, base = None, None
+    if asset["kind"] == "mosaic" and asset["original_path"]:
+        run = Path(asset["original_path"]).parent
+        f = run / "processing" / "finish.json"
+        if f.exists():
+            comp, base = json.loads(f.read_text()).get("companions"), run
+    else:
+        comp = (json.loads(asset["processing"] or "{}")).get("companions")
+    if not comp:
+        return None
+    out = {k: (base / v if base else Path(v)) for k, v in comp.items() if k in (*MAP_LAYERS, "info")}
+    return out if all(k in out and out[k].exists() for k in (*MAP_LAYERS, "info")) else None
+
+
+def ensure_maps(con: sqlite3.Connection, site_dir: Path = SITE) -> list[str]:
+    """Publish (or update, or remove) the render and elevation companions of each public Moon image, at the
+    public image's size, plus a small JSON with the elevation legend and the data credit."""
+    done = []
+    for a in con.execute("SELECT kind, public_path, original_path, processing FROM assets"
+                         " WHERE public_approved_utc IS NOT NULL AND public_path IS NOT NULL AND kind IN ('mosaic', 'stack')"):
+        src = map_sources(a)
+        dests = {k: site_dir / map_path(a["public_path"], k) for k in (*MAP_LAYERS, "info")}
+        if not src:
+            for d in dests.values():
+                if d.exists():
+                    d.unlink()
+                    done.append(f"removed {d}")
+            continue
+        info = json.loads(src["info"].read_text())
+        public_info = {"elevation_stops_m": info.get("elevation_stops_m"), "credit": info.get("credit")}
+        if not dests["info"].exists() or json.loads(dests["info"].read_text()) != public_info:
+            dests["info"].parent.mkdir(parents=True, exist_ok=True)
+            dests["info"].write_text(json.dumps(public_info) + "\n")
+            done.append(str(dests["info"]))
+        for layer in MAP_LAYERS:
+            d, sha = dests[layer], _sha(src[layer])
+            got = subprocess.run(["exiftool", "-q", "-q", "-s3", "-XMP-dc:Source", str(d)], capture_output=True,
+                                 text=True).stdout.strip() if d.exists() else ""
+            if got.endswith(sha):
+                continue
+            make_public_image(src[layer], d, None, quality=85)
+            subprocess.run(["exiftool", "-q", "-overwrite_original", f"-XMP-dc:Source={layer} sha256 {sha}",
+                            f"-XMP-dc:Description=maptool {layer} view matching the photo. {info.get('credit') or ''}".strip(),
+                            str(d)], check=True)
+            done.append(str(d))
+    # Maps left behind by a withdrawn or replaced image.
+    keep = {str(site_dir / map_path(pp, k)) for (pp,) in con.execute(
+        "SELECT public_path FROM assets WHERE public_approved_utc IS NOT NULL AND public_path IS NOT NULL")
+        for k in (*MAP_LAYERS, "info")}
+    for sub in (*MAP_LAYERS, "maps"):
+        for f in (site_dir / "images" / "journal" / sub).glob("*"):
+            if f.is_file() and str(f) not in keep:
+                f.unlink()
+                done.append(f"removed {f}")
+    return done
+
+
+def maps_info(public_path: str | None, site_dir: Path = SITE) -> dict:
+    if not public_path or not all((site_dir / map_path(public_path, k)).exists() for k in (*MAP_LAYERS, "info")):
+        return {}
+    info = json.loads((site_dir / map_path(public_path, "info")).read_text())
+    return {"maps": {**{k: str(map_path(public_path, k)) for k in MAP_LAYERS}, "stops": info["elevation_stops_m"]}}
 
 
 def full_path(public_path: str) -> Path:
