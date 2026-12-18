@@ -453,7 +453,7 @@ def _attach_selenographic(con: sqlite3.Connection, path: Path) -> int:
             if not a:
                 continue
             p = json.loads(a["processing"] or "{}")
-            ref = {k: v for k, v in ref.items() if k != "image"}        # the private file name stays here
+            ref = {k: v for k, v in ref.items() if k not in ("image", "companions")}  # private file names stay here
             if p.get("selenographic") != ref:
                 p["selenographic"] = ref
                 con.execute("UPDATE assets SET processing=? WHERE id=?", (json.dumps(p), a["id"]))
