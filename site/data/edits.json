@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "next": 13,
+ "next": 14,
  "markers": [
   {
    "id": "m1",
@@ -11,8 +11,8 @@
    "feature": "Mare Tranquillitatis",
    "label": null,
    "note": null,
-   "confirmed": false,
-   "at": "2026-12-17T02:25:45Z",
+   "confirmed": true,
+   "at": "2026-12-17T23:50:42.245Z",
    "by": "Rick (local review page)"
   },
   {
@@ -24,8 +24,8 @@
    "feature": "Mare Crisium",
    "label": null,
    "note": null,
-   "confirmed": false,
-   "at": "2026-12-17T02:26:02Z",
+   "confirmed": true,
+   "at": "2026-12-17T23:50:44.792Z",
    "by": "Rick (local review page)"
   },
   {
@@ -37,8 +37,8 @@
    "feature": "Mare Serenitatis",
    "label": null,
    "note": null,
-   "confirmed": false,
-   "at": "2026-12-17T02:26:16Z",
+   "confirmed": true,
+   "at": "2026-12-17T23:50:47.205Z",
    "by": "Rick (local review page)"
   },
   {
@@ -50,8 +50,8 @@
    "feature": "Mare Fecunditatis",
    "label": null,
    "note": null,
-   "confirmed": false,
-   "at": "2026-12-17T02:26:44Z",
+   "confirmed": true,
+   "at": "2026-12-17T23:50:49.286Z",
    "by": "Rick (local review page)"
   },
   {
@@ -63,22 +63,22 @@
    "feature": "Mare Nectaris",
    "label": null,
    "note": null,
-   "confirmed": false,
-   "at": "2026-12-17T02:27:17Z",
+   "confirmed": true,
+   "at": "2026-12-17T23:50:51.134Z",
    "by": "Rick (local review page)"
   },
   {
-   "id": "m6",
+   "id": "m13",
    "asset": "2aa296732ad33c47",
    "session": "moon-mosaic:2026-12-15_20-07",
-   "x": 0.82604,
-   "y": 0.69215,
+   "x": 0.87452,
+   "y": 0.68722,
    "feature": "Cleomedes",
    "label": null,
-   "note": null,
-   "confirmed": false,
-   "at": "2026-12-17T02:28:24Z",
-   "by": "Rick (local review page)"
+   "note": "circle 110.5 km across at 27.23°N 55.81°E",
+   "confirmed": true,
+   "at": "2026-12-17T23:52:07.012Z",
+   "by": "Rick"
   }
  ],
  "observations": [
@@ -189,5 +189,5 @@
    "at": "2026-12-17T02:43:15Z"
   }
  },
- "updated": "2026-12-17T04:19:46.238Z"
+ "updated": "2026-12-17T23:52:07.012Z"
 }
