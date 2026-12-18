@@ -461,25 +461,27 @@ export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, su
           const Wd = 420, Hd = 90, lo = Math.min(prof.floor, prof.lit), hi = Math.max(prof.lit, prof.peak) , rng = (hi - lo) || 1;
           const xs = f => ((f + 0.3) / 1.8 * Wd).toFixed(1), ys = v => (Hd - 4 - (Math.min(hi, Math.max(lo, v)) - lo) / rng * (Hd - 16)).toFixed(1);
           const pl = prof.sm.map(q => `${xs(q[0])},${ys(q[1])}`).join(" ");
-          const mk = (f, cls, lab) => f == null ? "" : `<line class="${cls}" x1="${xs(f)}" x2="${xs(f)}" y1="12" y2="${Hd - 2}"/><text x="${xs(f)}" y="10" class="${cls}">${lab}</text>`;
+          const mk = (f, cls, lab, ty = 10) => f == null ? "" : `<line class="${cls}" x1="${xs(f)}" x2="${xs(f)}" y1="${ty + 2}" y2="${Hd - 2}"/><text x="${xs(f)}" y="${ty}" class="${cls}">${lab}</text>`;
           const s0 = prof.summit ?? 0;
           const hFor = f => f == null ? "—" : `${r10(hAt(tip, L * (f - s0)))} m`;
+          // The chart's position axis follows your line: the grey dashes are its two ends (projected onto the
+          // shadow's axis), so moving an end moves its dash; the coloured marks are what the profile found.
+          const ends = `<line class="tick" x1="${xs(0)}" x2="${xs(0)}" y1="12" y2="${Hd}"/><text class="tick" x="${xs(0)}" y="${Hd - 2}">start</text>`
+            + `<line class="tick" x1="${xs(1)}" x2="${xs(1)}" y1="12" y2="${Hd}"/><text class="tick" x="${xs(1)}" y="${Hd - 2}">end</text>`;
           profRows = [`<svg class="mprof" viewBox="0 0 ${Wd} ${Hd}" preserveAspectRatio="none" aria-label="Brightness along the shadow">`
-            + mk(prof.summit, "m-sum", "summit") + mk(prof.dark, "m-dark", "20%") + mk(prof.half, "m-half", "½") + mk(prof.fade, "m-fade", "80%")
+            + ends + mk(prof.summit, "m-sum", "summit") + mk(prof.dark, "m-dark", "20%", 21) + mk(prof.half, "m-half", "½") + mk(prof.fade, "m-fade", "80%", 32)
             + `<polyline points="${pl}"/></svg>`,
-            `From the profile: height ≈ <strong>${hFor(prof.half)}</strong>, from the summit's edge to the tip's halfway point`
-            + ` (${(L * (prof.half - s0) / 1000).toFixed(1)} km) <span class="muted">· ${hFor(prof.dark)} to ${hFor(prof.fade)} between 20% and 80%`
-            + ` of the way back to the lit ground (the tip's softness: the Sun's width plus the seeing)${prof.summit == null ? "; no sunlit face found, so measured from your start" : ""}</span>`,
-            (offDeg > 3 ? `<span class="muted">Your line is ${offDeg.toFixed(0)}° off the shadow's axis (straight away from the Sun); the profile follows the axis.</span><br>` : "")
-            + `<button type="button" class="linkish" data-tipto="fit">Fit the line to the profile</button> <span class="muted">(summit edge to halfway, along the axis)</span>`];
+            `<strong>Profile</strong>: ${(L * (prof.half - s0) / 1000).toFixed(1)} km from the summit's edge to the tip's halfway point → height ≈ <strong>${hFor(prof.half)}</strong>`
+            + ` <span class="muted">(${hFor(prof.dark)}–${hFor(prof.fade)} at the 20% and 80% points)${prof.summit == null ? " · no sunlit face found near your start" : ""}</span>`
+            + ` · <button type="button" class="linkish" data-tipto="fit">Fit the line to it</button>`,
+            ...(offDeg > 3 ? [`<span class="muted">Your line is ${offDeg.toFixed(0)}° off the shadow's axis (straight away from the Sun); the profile follows the axis.</span>`] : [])];
         } else if (prof) profRows = [`<span class="muted">The profile shows no clear shadow along this line.</span>`];
-        return [...profRows, `Height ≈ <strong>${r10(h)} m</strong> <span class="muted">±${r10(perPx)} m for each pixel of length</span>`,
-          `Shadow ${dist}; Sun ${tip.toFixed(2)}° up at its tip`,
-          `If your tip is where the shadow <em>fades out</em>: <strong>${r10(hAt(tip - 0.267))} m</strong>; where it's <em>fully dark</em>: <strong>${r10(hAt(tip + 0.267))} m</strong>`
-          + ` <span class="muted">(the Sun's own width; ${r10(h)} m is the halfway point)</span>`,
-          `<span class="muted">Drag between the summit (where the sunlit slope meets the shadow, not the middle of the bright patch)`
-          + ` and the shadow's tip, either way round. For a soft tip, draw ⟋ Guides along the shadow's two edges:`
-          + ` the measuring line snaps to where they cross. h = L·tan(Sun at the tip) + L²/2R for the Moon's curve.</span>`];
+        return [...profRows,
+          `<strong>Your line</strong>: ${dist} → height ≈ <strong>${r10(h)} m</strong> <span class="muted">(±${r10(perPx)} m per pixel;`
+          + ` ${r10(hAt(tip - 0.267))} m if your tip is where the shadow fades out, ${r10(hAt(tip + 0.267))} m if where it's fully dark)</span>`,
+          `<span class="muted">Sun ${tip.toFixed(2)}° up at the tip. Start the line at the peak, end it past the shadow's tip; the profile then finds`
+          + ` both ends itself along the shadow's axis (the chart: brightness from the lit face, through the shadow, to the lit ground).`
+          + ` h = L·tan(Sun at the tip) + L²/2R.</span>`];
       },
       terminator: () => {
         const dlon = Math.abs(((b.lon - a.lon + 540) % 360) - 180), hrs = dlon * 29.53 * 24 / 360;
