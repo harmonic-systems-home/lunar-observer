@@ -400,6 +400,16 @@ document.addEventListener("change", e => {
   fig.querySelector(".lnote").hidden = k === "photo";
 });
 
+// The viewer's own Photo / Render / Elevation picker, kept in step with the one under the photo.
+function layerOpts(fig) {
+  const a = D.sessions.flatMap(s => s.assets).find(x => x.key === fig.dataset.asset);
+  if (!a?.maps) return {};
+  const cur = fig.querySelector("input[data-layer]:checked")?.value || "photo";
+  return {layers: {photo: fig.dataset.photoFull || fig.dataset.full, render: a.maps.render, elevation: a.maps.elevation},
+    layer: cur, legend: fig.querySelector(".elegend")?.outerHTML || "",
+    onLayer: k => { const i = fig.querySelector(`input[data-layer][value="${k}"]`); if (i) { i.checked = true; i.dispatchEvent(new Event("change", {bubbles: true})); } }};
+}
+
 function fullSize(a) {
   // The original's size for a /full/ copy; otherwise the public image, which is capped at 2000 px.
   const k = a.full.includes("/full/") ? 1 : Math.min(1, 2000 / Math.max(a.width || 1, a.height || 1));
@@ -607,7 +617,8 @@ function wireJournal() {
     const asset = fig.dataset.asset;
     openViewer(fig, {title: fig.dataset.title || "", geo, sunFor: sunFinder(fig, geo), features: D.catalog.features,
       onMarker: editing() && asset ? (x, y, name, note) => edit("marker.add", {asset, x, y, name, note}, {keepViewer: true}) : null,
-      tools: [...fig.querySelectorAll(".jtools .vt label")].map(l => l.outerHTML).join(" "), onOpen: applyPrefs}); };
+      tools: [...fig.querySelectorAll(".jtools .vt label")].map(l => l.outerHTML).join(" "), onOpen: applyPrefs,
+      ...layerOpts(fig)}); };
   document.querySelectorAll(".jfig a.zoomable").forEach(a => a.addEventListener("click", e => {
     const fig = a.closest(".jfig");
     if (fig.classList.contains("marking") || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;

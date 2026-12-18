@@ -117,12 +117,17 @@ export function findSVG(geo, W, f) {
 // circle tool's "nearest crater".
 // onMarker(x, y, name, note): when signed in to edit, saves a circle's centre as a feature marker (x, y as
 // fractions of the image); resolves to the saved marker or null.
-export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, sunFor = () => null, features = [], onMarker = null } = {}) {
+// layers: {photo: url, render: url, elevation: url} for the Photo / Render / Elevation picker (layer: the one
+// showing; legend: HTML shown with Elevation); onLayer(k) tells the page which one was picked.
+export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, sunFor = () => null, features = [], onMarker = null,
+                                  layers = null, layer = "photo", legend = "", onLayer = null } = {}) {
   const W = +fig.dataset.w, H = +fig.dataset.h, full = fig.dataset.full;
   const v = document.createElement("div");
   v.className = "viewer " + [...fig.classList].filter(c => c.startsWith("show-") || c === "always-marks").join(" ");
   v.setAttribute("role", "dialog"); v.setAttribute("aria-modal", "true"); v.setAttribute("aria-label", title || "Image viewer");
-  v.innerHTML = `<div class="vbar"><strong class="vtitle"></strong><span class="vtools">${tools}</span>
+  v.innerHTML = `<div class="vbar"><strong class="vtitle"></strong>${layers ? `<span class="layers vlayers"><span class="seg" role="radiogroup" aria-label="View">${Object.keys(layers).map(k =>
+        `<label><input type="radio" name="vlayer" value="${k}"${k === layer ? " checked" : ""}> ${k[0].toUpperCase() + k.slice(1)}</label>`).join("")}</span>${legend}</span>` : ""}
+      <span class="vtools">${tools}</span>
       ${geo ? `<label title="Turn the image so lunar north is up"><input type="checkbox" class="vnorth"> North up</label>` : ""}
       <span class="vmodes"><button type="button" class="vmeasure" data-mode="measure" aria-pressed="false" title="Drag a line to measure; its ends snap to guide crossings and circle centres">📏 Measure</button>
       <button type="button" class="vmeasure" data-mode="guide" aria-pressed="false" title="Drag guide segments along edges (a shadow's sides); measuring snaps to where their lines cross">⟋ Guides</button>
@@ -144,6 +149,17 @@ export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, su
   link.replaceWith(img);
   if (full && !img.currentSrc?.endsWith(full)) { const pre = new Image(); pre.onload = () => { img.src = full; }; pre.src = full; }
   rotor.append(jimg);
+  if (layers) {
+    const leg = v.querySelector(".vlayers .elegend"), open = v.querySelector(".vbar a[target]");
+    const show = k => { if (leg) leg.hidden = k !== "elevation"; if (open) open.href = layers[k]; };
+    show(layer);
+    v.querySelectorAll("input[name=vlayer]").forEach(i => i.addEventListener("change", () => {
+      if (!i.checked) return;
+      const k = i.value;
+      img.src = layers[k];
+      show(k); onLayer?.(k);
+    }));
+  }
   const msvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   msvg.setAttribute("class", "vmline"); msvg.setAttribute("viewBox", `0 0 ${W} ${H}`); msvg.setAttribute("preserveAspectRatio", "none");
   jimg.append(msvg);

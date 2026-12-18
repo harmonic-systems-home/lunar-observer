@@ -207,3 +207,7 @@ body.viewing { overflow: hidden; }
 .layers .elegend[hidden], .layers .lnote[hidden] { display: none; }
 .layers .elegend i { display: inline-block; width: 160px; height: 10px; border-radius: 3px; }
 .jfig.maplayer .jmark, .jfig.maplayer .cfind { opacity: .85; }
+.viewer .vlayers { margin: 0; }
+.viewer .vlayers .seg { border-color: #444; }
+.viewer .vlayers .seg label + label { border-left-color: #444; }
+.viewer .vlayers .seg label:has(input:checked) { background: #9fd3ff; color: #000; }
