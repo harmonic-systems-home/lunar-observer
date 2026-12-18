@@ -51,6 +51,8 @@ body.wide header, body.wide main, body.wide footer { max-width: 1680px; }
 .jthumb { display: block; width: 100%; margin: 0; padding: 3px; background: var(--card); color: var(--fg);
   border: 2px solid var(--line); border-radius: 8px; cursor: pointer; text-align: left; font: inherit; }
 .jthumb img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 4px; display: block; background: #000; }
+.jthumb .jdisc { position: relative; display: block; margin: 0; aspect-ratio: 1; overflow: hidden; border-radius: 4px; background: #000; }
+.jthumb .jdisc img { position: absolute; max-width: none; height: auto; aspect-ratio: auto; object-fit: fill; border-radius: 0; }
 .jthumb span { display: block; font-size: .7rem; line-height: 1.25; color: var(--muted); margin-top: 2px; }
 .jthumb .jcap { display: flex; justify-content: space-between; gap: 4px; margin-top: 2px; }
 .jthumb .jcap span { margin: 0; white-space: nowrap; }

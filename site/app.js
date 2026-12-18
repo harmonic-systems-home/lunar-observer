@@ -164,6 +164,19 @@ function renderReqTable() {
     }).join("") + `</tbody></table><p class="small muted">${rows.length} shown</p>`;
 }
 
+// A thumbnail framed on the Moon's disc, so every thumbnail shows the Moon at the same size
+// (the disc fills DISC_FILL of the square; parts outside the photo stay black). Small discs
+// (DWARF frames) use the public image instead of the thumbnail so they stay sharp.
+const DISC_FILL = 0.92;
+function discThumb(a) {
+  const g = a.geo, plain = `<img src="${esc(a.thumb || a.image)}" alt="" loading="lazy">`;
+  if (!g || !g.r || !a.width || !a.height) return plain;
+  const S = 2 * g.r / DISC_FILL, pct = v => (100 * v / S).toFixed(3) + "%";
+  const thumbScale = 360 / Math.max(a.width, a.height);
+  const src = a.thumb && 2 * g.r * thumbScale >= 240 ? a.thumb : a.image;
+  return `<span class="jdisc"><img src="${esc(src)}" alt="" loading="lazy" style="width:${pct(a.width)};left:${pct(S / 2 - g.cx)};top:${pct(S / 2 - g.cy)}"></span>`;
+}
+
 // Short camera ID for thumbnails: "DWARF 3 TELE" -> "DWARF3", "ZWO ASI482MC" -> "ASI482MC".
 const camShort = c => !c ? "" : /^DWARF/i.test(c) ? "DWARF3" : c.replace(/^ZWO\s+/i, "");
 const fmtDay = (iso, opts) => new Date(iso).toLocaleDateString(undefined, opts);
@@ -190,13 +203,13 @@ function viewJournal() {
   const lnTitle = g => g.ln == null ? "Lunation unknown"
     : `LN ${g.ln} <span class="muted">· new Moon ${esc(fmtDay(g.lun.new_moon_utc, {month: "short", day: "numeric", year: "numeric"}))}</span>`;
   const thumb = (s, a) => `<button type="button" class="jthumb${s.removed ? " removed" : ""}" data-target="journal-${s.id}" title="${esc(s.instrument)}">
-      ${a ? `<img src="${esc(a.thumb || a.image)}" alt="" loading="lazy">` : `<span class="jnoimg">${esc(s.instrument.split(" ")[0] || "log")}</span>`}
+      ${a ? discThumb(a) : `<span class="jnoimg">${esc(s.instrument.split(" ")[0] || "log")}</span>`}
       <span class="jcap"><span>${esc(fmtDay(s.start_local, {month: "short", day: "numeric"}))}</span><span class="jcam">${esc(a ? camShort(a.camera) : "visual")}</span></span>
       ${s.lunation ? `<span>day ${s.lunation.age_days.toFixed(1)}</span>` : ""}
     </button>`;
   const C = onlyMarked ? [] : D.composites.filter(c => editing() || !c.removed);
   const cthumb = c => `<button type="button" class="jthumb" data-target="journal-composite-${esc(c.lighting)}" title="Terminator composite, ${esc(c.lighting)}">
-      <img src="${esc(c.thumb || c.image)}" alt="" loading="lazy">
+      ${discThumb(c)}
       <span class="jcap"><span>${esc(c.lighting === "waxing" ? "Waxing" : "Waning")}</span><span class="jcam">${c.pieces.length} parts</span></span>
       <span>composite</span></button>`;
   const crail = C.length ? `<div class="jgroup"><div class="jln">Terminator composites</div><div class="jthumbs">${C.map(cthumb).join("")}</div></div>` : "";
