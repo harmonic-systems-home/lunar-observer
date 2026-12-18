@@ -453,14 +453,9 @@ def _attach_selenographic(con: sqlite3.Connection, path: Path) -> int:
             if not a:
                 continue
             p = json.loads(a["processing"] or "{}")
-            comp = {k: str((path.parent / v).resolve()) for k, v in (ref.get("companions") or {}).items()} or None
             ref = {k: v for k, v in ref.items() if k not in ("image", "companions")}  # private file names stay here
-            if p.get("selenographic") != ref or p.get("companions") != comp:
+            if p.get("selenographic") != ref:
                 p["selenographic"] = ref
-                if comp:
-                    p["companions"] = comp          # private paths to maptool's render/elevation views
-                else:
-                    p.pop("companions", None)
                 con.execute("UPDATE assets SET processing=? WHERE id=?", (json.dumps(p), a["id"]))
                 n += 1
     return n

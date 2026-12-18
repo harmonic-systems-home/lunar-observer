@@ -41,10 +41,6 @@ scans committed PDFs the same way. The reports give the site as "Home" and the M
 the time, which places the observer only to about the town, the same as the published region. `lunar-observer remove <session>` keeps
 a duplicate or defective one off for good. Photos that show the neighbourhood or the observing setting are
 published only with Rick's individual approval.
-The Render and Elevation views (maptool's companions, listed by the workbench in `processing/finish.json` or
-the composite's `selenographic.json`) are published in `site/images/journal/render/` and `elevation/` at the
-public image's size, with metadata stripped like any public image; `maps/<stem>.json` beside them carries only
-the elevation legend and the NASA data credit. Their private file paths stay in the database.
 The privacy check accepts an image's latitude/longitude only when both are whole degrees, and blocks any
 other location field (altitude, GPS time, accuracy, XMP/IPTC places). The compass heading is allowed.
 

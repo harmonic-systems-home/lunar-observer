@@ -189,8 +189,6 @@ def cmd_export(a, cfg):
             print(f"full resolution {f}")
         for f in export.ensure_reports(con):
             print(f"session report {f}")
-        for f in export.ensure_maps(con):
-            print(f"map {f}")
         for f in export.ensure_rights():
             print(f"credit and licence added: {f}")
     files = export.build(cat, con, cfg.approx_location(), doc if src != "none" else None)

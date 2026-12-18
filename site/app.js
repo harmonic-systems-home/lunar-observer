@@ -370,46 +370,6 @@ function fileLinks(item, reportTitle) {
     <button type="button" class="linkish" data-zoom>Zoom</button>`;
 }
 
-// Photo / Render / Elevation: maptool's views of the same Moon, in the photo's pixel grid (see About).
-const LAYER_NAMES = {photo: "Photo", render: "Render", elevation: "Elevation"};
-function layerSwitch(a) {
-  const st = a.maps.stops, lo = st[0][0], hi = st[st.length - 1][0];
-  const grad = st.map(([m, c]) => `rgb(${c.join(",")}) ${(100 * (m - lo) / (hi - lo)).toFixed(1)}%`).join(", ");
-  const km = m => `${(m / 1000).toFixed(1)} km`;
-  return `<div class="layers small"><span class="seg" role="radiogroup" aria-label="View">${Object.entries(LAYER_NAMES).map(([k, t]) =>
-      `<label><input type="radio" name="layer-${esc(a.key)}" value="${k}" data-layer${k === "photo" ? " checked" : ""}> ${t}</label>`).join("")}</span>
-    <span class="elegend" hidden><span class="muted">${km(lo)}</span><i style="background:linear-gradient(to right, ${grad})"></i><span class="muted">+${km(hi)}</span>
-      <span class="muted">height above the 1,737.4 km sphere</span></span>
-    <span class="lnote muted" hidden>Computed from NASA data for this moment, not photographed</span></div>`;
-}
-document.addEventListener("change", e => {
-  const i = e.target.closest?.("input[data-layer]");
-  if (!i) return;
-  const fig = i.closest("figure"), a = D.sessions.flatMap(s => s.assets).find(x => x.key === fig.dataset.asset);
-  if (!a?.maps) return;
-  const img = fig.querySelector(".jimg img"), link = fig.querySelector(".jimg a.zoomable"), k = i.value;
-  if (!fig.dataset.photoFull) fig.dataset.photoFull = fig.dataset.full;
-  if (k === "photo") {
-    img.src = a.image; if (a.full && a.full !== a.image) img.srcset = `${a.image} ${Math.round(a.width * Math.min(1, 2000 / Math.max(a.width, a.height)))}w, ${a.full} ${a.width}w`;
-    fig.dataset.full = link.href = fig.dataset.photoFull;
-  } else {
-    img.removeAttribute("srcset"); img.src = a.maps[k]; fig.dataset.full = a.maps[k]; link.setAttribute("href", a.maps[k]);
-  }
-  fig.classList.toggle("maplayer", k !== "photo");
-  fig.querySelector(".elegend").hidden = k !== "elevation";
-  fig.querySelector(".lnote").hidden = k === "photo";
-});
-
-// The viewer's own Photo / Render / Elevation picker, kept in step with the one under the photo.
-function layerOpts(fig) {
-  const a = D.sessions.flatMap(s => s.assets).find(x => x.key === fig.dataset.asset);
-  if (!a?.maps) return {};
-  const cur = fig.querySelector("input[data-layer]:checked")?.value || "photo";
-  return {layers: {photo: fig.dataset.photoFull || fig.dataset.full, render: a.maps.render, elevation: a.maps.elevation},
-    layer: cur, legend: fig.querySelector(".elegend")?.outerHTML || "",
-    onLayer: k => { const i = fig.querySelector(`input[data-layer][value="${k}"]`); if (i) { i.checked = true; i.dispatchEvent(new Event("change", {bubbles: true})); } }};
-}
-
 function fullSize(a) {
   // The original's size for a /full/ copy; otherwise the public image, which is capped at 2000 px.
   const k = a.full.includes("/full/") ? 1 : Math.min(1, 2000 / Math.max(a.width || 1, a.height || 1));
@@ -433,7 +393,6 @@ function figure(s, a) {
     <p class="small jtools"><span class="vt">${!ed && conf.length ? `${prefBox("labels", `Show ${conf.length} identified feature${conf.length > 1 ? "s" : ""}`)}${unsure ? ` <span class="muted">(dashed: not yet confirmed)</span>` : ""}` : ""}
       ${a.geo ? prefBox("grid", "Lunar coordinates") : ""}</span>
       ${fileLinks(a, "Moon Mosaic's report for this run: plan, capture, processing")}</p>
-    ${a.maps ? layerSwitch(a) : ""}
     <figcaption>${[a.telescope, a.camera, a.exposure_s != null && `${+(a.exposure_s * 1000).toFixed(2)} ms`, a.gain != null && `gain ${a.gain}`,
       a.iso != null && `ISO ${a.iso}`, a.frames_captured != null && `${a.frames_captured} frames${a.processing?.frames_captured_is ? " " + esc(a.processing.frames_captured_is) : ""}`,
       a.frames_stacked != null ? `stacked: ${a.frames_stacked}`
@@ -617,8 +576,7 @@ function wireJournal() {
     const asset = fig.dataset.asset;
     openViewer(fig, {title: fig.dataset.title || "", geo, sunFor: sunFinder(fig, geo), features: D.catalog.features,
       onMarker: editing() && asset ? (x, y, name, note) => edit("marker.add", {asset, x, y, name, note}, {keepViewer: true}) : null,
-      tools: [...fig.querySelectorAll(".jtools .vt label")].map(l => l.outerHTML).join(" "), onOpen: applyPrefs,
-      ...layerOpts(fig)}); };
+      tools: [...fig.querySelectorAll(".jtools .vt label")].map(l => l.outerHTML).join(" "), onOpen: applyPrefs}); };
   document.querySelectorAll(".jfig a.zoomable").forEach(a => a.addEventListener("click", e => {
     const fig = a.closest(".jfig");
     if (fig.classList.contains("marking") || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
@@ -703,16 +661,6 @@ function viewAbout() {
   <li>DWARF 3 smart telescope: quick whole-Moon stacks</li>
   <li>Celestron NexStar Evolution 8 EdgeHD with eyepieces, and a ZWO ASI482MC camera for single-feature captures
   and full-Moon mosaics</li></ul>
-  <h2>Photo, Render and Elevation</h2>
-  <p>Most Moon photos in the gallery have two companion views, chosen with the Photo / Render / Elevation switch
-  under the picture. Both are computed, not photographed: a 3D model of the Moon built from NASA spacecraft
-  data is drawn as it stood at the moment of the photo: the same viewpoint, the Sun in the same place, and the
-  Moon at the same size and position in the frame, so you can flip between them and compare feature by feature.
-  <b>Render</b> shows the model lit by that night's Sun, casting real shadows, with the surface's own light and
-  dark patches: roughly what a perfect, airless, blur-free photo would show. <b>Elevation</b> colours the same
-  scene by height (blue for the low maria, browns for the highlands, pale for the highest peaks), so you can see
-  which features are basins and which stand up. Comparing them with the photo shows what the seeing,
-  focus and processing kept or lost, and helps tell a crater from a dark patch on the ground.</p>
   <h2>How this works</h2>
   <p>Requirements are summarized from the official program documents (linked on the Progress page), which are
   authoritative. An observation counts only after it has been linked to a requirement by hand and reviewed;
@@ -720,10 +668,7 @@ function viewAbout() {
   it doesn't steer a telescope or identify features.</p>
   <h2>Data sources</h2>
   <ul><li>Requirements: Astronomical League program pages and checklists (retrieved 2026-12-16)</li>
-  <li>Feature positions: USGS/IAU Gazetteer of Planetary Nomenclature (public domain)</li>
-  <li>Render and Elevation views: elevation from NASA's Lunar Reconnaissance Orbiter Laser Altimeter (LRO LOLA,
-  64 pixels per degree); surface brightness from the LRO Camera's Wide Angle Camera (LROC WAC); both via the
-  <a href="https://svs.gsfc.nasa.gov/4720">NASA Scientific Visualization Studio CGI Moon Kit</a> (public domain)</li></ul>`;
+  <li>Feature positions: USGS/IAU Gazetteer of Planetary Nomenclature (public domain)</li></ul>`;
 }
 
 // The gallery (photos and journal entries) is the landing page; "#journal" and its entry anchors
