@@ -132,6 +132,7 @@ body.busy { cursor: progress; }
 .unfound { display: none !important; }
 .finder { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; margin: 4px 0 12px; }
 .finder .only { display: flex; flex-wrap: wrap; gap: 4px 14px; flex-basis: 100%; } .finder label.off { opacity: .5; }
+.findbox { display: inline-flex; align-items: center; gap: 4px; } .findbox button { padding: 2px 8px; } .findbox button[hidden] { display: none; }
 .finder input[type=text], .finder input:not([type]) { min-width: 14em; }
 .jtools .report { display: inline-flex; gap: 4px; align-items: center; }
 .jtools .vt { display: inline-flex; flex-wrap: wrap; gap: 6px 18px; }

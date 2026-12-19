@@ -342,8 +342,9 @@ function drawFinds() {
 function markedOnly() { try { return localStorage.getItem("lo-marked") === "1"; } catch { return false; } }
 const onlyBox = (k, text, title) => `<label title="${title}"><input type="checkbox" data-only="${k}"${ONLY[k] ? " checked" : ""}> ${text}</label>`;
 function finderBar() {
-  return `<div class="finder small"><label>Find a feature on the photos
+  return `<div class="finder small"><span class="findbox"><label>Find a feature on the photos
       <input id="findfeat" list="allfeats" placeholder="e.g. Copernicus" autocomplete="off" value="${esc(FIND?.name || "")}"></label>
+      <button type="button" id="findclear" title="Clear the search (Esc)" aria-label="Clear the search"${FIND ? "" : " hidden"}>✕</button></span>
     ${prefBox("grid", "Show lunar coordinates")}
     <span id="findnote" class="muted"></span>
     <span class="only" role="group" aria-label="Only photos"><span>Only photos:</span>
@@ -622,7 +623,11 @@ function wireJournal() {
   document.querySelectorAll(".jfig [data-zoom]").forEach(b => b.addEventListener("click", () => zoom(b.closest(".jfig"))));
   $("#onlymarked")?.addEventListener("change", e => { try { localStorage.setItem("lo-marked", e.target.checked ? "1" : "0"); } catch {} rerender(); });
   const ff = $("#findfeat");
+  const fx = $("#findclear"), clearFind = () => { ff.value = ""; FIND = null; fx.hidden = true; drawFinds(); ff.focus(); };
+  fx?.addEventListener("click", clearFind);
+  ff?.addEventListener("keydown", e => { if (e.key === "Escape" && ff.value) { e.preventDefault(); clearFind(); } });
   if (ff) ff.addEventListener("input", () => {
+    fx.hidden = !ff.value;
     const name = R.matchFeature(D.catalog, ff.value);
     FIND = D.catalog.features.find(f => f.name === name && f.sel_lat != null) || null;
     drawFinds();
