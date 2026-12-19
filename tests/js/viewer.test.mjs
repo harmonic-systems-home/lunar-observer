@@ -1,7 +1,7 @@
 // The shadow profile (site/viewer.js) on a synthetic image. Run: node --test tests/js/*.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
-import { findShadow, featureShown, project, unproject } from "../../site/viewer.js";
+import { findShadow, findSVG, featureShown, project, unproject } from "../../site/viewer.js";
 
 // A bright peak left of x = 100, a shadow 6 px wide from x = 100 to 120 at y = 50, lit ground with a slope beyond.
 const soft = (d) => 1 / (1 + Math.exp(-d / 0.6));
@@ -47,4 +47,13 @@ test("the finder's filter: in view, in sunlight, near the terminator", () => {
   assert.deepEqual(s(-32), [true, false, false]); assert.deepEqual(s(-32, 200), [true, true, true]);   // a big one, its rim lit
   assert.deepEqual(s(170), [false, false, false]);
   assert.equal(featureShown(geo, 300, 1000, f(0), sun).inView, false);                                     // outside the frame
+});
+
+test("the finder's ring is a circle on the surface: round at the centre, narrow toward the limb", () => {
+  const g = { ...geo, sub_earth_lat: 0, sub_earth_lon: 0, north_deg: 0 };
+  const box = (lon) => { const d = findSVG(g, 1000, { name: "X", sel_lat: 0, sel_lon: lon, diameter_km: 300 }).match(/<path d="([^"]+)"/)[1];
+    const p = d.match(/-?[\d.]+,-?[\d.]+/g).map((t) => t.split(",").map(Number)), span = (i) => Math.max(...p.map((v) => v[i])) - Math.min(...p.map((v) => v[i]));
+    return span(0) / span(1); };
+  assert.ok(Math.abs(box(0) - 1) < 0.01); assert.ok(Math.abs(box(60) - 0.5) < 0.02);
+  assert.equal(findSVG(g, 1000, { name: "X", sel_lat: 0, sel_lon: 120, diameter_km: 300 }), "");
 });

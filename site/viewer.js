@@ -109,15 +109,19 @@ export function gridSVG(geo, W) {
     <circle class="glimb" cx="${f1(geo.cx)}" cy="${f1(geo.cy)}" r="${f1(geo.r)}"/><g class="glabels">${labels}</g>`;
 }
 
-// A feature from the catalogue: a ring of its size (not foreshortened) and its name; "" if it's on the far side.
+// A feature from the catalogue: a circle of its size on the Moon's surface (an ellipse toward the limb, as the
+// circle tool draws), larger if it would be too small to see, with ticks to its north, east, south and west, and
+// its name; "" if it's on the far side.
 export function findSVG(geo, W, f) {
-  const q = project(geo, f.sel_lat, f.sel_lon);
+  const c = { lat: f.sel_lat, lon: f.sel_lon }, q = project(geo, c.lat, c.lon);
   if (q.z <= 0) return "";
-  const r = Math.max(W / 110, geo.r * ((f.diameter_km || 20) / 2) / MOON_KM);
-  const fs = W / 60;
-  return `<g class="find"><circle cx="${f1(q.x)}" cy="${f1(q.y)}" r="${f1(r)}"/>
-    <path d="M${f1(q.x - r * 1.6)},${f1(q.y)}H${f1(q.x - r * 1.15)}M${f1(q.x + r * 1.15)},${f1(q.y)}H${f1(q.x + r * 1.6)}M${f1(q.x)},${f1(q.y - r * 1.6)}V${f1(q.y - r * 1.15)}M${f1(q.x)},${f1(q.y + r * 1.15)}V${f1(q.y + r * 1.6)}"/>
-    <text x="${f1(q.x + r * 1.25)}" y="${f1(q.y - r * 1.25)}" font-size="${f1(fs)}">${f.name.replace(/[<&>]/g, "")}</text></g>`;
+  const rho = Math.max(W / 110 / geo.r, (f.diameter_km || 20) / 2 / MOON_KM), fs = W / 60;
+  const at = (b, d) => { const p = destination(c, b, d); return project(geo, p.lat, p.lon); };
+  const ring = []; for (let k = 0; k <= 120; k++) ring.push(at(k * 3, rho));
+  const ticks = [0, 90, 180, 270].map(b => polylines([at(b, rho + Math.min(0.15 * rho, 0.01)), at(b, rho + Math.min(0.6 * rho, 0.04))])).join("");
+  const seen = ring.filter(p => p.z > 0), right = Math.max(...seen.map(p => p.x)), top = Math.min(...seen.map(p => p.y));
+  return `<g class="find"><path d="${polylines(ring)}"/><path d="${ticks}"/>
+    <text x="${f1(right)}" y="${f1(top)}" font-size="${f1(fs)}">${f.name.replace(/[<&>]/g, "")}</text></g>`;
 }
 
 // ---- shadow profile ---------------------------------------------------------------------------------------
