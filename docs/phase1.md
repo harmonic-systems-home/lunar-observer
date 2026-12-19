@@ -8,7 +8,7 @@ Status 2026-12-16: built, reviewed and live at https://harmonic-systems-home.git
 |---|---|---|
 | Programs and paths | `catalog/programs.json` | 8 certification paths; need-counts from the official documents |
 | Requirements | `catalog/requirements/{lunar,lunar2,evo}.json` | 108 + 106 + 57 entries (baseline + optional substitutes); stable ids such as `lunar.bn.copernicus`, `lunar2.091`, `evo.12`; own-words summaries |
-| Features | `catalog/features.json` | 208 names matched to the USGS/IAU Gazetteer; 8 domes/chains with non-IAU names located via a nearby named feature (`feature-aliases.json`); tool: `tools/match_features.py` |
+| Features | `catalog/features.json` | 208 names from the programs matched to the USGS/IAU Gazetteer (`program: true`), plus its 1,184 other near-side and limb features (no lettered satellite craters); 8 domes/chains with non-IAU names located via a nearby named feature (`feature-aliases.json`); tool: `tools/match_features.py` |
 | Effort model | `catalog/effort.json` | Editable heuristics, see below |
 | Database | `<data>/lunar-observer.sqlite` | Numbered migrations, backup before each; sessions, assets, observations, annotations, evidence, certifications |
 | CLI | `lunar-observer` | init, validate-catalog, estimate, import, sessions, session-add/-set, observe, link, review, status, approve, export, serve |

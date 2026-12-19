@@ -52,7 +52,7 @@ def catalog_json(cat: Catalog) -> dict:
         "schema": SCHEMA_VERSION,
         "programs": [{k: p[k] for k in ("id", "name", "rules_url", "prerequisites", "paths")} for p in cat.programs],
         "requirements": [{k: r[k] for k in REQ_FIELDS if k in r} for r in cat.requirements],
-        "features": [{"name": f["name"], "approximate": bool(f.get("approximate")),
+        "features": [{"name": f["name"], "program": f["program"], "approximate": bool(f.get("approximate")),
                       **({k: f["gazetteer"][k] for k in ("sel_lat", "sel_lon", "diameter_km", "type", "id")} if f.get("gazetteer") else {})}
                      for f in cat.features],
         "effort": {"methods": {k: {"label": m["label"], "family": m["family"], "basis": m["basis"]}

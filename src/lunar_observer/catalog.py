@@ -112,5 +112,7 @@ class Catalog:
             out.append(f"{pid:18} need {p['need']['credits']:3}  baseline {self.baseline_credits(pid):3}  "
                        f"requirements {len(reqs) - len(subs):3}  optional substitutes {len(subs)}")
         approx = sum(1 for f in self.features if f.get("approximate"))
-        out.append(f"features: {len(self.features)} ({approx} located only approximately, via a nearby named feature)")
+        prog = sum(1 for f in self.features if f["program"])
+        out.append(f"features: {prog} named by the programs ({approx} located only approximately, via a nearby named feature), "
+                   f"{len(self.features) - prog} others on the near side and limb")
         return out
