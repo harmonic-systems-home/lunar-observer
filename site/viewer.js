@@ -134,7 +134,8 @@ export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, su
     <div class="vhint">Scroll or pinch to zoom · drag to move · double-click to zoom · drag a handle to adjust, the middle of a line to move it · Delete removes the selected aid · Esc closes</div>`;
   v.querySelector(".vtitle").textContent = title;
   if (onMarker) { const dl = document.createElement("datalist"); dl.id = "vfeats";
-    dl.innerHTML = features.map(f => `<option value="${f.name.replace(/["<&>]/g, "")}">`).join(""); v.append(dl); }
+    dl.innerHTML = features.map(f => { const n = f.name.replace(/["<&>]/g, ""), d = n.normalize("NFD"), plain = d.replace(/\p{M}/gu, "");
+      return `<option value="${n}"${plain !== d ? ` label="${plain}"` : ""}>`; }).join(""); v.append(dl); }
   const content = v.querySelector(".vcontent"), rotor = v.querySelector(".vrotor");
   const jimg = fig.querySelector(".jimg").cloneNode(true);
   // A fresh <img> (not the page's): one chosen from a srcset reports a density-scaled natural size, which

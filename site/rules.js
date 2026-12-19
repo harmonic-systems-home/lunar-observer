@@ -38,6 +38,10 @@ const fail = (msg) => { throw new RuleError(msg); };
 export const emptyDoc = () => ({ schema: SCHEMA, next: 1, markers: [], observations: [], evidence: [], sessions: {} });
 
 // ---- catalogue helpers ------------------------------------------------------------------------
+// A name as it is compared: no accents, case or extra spaces, and a plain apostrophe ("Romer" finds "Römer").
+export const foldName = (t) => String(t || "").normalize("NFD").replace(/\p{M}/gu, "").replace(/[\u2018\u2019]/g, "'")
+  .toLowerCase().trim().replace(/\s+/g, " ");
+
 export function index(catalog) {
   if (catalog._ix) return catalog._ix;
   const paths = {};
@@ -45,14 +49,14 @@ export function index(catalog) {
   const ix = {
     paths,
     req: Object.fromEntries(catalog.requirements.map((r) => [r.id, r])),
-    features: new Map(catalog.features.map((f) => [f.name.normalize("NFC").toLowerCase().replace(/\s+/g, " "), f.name])),
+    features: new Map(catalog.features.map((f) => [foldName(f.name), f.name])),
   };
   Object.defineProperty(catalog, "_ix", { value: ix, enumerable: false });
   return ix;
 }
 
 export function matchFeature(catalog, text) {
-  return index(catalog).features.get(String(text || "").normalize("NFC").toLowerCase().trim().replace(/\s+/g, " ")) || null;
+  return index(catalog).features.get(foldName(text)) || null;
 }
 
 export const pathModalities = (catalog, pid) => PATH_MODALITIES[pid] || index(catalog).paths[pid].modalities;

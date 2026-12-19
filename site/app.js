@@ -182,7 +182,10 @@ const camShort = c => !c ? "" : /^DWARF/i.test(c) ? "DWARF3" : c.replace(/^ZWO\s
 const fmtDay = (iso, opts) => new Date(iso).toLocaleDateString(undefined, opts);
 
 const editing = () => Boolean(EDIT.pass);
-const featureList = () => `<datalist id="feats">${D.catalog.features.map(f => `<option value="${esc(f.name)}">`).join("")}</datalist>`;
+// Accented names carry the plain spelling too, so the browser suggests "Römer" for "Romer".
+const featOption = ({name}) => { const plain = name.normalize("NFD").replace(/\p{M}/gu, "");
+  return `<option value="${esc(name)}"${plain !== name.normalize("NFD") ? ` label="${esc(plain)}"` : ""}>`; };
+const featureList = () => `<datalist id="feats">${D.catalog.features.map(featOption).join("")}</datalist>`;
 const markersOf = key => (D.edits.markers || []).filter(m => m.asset === key);
 const obsOfAsset = key => (D.edits.observations || []).find(o => o.asset === key && o.modality === "imaging");
 const obsOfSession = k => (D.edits.observations || []).filter(o => o.session === k && !o.asset);
@@ -321,7 +324,7 @@ function finderBar() {
     ${prefBox("grid", "Show lunar coordinates")}
     <label><input type="checkbox" id="onlymarked"${markedOnly() ? " checked" : ""}> Only photos with marked features</label>
     <span id="findnote" class="muted"></span>
-    <datalist id="allfeats">${D.catalog.features.filter(f => f.sel_lat != null).map(f => `<option value="${esc(f.name)}">`).join("")}</datalist></div>`;
+    <datalist id="allfeats">${D.catalog.features.filter(f => f.sel_lat != null).map(featOption).join("")}</datalist></div>`;
 }
 
 // Where the Sun was for a point of an image: the image's sub-solar point, or for a composite, the colongitude
@@ -586,8 +589,8 @@ function wireJournal() {
   $("#onlymarked")?.addEventListener("change", e => { try { localStorage.setItem("lo-marked", e.target.checked ? "1" : "0"); } catch {} rerender(); });
   const ff = $("#findfeat");
   if (ff) ff.addEventListener("input", () => {
-    const v = ff.value.trim().toLowerCase();
-    FIND = D.catalog.features.find(f => f.name.toLowerCase() === v && f.sel_lat != null) || null;
+    const name = R.matchFeature(D.catalog, ff.value);
+    FIND = D.catalog.features.find(f => f.name === name && f.sel_lat != null) || null;
     drawFinds();
   });
   drawFinds();

@@ -61,6 +61,15 @@ test("markers: inside the image, catalogue names matched, nothing inferred", () 
   assert.equal(doc.observations.length, 0); assert.equal(doc.evidence.length, 0);
 });
 
+test("feature names match without their accents", () => {
+  for (const [typed, name] of [["Romer", "Römer"], ["RÖMER", "Römer"], ["la perouse", "La Pérouse"], ["Vallis Schroteri", "Vallis Schröteri"], ["D\u2019Arrest", "D'Arrest"]])
+    assert.equal(R.matchFeature(catalog, typed), name);
+  assert.equal(R.matchFeature(catalog, "Rome"), null); assert.equal(R.matchFeature(catalog, ""), null);
+  assert.equal(new Set(catalog.features.map((f) => R.foldName(f.name))).size, catalog.features.length);
+  const { result } = apply(R.emptyDoc(), "marker.add", { asset: "a1", x: 0.5, y: 0.5, name: "Madler" });
+  assert.equal(result.feature, "Mädler");
+});
+
 test("observation from markers is explicit, idempotent, needs a catalogued marker", () => {
   let doc = apply(R.emptyDoc(), "marker.add", { asset: "a1", x: 0.4, y: 0.4, name: "bright ray" }).doc;
   throws(() => apply(doc, "observation.fromMarkers", { asset: "a1" }), /catalogued/);
