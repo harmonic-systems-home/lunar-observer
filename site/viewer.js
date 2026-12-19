@@ -7,26 +7,36 @@ const MOON_KM = 1737.4;
 // ---- selenographic geometry ---------------------------------------------------------------------------
 // geo: {cx, cy, r} of the disc in the original image's pixels; north_deg: lunar north's angle from
 // image-up, counterclockwise; sub_earth_lat/lon: the libration (the point at the disc centre);
-// mirrored: east and west swapped (a star diagonal). Returns image pixels and z (> 0: on the near side).
+// mirrored: east and west swapped (a star diagonal). distance_radii: how far away we were, in Moon radii (about
+// 220): nearer places look a little larger, so those halfway to the limb sit up to 0.23% of the radius further
+// out than in a view from infinity (3.6 px in the mosaics). Without it (composites), the view is orthographic.
+// Returns image pixels and z (> 0: in view).
 export function project(geo, lat, lon) {
   const p = lat * RAD, l = lon * RAD, p0 = geo.sub_earth_lat * RAD, l0 = geo.sub_earth_lon * RAD;
   const x0 = Math.cos(p) * Math.sin(l - l0), z1 = Math.cos(p) * Math.cos(l - l0);
   const y = Math.sin(p) * Math.cos(p0) - z1 * Math.sin(p0);
   const z = Math.sin(p) * Math.sin(p0) + z1 * Math.cos(p0);
-  const x = geo.mirrored ? -x0 : x0, a = geo.north_deg * RAD;
+  const x = geo.mirrored ? -x0 : x0, a = geo.north_deg * RAD, D = geo.distance_radii;
+  const k = D ? geo.r * Math.sqrt(D * D - 1) / (D - z) : geo.r;
   const xr = x * Math.cos(a) - y * Math.sin(a), yr = x * Math.sin(a) + y * Math.cos(a);
-  return { x: geo.cx + geo.r * xr, y: geo.cy - geo.r * yr, z };
+  return { x: geo.cx + k * xr, y: geo.cy - k * yr, z: D ? z - 1 / D : z };
 }
 
 // Image pixels -> selenographic latitude/longitude (degrees), or null off the disc. The inverse of project().
 export function unproject(geo, px, py) {
   const xr = (px - geo.cx) / geo.r, yr = (geo.cy - py) / geo.r, a = geo.north_deg * RAD;
   let x = xr * Math.cos(a) + yr * Math.sin(a);
-  const y = -xr * Math.sin(a) + yr * Math.cos(a);
+  let y = -xr * Math.sin(a) + yr * Math.cos(a);
   if (geo.mirrored) x = -x;
-  const q = 1 - x * x - y * y;
+  const q = 1 - x * x - y * y, D = geo.distance_radii;
   if (q < 0) return null;
-  const z = Math.sqrt(q), p0 = geo.sub_earth_lat * RAD;
+  let z = Math.sqrt(q);
+  if (D) {                                               // where the line of sight meets the sphere
+    const t2 = (1 - q) / (D * D - 1);
+    z = (t2 * D + Math.sqrt(Math.max(0, 1 + t2 - t2 * D * D))) / (1 + t2);
+    const s = (D - z) / Math.sqrt(D * D - 1); x *= s; y *= s;
+  }
+  const p0 = geo.sub_earth_lat * RAD;
   const sinp = y * Math.cos(p0) + z * Math.sin(p0), z1 = -y * Math.sin(p0) + z * Math.cos(p0);
   return { lat: Math.asin(Math.max(-1, Math.min(1, sinp))) / RAD,
            lon: ((geo.sub_earth_lon + Math.atan2(x, z1) / RAD + 540) % 360) - 180 };
@@ -160,6 +170,16 @@ export function findShadow(at, k, sum, dir, L) {
     p = q;
   }
   return p;
+}
+
+// How a feature shows on a photo W by H pixels: in view (on this side, inside the frame), with any of it in
+// sunlight, and near the terminator (some of it with the Sun 0° to 10° up, when relief stands out). sunFor: as below.
+export function featureShown(geo, W, H, f, sunFor) {
+  const q = project(geo, f.sel_lat, f.sel_lon), inView = q.z > 0 && q.x >= 0 && q.y >= 0 && q.x <= W && q.y <= H;
+  const sun = inView && sunFor(f.sel_lat, f.sel_lon, q.x, q.y);
+  if (!sun) return { inView, lit: false, terminator: false };
+  const alt = sunAt({ lat: f.sel_lat, lon: f.sel_lon }, sun).alt, rho = (f.diameter_km || 0) / 2 / MOON_KM / RAD;
+  return { inView, lit: alt + rho > 0, terminator: alt + rho > 0 && alt - rho <= 10, alt };
 }
 
 // ---- viewer -----------------------------------------------------------------------------------------------

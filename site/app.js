@@ -3,7 +3,7 @@
 // removals) come from the edits document via the Worker, with data/edits.json as the fallback copy.
 // Progress is computed here with the same rules the Worker enforces (rules.js).
 import * as R from "./rules.js?v=dev";
-import { openViewer, gridSVG, findSVG, project } from "./viewer.js?v=dev";
+import { openViewer, gridSVG, findSVG, featureShown, project } from "./viewer.js?v=dev";
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const STATE_LABEL = {none: "not observed", captured: "captured, pending review", insufficient: "insufficient",
@@ -224,7 +224,7 @@ function viewJournal() {
     Day = days since that lunation's new Moon.${editing() ? ` <strong>Editing</strong> as ${esc(EDIT.by)}.` : ""}</p>
     ${editing() ? logForm() + featureList() : ""}
     ${finderBar()}
-    <div class="journal"><aside class="jrail" aria-label="Sessions">${crail}${rail}</aside><div class="jentries">${entries}${centries}</div></div>`;
+    <div class="journal"><aside class="jrail" aria-label="Sessions"><button type="button" class="jtop" data-top>↑ Top</button>${crail}${rail}</aside><div class="jentries">${entries}${centries}</div></div>`;
 }
 
 // ---- terminator composites: one full Moon from the low-Sun parts of many nights -----------------------
@@ -305,25 +305,53 @@ const prefBox = (n, text) => `<label><input type="checkbox" data-pref="${n}"${pr
 
 // Feature finder: the chosen catalogue feature, drawn on every photo that has a coordinate reference.
 let FIND = null;
+const ONLY = { lit: false, terminator: false, waxing: false, waning: false };                           // the "Only photos" boxes: the first two need a feature
+// Waxing (morning light, shadows pointing west on the Moon) or waning (evening light, east).
+function lightOf(fig, g) {
+  const c = fig.closest('[id^="journal-composite-"]'); if (c) return c.id.slice(18);
+  return g.sub_solar_lon == null ? null : ((g.sub_solar_lon - g.sub_earth_lon + 540) % 360) - 180 > 0 ? "waxing" : "waning";
+}
 function drawFinds() {
-  let shown = 0, far = 0;
+  let shown = 0, far = 0, match = 0;
+  const keep = new Set(), hows = FIND ? ["lit", "terminator"].filter(k => ONLY[k]) : [],
+    lights = ["waxing", "waning"].filter(k => ONLY[k]), filter = hows.length || lights.length === 1;
   document.querySelectorAll(".jfig[data-geo]").forEach(fig => {
     const svg = fig.querySelector("svg.cfind"); if (!svg) return;
     const g = JSON.parse(fig.dataset.geo), W = +fig.dataset.w;
-    const out = FIND ? findSVG(g, W, FIND) : "";
-    svg.innerHTML = out; if (FIND) out ? shown++ : far++;
+    const how = FIND ? featureShown(g, W, +fig.dataset.h, FIND, sunFinder(fig, g)) : null;
+    svg.innerHTML = how?.inView ? findSVG(g, W, FIND) : "";
+    if (how) how.inView ? shown++ : far++;
+    if (filter && hows.every(k => how[k]) && (lights.length !== 1 || lightOf(fig, g) === lights[0])) { match++; keep.add(fig.closest(".jentry")?.id); }
   });
+  // Photos the filter leaves out are hidden, with their thumbnails and any heading left with nothing under it.
+  const hide = (el, yes) => el.classList.toggle("unfound", Boolean(yes));
+  document.querySelectorAll(".jentry").forEach(e => hide(e, filter && !keep.has(e.id)));
+  document.querySelectorAll(".jthumb").forEach(t => hide(t, filter && !keep.has(t.dataset.target)));
+  document.querySelectorAll(".jgroup").forEach(g => hide(g, !g.querySelector(".jthumb:not(.unfound)")));
+  document.querySelectorAll(".jentries .jlnhead").forEach(h => { let e = h.nextElementSibling, any = false;
+    for (; e && !e.matches(".jlnhead"); e = e.nextElementSibling) any ||= e.matches(".jentry:not(.unfound)");
+    hide(h, !any); });
   const n = $("#findnote");
-  if (n) n.textContent = !FIND ? "" : `${FIND.name}: shown on ${shown} photo${shown === 1 ? "" : "s"}${far ? `; on the far side in ${far}` : ""}.`
-    + (shown ? "" : " It isn't on the visible side in any photo.");
+  if (n) {
+    const what = [...hows.map(k => k === "lit" ? "in sunlight" : "near the terminator"), ...(lights.length === 1 ? [lights[0]] : [])].join(", ");
+    n.textContent = !FIND ? (filter ? `${match} ${lights[0]} photo${match === 1 ? "" : "s"}.` : "")
+      : filter ? `${FIND.name}: ${match} of ${shown + far} photos (${what}).` : `${FIND.name}: in view on ${shown} of ${shown + far} photos.`;
+  }
+  document.querySelectorAll("input[data-only=lit], input[data-only=terminator]").forEach(b => { b.disabled = !FIND; b.closest("label").classList.toggle("off", !FIND); });
 }
 function markedOnly() { try { return localStorage.getItem("lo-marked") === "1"; } catch { return false; } }
+const onlyBox = (k, text, title) => `<label title="${title}"><input type="checkbox" data-only="${k}"${ONLY[k] ? " checked" : ""}> ${text}</label>`;
 function finderBar() {
   return `<div class="finder small"><label>Find a feature on the photos
       <input id="findfeat" list="allfeats" placeholder="e.g. Copernicus" autocomplete="off" value="${esc(FIND?.name || "")}"></label>
     ${prefBox("grid", "Show lunar coordinates")}
-    <label><input type="checkbox" id="onlymarked"${markedOnly() ? " checked" : ""}> Only photos with marked features</label>
     <span id="findnote" class="muted"></span>
+    <span class="only" role="group" aria-label="Only photos"><span>Only photos:</span>
+      <label><input type="checkbox" id="onlymarked"${markedOnly() ? " checked" : ""}> with marked features</label>
+      ${onlyBox("lit", "with the feature in sunlight", "In view, and not in the dark")}
+      ${onlyBox("terminator", "with the feature near the terminator", "Some of it has the Sun up to 10° high, when relief stands out")}
+      ${onlyBox("waxing", "waxing", "Morning light: shadows point west on the Moon")}
+      ${onlyBox("waning", "waning", "Evening light: shadows point east on the Moon")}</span>
     <datalist id="allfeats">${D.catalog.features.filter(f => f.sel_lat != null).map(featOption).join("")}</datalist></div>`;
 }
 
@@ -574,6 +602,12 @@ function wireJournal() {
   // until the reader scrolls by hand.
   const unpin = () => { pinned = null; };
   ["wheel", "touchstart", "keydown", "pointerdown"].forEach(ev => window.addEventListener(ev, unpin, {passive: true}));
+  // Over the thumbnails the wheel scrolls only them, never the page; the rail is kept as tall as the part of the
+  // window below its top, so all of it can be reached wherever the page is. (On a narrow screen it's a strip.)
+  const strip = window.matchMedia("(max-width: 720px)");
+  const fitRail = () => { rail.style.maxHeight = strip.matches ? "" : `${Math.max(160, window.innerHeight - Math.max(8, rail.getBoundingClientRect().top) - 8)}px`; };
+  rail.addEventListener("wheel", e => { if (!strip.matches && !e.ctrlKey && rail.scrollHeight <= rail.clientHeight + 1) e.preventDefault(); }, {passive: false});
+  rail.querySelector("[data-top]").addEventListener("click", () => { pinned = null; rail.scrollTop = 0; window.scrollTo({top: 0, behavior: "smooth"}); });
   // Zoom: clicking a photo (or "Zoom") opens the viewer on the full-resolution file. Not while marking.
   const zoom = fig => { const geo = fig.dataset.geo ? JSON.parse(fig.dataset.geo) : null;
     const asset = fig.dataset.asset;
@@ -593,6 +627,7 @@ function wireJournal() {
     FIND = D.catalog.features.find(f => f.name === name && f.sel_lat != null) || null;
     drawFinds();
   });
+  document.querySelectorAll("input[data-only]").forEach(b => b.addEventListener("change", () => { ONLY[b.dataset.only] = b.checked; drawFinds(); }));
   drawFinds();
   thumbs.forEach(t => t.addEventListener("click", () => {
     pinned = t.dataset.target;
@@ -602,10 +637,12 @@ function wireJournal() {
   }));
   const update = () => {
     queued = false;
-    if (!document.body.contains(rail) || pinned) return;
+    if (!document.body.contains(rail)) return;
+    fitRail();
+    if (pinned) return;
     const line = window.innerHeight * 0.3;
     let active = entries[0];
-    for (const e of entries) { if (e.getBoundingClientRect().top <= line) active = e; else break; }
+    for (const e of entries) { if (e.classList.contains("unfound")) continue; if (e.getBoundingClientRect().top <= line) active = e; else break; }
     if (active) select(active.id);
   };
   function select(id) {
@@ -621,9 +658,9 @@ function wireJournal() {
     if (rail.scrollWidth > rail.clientWidth + 1 && (b.left < r.left || b.right > r.right))
       rail.scrollLeft += b.left - r.left - (rail.clientWidth - b.width) / 2;
   }
-  if (journalScroll) window.removeEventListener("scroll", journalScroll);
+  if (journalScroll) { window.removeEventListener("scroll", journalScroll); window.removeEventListener("resize", journalScroll); }
   journalScroll = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
-  window.addEventListener("scroll", journalScroll, {passive: true});
+  window.addEventListener("scroll", journalScroll, {passive: true}); window.addEventListener("resize", journalScroll);
   update();
 }
 

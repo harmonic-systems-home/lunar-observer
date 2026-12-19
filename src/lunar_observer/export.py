@@ -240,11 +240,12 @@ def _public_processing(raw: str | None) -> dict | None:
 
 def _geo(raw: str | None) -> dict | None:
     """Where the Moon sits in the image, for the coordinate grid: disc centre and radius (pixels of the
-    original), lunar north's angle from image-up (counterclockwise), and the libration (sub-Earth point)."""
+    original), lunar north's angle from image-up (counterclockwise), the libration (sub-Earth point),
+    and how far away we were in Moon radii (distance_radii, for the perspective)."""
     sel = (json.loads(raw) if raw else {}).get("selenographic") or {}
     if not all(sel.get(k) is not None for k in GEO_FIELDS[:6]):
         return None
-    return {k: sel.get(k) for k in GEO_FIELDS} | {k: sel[k] for k in ("sub_solar_lat", "sub_solar_lon", "utc", "source", "note")
+    return {k: sel.get(k) for k in GEO_FIELDS} | {k: sel[k] for k in ("distance_radii", "sub_solar_lat", "sub_solar_lon", "utc", "source", "note")
                                                   if sel.get(k) is not None}
 
 

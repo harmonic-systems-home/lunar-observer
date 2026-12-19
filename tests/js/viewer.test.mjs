@@ -1,7 +1,7 @@
 // The shadow profile (site/viewer.js) on a synthetic image. Run: node --test tests/js/*.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
-import { findShadow } from "../../site/viewer.js";
+import { findShadow, featureShown, project, unproject } from "../../site/viewer.js";
 
 // A bright peak left of x = 100, a shadow 6 px wide from x = 100 to 120 at y = 50, lit ground with a slope beyond.
 const soft = (d) => 1 / (1 + Math.exp(-d / 0.6));
@@ -24,4 +24,27 @@ test("the shadow found doesn't depend on how long or how exactly the line was dr
 
 test("no shadow on plain ground", () => {
   assert.equal(findShadow(() => 100, 1, [100, 50], [1, 0], 20).ok, false);
+});
+
+const geo = { cx: 500, cy: 480, r: 400, north_deg: 12, sub_earth_lat: -4, sub_earth_lon: -7.5, mirrored: false };
+
+test("coordinates go to the image and back, with and without perspective, mirrored or not", () => {
+  for (const extra of [{}, { distance_radii: 221 }, { distance_radii: 221, mirrored: true }]) for (const [lat, lon] of [[0, 0], [-43.3, -11.2], [60, 40], [10, -80]]) {
+    const g = { ...geo, ...extra }, q = project(g, lat, lon), b = unproject(g, q.x, q.y);
+    assert.ok(Math.abs(b.lat - lat) < 1e-6 && Math.abs(b.lon - lon) < 1e-6, `${lat},${lon}: ${b.lat},${b.lon}`);
+  }
+});
+
+test("perspective moves a place halfway to the limb outward by 0.23% of the radius, and leaves centre and limb", () => {
+  const near = { ...geo, sub_earth_lat: 0, sub_earth_lon: 0, north_deg: 0 }, off = (lon) => project({ ...near, distance_radii: 221 }, 0, lon).x - project(near, 0, lon).x;
+  assert.ok(Math.abs(off(0)) < 1e-9); assert.ok(Math.abs(off(45) / 400 - 0.00226) < 5e-5); assert.ok(Math.abs(off(89.74)) < 0.01);
+});
+
+test("the finder's filter: in view, in sunlight, near the terminator", () => {
+  const f = (lon, km = 0) => ({ sel_lat: 0, sel_lon: lon, diameter_km: km }), sun = () => ({ lat: 0, lon: 60 });   // terminator at 30° W
+  const s = (lon, km) => { const r = featureShown(geo, 1000, 1000, f(lon, km), sun); return [r.inView, r.lit, r.terminator]; };
+  assert.deepEqual(s(0), [true, true, false]); assert.deepEqual(s(-25), [true, true, true]);
+  assert.deepEqual(s(-32), [true, false, false]); assert.deepEqual(s(-32, 200), [true, true, true]);   // a big one, its rim lit
+  assert.deepEqual(s(170), [false, false, false]);
+  assert.equal(featureShown(geo, 300, 1000, f(0), sun).inView, false);                                     // outside the frame
 });
