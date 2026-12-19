@@ -199,17 +199,18 @@
       ]
      },
      "geo": {
-      "cx": 1641.4,
-      "cy": 880.5,
-      "r": 1643.0,
-      "north_deg": -74.28,
+      "cx": 1639.7,
+      "cy": 883.3,
+      "r": 1644.1,
+      "north_deg": -74.23,
       "sub_earth_lat": -5.529,
       "sub_earth_lon": -8.517,
       "mirrored": false,
+      "distance_radii": 215.2,
       "sub_solar_lat": -1.296,
       "sub_solar_lon": 57.105,
       "utc": "2026-12-19T07:27:33Z",
-      "source": "the ephemeris (IAU 2009 rotation, seen from the site) and the limb's circle, then lined up crater by crater with the other Moon images by moon_composite.py: zenith up, corrected +0.6° by the bright limb, then -0.85° and 5 px by 27 known craters' rims (spread 0.15°); the anchor"
+      "source": "the ephemeris (IAU 2009 rotation, seen from the site) and the limb's circle, then lined up crater by crater with the other Moon images by moon_composite.py: zenith up, corrected +0.6° by the bright limb, then -0.87° and 4 px by 27 known craters' rims (spread 0.07°); then set on the Moon's measured heights at 2104 places: turned -0.03°, size ×1.0006, moved 1.9 px; typically 0.8 px left over (of a 1600 px radius); the anchor"
      },
      "report": "images/journal/reports/mosaic_2026-12-19T07-25_55ed668c.pdf"
     }
@@ -420,17 +421,18 @@
       ]
      },
      "geo": {
-      "cx": 1644.6,
-      "cy": 848.7,
-      "r": 1642.8,
-      "north_deg": -75.06,
+      "cx": 1642.8,
+      "cy": 851.6,
+      "r": 1643.5,
+      "north_deg": -75.03,
       "sub_earth_lat": -5.525,
       "sub_earth_lon": -8.508,
       "mirrored": false,
+      "distance_radii": 215.2,
       "sub_solar_lat": -1.296,
       "sub_solar_lon": 57.156,
       "utc": "2026-12-19T07:21:35Z",
-      "source": "the ephemeris (IAU 2009 rotation, seen from the site) and the limb's circle, then lined up crater by crater with the other Moon images by moon_composite.py: matched to 2026-12-18_23-25 (2343 craters): turned +0.67°, size ×1.000, moved 6 px"
+      "source": "the ephemeris (IAU 2009 rotation, seen from the site) and the limb's circle, then lined up crater by crater with the other Moon images by moon_composite.py: matched to 2026-12-18_23-25 (2953 craters): turned +0.76°, size ×1.001, moved 3 px; then set on the Moon's measured heights at 2094 places: turned +0.02°, size ×0.9998, moved 0.3 px; typically 0.9 px left over (of a 1600 px radius)"
      },
      "report": "images/journal/reports/mosaic_2026-12-19T07-19_afc8c393.pdf"
     }
@@ -609,17 +611,18 @@
       ]
      },
      "geo": {
-      "cx": 334.1,
-      "cy": 1645.6,
-      "r": 1616.6,
-      "north_deg": 1.34,
+      "cx": 336.4,
+      "cy": 1648.4,
+      "r": 1617.4,
+      "north_deg": 1.43,
       "sub_earth_lat": -3.983,
       "sub_earth_lon": -7.888,
       "mirrored": false,
+      "distance_radii": 218.8,
       "sub_solar_lat": -1.319,
       "sub_solar_lon": 72.316,
       "utc": "2026-12-18T01:24:35Z",
-      "source": "the ephemeris (IAU 2009 rotation, seen from the site) and the limb's circle, then lined up crater by crater with the other Moon images by moon_composite.py: matched to 2026-12-18_23-25 (632 craters): turned -1.56°, size ×1.000, moved 3 px"
+      "source": "the ephemeris (IAU 2009 rotation, seen from the site) and the limb's circle, then lined up crater by crater with the other Moon images by moon_composite.py: matched to 2026-12-18_23-19 (663 craters): turned -1.48°, size ×1.001, moved 3 px; then set on the Moon's measured heights at 1732 places: turned -0.05°, size ×0.9994, moved 1.2 px; typically 0.7 px left over (of a 1600 px radius)"
      },
      "report": "images/journal/reports/mosaic_2026-12-18T01-22_fdf919b5.pdf"
     }
@@ -798,17 +801,18 @@
       ]
      },
      "geo": {
-      "cx": 709.2,
-      "cy": 1582.7,
-      "r": 1617.0,
-      "north_deg": 3.73,
+      "cx": 711.7,
+      "cy": 1585.4,
+      "r": 1617.3,
+      "north_deg": 3.8,
       "sub_earth_lat": -3.968,
       "sub_earth_lon": -7.866,
       "mirrored": false,
+      "distance_radii": 218.8,
       "sub_solar_lat": -1.319,
       "sub_solar_lon": 72.38,
       "utc": "2026-12-18T01:16:59Z",
-      "source": "the ephemeris (IAU 2009 rotation, seen from the site) and the limb's circle, then lined up crater by crater with the other Moon images by moon_composite.py: matched to 2026-12-17_17-22 (4062 craters): turned -0.18°, size ×1.000, moved 3 px"
+      "source": "the ephemeris (IAU 2009 rotation, seen from the site) and the limb's circle, then lined up crater by crater with the other Moon images by moon_composite.py: matched to 2026-12-17_17-22 (4063 craters): turned -0.13°, size ×1.001, moved 0 px; then set on the Moon's measured heights at 1635 places: turned -0.03°, size ×0.9991, moved 1.2 px; typically 0.5 px left over (of a 1600 px radius)"
      },
      "report": "images/journal/reports/mosaic_2026-12-18T01-15_b96c4e0e.pdf"
     }
@@ -985,17 +989,18 @@
       ]
      },
      "geo": {
-      "cx": 356.0,
-      "cy": 1623.8,
-      "r": 1616.4,
-      "north_deg": 4.93,
+      "cx": 358.4,
+      "cy": 1626.4,
+      "r": 1617.2,
+      "north_deg": 5.01,
       "sub_earth_lat": -3.956,
       "sub_earth_lon": -7.851,
       "mirrored": false,
+      "distance_radii": 218.8,
       "sub_solar_lat": -1.319,
       "sub_solar_lon": 72.426,
       "utc": "2026-12-18T01:11:33Z",
-      "source": "the ephemeris (IAU 2009 rotation, seen from the site) and the limb's circle, then lined up crater by crater with the other Moon images by moon_composite.py: matched to 2026-12-17_17-22 (4154 craters): turned -1.49°, size ×0.999, moved 3 px"
+      "source": "the ephemeris (IAU 2009 rotation, seen from the site) and the limb's circle, then lined up crater by crater with the other Moon images by moon_composite.py: matched to 2026-12-17_17-22 (3937 craters): turned -1.44°, size ×1.000, moved 4 px; then set on the Moon's measured heights at 1715 places: turned -0.04°, size ×0.9994, moved 1.2 px; typically 0.6 px left over (of a 1600 px radius)"
      },
      "report": "images/journal/reports/mosaic_2026-12-18T01-09_18dbb423.pdf"
     }
@@ -1193,17 +1198,18 @@
       ]
      },
      "geo": {
-      "cx": 1948.8,
-      "cy": 1309.1,
-      "r": 1592.5,
-      "north_deg": -61.78,
+      "cx": 1948.4,
+      "cy": 1312.4,
+      "r": 1591.9,
+      "north_deg": -61.69,
       "sub_earth_lat": -3.164,
       "sub_earth_lon": -8.261,
       "mirrored": false,
+      "distance_radii": 222.4,
       "sub_solar_lat": -1.334,
       "sub_solar_lon": 82.877,
       "utc": "2026-12-17T04:33:16Z",
-      "source": "the ephemeris (IAU 2009 rotation, seen from the site) and the limb's circle, then lined up crater by crater with the other Moon images by moon_composite.py: matched to 2026-12-17_17-14 (1440 craters): turned -0.78°, size ×1.000, moved 2 px"
+      "source": "the ephemeris (IAU 2009 rotation, seen from the site) and the limb's circle, then lined up crater by crater with the other Moon images by moon_composite.py: matched to 2026-12-17_17-14 (1451 craters): turned -0.71°, size ×1.001, moved 1 px; then set on the Moon's measured heights at 1377 places: turned -0.04°, size ×0.9985, moved 0.5 px; typically 0.7 px left over (of a 1600 px radius)"
      },
      "report": "images/journal/reports/mosaic_2026-12-17T04-31_eb199bfd.pdf"
     }
@@ -1401,17 +1407,18 @@
       ]
      },
      "geo": {
-      "cx": 1843.6,
-      "cy": 1337.6,
-      "r": 1591.9,
-      "north_deg": -60.74,
+      "cx": 1842.8,
+      "cy": 1341.1,
+      "r": 1591.5,
+      "north_deg": -60.62,
       "sub_earth_lat": -3.151,
       "sub_earth_lon": -8.243,
       "mirrored": false,
+      "distance_radii": 222.3,
       "sub_solar_lat": -1.334,
       "sub_solar_lon": 82.935,
       "utc": "2026-12-17T04:26:26Z",
-      "source": "the ephemeris (IAU 2009 rotation, seen from the site) and the limb's circle, then lined up crater by crater with the other Moon images by moon_composite.py: matched to 2026-12-16_20-30 (4640 craters): turned -0.84°, size ×1.001, moved 4 px"
+      "source": "the ephemeris (IAU 2009 rotation, seen from the site) and the limb's circle, then lined up crater by crater with the other Moon images by moon_composite.py: matched to 2026-12-16_20-30 (5078 craters): turned -0.76°, size ×1.002, moved 2 px; then set on the Moon's measured heights at 1370 places: turned -0.06°, size ×0.9987, moved 0.8 px; typically 0.6 px left over (of a 1600 px radius)"
      },
      "report": "images/journal/reports/mosaic_2026-12-17T04-24_35395812.pdf"
     }
@@ -1604,17 +1611,18 @@
       ]
      },
      "geo": {
-      "cx": 1920.1,
-      "cy": 1368.7,
-      "r": 1593.8,
-      "north_deg": -58.3,
+      "cx": 1919.3,
+      "cy": 1372.3,
+      "r": 1593.1,
+      "north_deg": -58.17,
       "sub_earth_lat": -3.124,
       "sub_earth_lon": -8.203,
       "mirrored": false,
+      "distance_radii": 222.2,
       "sub_solar_lat": -1.335,
       "sub_solar_lon": 83.056,
       "utc": "2026-12-17T04:12:02Z",
-      "source": "the ephemeris (IAU 2009 rotation, seen from the site) and the limb's circle, then lined up crater by crater with the other Moon images by moon_composite.py: matched to 2026-12-16_20-22 (4832 craters): turned -0.80°, size ×1.001, moved 3 px"
+      "source": "the ephemeris (IAU 2009 rotation, seen from the site) and the limb's circle, then lined up crater by crater with the other Moon images by moon_composite.py: matched to 2026-12-16_20-22 (4803 craters): turned -0.73°, size ×1.002, moved 2 px; then set on the Moon's measured heights at 1377 places: turned -0.08°, size ×0.9985, moved 0.8 px; typically 0.6 px left over (of a 1600 px radius)"
      },
      "report": "images/journal/reports/mosaic_2026-12-17T04-09_253cdd42.pdf"
     }
@@ -1665,17 +1673,18 @@
       "format": "16-bit PNG from the DWARF"
      },
      "geo": {
-      "cx": 1008.4,
-      "cy": 559.0,
-      "r": 333.1,
-      "north_deg": -18.56,
+      "cx": 1008.8,
+      "cy": 559.6,
+      "r": 333.5,
+      "north_deg": -18.5,
       "sub_earth_lat": -2.839,
       "sub_earth_lon": -7.764,
       "mirrored": false,
+      "distance_radii": 222.1,
       "sub_solar_lat": -1.336,
       "sub_solar_lon": 84.231,
       "utc": "2026-12-17T01:53:00Z",
-      "source": "the ephemeris (IAU 2009 rotation, seen from the site) and the limb's circle, then lined up crater by crater with the other Moon images by moon_composite.py: matched to 2026-12-16_20-09 (544 craters): turned +1.15°, size ×1.005, moved 13 px"
+      "source": "the ephemeris (IAU 2009 rotation, seen from the site) and the limb's circle, then lined up crater by crater with the other Moon images by moon_composite.py: matched to 2026-12-16_20-09 (548 craters): turned +1.20°, size ×1.006, moved 10 px"
      }
     }
    ],
@@ -1858,17 +1867,18 @@
       ]
      },
      "geo": {
-      "cx": 1759.0,
-      "cy": 1667.9,
-      "r": 1568.7,
-      "north_deg": -59.93,
+      "cx": 1757.6,
+      "cy": 1671.8,
+      "r": 1567.5,
+      "north_deg": -59.73,
       "sub_earth_lat": -1.793,
       "sub_earth_lon": -7.585,
       "mirrored": false,
+      "distance_radii": 225.7,
       "sub_solar_lat": -1.351,
       "sub_solar_lon": 95.237,
       "utc": "2026-12-16T04:09:43Z",
-      "source": "the ephemeris (IAU 2009 rotation, seen from the site) and the limb's circle, then lined up crater by crater with the other Moon images by moon_composite.py: matched to 2026-12-16_20-09 (646 craters): turned -0.07°, size ×1.003, moved 9 px"
+      "source": "the ephemeris (IAU 2009 rotation, seen from the site) and the limb's circle, then lined up crater by crater with the other Moon images by moon_composite.py: matched to 2026-12-16_20-09 (649 craters): turned +0.01°, size ×1.004, moved 6 px; then set on the Moon's measured heights at 1006 places: turned -0.10°, size ×0.9983, moved 1.6 px; typically 0.8 px left over (of a 1600 px radius)"
      },
      "report": "images/journal/reports/mosaic_2026-12-16T04-08_f05a6e69.pdf"
     }
@@ -2072,16 +2082,17 @@
      },
      "geo": {
       "cx": 1738.5,
-      "cy": 1629.6,
-      "r": 1570.9,
-      "north_deg": -59.23,
+      "cy": 1633.7,
+      "r": 1568.8,
+      "north_deg": -59.07,
       "sub_earth_lat": -1.784,
       "sub_earth_lon": -7.573,
       "mirrored": false,
+      "distance_radii": 225.7,
       "sub_solar_lat": -1.351,
       "sub_solar_lon": 95.274,
       "utc": "2026-12-16T04:05:18Z",
-      "source": "the ephemeris (IAU 2009 rotation, seen from the site) and the limb's circle, then lined up crater by crater with the other Moon images by moon_composite.py: matched to 2026-12-15_20-07 (2948 craters): turned -0.15°, size ×1.000, moved 2 px"
+      "source": "the ephemeris (IAU 2009 rotation, seen from the site) and the limb's circle, then lined up crater by crater with the other Moon images by moon_composite.py: matched to 2026-12-15_20-07 (2757 craters): turned -0.05°, size ×1.001, moved 0 px; then set on the Moon's measured heights at 1007 places: turned -0.04°, size ×0.9975, moved 1.9 px; typically 0.9 px left over (of a 1600 px radius)"
      },
      "report": "images/journal/reports/mosaic_2026-12-16T04-04_bb541391.pdf"
     }
@@ -2132,17 +2143,18 @@
       "format": "16-bit PNG from the DWARF"
      },
      "geo": {
-      "cx": 962.8,
-      "cy": 555.9,
-      "r": 328.2,
-      "north_deg": -36.46,
+      "cx": 963.0,
+      "cy": 556.5,
+      "r": 328.6,
+      "north_deg": -36.4,
       "sub_earth_lat": -1.571,
       "sub_earth_lon": -7.261,
       "mirrored": false,
+      "distance_radii": 225.3,
       "sub_solar_lat": -1.352,
       "sub_solar_lon": 96.13,
       "utc": "2026-12-16T02:24:00Z",
-      "source": "the ephemeris (IAU 2009 rotation, seen from the site) and the limb's circle, then lined up crater by crater with the other Moon images by moon_composite.py: matched to DWARF 3 2026-12-16 17:53 (1573 craters): turned +0.07°, size ×1.006, moved 11 px"
+      "source": "the ephemeris (IAU 2009 rotation, seen from the site) and the limb's circle, then lined up crater by crater with the other Moon images by moon_composite.py: matched to DWARF 3 2026-12-16 17:53 (1581 craters): turned +0.15°, size ×1.007, moved 8 px"
      }
     }
    ],
@@ -2192,17 +2204,18 @@
       "format": "16-bit PNG from the DWARF"
      },
      "geo": {
-      "cx": 977.8,
-      "cy": 530.7,
-      "r": 324.4,
-      "north_deg": -39.79,
+      "cx": 978.0,
+      "cy": 531.2,
+      "r": 324.8,
+      "north_deg": -39.74,
       "sub_earth_lat": -0.125,
       "sub_earth_lon": -6.261,
       "mirrored": false,
+      "distance_radii": 228.0,
       "sub_solar_lat": -1.367,
       "sub_solar_lon": 108.484,
       "utc": "2026-12-15T02:02:00Z",
-      "source": "the ephemeris (IAU 2009 rotation, seen from the site) and the limb's circle, then lined up crater by crater with the other Moon images by moon_composite.py: matched to DWARF 3 2026-12-15 18:24 (1161 craters): turned -1.84°, size ×1.006, moved 12 px"
+      "source": "the ephemeris (IAU 2009 rotation, seen from the site) and the limb's circle, then lined up crater by crater with the other Moon images by moon_composite.py: matched to DWARF 3 2026-12-15 18:24 (1143 craters): turned -1.76°, size ×1.007, moved 9 px"
      }
     }
    ],
@@ -2252,17 +2265,18 @@
       "format": "16-bit PNG from the DWARF"
      },
      "geo": {
-      "cx": 971.0,
-      "cy": 585.4,
-      "r": 320.8,
-      "north_deg": -54.72,
+      "cx": 971.1,
+      "cy": 586.1,
+      "r": 321.2,
+      "north_deg": -54.66,
       "sub_earth_lat": 1.165,
       "sub_earth_lon": -5.268,
       "mirrored": false,
+      "distance_radii": 230.6,
       "sub_solar_lat": -1.381,
       "sub_solar_lon": 120.227,
       "utc": "2026-12-14T02:53:00Z",
-      "source": "the ephemeris (IAU 2009 rotation, seen from the site) and the limb's circle, then lined up crater by crater with the other Moon images by moon_composite.py: matched to DWARF 3 2026-12-14 18:02 (924 craters): turned -0.49°, size ×1.006, moved 14 px"
+      "source": "the ephemeris (IAU 2009 rotation, seen from the site) and the limb's circle, then lined up crater by crater with the other Moon images by moon_composite.py: matched to DWARF 3 2026-12-14 18:02 (921 craters): turned -0.41°, size ×1.008, moved 10 px"
      }
     }
    ],
@@ -2312,17 +2326,18 @@
       "format": "16-bit PNG from the DWARF"
      },
      "geo": {
-      "cx": 980.7,
-      "cy": 562.9,
-      "r": 319.5,
-      "north_deg": -38.13,
+      "cx": 981.0,
+      "cy": 563.5,
+      "r": 319.9,
+      "north_deg": -38.01,
       "sub_earth_lat": 2.721,
       "sub_earth_lon": -3.68,
       "mirrored": false,
+      "distance_radii": 231.7,
       "sub_solar_lat": -1.395,
       "sub_solar_lon": 133.209,
       "utc": "2026-12-13T01:18:00Z",
-      "source": "the ephemeris (IAU 2009 rotation, seen from the site) and the limb's circle, then lined up crater by crater with the other Moon images by moon_composite.py: matched to DWARF 3 2026-12-13 18:53 (287 craters): turned -4.08°, size ×1.008, moved 19 px"
+      "source": "the ephemeris (IAU 2009 rotation, seen from the site) and the limb's circle, then lined up crater by crater with the other Moon images by moon_composite.py: matched to DWARF 3 2026-12-13 18:53 (252 craters): turned -4.01°, size ×1.009, moved 15 px"
      }
     }
    ],
@@ -2532,17 +2547,18 @@
       ]
      },
      "geo": {
-      "cx": 1755.9,
-      "cy": 1694.1,
-      "r": 1723.4,
-      "north_deg": 56.85,
+      "cx": 1760.2,
+      "cy": 1692.5,
+      "r": 1724.3,
+      "north_deg": 56.94,
       "sub_earth_lat": -5.083,
       "sub_earth_lon": 1.371,
       "mirrored": false,
+      "distance_radii": 205.1,
       "sub_solar_lat": -1.506,
       "sub_solar_lon": -21.605,
       "utc": "2026-11-26T04:42:55Z",
-      "source": "the ephemeris (IAU 2009 rotation, seen from the site) and the limb's circle, then lined up crater by crater with the other Moon images by moon_composite.py: matched to 2026-11-25_20-11 (4286 craters): turned -0.92°, size ×0.999, moved 5 px"
+      "source": "the ephemeris (IAU 2009 rotation, seen from the site) and the limb's circle, then lined up crater by crater with the other Moon images by moon_composite.py: matched to 2026-11-25_20-11 (4353 craters): turned -0.83°, size ×0.999, moved 1 px; then set on the Moon's measured heights at 3071 places: turned -0.02°, size ×1.0003, moved 0.8 px; typically 0.6 px left over (of a 1600 px radius)"
      },
      "report": "images/journal/reports/mosaic_2026-11-26T04-41_2c425727.pdf"
     }
@@ -3167,17 +3183,18 @@
       ]
      },
      "geo": {
-      "cx": 3606.5,
-      "cy": 3466.3,
-      "r": 3544.2,
-      "north_deg": 54.71,
+      "cx": 3615.8,
+      "cy": 3463.3,
+      "r": 3545.4,
+      "north_deg": 54.79,
       "sub_earth_lat": -5.048,
       "sub_earth_lon": 1.346,
       "mirrored": false,
+      "distance_radii": 205.4,
       "sub_solar_lat": -1.506,
       "sub_solar_lon": -21.3,
       "utc": "2026-11-26T04:06:44Z",
-      "source": "the ephemeris (IAU 2009 rotation, seen from the site) and the limb's circle, then lined up crater by crater with the other Moon images by moon_composite.py: matched to 2026-11-23_19-03 (1279 craters): turned -0.87°, size ×0.999, moved 4 px"
+      "source": "the ephemeris (IAU 2009 rotation, seen from the site) and the limb's circle, then lined up crater by crater with the other Moon images by moon_composite.py: matched to 2026-11-23_19-03 (1220 craters): turned -0.79°, size ×1.000, moved 2 px; then set on the Moon's measured heights at 3044 places: turned -0.01°, size ×1.0002, moved 1.3 px; typically 0.9 px left over (of a 1600 px radius)"
      },
      "report": "images/journal/reports/mosaic_2026-11-26T04-03_ae4b9dca.pdf"
     }
@@ -3206,11 +3223,11 @@
     "source": "composite: orthographic at the mean libration"
    },
    "lighting": "waxing",
-   "made_local": "2026-12-18 23:52",
-   "image": "images/journal/composite_2026-12-19T07-52_1c3d1294.jpg",
-   "thumb": "images/journal/thumbs/composite_2026-12-19T07-52_1c3d1294.jpg",
-   "full": "images/journal/full/composite_2026-12-19T07-52_1c3d1294.jpg",
-   "full_bytes": 1961130,
+   "made_local": "2026-12-19 10:55",
+   "image": "images/journal/composite_2026-12-19T18-55_c9a2bb7c.jpg",
+   "thumb": "images/journal/thumbs/composite_2026-12-19T18-55_c9a2bb7c.jpg",
+   "full": "images/journal/full/composite_2026-12-19T18-55_c9a2bb7c.jpg",
+   "full_bytes": 1954635,
    "width": 3296,
    "height": 3296,
    "disc": {
@@ -3232,85 +3249,85 @@
      "colongitude_deg": 86.57,
      "sub_solar_lat": -1.521,
      "sub_solar_lon": 3.433,
-     "sun_altitude_median_deg": 29.5,
-     "share_of_disc": 0.316,
+     "sun_altitude_median_deg": 29.3,
+     "share_of_disc": 0.315,
      "label_at": [
-      1013.4,
-      1678.9
+      1016.7,
+      1682.4
      ],
      "outline": [
       [
        [
         2538,
-        508
+        509
        ],
        [
         2549,
         605
        ],
        [
-        2602,
-        720
+        2574,
+        655
        ],
        [
-        2630,
-        793
+        2606,
+        729
        ],
        [
-        2653,
-        861
+        2654,
+        863
        ],
        [
-        2685,
-        973
+        2683,
+        964
        ],
        [
-        2715,
-        1108
+        2714,
+        1101
        ],
        [
-        2737,
-        1244
+        2736,
+        1234
        ],
        [
         2751,
-        1374
+        1370
        ],
        [
         2759,
-        1518
+        1508
        ],
        [
-        2759,
-        1677
+        2760,
+        1649
        ],
        [
-        2752,
-        1810
+        2754,
+        1787
        ],
        [
-        2738,
-        1947
+        2742,
+        1917
        ],
        [
         2720,
-        2066
+        2068
        ],
        [
-        2690,
-        2212
+        2692,
+        2205
        ],
        [
-        2653,
-        2349
+        2654,
+        2347
        ],
        [
-        2610,
-        2476
+        2605,
+        2490
        ],
        [
-        2561,
-        2594
+        2553,
+        2612
        ],
        [
         2503,
@@ -3321,76 +3338,84 @@
         2818
        ],
        [
-        2557,
-        2706
+        2558,
+        2704
        ],
        [
-        2592,
-        2643
+        2628,
+        2571
        ],
        [
-        2631,
-        2565
+        2685,
+        2439
        ],
        [
-        2667,
-        2484
+        2714,
+        2360
        ],
        [
-        2694,
-        2416
+        2737,
+        2289
        ],
        [
-        2739,
-        2283
+        2760,
+        2208
        ],
        [
-        2779,
-        2131
+        2780,
+        2126
        ],
        [
-        2808,
-        1979
+        2809,
+        1972
        ],
        [
-        2827,
-        1825
+        2828,
+        1812
        ],
        [
         2836,
-        1666
+        1660
        ],
        [
         2834,
-        1498
+        1501
        ],
        [
-        2821,
-        1338
+        2823,
+        1357
        ],
        [
-        2797,
-        1180
+        2800,
+        1197
        ],
        [
-        2764,
-        1033
+        2769,
+        1053
        ],
        [
-        2741,
-        952
+        2734,
+        930
        ],
        [
-        2715,
-        873
+        2704,
+        843
        ],
        [
-        2662,
-        739
+        2676,
+        772
        ],
        [
-        2604,
-        620
+        2645,
+        702
+       ],
+       [
+        2607,
+        626
+       ],
+       [
+        2570,
+        560
        ]
       ],
       [
@@ -3403,8 +3428,8 @@
         311
        ],
        [
-        2496,
-        342
+        2495,
+        341
        ],
        [
         2506,
@@ -3415,80 +3440,76 @@
         391
        ],
        [
-        2580,
-        457
+        2574,
+        450
        ],
        [
-        2640,
-        530
+        2638,
+        527
        ],
        [
-        2677,
-        581
+        2678,
+        582
        ],
        [
-        2718,
-        644
+        2722,
+        650
        ],
        [
-        2759,
-        715
+        2763,
+        722
        ],
        [
-        2797,
-        790
+        2801,
+        798
        ],
        [
-        2836,
-        879
+        2833,
+        871
        ],
        [
-        2865,
-        956
+        2867,
+        961
        ],
        [
-        2893,
-        1043
+        2895,
+        1049
        ],
        [
-        2919,
-        1141
+        2920,
+        1144
        ],
        [
-        2937,
-        1225
+        2938,
+        1229
        ],
        [
         2950,
-        1301
+        1299
        ],
        [
-        2961,
-        1385
+        2962,
+        1392
        ],
        [
         2969,
-        1485
+        1478
        ],
        [
-        3102,
-        1330
-       ],
-       [
-        3147,
-        1274
+        3110,
+        1316
        ],
        [
         3173,
-        1236
+        1233
        ],
        [
         3155,
         1174
        ],
        [
-        3135,
-        1117
+        3129,
+        1101
        ],
        [
         3081,
@@ -3917,84 +3938,92 @@
         1429
        ],
        [
-        3194,
-        1316
+        3193,
+        1313
        ],
        [
-        3123,
-        1409
+        3170,
+        1346
        ],
        [
-        3144,
+        3117,
+        1410
+       ],
+       [
+        3139,
         1424
        ],
        [
-        2983,
+        3016,
+        1569
+       ],
+       [
+        2977,
         1612
        ],
        [
         2973,
-        1605
+        1610
        ],
        [
         2971,
-        1715
+        1721
        ],
        [
-        2963,
-        1824
+        2962,
+        1836
        ],
        [
         2948,
-        1941
+        1943
        ],
        [
-        2926,
-        2059
+        2928,
+        2051
        ],
        [
         2898,
-        2172
+        2173
        ],
        [
-        2863,
-        2284
+        2864,
+        2282
        ],
        [
-        2823,
-        2389
+        2827,
+        2380
        ],
        [
-        2782,
-        2480
+        2789,
+        2466
        ],
        [
-        2747,
-        2548
+        2758,
+        2528
        ],
        [
-        2712,
-        2609
+        2723,
+        2591
        ],
        [
-        2667,
-        2679
+        2686,
+        2651
        ],
        [
-        2635,
-        2724
+        2639,
+        2719
        ],
        [
-        2596,
-        2774
+        2598,
+        2772
        ],
        [
-        2551,
-        2826
+        2555,
+        2822
        ],
        [
-        2497,
-        2881
+        2490,
+        2888
        ],
        [
         2468,
@@ -4005,8 +4034,8 @@
         2974
        ],
        [
-        2431,
-        3010
+        2434,
+        3006
        ],
        [
         2411,
@@ -4029,76 +4058,72 @@
         3100
        ],
        [
-        2199,
-        3143
+        2212,
+        3138
        ],
        [
-        2108,
-        3174
+        2124,
+        3169
        ],
        [
-        2008,
-        3201
+        2052,
+        3190
        ],
        [
-        1920,
-        3219
+        1942,
+        3215
        ],
        [
-        1812,
-        3234
+        1847,
+        3230
        ],
        [
-        1716,
-        3241
+        1753,
+        3239
        ],
        [
-        1579,
-        3241
+        1687,
+        3242
        ],
        [
-        1543,
-        3235
+        1564,
+        3240
        ],
        [
         1532,
-        3238
+        3233
        ],
        [
-        1482,
-        3227
+        1493,
+        3221
        ],
        [
-        1450,
-        3217
+        1399,
+        3211
        ],
        [
-        1340,
-        3201
+        1275,
+        3187
        ],
        [
-        1220,
-        3173
+        1166,
+        3157
        ],
        [
-        1118,
-        3141
-       ],
-       [
-        1007,
-        3097
+        1042,
+        3112
        ],
        [
         917,
         3054
        ],
        [
-        812,
-        2994
+        820,
+        2999
        ],
        [
-        712,
-        2926
+        716,
+        2929
        ],
        [
         655,
@@ -4113,28 +4138,28 @@
         2737
        ],
        [
-        438,
-        2668
+        428,
+        2656
        ],
        [
-        369,
-        2579
+        364,
+        2572
        ],
        [
-        307,
-        2486
+        299,
+        2473
        ],
        [
-        243,
-        2372
+        244,
+        2374
        ],
        [
-        200,
-        2280
+        192,
+        2261
        ],
        [
-        158,
-        2171
+        148,
+        2141
        ],
        [
         121,
@@ -4149,8 +4174,8 @@
         1822
        ],
        [
-        74,
-        1726
+        73,
+        1694
        ],
        [
         74,
@@ -4161,8 +4186,8 @@
         1471
        ],
        [
-        100,
-        1368
+        99,
+        1373
        ],
        [
         126,
@@ -4177,536 +4202,508 @@
         1072
        ],
        [
-        217,
-        1003
+        226,
+        984
        ],
        [
-        256,
-        925
+        263,
+        912
        ],
        [
-        299,
-        850
+        302,
+        845
        ],
        [
-        335,
-        794
+        337,
+        791
        ],
        [
-        387,
-        722
+        390,
+        718
        ],
        [
         433,
         666
        ],
        [
-        470,
-        629
-       ],
-       [
         471,
-        631
+        628
        ],
        [
-        411,
-        714
+        466,
+        639
        ],
        [
-        353,
-        802
+        416,
+        707
        ],
        [
-        298,
-        898
+        372,
+        772
        ],
        [
-        256,
-        983
-       ],
-       [
-        220,
-        1068
-       ],
-       [
-        184,
-        1170
-       ],
-       [
-        156,
-        1270
-       ],
-       [
-        134,
-        1375
-       ],
-       [
-        121,
-        1464
-       ],
-       [
-        112,
-        1573
-       ],
-       [
-        111,
-        1700
-       ],
-       [
-        116,
-        1784
-       ],
-       [
-        129,
-        1892
-       ],
-       [
-        147,
-        1988
-       ],
-       [
-        173,
-        2090
-       ],
-       [
-        205,
-        2188
-       ],
-       [
-        237,
-        2269
+        332,
+        837
        ],
        [
         285,
-        2371
+        923
        ],
        [
-        331,
-        2454
+        244,
+        1010
        ],
        [
-        388,
-        2543
+        205,
+        1108
        ],
        [
-        447,
-        2623
+        174,
+        1203
        ],
        [
-        518,
-        2707
+        149,
+        1300
        ],
        [
-        596,
-        2787
+        130,
+        1399
        ],
        [
-        659,
-        2844
+        117,
+        1502
        ],
        [
-        751,
-        2917
+        111,
+        1598
        ],
        [
-        828,
-        2970
+        111,
+        1699
        ],
        [
-        911,
-        3020
+        119,
+        1815
        ],
        [
-        991,
-        3062
+        134,
+        1922
        ],
        [
-        1080,
-        3102
+        152,
+        2010
        ],
        [
-        1203,
-        3147
+        179,
+        2110
        ],
        [
-        1286,
-        3171
+        214,
+        2212
        ],
        [
-        1386,
-        3193
+        253,
+        2305
        ],
        [
-        1334,
-        3169
+        302,
+        2403
        ],
        [
-        1311,
-        3146
+        355,
+        2493
        ],
        [
-        1308,
-        3146
+        410,
+        2574
        ],
        [
-        1303,
-        3151
+        472,
+        2654
        ],
        [
-        1277,
-        3136
+        545,
+        2736
        ],
        [
-        1267,
-        3126
+        613,
+        2803
        ],
        [
-        1262,
-        3126
+        689,
+        2869
        ],
        [
-        1248,
-        3117
+        769,
+        2930
        ],
        [
-        1214,
-        3090
+        868,
+        2995
        ],
        [
-        1217,
-        3087
-       ],
-       [
-        1217,
-        3080
-       ],
-       [
-        1193,
-        3056
-       ],
-       [
-        1193,
-        3052
-       ],
-       [
-        1189,
-        3047
-       ],
-       [
-        1200,
-        3037
-       ],
-       [
-        1212,
+        965,
         3049
        ],
        [
-        1215,
-        3049
+        1054,
+        3091
        ],
        [
-        1227,
-        3037
+        1150,
+        3129
+       ],
+       [
+        1260,
+        3164
+       ],
+       [
+        1363,
+        3189
+       ],
+       [
+        1451,
+        3204
+       ],
+       [
+        1390,
+        3173
+       ],
+       [
+        1343,
+        3142
+       ],
+       [
+        1292,
+        3101
+       ],
+       [
+        1233,
+        3044
        ],
        [
         1124,
         2918
        ],
        [
-        1064,
-        2838
+        1066,
+        2841
        ],
        [
-        1025,
-        2778
+        999,
+        2734
        ],
        [
-        994,
-        2725
+        973,
+        2686
        ],
        [
-        940,
-        2617
+        942,
+        2621
        ],
        [
-        938,
-        2626
+        931,
+        2638
        ],
        [
-        919,
-        2655
+        931,
+        2642
        ],
        [
-        919,
-        2659
-       ],
-       [
-        914,
-        2664
+        915,
+        2662
        ],
        [
         905,
-        2656
+        2652
        ],
        [
         905,
         2644
        ],
        [
-        873,
-        2612
+        887,
+        2626
+       ],
+       [
+        879,
+        2626
        ],
        [
         873,
-        2595
+        2632
        ],
        [
-        877,
-        2591
+        861,
+        2623
        ],
        [
-        877,
-        2587
-       ],
-       [
-        885,
+        840,
         2579
        ],
        [
-        885,
-        2568
+        838,
+        2570
        ],
        [
-        871,
-        2554
+        841,
+        2567
        ],
        [
-        868,
-        2554
-       ],
-       [
-        859,
-        2562
-       ],
-       [
-        849,
+        841,
         2552
        ],
        [
-        869,
-        2531
+        835,
+        2546
        ],
        [
-        869,
-        2528
+        837,
+        2540
        ],
        [
-        849,
-        2508
+        825,
+        2527
        ],
        [
-        849,
-        2500
+        845,
+        2507
        ],
        [
-        847,
-        2498
+        845,
+        2487
        ],
        [
-        849,
-        2491
-       ],
-       [
-        861,
+        853,
         2479
        ],
        [
+        853,
+        2476
+       ],
+       [
+        835,
+        2457
+       ],
+       [
+        843,
+        2449
+       ],
+       [
+        847,
+        2449
+       ],
+       [
         861,
-        2464
-       ],
-       [
-        857,
-        2460
-       ],
-       [
-        857,
-        2447
+        2435
        ],
        [
         861,
-        2443
-       ],
-       [
-        865,
         2431
        ],
        [
-        881,
+        869,
+        2423
+       ],
+       [
+        869,
+        2419
+       ],
+       [
+        873,
         2415
        ],
        [
-        881,
+        873,
         2404
+       ],
+       [
+        857,
+        2388
        ],
        [
         857,
         2380
        ],
        [
-        857,
-        2367
-       ],
-       [
-        867,
-        2357
-       ],
-       [
-        872,
-        2357
-       ],
-       [
-        876,
-        2361
-       ],
-       [
-        886,
-        2361
-       ],
-       [
-        877,
-        2284
-       ],
-       [
-        849,
-        2256
-       ],
-       [
-        849,
-        2244
-       ],
-       [
-        845,
-        2240
-       ],
-       [
-        845,
-        2236
-       ],
-       [
-        833,
-        2224
-       ],
-       [
-        833,
-        2196
-       ],
-       [
-        829,
-        2192
-       ],
-       [
-        829,
-        2183
-       ],
-       [
-        839,
-        2173
-       ],
-       [
-        847,
-        2173
-       ],
-       [
-        865,
-        2155
-       ],
-       [
-        865,
-        2113
-       ],
-       [
-        856,
-        2122
-       ],
-       [
-        851,
-        2122
-       ],
-       [
-        843,
-        2113
-       ],
-       [
-        845,
-        2111
-       ],
-       [
-        845,
-        2099
+        853,
+        2376
        ],
        [
         853,
-        2091
+        2359
        ],
        [
-        866,
+        863,
+        2349
+       ],
+       [
+        868,
+        2349
+       ],
+       [
+        872,
+        2353
+       ],
+       [
+        879,
+        2353
+       ],
+       [
+        885,
+        2347
+       ],
+       [
+        885,
+        2336
+       ],
+       [
+        882,
+        2327
+       ],
+       [
+        881,
+        2300
+       ],
+       [
+        841,
+        2260
+       ],
+       [
+        841,
+        2240
+       ],
+       [
+        833,
+        2232
+       ],
+       [
+        833,
+        2228
+       ],
+       [
+        829,
+        2224
+       ],
+       [
+        829,
+        2204
+       ],
+       [
+        825,
+        2200
+       ],
+       [
+        825,
+        2179
+       ],
+       [
+        835,
+        2169
+       ],
+       [
+        847,
+        2165
+       ],
+       [
+        865,
+        2147
+       ],
+       [
+        865,
+        2144
+       ],
+       [
+        851,
+        2130
+       ],
+       [
+        847,
+        2130
+       ],
+       [
+        837,
+        2120
+       ],
+       [
+        837,
         2103
        ],
        [
-        866,
-        2106
-       ],
-       [
-        866,
-        2102
-       ],
-       [
-        869,
+        841,
         2099
        ],
        [
-        869,
-        2018
+        841,
+        2095
        ],
        [
-        873,
-        2011
-       ],
-       [
-        873,
-        1996
-       ],
-       [
-        855,
-        1974
-       ],
-       [
-        869,
-        1959
-       ],
-       [
-        869,
-        1936
-       ],
-       [
-        865,
-        1932
-       ],
-       [
-        865,
-        1928
-       ],
-       [
-        857,
-        1920
+        851,
+        2085
        ],
        [
         860,
-        1916
+        2085
+       ],
+       [
+        869,
+        2094
+       ],
+       [
+        869,
+        2038
+       ],
+       [
+        873,
+        2031
+       ],
+       [
+        873,
+        2024
+       ],
+       [
+        863,
+        2014
+       ],
+       [
+        865,
+        2011
+       ],
+       [
+        865,
+        1996
+       ],
+       [
+        849,
+        1980
+       ],
+       [
+        849,
+        1967
+       ],
+       [
+        865,
+        1951
+       ],
+       [
+        861,
+        1944
+       ],
+       [
+        861,
+        1936
+       ],
+       [
+        853,
+        1924
+       ],
+       [
+        861,
+        1915
        ],
        [
         857,
-        1912
+        1908
        ],
        [
         857,
@@ -4718,263 +4715,283 @@
        ],
        [
         861,
-        1884
+        1876
        ],
        [
-        857,
-        1880
+        833,
+        1848
        ],
        [
-        857,
-        1872
+        833,
+        1796
        ],
        [
-        841,
-        1856
+        829,
+        1792
        ],
        [
-        841,
-        1787
+        829,
+        1783
        ],
        [
-        849,
-        1775
+        833,
+        1779
        ],
        [
-        849,
-        1768
+        833,
+        1764
        ],
        [
-        821,
-        1740
+        813,
+        1744
        ],
        [
-        821,
+        813,
+        1715
+       ],
+       [
+        817,
         1711
        ],
        [
-        825,
-        1707
+        817,
+        1703
        ],
        [
-        829,
+        825,
         1695
        ],
        [
-        845,
+        825,
+        1691
+       ],
+       [
+        837,
         1679
        ],
        [
-        845,
-        1660
-       ],
-       [
-        835,
-        1650
+        837,
+        1672
        ],
        [
         823,
-        1650
+        1658
        ],
        [
-        813,
-        1640
+        819,
+        1658
        ],
        [
-        829,
-        1623
+        809,
+        1648
        ],
        [
-        829,
-        1596
+        809,
+        1631
        ],
        [
-        803,
-        1570
+        821,
+        1619
        ],
        [
-        799,
-        1570
+        821,
+        1600
        ],
        [
-        789,
+        777,
         1560
        ],
        [
-        789,
+        777,
         1555
        ],
        [
-        813,
-        1531
-       ],
-       [
-        813,
-        1523
-       ],
-       [
-        817,
-        1519
-       ],
-       [
-        817,
-        1492
-       ],
-       [
-        809,
-        1484
-       ],
-       [
-        809,
-        1480
-       ],
-       [
-        803,
-        1473
-       ],
-       [
-        811,
-        1465
-       ],
-       [
-        823,
-        1465
-       ],
-       [
-        825,
-        1463
-       ],
-       [
-        825,
-        1412
-       ],
-       [
-        809,
-        1396
-       ],
-       [
-        809,
-        1379
-       ],
-       [
-        813,
-        1375
-       ],
-       [
-        813,
-        1360
-       ],
-       [
-        805,
-        1348
-       ],
-       [
-        805,
-        1340
-       ],
-       [
-        801,
-        1336
-       ],
-       [
-        801,
-        1328
-       ],
-       [
-        789,
-        1316
-       ],
-       [
-        787,
-        1310
-       ],
-       [
-        789,
-        1300
-       ],
-       [
-        785,
-        1296
-       ],
-       [
-        785,
-        1288
+        781,
+        1551
        ],
        [
         781,
-        1284
+        1547
+       ],
+       [
+        789,
+        1539
+       ],
+       [
+        789,
+        1535
+       ],
+       [
+        805,
+        1519
+       ],
+       [
+        805,
+        1504
+       ],
+       [
+        801,
+        1500
+       ],
+       [
+        797,
+        1488
+       ],
+       [
+        773,
+        1464
+       ],
+       [
+        773,
+        1459
+       ],
+       [
+        782,
+        1451
+       ],
+       [
+        792,
+        1461
+       ],
+       [
+        811,
+        1461
+       ],
+       [
+        825,
+        1447
+       ],
+       [
+        825,
+        1440
+       ],
+       [
+        809,
+        1424
+       ],
+       [
+        809,
+        1408
+       ],
+       [
+        801,
+        1400
+       ],
+       [
+        801,
+        1392
+       ],
+       [
+        797,
+        1388
+       ],
+       [
+        801,
+        1383
+       ],
+       [
+        801,
+        1368
+       ],
+       [
+        797,
+        1364
+       ],
+       [
+        797,
+        1356
+       ],
+       [
+        769,
+        1328
+       ],
+       [
+        767,
+        1317
+       ],
+       [
+        769,
+        1315
+       ],
+       [
+        769,
+        1307
+       ],
+       [
+        773,
+        1303
+       ],
+       [
+        773,
+        1287
        ],
        [
         781,
         1279
        ],
        [
-        793,
+        781,
+        1275
+       ],
+       [
+        789,
         1267
        ],
        [
-        793,
+        789,
         1263
        ],
        [
-        801,
-        1255
-       ],
-       [
-        801,
-        1251
+        805,
+        1247
        ],
        [
         809,
-        1243
-       ],
-       [
-        809,
-        1239
-       ],
-       [
-        825,
-        1223
+        1235
        ],
        [
         825,
         1219
        ],
        [
-        833,
-        1211
+        825,
+        1215
        ],
        [
         833,
         1207
        ],
        [
-        845,
-        1195
+        833,
+        1203
        ],
        [
         845,
         1191
        ],
        [
-        857,
-        1179
+        845,
+        1187
        ],
        [
-        857,
-        1175
+        861,
+        1171
        ],
        [
-        865,
+        861,
         1167
        ],
        [
-        881,
-        1128
+        870,
+        1158
+       ],
+       [
+        877,
+        1140
        ],
        [
         925,
-        1043
+        1047
        ],
        [
         925,
@@ -4989,27 +5006,23 @@
         1009
        ],
        [
-        931,
+        935,
         1009
        ],
        [
-        935,
-        1005
-       ],
-       [
-        939,
-        1005
-       ],
-       [
         949,
-        999
+        1001
        ],
        [
         989,
-        919
+        923
        ],
        [
         989,
+        891
+       ],
+       [
+        993,
         887
        ],
        [
@@ -5017,40 +5030,44 @@
         883
        ],
        [
-        993,
-        879
+        1001,
+        871
        ],
        [
         1001,
-        867
+        863
        ],
        [
-        1001,
+        1005,
         859
        ],
        [
         1005,
-        855
+        839
        ],
        [
-        1005,
+        1009,
         835
        ],
        [
-        1025,
-        815
+        1009,
+        831
        ],
        [
-        1025,
+        1029,
         811
        ],
        [
         1029,
-        807
+        799
        ],
        [
-        1029,
-        799
+        1037,
+        791
+       ],
+       [
+        1037,
+        787
        ],
        [
         1045,
@@ -5058,107 +5075,111 @@
        ],
        [
         1045,
+        767
+       ],
+       [
+        1049,
         763
        ],
        [
         1049,
-        759
-       ],
-       [
-        1049,
-        739
+        743
        ],
        [
         1053,
-        735
+        739
        ],
        [
         1053,
         727
        ],
        [
-        1057,
-        723
-       ],
-       [
-        1057,
+        1061,
         719
        ],
        [
-        1069,
-        707
+        1061,
+        715
        ],
        [
-        1069,
+        1073,
         703
        ],
        [
-        1077,
-        695
+        1073,
+        699
        ],
        [
-        1077,
+        1081,
         687
+       ],
+       [
+        1081,
+        679
        ],
        [
         1085,
         675
        ],
        [
-        1085,
-        667
+        1089,
+        663
        ],
        [
-        1091,
-        661
+        1094,
+        658
        ],
        [
-        1097,
-        643
-       ],
-       [
-        1109,
-        583
+        1105,
+        615
        ],
        [
         1122,
-        494
+        498
        ],
        [
-        1133,
-        456
+        1134,
+        455
        ],
        [
-        1146,
-        429
+        1147,
+        428
        ],
        [
-        1215,
-        336
+        1211,
+        341
+       ],
+       [
+        1223,
+        329
        ],
        [
         1227,
-        325
+        329
        ],
        [
-        1231,
-        325
+        1235,
+        321
        ],
        [
         1239,
-        317
+        321
        ],
        [
-        1243,
-        317
-       ],
-       [
-        1265,
-        295
-       ],
-       [
-        1265,
+        1269,
         291
+       ],
+       [
+        1269,
+        287
+       ],
+       [
+        1277,
+        279
+       ],
+       [
+        1277,
+        275
        ],
        [
         1281,
@@ -5215,11 +5236,11 @@
      "colongitude_deg": 32.89,
      "sub_solar_lat": -1.296,
      "sub_solar_lon": 57.105,
-     "sun_altitude_median_deg": 10.3,
-     "share_of_disc": 0.1247,
+     "sun_altitude_median_deg": 10.1,
+     "share_of_disc": 0.1284,
      "label_at": [
-      1198.1,
-      1620.1
+      1205.1,
+      1668.7
      ],
      "outline": [
       [
@@ -5260,48 +5281,52 @@
         271
        ],
        [
-        1274,
+        1278,
+        275
+       ],
+       [
+        1278,
         279
        ],
        [
-        1274,
-        283
+        1270,
+        287
        ],
        [
-        1266,
+        1270,
         291
        ],
        [
-        1266,
-        295
-       ],
-       [
-        1243,
-        318
-       ],
-       [
         1239,
-        318
+        322
        ],
        [
-        1216,
-        336
+        1235,
+        322
        ],
        [
-        1184,
-        377
+        1227,
+        330
        ],
        [
-        1150,
-        426
+        1223,
+        330
        ],
        [
-        1142,
-        440
+        1212,
+        341
+       ],
+       [
+        1145,
+        434
        ],
        [
         1140,
-        450
+        444
+       ],
+       [
+        1139,
+        453
        ],
        [
         1146,
@@ -5325,15 +5350,7 @@
        ],
        [
         1158,
-        507
-       ],
-       [
-        1150,
-        515
-       ],
-       [
-        1150,
-        519
+        511
        ],
        [
         1130,
@@ -5357,19 +5374,19 @@
        ],
        [
         1122,
-        591
-       ],
-       [
-        1118,
         595
        ],
        [
-        1118,
-        603
+        1110,
+        615
+       ],
+       [
+        1110,
+        623
        ],
        [
         1106,
-        623
+        627
        ],
        [
         1106,
@@ -5380,48 +5397,24 @@
         643
        ],
        [
-        1102,
-        647
-       ],
-       [
-        1094,
+        1098,
         655
        ],
        [
-        1094,
-        659
+        1090,
+        663
        ],
        [
-        1086,
-        667
-       ],
-       [
-        1086,
-        675
-       ],
-       [
-        1078,
-        687
-       ],
-       [
-        1078,
-        695
-       ],
-       [
-        1070,
+        1074,
         703
        ],
        [
-        1070,
-        707
+        1062,
+        715
        ],
        [
-        1058,
+        1062,
         719
-       ],
-       [
-        1058,
-        723
        ],
        [
         1054,
@@ -5429,19 +5422,19 @@
        ],
        [
         1054,
-        735
-       ],
-       [
-        1050,
         739
        ],
        [
         1050,
-        759
+        743
+       ],
+       [
+        1050,
+        763
        ],
        [
         1046,
-        763
+        767
        ],
        [
         1046,
@@ -5452,36 +5445,44 @@
         779
        ],
        [
-        1042,
-        783
-       ],
-       [
-        1034,
+        1038,
         791
        ],
        [
-        1026,
-        815
+        1030,
+        799
        ],
        [
-        1006,
+        1030,
+        811
+       ],
+       [
+        1010,
+        831
+       ],
+       [
+        1010,
         835
        ],
        [
         1006,
-        855
+        839
        ],
        [
-        1002,
+        1006,
         859
        ],
        [
         1002,
-        867
+        863
+       ],
+       [
+        1002,
+        871
        ],
        [
         990,
-        887
+        891
        ],
        [
         990,
@@ -5493,11 +5494,11 @@
        ],
        [
         986,
-        947
+        951
        ],
        [
         982,
-        951
+        955
        ],
        [
         982,
@@ -5517,19 +5518,19 @@
        ],
        [
         974,
-        983
+        987
        ],
        [
-        955,
+        959,
         1002
        ],
        [
-        943,
+        947,
         1002
        ],
        [
-        939,
-        1006
+        935,
+        1010
        ],
        [
         927,
@@ -5545,10 +5546,30 @@
        ],
        [
         926,
-        1059
+        1040
        ],
        [
-        914,
+        930,
+        1044
+       ],
+       [
+        930,
+        1051
+       ],
+       [
+        926,
+        1055
+       ],
+       [
+        926,
+        1063
+       ],
+       [
+        918,
+        1071
+       ],
+       [
+        918,
         1079
        ],
        [
@@ -5561,15 +5582,19 @@
        ],
        [
         926,
-        1101
+        1103
+       ],
+       [
+        946,
+        1123
        ],
        [
         948,
         1121
        ],
        [
-        965,
-        1123
+        967,
+        1124
        ],
        [
         971,
@@ -5577,266 +5602,146 @@
        ],
        [
         971,
-        1139
+        1138
        ],
        [
-        951,
-        1237
+        955,
+        1215
        ],
        [
-        933,
-        1354
+        939,
+        1311
        ],
        [
-        921,
-        1463
+        925,
+        1422
        ],
        [
-        913,
-        1581
-       ],
-       [
-        910,
-        1698
+        917,
+        1513
        ],
        [
         912,
-        1815
-       ],
-       [
-        918,
-        1919
-       ],
-       [
-        930,
-        2037
-       ],
-       [
-        929,
-        2054
-       ],
-       [
-        924,
-        2056
-       ],
-       [
-        878,
-        2013
-       ],
-       [
-        878,
-        2020
-       ],
-       [
-        890,
-        2032
-       ],
-       [
-        890,
-        2036
-       ],
-       [
-        898,
-        2044
-       ],
-       [
-        898,
-        2052
-       ],
-       [
-        902,
-        2056
-       ],
-       [
-        902,
-        2064
-       ],
-       [
-        906,
-        2068
-       ],
-       [
-        906,
-        2087
-       ],
-       [
-        902,
-        2091
-       ],
-       [
-        902,
-        2096
+        1604
        ],
        [
         910,
-        2108
+        1699
        ],
        [
-        910,
-        2116
+        911,
+        1784
        ],
        [
-        914,
-        2120
+        916,
+        1891
        ],
        [
-        914,
-        2126
+        933,
+        2066
        ],
        [
-        927,
-        2113
-       ],
-       [
-        928,
-        2093
-       ],
-       [
-        932,
-        2090
-       ],
-       [
-        936,
-        2097
-       ],
-       [
-        958,
-        2215
+        954,
+        2194
        ],
        [
         978,
         2307
        ],
        [
-        1018,
-        2451
+        1019,
+        2457
        ],
        [
-        1018,
-        2471
+        1017,
+        2478
        ],
        [
-        1011,
-        2497
+        1003,
+        2521
        ],
        [
-        1001,
-        2522
+        992,
+        2536
        ],
        [
-        989,
-        2537
-       ],
-       [
-        990,
-        2540
+        993,
+        2539
        ],
        [
         983,
-        2548
+        2552
        ],
        [
-        982,
-        2555
+        983,
+        2556
        ],
        [
-        970,
-        2575
+        974,
+        2567
        ],
        [
-        971,
-        2589
+        968,
+        2579
        ],
        [
-        1011,
-        2690
+        994,
+        2650
        ],
        [
-        1062,
-        2796
+        1031,
+        2734
        ],
        [
-        1113,
-        2885
+        1070,
+        2811
        ],
        [
-        1165,
-        2962
+        1110,
+        2880
        ],
        [
-        1200,
-        3006
+        1174,
+        2974
        ],
        [
-        1228,
-        3036
+        1234,
+        3044
        ],
        [
-        1229,
-        3032
+        1269,
+        3079
        ],
        [
-        1205,
-        3007
+        1317,
+        3121
        ],
        [
-        1213,
-        2999
+        1357,
+        3151
        ],
        [
-        1213,
-        2995
+        1404,
+        3180
        ],
        [
-        1217,
-        2991
+        1441,
+        3199
        ],
        [
-        1225,
-        2971
+        1487,
+        3218
        ],
        [
-        1252,
-        2948
-       ],
-       [
-        1261,
-        2945
-       ],
-       [
-        1265,
-        2946
-       ],
-       [
-        1330,
-        3019
-       ],
-       [
-        1387,
-        3074
-       ],
-       [
-        1452,
-        3126
-       ],
-       [
-        1514,
-        3166
-       ],
-       [
-        1570,
-        3195
-       ],
-       [
-        1651,
+        1521,
         3229
        ],
        [
-        1658,
-        3235
+        1564,
+        3239
        ],
        [
-        1660,
+        1687,
         3241
        ],
        [
@@ -5880,28 +5785,28 @@
         3057
        ],
        [
-        2345,
-        3065
+        2332,
+        3071
        ],
        [
-        2238,
-        3116
+        2247,
+        3112
        ],
        [
-        2169,
-        3144
+        2174,
+        3142
        ],
        [
         2082,
         3174
        ],
        [
-        1995,
-        3198
+        1999,
+        3197
        ],
        [
-        1903,
-        3218
+        1908,
+        3217
        ],
        [
         1825,
@@ -5952,56 +5857,52 @@
         2672
        ],
        [
-        1326,
-        2529
+        1325,
+        2524
        ],
        [
-        1300,
-        2390
-       ],
-       [
-        1295,
-        2342
+        1299,
+        2384
        ],
        [
         1281,
-        2253
+        2256
        ],
        [
         1282,
-        2179
+        2178
        ],
        [
-        1268,
-        2126
-       ],
-       [
-        1256,
-        1954
-       ],
-       [
-        1252,
-        1827
-       ],
-       [
-        1253,
-        1628
-       ],
-       [
-        1256,
-        1605
+        1267,
+        2118
        ],
        [
         1257,
-        1547
+        1975
+       ],
+       [
+        1252,
+        1828
+       ],
+       [
+        1253,
+        1627
+       ],
+       [
+        1256,
+        1601
+       ],
+       [
+        1257,
+        1545
        ],
        [
         1263,
-        1508
+        1505
        ],
        [
         1261,
-        1461
+        1458
        ],
        [
         1265,
@@ -6012,12 +5913,12 @@
         1174
        ],
        [
-        1303,
-        1071
+        1302,
+        1077
        ],
        [
-        1328,
-        930
+        1325,
+        946
        ],
        [
         1355,
@@ -6098,211 +5999,65 @@
      "colongitude_deg": 37.94,
      "sub_solar_lat": -1.542,
      "sub_solar_lon": 52.062,
-     "sun_altitude_median_deg": 6.0,
-     "share_of_disc": 0.0027,
+     "sun_altitude_median_deg": 5.6,
+     "share_of_disc": 0.0023,
      "label_at": [
-      1018.2,
-      2729.9
+      1019.5,
+      2732.5
      ],
      "outline": [
       [
        [
-        977,
-        2560
+        967,
+        2579
        ],
        [
-        972,
-        2566
+        962,
+        2585
        ],
        [
-        971,
-        2572
+        963,
+        2588
        ],
        [
-        960,
-        2586
+        941,
+        2618
        ],
        [
-        960,
-        2590
+        974,
+        2686
        ],
        [
-        940,
-        2616
+        1011,
+        2753
        ],
        [
-        995,
-        2725
+        1067,
+        2841
        ],
        [
-        1043,
-        2805
-       ],
-       [
-        1099,
-        2885
-       ],
-       [
-        1135,
-        2930
+        1125,
+        2918
        ],
        [
         1170,
         2969
        ],
        [
-        1140,
-        2928
-       ],
-       [
-        1098,
-        2862
+        1119,
+        2896
        ],
        [
         1061,
         2796
        ],
        [
-        1030,
-        2734
+        1010,
+        2690
        ],
        [
-        993,
-        2650
-       ],
-       [
-        970,
-        2589
-       ],
-       [
-        969,
-        2575
-       ],
-       [
-        973,
-        2571
-       ]
-      ],
-      [
-       [
-        874,
-        1997
-       ],
-       [
-        874,
-        2011
-       ],
-       [
-        870,
-        2018
-       ],
-       [
-        870,
-        2099
-       ],
-       [
-        866,
-        2107
-       ],
-       [
-        866,
-        2154
-       ],
-       [
-        879,
-        2141
-       ],
-       [
-        883,
-        2141
-       ],
-       [
-        887,
-        2137
-       ],
-       [
-        895,
-        2137
-       ],
-       [
-        899,
-        2133
-       ],
-       [
-        907,
-        2133
-       ],
-       [
-        913,
-        2127
-       ],
-       [
-        913,
-        2120
-       ],
-       [
-        909,
-        2116
-       ],
-       [
-        909,
-        2108
-       ],
-       [
-        901,
-        2096
-       ],
-       [
-        901,
-        2091
-       ],
-       [
-        905,
-        2087
-       ],
-       [
-        905,
-        2068
-       ],
-       [
-        901,
-        2064
-       ],
-       [
-        901,
-        2056
-       ],
-       [
-        897,
-        2052
-       ],
-       [
-        897,
-        2044
-       ],
-       [
-        889,
-        2036
-       ],
-       [
-        889,
-        2032
-       ],
-       [
-        877,
-        2020
-       ],
-       [
-        877,
-        2012
-       ],
-       [
-        875,
-        2010
-       ],
-       [
-        877,
-        2000
+        983,
+        2625
        ]
       ]
      ]
@@ -6319,520 +6074,36 @@
      "colongitude_deg": 39.18,
      "sub_solar_lat": -1.542,
      "sub_solar_lon": 50.815,
-     "sun_altitude_median_deg": 8.7,
-     "share_of_disc": 0.0231,
+     "sun_altitude_median_deg": 9.1,
+     "share_of_disc": 0.0205,
      "label_at": [
-      877.9,
-      1503.8
+      890.4,
+      1875.1
      ],
      "outline": [
       [
        [
-        1226,
-        2971
-       ],
-       [
-        1226,
-        2975
-       ],
-       [
-        1222,
-        2979
-       ],
-       [
-        1214,
-        2999
-       ],
-       [
-        1206,
-        3008
-       ],
-       [
-        1230,
-        3032
-       ],
-       [
-        1230,
-        3035
-       ],
-       [
-        1215,
-        3050
-       ],
-       [
-        1212,
-        3050
-       ],
-       [
-        1200,
-        3038
-       ],
-       [
-        1190,
-        3048
-       ],
-       [
-        1194,
-        3052
-       ],
-       [
-        1194,
-        3056
-       ],
-       [
-        1218,
-        3080
-       ],
-       [
-        1218,
-        3087
-       ],
-       [
-        1215,
-        3090
-       ],
-       [
-        1222,
-        3097
-       ],
-       [
-        1260,
-        3124
-       ],
-       [
-        1267,
-        3125
-       ],
-       [
-        1283,
-        3139
-       ],
-       [
-        1302,
-        3150
-       ],
-       [
-        1311,
-        3145
-       ],
-       [
-        1334,
-        3168
-       ],
-       [
-        1401,
-        3199
-       ],
-       [
-        1428,
-        3200
-       ],
-       [
-        1445,
-        3215
-       ],
-       [
-        1482,
-        3226
-       ],
-       [
-        1537,
-        3237
-       ],
-       [
-        1540,
-        3234
-       ],
-       [
-        1549,
-        3234
-       ],
-       [
-        1570,
-        3239
-       ],
-       [
-        1659,
-        3241
-       ],
-       [
-        1657,
-        3235
-       ],
-       [
-        1651,
-        3230
-       ],
-       [
-        1581,
-        3201
-       ],
-       [
-        1532,
-        3177
-       ],
-       [
-        1452,
-        3127
-       ],
-       [
-        1408,
-        3093
-       ],
-       [
-        1364,
-        3054
-       ],
-       [
-        1316,
-        3005
-       ],
-       [
-        1267,
-        2948
-       ],
-       [
-        1261,
-        2946
-       ],
-       [
-        1252,
-        2949
-       ]
-      ],
-      [
-       [
-        932,
-        2091
-       ],
-       [
-        928,
-        2096
-       ],
-       [
-        929,
-        2109
-       ],
-       [
-        927,
-        2115
-       ],
-       [
-        907,
-        2134
-       ],
-       [
-        899,
-        2134
-       ],
-       [
-        895,
-        2138
-       ],
-       [
-        887,
-        2138
-       ],
-       [
-        883,
-        2142
-       ],
-       [
-        879,
-        2142
-       ],
-       [
-        847,
-        2174
-       ],
-       [
-        839,
-        2174
-       ],
-       [
-        830,
-        2183
-       ],
-       [
-        830,
-        2192
-       ],
-       [
-        834,
-        2196
-       ],
-       [
-        834,
-        2224
-       ],
-       [
-        846,
-        2236
-       ],
-       [
-        846,
-        2240
-       ],
-       [
-        850,
-        2244
-       ],
-       [
-        850,
-        2256
-       ],
-       [
-        878,
-        2284
-       ],
-       [
-        878,
-        2288
-       ],
-       [
-        882,
-        2292
-       ],
-       [
-        882,
-        2296
-       ],
-       [
-        886,
-        2300
-       ],
-       [
-        886,
-        2304
-       ],
-       [
-        890,
-        2308
-       ],
-       [
-        890,
-        2312
-       ],
-       [
-        906,
-        2340
-       ],
-       [
-        906,
-        2347
-       ],
-       [
-        891,
-        2362
-       ],
-       [
-        876,
-        2362
-       ],
-       [
-        872,
-        2358
-       ],
-       [
-        867,
-        2358
-       ],
-       [
-        858,
-        2367
-       ],
-       [
-        858,
-        2380
-       ],
-       [
-        882,
-        2404
-       ],
-       [
-        882,
-        2415
-       ],
-       [
-        866,
-        2431
-       ],
-       [
-        866,
-        2435
-       ],
-       [
-        858,
-        2447
-       ],
-       [
-        858,
-        2460
-       ],
-       [
-        862,
-        2464
-       ],
-       [
-        862,
-        2479
-       ],
-       [
-        850,
-        2491
-       ],
-       [
-        848,
-        2498
-       ],
-       [
-        850,
-        2500
-       ],
-       [
-        850,
-        2508
-       ],
-       [
-        870,
-        2528
-       ],
-       [
-        870,
-        2531
-       ],
-       [
-        850,
-        2552
-       ],
-       [
-        859,
-        2561
-       ],
-       [
-        868,
-        2553
-       ],
-       [
-        871,
-        2553
-       ],
-       [
-        886,
-        2568
-       ],
-       [
-        886,
-        2579
-       ],
-       [
-        878,
-        2587
-       ],
-       [
-        878,
-        2591
-       ],
-       [
-        874,
-        2595
-       ],
-       [
-        874,
-        2612
-       ],
-       [
-        906,
-        2644
-       ],
-       [
-        906,
-        2656
-       ],
-       [
-        914,
-        2663
-       ],
-       [
-        937,
-        2626
-       ],
-       [
-        939,
-        2616
-       ],
-       [
-        959,
-        2590
-       ],
-       [
-        959,
-        2586
-       ],
-       [
-        980,
-        2555
-       ],
-       [
-        979,
-        2552
-       ],
-       [
-        989,
-        2540
-       ],
-       [
-        988,
-        2537
-       ],
-       [
-        1000,
-        2522
-       ],
-       [
-        1010,
-        2497
-       ],
-       [
-        1017,
-        2471
-       ],
-       [
-        1017,
-        2451
-       ],
-       [
-        977,
-        2307
-       ],
-       [
-        957,
-        2215
-       ],
-       [
-        942,
-        2128
-       ]
-      ],
-      [
-       [
-        919,
+        915,
         1098
+       ],
+       [
+        906,
+        1107
        ],
        [
         906,
         1111
        ],
        [
-        902,
+        898,
+        1119
+       ],
+       [
+        898,
         1123
        ],
        [
-        886,
-        1139
-       ],
-       [
-        886,
+        878,
         1143
        ],
        [
@@ -6840,387 +6111,755 @@
         1155
        ],
        [
-        874,
-        1159
+        862,
+        1167
        ],
        [
-        858,
-        1175
+        862,
+        1171
        ],
        [
-        858,
-        1179
+        846,
+        1187
+       ],
+       [
+        846,
+        1191
+       ],
+       [
+        834,
+        1203
        ],
        [
         834,
         1207
        ],
        [
-        834,
-        1211
+        826,
+        1215
        ],
        [
         826,
         1219
        ],
        [
-        826,
-        1223
-       ],
-       [
         810,
-        1239
+        1235
        ],
        [
-        810,
-        1243
+        806,
+        1247
        ],
        [
-        802,
-        1251
-       ],
-       [
-        802,
-        1255
-       ],
-       [
-        794,
+        790,
         1263
        ],
        [
-        794,
+        790,
         1267
        ],
        [
-        782,
-        1279
+        774,
+        1287
        ],
        [
-        782,
-        1284
+        774,
+        1303
        ],
        [
-        786,
-        1288
-       ],
-       [
-        786,
-        1296
-       ],
-       [
-        790,
-        1300
-       ],
-       [
-        790,
+        770,
         1307
        ],
        [
-        788,
-        1309
+        768,
+        1318
        ],
        [
-        790,
-        1316
+        770,
+        1320
        ],
        [
-        802,
+        770,
         1328
        ],
        [
+        798,
+        1356
+       ],
+       [
+        798,
+        1364
+       ],
+       [
         802,
-        1336
+        1368
        ],
        [
-        806,
-        1340
+        802,
+        1383
        ],
        [
-        806,
-        1348
+        798,
+        1388
        ],
        [
-        814,
-        1360
+        802,
+        1392
        ],
        [
-        814,
-        1375
-       ],
-       [
-        810,
-        1379
+        802,
+        1400
        ],
        [
         810,
-        1396
+        1408
        ],
        [
-        830,
-        1416
+        810,
+        1424
        ],
        [
-        830,
-        1420
+        826,
+        1440
        ],
        [
-        838,
-        1428
-       ],
-       [
-        838,
-        1432
-       ],
-       [
-        842,
-        1436
-       ],
-       [
-        842,
-        1443
-       ],
-       [
-        838,
+        826,
         1447
        ],
        [
-        838,
-        1451
-       ],
-       [
-        823,
-        1466
-       ],
-       [
         811,
-        1466
+        1462
        ],
        [
-        804,
-        1473
+        792,
+        1462
        ],
        [
-        810,
-        1480
+        782,
+        1452
        ],
        [
-        810,
-        1484
+        774,
+        1459
        ],
        [
-        818,
+        774,
+        1464
+       ],
+       [
+        798,
+        1488
+       ],
+       [
+        798,
         1492
        ],
        [
-        818,
+        806,
+        1504
+       ],
+       [
+        806,
         1519
        ],
        [
-        814,
-        1523
-       ],
-       [
-        814,
-        1531
+        790,
+        1535
        ],
        [
         790,
+        1539
+       ],
+       [
+        782,
+        1547
+       ],
+       [
+        782,
+        1551
+       ],
+       [
+        778,
         1555
        ],
        [
-        790,
+        778,
         1560
        ],
        [
+        795,
+        1577
+       ],
+       [
         799,
-        1569
+        1577
        ],
        [
-        803,
-        1569
+        822,
+        1600
        ],
        [
-        830,
-        1596
+        822,
+        1619
        ],
        [
-        830,
-        1623
+        810,
+        1631
        ],
        [
-        814,
-        1640
+        810,
+        1648
+       ],
+       [
+        819,
+        1657
        ],
        [
         823,
-        1649
+        1657
        ],
        [
-        835,
-        1649
+        838,
+        1672
        ],
        [
-        850,
-        1664
+        838,
+        1679
        ],
        [
-        850,
-        1675
+        826,
+        1691
        ],
        [
-        830,
+        826,
         1695
        ],
        [
-        830,
-        1699
+        818,
+        1703
        ],
        [
-        822,
+        818,
         1711
        ],
        [
-        822,
-        1740
+        814,
+        1715
        ],
        [
-        850,
-        1768
+        814,
+        1744
        ],
        [
-        850,
-        1775
+        834,
+        1764
        ],
        [
-        842,
-        1787
+        834,
+        1779
        ],
        [
-        842,
-        1856
+        830,
+        1783
        ],
        [
-        875,
+        830,
+        1792
+       ],
+       [
+        834,
+        1796
+       ],
+       [
+        834,
+        1848
+       ],
+       [
+        857,
+        1871
+       ],
+       [
+        863,
+        1873
+       ],
+       [
+        878,
         1888
        ],
        [
-        874,
-        1895
+        878,
+        1891
        ],
        [
-        866,
-        1903
+        870,
+        1899
        ],
        [
         866,
         1911
        ],
        [
-        858,
-        1919
+        854,
+        1923
        ],
        [
-        866,
-        1928
+        862,
+        1936
        ],
        [
-        866,
-        1932
-       ],
-       [
-        874,
+        862,
         1944
        ],
        [
-        874,
-        1955
+        866,
+        1951
        ],
        [
-        856,
-        1974
+        850,
+        1967
        ],
        [
-        878,
+        850,
+        1980
+       ],
+       [
+        866,
         1996
        ],
        [
-        878,
-        2007
+        866,
+        2011
        ],
        [
-        876,
-        2010
+        864,
+        2014
        ],
        [
-        901,
-        2035
+        875,
+        2025
        ],
        [
-        907,
-        2038
+        879,
+        2025
        ],
        [
-        924,
-        2055
+        902,
+        2048
        ],
        [
-        927,
-        2055
+        902,
+        2052
        ],
        [
-        929,
-        2037
+        910,
+        2064
+       ],
+       [
+        910,
+        2083
+       ],
+       [
+        906,
+        2087
+       ],
+       [
+        906,
+        2100
+       ],
+       [
+        914,
+        2108
+       ],
+       [
+        914,
+        2115
+       ],
+       [
+        899,
+        2130
+       ],
+       [
+        891,
+        2130
+       ],
+       [
+        884,
+        2134
+       ],
+       [
+        869,
+        2119
+       ],
+       [
+        869,
+        2112
+       ],
+       [
+        873,
+        2108
+       ],
+       [
+        873,
+        2103
+       ],
+       [
+        869,
+        2099
+       ],
+       [
+        869,
+        2095
+       ],
+       [
+        860,
+        2086
+       ],
+       [
+        851,
+        2086
+       ],
+       [
+        842,
+        2095
+       ],
+       [
+        842,
+        2099
+       ],
+       [
+        838,
+        2103
+       ],
+       [
+        838,
+        2120
+       ],
+       [
+        847,
+        2129
+       ],
+       [
+        851,
+        2129
+       ],
+       [
+        866,
+        2144
+       ],
+       [
+        866,
+        2147
+       ],
+       [
+        847,
+        2166
+       ],
+       [
+        835,
+        2170
+       ],
+       [
+        826,
+        2179
+       ],
+       [
+        826,
+        2200
+       ],
+       [
+        830,
+        2204
+       ],
+       [
+        830,
+        2224
+       ],
+       [
+        834,
+        2228
+       ],
+       [
+        834,
+        2232
+       ],
+       [
+        842,
+        2240
+       ],
+       [
+        842,
+        2260
+       ],
+       [
+        886,
+        2304
+       ],
+       [
+        886,
+        2316
+       ],
+       [
+        894,
+        2328
+       ],
+       [
+        894,
+        2339
+       ],
+       [
+        879,
+        2354
+       ],
+       [
+        872,
+        2354
+       ],
+       [
+        868,
+        2350
+       ],
+       [
+        863,
+        2350
+       ],
+       [
+        854,
+        2359
+       ],
+       [
+        854,
+        2376
+       ],
+       [
+        858,
+        2380
+       ],
+       [
+        858,
+        2388
+       ],
+       [
+        874,
+        2404
+       ],
+       [
+        874,
+        2415
+       ],
+       [
+        870,
+        2419
+       ],
+       [
+        870,
+        2423
+       ],
+       [
+        862,
+        2431
+       ],
+       [
+        862,
+        2435
+       ],
+       [
+        847,
+        2450
+       ],
+       [
+        843,
+        2450
+       ],
+       [
+        836,
+        2457
+       ],
+       [
+        854,
+        2476
+       ],
+       [
+        854,
+        2479
+       ],
+       [
+        846,
+        2487
+       ],
+       [
+        846,
+        2507
+       ],
+       [
+        826,
+        2528
+       ],
+       [
+        838,
+        2540
+       ],
+       [
+        836,
+        2546
+       ],
+       [
+        842,
+        2552
+       ],
+       [
+        842,
+        2567
+       ],
+       [
+        839,
+        2573
+       ],
+       [
+        852,
+        2605
+       ],
+       [
+        862,
+        2623
+       ],
+       [
+        873,
+        2631
+       ],
+       [
+        879,
+        2625
+       ],
+       [
+        887,
+        2625
+       ],
+       [
+        906,
+        2644
+       ],
+       [
+        906,
+        2652
+       ],
+       [
+        916,
+        2661
+       ],
+       [
+        940,
+        2625
+       ],
+       [
+        940,
+        2617
+       ],
+       [
+        962,
+        2588
+       ],
+       [
+        961,
+        2585
+       ],
+       [
+        982,
+        2556
+       ],
+       [
+        982,
+        2552
+       ],
+       [
+        992,
+        2539
+       ],
+       [
+        991,
+        2536
+       ],
+       [
+        1000,
+        2525
+       ],
+       [
+        1014,
+        2486
+       ],
+       [
+        1018,
+        2457
+       ],
+       [
+        977,
+        2307
+       ],
+       [
+        953,
+        2194
+       ],
+       [
+        932,
+        2066
        ],
        [
         917,
         1919
        ],
        [
-        910,
-        1784
+        911,
+        1815
        ],
        [
         909,
-        1698
+        1717
        ],
        [
-        912,
-        1581
+        911,
+        1604
        ],
        [
-        920,
-        1463
+        916,
+        1513
        ],
        [
-        932,
-        1354
+        924,
+        1422
+       ],
+       [
+        935,
+        1332
        ],
        [
         950,
         1237
        ],
        [
-        970,
-        1139
+        969,
+        1144
        ],
        [
         970,
         1128
        ],
        [
-        965,
-        1124
+        967,
+        1125
        ],
        [
         948,
         1122
        ],
        [
-        928,
-        1102
+        946,
+        1124
        ],
        [
         924,
+        1102
+       ],
+       [
+        920,
         1102
        ]
       ]
@@ -7242,7 +6881,7 @@
      "share_of_disc": 0.1012,
      "label_at": [
       1477.4,
-      1645.4
+      1645.7
      ],
      "outline": [
       [
@@ -7311,8 +6950,8 @@
         930
        ],
        [
-        1304,
-        1071
+        1303,
+        1077
        ],
        [
         1289,
@@ -7324,15 +6963,15 @@
        ],
        [
         1262,
-        1461
+        1458
        ],
        [
         1264,
-        1508
+        1505
        ],
        [
         1258,
-        1547
+        1545
        ],
        [
         1253,
@@ -7340,31 +6979,35 @@
        ],
        [
         1253,
-        1827
+        1828
        ],
        [
-        1259,
-        1991
+        1260,
+        2009
        ],
        [
-        1269,
-        2126
-       ],
-       [
-        1283,
-        2179
+        1268,
+        2118
        ],
        [
         1283,
-        2264
+        2178
        ],
        [
-        1294,
-        2328
+        1281,
+        2224
        ],
        [
-        1301,
-        2390
+        1283,
+        2265
+       ],
+       [
+        1291,
+        2310
+       ],
+       [
+        1300,
+        2384
        ],
        [
         1323,
@@ -7375,36 +7018,36 @@
         2635
        ],
        [
-        1376,
-        2720
+        1381,
+        2736
        ],
        [
-        1404,
-        2804
+        1416,
+        2836
        ],
        [
-        1445,
-        2905
+        1451,
+        2918
        ],
        [
-        1486,
-        2986
+        1490,
+        2993
        ],
        [
-        1526,
-        3050
+        1536,
+        3064
        ],
        [
-        1568,
-        3104
+        1577,
+        3114
        ],
        [
-        1614,
-        3150
+        1626,
+        3160
        ],
        [
-        1663,
-        3186
+        1675,
+        3193
        ],
        [
         1719,
@@ -7423,120 +7066,120 @@
         3222
        ],
        [
-        1839,
-        3224
+        1825,
+        3223
        ],
        [
-        1803,
-        3219
+        1800,
+        3218
        ],
        [
-        1780,
-        3208
+        1779,
+        3207
        ],
        [
-        1756,
-        3186
+        1757,
+        3187
        ],
        [
-        1734,
-        3156
+        1733,
+        3154
        ],
        [
         1709,
         3108
        ],
        [
-        1685,
-        3046
+        1691,
+        3063
        ],
        [
-        1668,
-        2990
+        1667,
+        2986
        ],
        [
-        1638,
-        2859
+        1640,
+        2869
        ],
        [
-        1615,
-        2718
+        1613,
+        2703
        ],
        [
         1595,
         2545
        ],
        [
-        1580,
-        2352
+        1579,
+        2335
        ],
        [
-        1572,
-        2190
+        1571,
+        2162
        ],
        [
         1567,
-        2001
-       ],
-       [
-        1566,
-        1853
+        1999
        ],
        [
         1569,
-        1629
+        1631
        ],
        [
-        1575,
-        1455
+        1576,
+        1433
        ],
        [
         1585,
-        1269
+        1270
        ],
        [
         1597,
         1108
        ],
        [
-        1612,
-        950
+        1613,
+        941
        ],
        [
-        1628,
-        814
+        1630,
+        799
        ],
        [
-        1651,
-        656
+        1648,
+        675
        ],
        [
-        1672,
-        539
+        1668,
+        560
        ],
        [
-        1695,
-        433
+        1696,
+        429
        ],
        [
-        1724,
-        325
+        1725,
+        322
        ],
        [
-        1753,
-        240
+        1752,
+        243
        ],
        [
-        1778,
-        182
+        1772,
+        195
+       ],
+       [
+        1792,
+        155
        ],
        [
         1820,
-        106
+        107
        ],
        [
-        1815,
-        97
+        1818,
+        100
        ],
        [
         1793,
@@ -7576,8 +7219,8 @@
      "sun_altitude_median_deg": 9.7,
      "share_of_disc": 0.1044,
      "label_at": [
-      1752.6,
-      1653.2
+      1752.7,
+      1653.0
      ],
      "outline": [
       [
@@ -7594,127 +7237,131 @@
         81
        ],
        [
-        1815,
-        96
+        1814,
+        95
+       ],
+       [
+        1819,
+        100
        ],
        [
         1821,
-        106
+        107
        ],
        [
-        1787,
-        166
+        1793,
+        155
        ],
        [
-        1762,
-        220
+        1773,
+        195
        ],
        [
-        1729,
-        312
+        1747,
+        259
        ],
        [
-        1711,
-        374
+        1716,
+        356
        ],
        [
-        1687,
-        472
+        1690,
+        459
        ],
        [
-        1665,
-        581
+        1662,
+        598
        ],
        [
-        1648,
-        681
+        1639,
+        741
        ],
        [
-        1629,
-        814
-       ],
-       [
-        1613,
-        950
-       ],
-       [
-        1598,
-        1108
-       ],
-       [
-        1578,
-        1411
-       ],
-       [
-        1568,
-        1729
-       ],
-       [
-        1567,
-        1880
-       ],
-       [
-        1570,
-        2097
-       ],
-       [
-        1581,
-        2352
+        1619,
+        896
        ],
        [
         1601,
-        2595
+        1073
        ],
        [
-        1626,
-        2785
+        1581,
+        1354
        ],
        [
-        1656,
-        2939
+        1570,
+        1631
        ],
        [
-        1675,
-        3011
+        1568,
+        1999
        ],
        [
-        1693,
-        3066
+        1572,
+        2162
        ],
        [
-        1715,
-        3119
+        1584,
+        2398
        ],
        [
-        1735,
-        3156
+        1606,
+        2639
        ],
        [
-        1757,
-        3186
+        1633,
+        2826
        ],
        [
-        1783,
-        3209
+        1648,
+        2903
        ],
        [
-        1811,
-        3220
+        1668,
+        2986
        ],
        [
-        1843,
-        3223
+        1692,
+        3063
        ],
        [
-        1891,
-        3219
+        1710,
+        3108
+       ],
+       [
+        1731,
+        3149
+       ],
+       [
+        1753,
+        3181
+       ],
+       [
+        1775,
+        3203
+       ],
+       [
+        1800,
+        3217
+       ],
+       [
+        1825,
+        3222
+       ],
+       [
+        1860,
+        3222
+       ],
+       [
+        1897,
+        3218
        ],
        [
         1955,
         3206
        ],
        [
-        1915,
+        1914,
         3211
        ],
        [
@@ -7722,64 +7369,68 @@
         3211
        ],
        [
-        1860,
-        3207
+        1863,
+        3208
        ],
        [
-        1849,
-        3195
+        1852,
+        3200
+       ],
+       [
+        1848,
+        3192
        ],
        [
         1843,
-        3160
+        3158
        ],
        [
-        1844,
-        3054
+        1845,
+        3031
        ],
        [
-        1860,
-        2758
+        1859,
+        2762
        ],
        [
-        1866,
-        2737
+        1863,
+        2734
        ],
        [
         1863,
         2685
        ],
        [
-        1888,
-        2155
+        1887,
+        2182
        ],
        [
         1905,
-        1581
+        1582
        ],
        [
         1912,
-        1063
+        1068
        ],
        [
         1911,
-        563
+        558
        ],
        [
         1905,
-        194
+        192
        ],
        [
         1901,
-        130
+        129
        ],
        [
-        1898,
-        118
+        1897,
+        116
        ],
        [
-        1891,
-        109
+        1890,
+        108
        ],
        [
         1849,
@@ -7817,10 +7468,10 @@
      "sub_solar_lat": -1.351,
      "sub_solar_lon": 95.237,
      "sun_altitude_median_deg": 16.1,
-     "share_of_disc": 0.2386,
+     "share_of_disc": 0.2385,
      "label_at": [
       2207.8,
-      1663.3
+      1663.4
      ],
      "outline": [
       [
@@ -7869,60 +7520,60 @@
         113
        ],
        [
-        1901,
-        124
+        1900,
+        120
        ],
        [
         1905,
-        168
+        167
        ],
        [
         1910,
-        397
+        394
        ],
        [
         1913,
-        693
+        686
        ],
        [
         1913,
-        1063
+        1068
        ],
        [
         1907,
-        1532
+        1534
        ],
        [
-        1889,
-        2155
+        1899,
+        1859
+       ],
+       [
+        1888,
+        2182
        ],
        [
         1864,
         2685
        ],
        [
-        1867,
-        2737
+        1864,
+        2734
        ],
        [
-        1861,
-        2758
+        1860,
+        2762
        ],
        [
-        1845,
-        3054
+        1846,
+        3031
        ],
        [
         1844,
-        3160
+        3158
        ],
        [
-        1848,
-        3189
-       ],
-       [
-        1852,
-        3199
+        1849,
+        3192
        ],
        [
         1857,
@@ -7933,24 +7584,28 @@
         3210
        ],
        [
-        1915,
+        1914,
         3210
        ],
        [
-        1963,
-        3204
+        1950,
+        3206
        ],
        [
-        2027,
-        3189
+        1999,
+        3196
        ],
        [
-        2142,
-        3153
+        2062,
+        3179
        ],
        [
-        2238,
-        3115
+        2139,
+        3154
+       ],
+       [
+        2231,
+        3118
        ],
        [
         2368,
@@ -7973,68 +7628,60 @@
         2909
        ],
        [
-        2493,
-        2773
+        2495,
+        2760
        ],
        [
-        2502,
-        2711
-       ],
-       [
-        2509,
-        2639
+        2510,
+        2627
        ],
        [
         2549,
-        2130
+        2129
        ],
        [
         2567,
-        1783
-       ],
-       [
-        2573,
-        1512
+        1782
        ],
        [
         2572,
-        1275
+        1585
+       ],
+       [
+        2572,
+        1279
        ],
        [
         2566,
-        1031
+        1033
        ],
        [
-        2549,
-        606
+        2550,
+        626
        ],
        [
-        2538,
-        510
+        2537,
+        505
        ],
        [
-        2522,
-        436
+        2523,
+        442
        ],
        [
         2516,
         392
        ],
        [
-        2507,
-        363
+        2505,
+        358
        ],
        [
-        2501,
-        350
+        2499,
+        347
        ],
        [
-        2491,
-        338
-       ],
-       [
-        2447,
-        303
+        2484,
+        332
        ],
        [
         2409,
@@ -8358,64 +8005,68 @@
      "sun_altitude_median_deg": 10.5,
      "share_of_disc": 0.0136,
      "label_at": [
-      386.7,
-      2116.1
+      392.0,
+      2120.6
      ],
      "outline": [
       [
        [
         3169,
-        1243
+        1240
        ],
        [
-        3148,
-        1274
+        3115,
+        1311
        ],
        [
-        3099,
-        1334
+        3098,
+        1330
        ],
        [
         3116,
-        1456
+        1450
        ],
        [
-        3143,
+        3138,
         1424
        ],
        [
-        3122,
-        1409
+        3116,
+        1410
        ],
        [
-        3189,
-        1322
+        3169,
+        1346
+       ],
+       [
+        3188,
+        1319
        ]
       ],
       [
        [
-        469,
-        630
+        470,
+        629
        ],
        [
-        443,
-        656
+        452,
+        646
        ],
        [
-        403,
-        703
+        407,
+        698
        ],
        [
-        336,
-        794
+        338,
+        791
        ],
        [
         285,
         875
        ],
        [
-        228,
-        982
+        227,
+        984
        ],
        [
         182,
@@ -8426,28 +8077,28 @@
         1192
        ],
        [
-        122,
-        1273
+        119,
+        1285
        ],
        [
-        101,
-        1368
+        100,
+        1373
        ],
        [
         85,
         1471
        ],
        [
-        76,
-        1573
+        75,
+        1594
        ],
        [
         74,
-        1693
+        1694
        ],
        [
-        79,
-        1790
+        81,
+        1812
        ],
        [
         93,
@@ -8462,20 +8113,20 @@
         2125
        ],
        [
-        176,
-        2218
+        179,
+        2226
        ],
        [
-        217,
-        2316
+        223,
+        2329
        ],
        [
-        264,
-        2410
+        270,
+        2421
        ],
        [
-        318,
-        2502
+        325,
+        2513
        ],
        [
         378,
@@ -8490,128 +8141,120 @@
         2737
        ],
        [
-        571,
-        2808
+        583,
+        2819
        ],
        [
-        670,
-        2893
+        632,
+        2862
        ],
        [
-        760,
-        2959
+        692,
+        2910
        ],
        [
-        845,
-        3013
+        784,
+        2975
+       ],
+       [
+        873,
+        3029
        ],
        [
         961,
         3075
        ],
        [
-        1042,
-        3111
+        1067,
+        3121
        ],
        [
-        1118,
-        3140
+        1166,
+        3156
        ],
        [
-        1235,
-        3176
+        1275,
+        3186
        ],
        [
-        1340,
-        3200
+        1399,
+        3210
        ],
        [
-        1447,
-        3216
+        1492,
+        3220
        ],
        [
-        1443,
-        3215
+        1452,
+        3205
        ],
        [
-        1430,
-        3202
+        1349,
+        3187
        ],
        [
-        1401,
-        3200
+        1239,
+        3159
        ],
        [
-        1387,
-        3194
+        1150,
+        3130
        ],
        [
-        1314,
-        3179
+        1068,
+        3098
        ],
        [
-        1203,
-        3148
+        965,
+        3050
        ],
        [
-        1115,
-        3117
+        878,
+        3002
        ],
        [
-        1027,
-        3080
+        789,
+        2945
        ],
        [
-        942,
-        3038
+        709,
+        2886
        ],
        [
-        850,
-        2985
+        625,
+        2815
        ],
        [
-        769,
-        2931
+        544,
+        2736
        ],
        [
-        689,
-        2870
+        476,
+        2660
        ],
        [
-        613,
-        2804
+        417,
+        2585
        ],
        [
-        528,
-        2719
+        361,
+        2504
        ],
        [
-        462,
-        2643
+        301,
+        2403
        ],
        [
-        401,
-        2563
+        258,
+        2318
        ],
        [
-        347,
-        2482
+        218,
+        2225
        ],
        [
-        294,
-        2390
-       ],
-       [
-        257,
-        2316
-       ],
-       [
-        213,
-        2212
-       ],
-       [
-        178,
-        2110
+        182,
+        2123
        ],
        [
         151,
@@ -8622,12 +8265,12 @@
         1922
        ],
        [
-        117,
-        1806
+        118,
+        1815
        ],
        [
         110,
-        1700
+        1699
        ],
        [
         110,
@@ -8642,40 +8285,36 @@
         1399
        ],
        [
-        150,
-        1291
+        148,
+        1300
        ],
        [
         173,
         1203
        ],
        [
-        208,
-        1097
+        204,
+        1108
        ],
        [
-        246,
-        1003
+        243,
+        1010
        ],
        [
-        285,
-        921
+        284,
+        923
        ],
        [
         331,
         837
        ],
        [
-        369,
-        775
+        401,
+        727
        ],
        [
-        410,
-        714
-       ],
-       [
-        460,
-        646
+        465,
+        639
        ]
       ]
      ]
@@ -8693,112 +8332,108 @@
      "sub_solar_lat": -1.381,
      "sub_solar_lon": 120.227,
      "sun_altitude_median_deg": 10.0,
-     "share_of_disc": 0.035,
+     "share_of_disc": 0.0351,
      "label_at": [
-      2636.8,
-      1658.4
+      2636.9,
+      1658.6
      ],
      "outline": [
       [
        [
         2550,
-        609
+        608
        ],
        [
-        2562,
-        891
+        2563,
+        920
        ],
        [
         2572,
-        1211
+        1213
        ],
        [
         2574,
-        1369
+        1374
        ],
        [
         2572,
-        1639
+        1638
        ],
        [
         2564,
-        1881
+        1880
        ],
        [
         2551,
-        2115
+        2114
        ],
        [
-        2527,
-        2435
+        2522,
+        2496
        ],
        [
         2503,
         2707
        ],
        [
-        2560,
-        2594
+        2559,
+        2597
        ],
        [
-        2609,
-        2476
+        2604,
+        2490
        ],
        [
-        2652,
-        2349
+        2649,
+        2360
        ],
        [
-        2689,
-        2212
+        2685,
+        2230
        ],
        [
-        2719,
-        2066
-       ],
-       [
-        2737,
-        1947
-       ],
-       [
-        2751,
-        1810
-       ],
-       [
-        2758,
-        1677
-       ],
-       [
-        2758,
-        1518
-       ],
-       [
-        2750,
-        1374
+        2715,
+        2090
        ],
        [
         2736,
-        1244
+        1957
        ],
        [
-        2714,
-        1108
+        2752,
+        1801
        ],
        [
-        2684,
-        973
+        2759,
+        1649
        ],
        [
-        2652,
-        861
+        2758,
+        1508
        ],
        [
-        2629,
-        793
+        2750,
+        1370
        ],
        [
-        2601,
-        720
+        2731,
+        1206
+       ],
+       [
+        2707,
+        1071
+       ],
+       [
+        2672,
+        927
+       ],
+       [
+        2634,
+        806
+       ],
+       [
+        2598,
+        712
        ]
       ]
      ]
@@ -8816,10 +8451,10 @@
      "sub_solar_lat": -1.395,
      "sub_solar_lon": 133.209,
      "sun_altitude_median_deg": 8.8,
-     "share_of_disc": 0.0406,
+     "share_of_disc": 0.0408,
      "label_at": [
-      2815.8,
-      1633.4
+      2815.5,
+      1633.7
      ],
      "outline": [
       [
@@ -8828,266 +8463,246 @@
         393
        ],
        [
-        2523,
-        436
+        2524,
+        442
        ],
        [
         2538,
-        507
+        508
        ],
        [
-        2570,
-        558
+        2571,
+        560
        ],
        [
-        2605,
-        620
+        2608,
+        626
        ],
        [
-        2663,
-        739
+        2646,
+        702
        ],
        [
-        2716,
-        873
+        2677,
+        772
        ],
        [
-        2742,
-        952
+        2705,
+        843
        ],
        [
-        2765,
-        1033
+        2735,
+        930
        ],
        [
-        2798,
-        1180
+        2770,
+        1053
        ],
        [
-        2822,
-        1338
+        2801,
+        1197
+       ],
+       [
+        2824,
+        1357
        ],
        [
         2835,
-        1498
+        1501
        ],
        [
         2837,
-        1666
+        1660
        ],
        [
-        2828,
-        1825
+        2829,
+        1812
        ],
        [
-        2809,
-        1979
+        2810,
+        1972
        ],
        [
-        2780,
-        2131
+        2783,
+        2117
        ],
        [
-        2740,
-        2283
+        2744,
+        2269
        ],
        [
-        2695,
-        2416
+        2715,
+        2360
        ],
        [
-        2668,
-        2484
+        2691,
+        2426
        ],
        [
-        2632,
-        2565
+        2637,
+        2554
        ],
        [
-        2593,
-        2643
+        2571,
+        2683
        ],
        [
-        2558,
-        2706
+        2537,
+        2741
        ],
        [
-        2514,
-        2778
-       ],
-       [
-        2486,
-        2819
+        2485,
+        2821
        ],
        [
         2468,
         2906
        ],
        [
-        2497,
-        2880
+        2490,
+        2887
        ],
        [
-        2560,
-        2815
+        2563,
+        2812
        ],
        [
-        2615,
-        2749
+        2613,
+        2752
        ],
        [
-        2650,
-        2702
+        2651,
+        2701
        ],
        [
-        2693,
-        2638
+        2699,
+        2629
        ],
        [
-        2736,
-        2566
+        2738,
+        2563
        ],
        [
-        2764,
-        2514
+        2801,
+        2438
        ],
        [
-        2807,
-        2424
+        2838,
+        2350
        ],
        [
-        2842,
-        2339
-       ],
-       [
-        2876,
-        2242
+        2875,
+        2246
        ],
        [
         2903,
-        2150
+        2151
        ],
        [
-        2928,
-        2045
+        2927,
+        2051
        ],
        [
         2947,
-        1941
+        1943
        ],
        [
-        2962,
-        1824
+        2961,
+        1836
        ],
        [
         2970,
-        1715
+        1721
        ],
        [
         2972,
-        1605
+        1610
        ],
        [
-        2974,
-        1604
-       ],
-       [
-        2984,
+        2977,
         1611
        ],
        [
         3115,
-        1457
+        1451
        ],
        [
-        3110,
-        1410
-       ],
-       [
-        3098,
-        1335
-       ],
-       [
-        3026,
-        1422
-       ],
-       [
-        3009,
-        1439
+        3097,
+        1331
        ],
        [
         2976,
-        1479
+        1472
        ],
        [
         2968,
-        1485
+        1478
        ],
        [
-        2963,
-        1415
+        2961,
+        1392
        ],
        [
-        2954,
-        1336
+        2949,
+        1299
        ],
        [
-        2939,
-        1241
+        2922,
+        1157
        ],
        [
-        2924,
-        1167
+        2906,
+        1092
        ],
        [
-        2903,
-        1082
+        2880,
+        1003
        ],
        [
-        2881,
-        1007
+        2832,
+        871
        ],
        [
-        2855,
-        931
+        2806,
+        811
        ],
        [
-        2828,
-        862
+        2772,
+        741
        ],
        [
-        2796,
-        790
+        2737,
+        677
        ],
        [
-        2766,
-        730
+        2699,
+        615
        ],
        [
-        2700,
-        617
+        2655,
+        551
        ],
        [
-        2659,
-        557
+        2610,
+        493
        ],
        [
-        2613,
-        497
-       ],
-       [
-        2570,
-        447
+        2563,
+        439
        ]
       ],
       [
        [
-        2172,
+        2164,
         149
        ],
        [
-        2184,
-        165
+        2169,
+        149
+       ],
+       [
+        2179,
+        162
        ],
        [
         2204,
@@ -9198,8 +8813,8 @@
         388
        ],
        [
-        2682,
-        464
+        2675,
+        458
        ],
        [
         2772,
@@ -9348,14 +8963,6 @@
        [
         2656,
         422
-       ],
-       [
-        2640,
-        406
-       ],
-       [
-        2636,
-        406
        ],
        [
         2620,
@@ -9550,14 +9157,6 @@
         174
        ],
        [
-        2236,
-        170
-       ],
-       [
-        2232,
-        170
-       ],
-       [
         2228,
         166
        ],
@@ -9584,6 +9183,18 @@
        [
         2184,
         150
+       ],
+       [
+        2176,
+        150
+       ],
+       [
+        2172,
+        146
+       ],
+       [
+        2167,
+        146
        ]
       ]
      ]
@@ -9604,11 +9215,11 @@
     "source": "composite: orthographic at the mean libration"
    },
    "lighting": "waning",
-   "made_local": "2026-12-18 23:52",
-   "image": "images/journal/composite_2026-12-19T07-52_fee575f1.jpg",
-   "thumb": "images/journal/thumbs/composite_2026-12-19T07-52_fee575f1.jpg",
-   "full": "images/journal/full/composite_2026-12-19T07-52_fee575f1.jpg",
-   "full_bytes": 1760496,
+   "made_local": "2026-12-19 10:55",
+   "image": "images/journal/composite_2026-12-19T18-55_cd06d03f.jpg",
+   "thumb": "images/journal/thumbs/composite_2026-12-19T18-55_cd06d03f.jpg",
+   "full": "images/journal/full/composite_2026-12-19T18-55_cd06d03f.jpg",
+   "full_bytes": 1768839,
    "width": 3296,
    "height": 3296,
    "disc": {
@@ -9630,11 +9241,11 @@
      "colongitude_deg": 86.57,
      "sub_solar_lat": -1.521,
      "sub_solar_lon": 3.433,
-     "sun_altitude_median_deg": 51.5,
-     "share_of_disc": 0.77,
+     "sun_altitude_median_deg": 51.4,
+     "share_of_disc": 0.7716,
      "label_at": [
-      1391.3,
-      1666.8
+      1393.4,
+      1667.9
      ],
      "outline": [
       [
@@ -9643,27 +9254,19 @@
         189
        ],
        [
-        2318,
-        236
+        2311,
+        232
        ],
        [
-        2328,
+        2324,
         245
        ],
        [
-        2340,
+        2336,
         249
        ],
        [
         2348,
-        257
-       ],
-       [
-        2352,
-        257
-       ],
-       [
-        2356,
         261
        ],
        [
@@ -9671,376 +9274,356 @@
         261
        ],
        [
-        2441,
-        314
+        2386,
+        277
        ],
        [
-        2486,
-        347
+        2470,
+        335
        ],
        [
-        2500,
+        2496,
         361
        ],
        [
-        2504,
-        361
+        2508,
+        365
        ],
        [
-        2518,
-        372
+        2536,
+        397
        ],
        [
-        2540,
+        2543,
         393
        ],
        [
-        2547,
-        396
+        2615,
+        457
        ],
        [
-        2599,
-        442
+        2666,
+        508
        ],
        [
-        2668,
-        510
+        2666,
+        523
+       ],
+       [
+        2674,
+        531
        ],
        [
         2678,
-        535
-       ],
-       [
-        2686,
         543
        ],
        [
-        2686,
-        547
-       ],
-       [
         2702,
-        563
+        571
        ],
        [
         2706,
-        575
+        583
        ],
        [
-        2728,
+        2720,
+        597
+       ],
+       [
+        2724,
         597
        ],
        [
         2732,
-        597
+        605
+       ],
+       [
+        2736,
+        605
        ],
        [
         2744,
-        609
+        613
        ],
        [
         2748,
-        609
+        613
        ],
        [
-        2770,
+        2762,
+        627
+       ],
+       [
+        2762,
         631
        ],
        [
         2770,
-        635
+        639
        ],
        [
-        2778,
+        2770,
         643
        ],
        [
-        2778,
-        659
+        2774,
+        647
        ],
        [
-        2782,
+        2774,
         663
        ],
        [
-        2782,
+        2778,
+        667
+       ],
+       [
+        2778,
         671
        ],
        [
-        2800,
-        689
-       ],
-       [
-        2804,
-        689
+        2814,
+        707
        ],
        [
         2814,
-        699
+        715
        ],
        [
-        2814,
-        703
+        2822,
+        727
        ],
        [
-        2826,
-        723
+        2822,
+        747
        ],
        [
-        2826,
-        743
+        2830,
+        755
        ],
        [
-        2838,
+        2830,
         763
        ],
        [
-        2838,
-        775
+        2834,
+        767
        ],
        [
-        2842,
+        2834,
         779
        ],
        [
-        2842,
-        787
-       ],
-       [
-        2846,
-        791
-       ],
-       [
-        2846,
-        799
-       ],
-       [
-        2850,
-        803
-       ],
-       [
-        2850,
-        807
-       ],
-       [
-        2858,
-        815
-       ],
-       [
-        2858,
-        819
+        2866,
+        835
        ],
        [
         2872,
-        833
+        837
        ],
        [
-        2876,
-        833
-       ],
-       [
-        2902,
+        2894,
         859
        ],
        [
-        2902,
-        875
+        2894,
+        867
        ],
        [
-        2906,
+        2898,
+        871
+       ],
+       [
+        2898,
         879
        ],
        [
-        2906,
+        2902,
         883
        ],
        [
-        2924,
+        2902,
+        887
+       ],
+       [
+        2916,
         901
        ],
        [
-        2931,
+        2936,
         901
        ],
        [
-        2935,
-        897
+        2946,
+        911
        ],
        [
-        2939,
-        897
+        2946,
+        919
        ],
        [
-        2942,
-        900
+        2956,
+        929
        ],
        [
-        2964,
-        946
-       ],
-       [
-        2964,
-        950
-       ],
-       [
-        2960,
-        954
+        2963,
+        947
        ],
        [
         2956,
         954
        ],
        [
-        2942,
+        2952,
+        954
+       ],
+       [
+        2938,
         968
        ],
        [
-        2942,
-        971
+        2938,
+        975
        ],
        [
-        2956,
-        985
+        2952,
+        989
        ],
        [
-        2967,
-        985
+        2963,
+        989
        ],
        [
-        2974,
-        979
+        2970,
+        983
        ],
        [
-        2985,
-        992
-       ],
-       [
-        2992,
-        1009
-       ],
-       [
-        2990,
-        1012
-       ],
-       [
-        2990,
-        1044
+        2976,
+        989
        ],
        [
         2980,
-        1054
+        989
        ],
        [
-        2975,
-        1054
+        2988,
+        999
        ],
        [
-        2969,
+        2991,
+        1007
+       ],
+       [
+        2986,
+        1012
+       ],
+       [
+        2986,
+        1036
+       ],
+       [
+        2982,
+        1040
+       ],
+       [
+        2982,
         1048
        ],
        [
-        2990,
-        1102
+        2973,
+        1058
+       ],
+       [
+        2997,
+        1122
        ],
        [
         3016,
         1181
        ],
        [
-        3037,
-        1257
+        3036,
+        1253
        ],
        [
-        3049,
-        1312
-       ],
-       [
-        3049,
-        1307
-       ],
-       [
-        3053,
+        3047,
         1303
        ],
        [
-        3053,
-        1284
+        3049,
+        1303
        ],
        [
         3049,
+        1292
+       ],
+       [
+        3045,
+        1288
+       ],
+       [
+        3045,
         1280
        ],
        [
-        3049,
-        1272
-       ],
-       [
-        3045,
-        1268
-       ],
-       [
-        3045,
-        1259
-       ],
-       [
-        3055,
-        1249
-       ],
-       [
-        3064,
-        1249
-       ],
-       [
-        3074,
-        1259
-       ],
-       [
-        3074,
-        1271
-       ],
-       [
-        3078,
+        3041,
         1276
        ],
        [
-        3078,
-        1287
+        3041,
+        1259
        ],
        [
-        3081,
-        1290
+        3051,
+        1249
        ],
        [
-        3083,
-        1303
+        3066,
+        1263
        ],
        [
-        3074,
-        1312
-       ],
-       [
-        3074,
-        1320
+        3066,
+        1267
        ],
        [
         3070,
-        1324
+        1271
        ],
        [
         3070,
-        1339
+        1283
        ],
        [
         3082,
-        1353
+        1295
        ],
        [
-        3147,
-        1274
+        3066,
+        1312
        ],
        [
-        3167,
-        1247
+        3066,
+        1328
+       ],
+       [
+        3062,
+        1332
+       ],
+       [
+        3062,
+        1339
+       ],
+       [
+        3074,
+        1351
+       ],
+       [
+        3074,
+        1357
+       ],
+       [
+        3114,
+        1311
        ],
        [
         3173,
@@ -10497,452 +10080,472 @@
         1429
        ],
        [
-        3194,
-        1316
+        3193,
+        1313
        ],
        [
-        3123,
-        1409
+        3170,
+        1346
        ],
        [
-        3144,
+        3117,
+        1410
+       ],
+       [
+        3139,
         1424
        ],
        [
         3079,
-        1501
-       ],
-       [
-        3080,
-        1513
-       ],
-       [
-        3082,
-        1515
+        1495
        ],
        [
         3087,
-        1614
+        1613
        ],
        [
         3087,
-        1717
+        1713
        ],
        [
-        3091,
-        1717
-       ],
-       [
-        3109,
+        3101,
         1699
        ],
        [
-        3118,
+        3110,
         1708
        ],
        [
-        3114,
-        1712
+        3102,
+        1720
        ],
        [
-        3106,
-        1732
+        3102,
+        1728
        ],
        [
-        3085,
-        1752
+        3086,
+        1744
        ],
        [
-        3083,
-        1798
+        3081,
+        1822
        ],
        [
-        3078,
-        1843
+        3074,
+        1879
        ],
        [
-        3078,
-        1863
-       ],
-       [
-        3082,
-        1867
-       ],
-       [
-        3082,
-        1896
-       ],
-       [
-        3078,
+        3074,
         1900
        ],
        [
-        3078,
-        1915
+        3071,
+        1903
        ],
        [
-        3080,
-        1918
+        3061,
+        1965
        ],
        [
-        3070,
-        1928
-       ],
-       [
-        3070,
-        1932
-       ],
-       [
-        3066,
-        1936
-       ],
-       [
-        3062,
-        1959
-       ],
-       [
-        3082,
+        3074,
         1979
        ],
        [
-        3082,
+        3074,
         1992
        ],
        [
-        3058,
+        3051,
         2016
        ],
        [
-        3058,
-        2019
+        3051,
+        2020
        ],
        [
-        3070,
+        3062,
         2031
        ],
        [
-        3070,
-        2047
+        3062,
+        2035
        ],
        [
-        3074,
-        2051
+        3066,
+        2039
        ],
        [
-        3074,
-        2060
-       ],
-       [
-        3070,
+        3066,
         2064
        ],
        [
-        3070,
+        3062,
         2068
        ],
        [
-        3038,
-        2096
+        3062,
+        2072
        ],
        [
-        3038,
+        3052,
+        2082
+       ],
+       [
+        3048,
+        2082
+       ],
+       [
+        3031,
+        2100
+       ],
+       [
+        3030,
         2112
        ],
        [
-        3034,
-        2116
+        3026,
+        2119
        ],
        [
-        3034,
-        2124
-       ],
-       [
-        3030,
+        3026,
         2128
        ],
        [
-        3030,
+        3022,
+        2133
+       ],
+       [
+        3022,
         2144
        ],
        [
-        3018,
-        2156
-       ],
-       [
-        3018,
-        2168
-       ],
-       [
-        3006,
-        2185
+        3017,
+        2150
        ],
        [
         2992,
         2229
        ],
        [
-        2970,
-        2285
+        2962,
+        2305
        ],
        [
-        2970,
-        2308
-       ],
-       [
-        2966,
+        2962,
         2312
        ],
        [
-        2966,
+        2958,
+        2316
+       ],
+       [
+        2958,
         2328
        ],
        [
-        2962,
+        2954,
         2332
        ],
        [
-        2962,
+        2954,
         2356
        ],
        [
-        2958,
+        2950,
         2360
        ],
        [
-        2958,
+        2950,
         2376
        ],
        [
-        2954,
+        2946,
         2380
        ],
        [
-        2954,
+        2946,
         2384
        ],
        [
-        2950,
+        2942,
         2388
        ],
        [
-        2942,
+        2934,
         2408
        ],
        [
-        2918,
+        2910,
         2432
        ],
        [
-        2918,
+        2910,
         2436
        ],
        [
-        2910,
+        2902,
         2444
        ],
        [
-        2910,
+        2902,
+        2471
+       ],
+       [
+        2906,
         2475
        ],
        [
-        2914,
-        2479
+        2906,
+        2484
        ],
        [
-        2907,
-        2491
+        2902,
+        2488
        ],
        [
-        2890,
-        2508
+        2902,
+        2492
        ],
        [
-        2890,
-        2512
+        2876,
+        2518
        ],
        [
-        2864,
-        2534
+        2872,
+        2518
        ],
        [
         2860,
-        2534
+        2530
        ],
        [
-        2846,
+        2856,
+        2530
+       ],
+       [
+        2842,
+        2544
+       ],
+       [
+        2842,
         2548
        ],
        [
-        2846,
+        2838,
+        2552
+       ],
+       [
+        2838,
         2572
        ],
        [
-        2826,
+        2818,
         2592
        ],
        [
-        2826,
-        2600
-       ],
-       [
-        2798,
-        2628
+        2814,
+        2604
        ],
        [
         2790,
+        2628
+       ],
+       [
+        2782,
         2648
        ],
        [
-        2770,
+        2762,
         2668
        ],
        [
-        2770,
-        2676
-       ],
-       [
-        2766,
+        2762,
         2680
        ],
        [
-        2766,
-        2684
-       ],
-       [
-        2742,
+        2734,
         2708
        ],
        [
-        2742,
+        2734,
         2720
        ],
        [
-        2738,
+        2730,
         2724
        ],
        [
-        2738,
-        2728
-       ],
-       [
-        2730,
-        2742
-       ],
-       [
-        2719,
-        2754
+        2726,
+        2736
        ],
        [
         2708,
         2754
        ],
        [
-        2694,
+        2700,
+        2754
+       ],
+       [
+        2686,
         2768
        ],
        [
-        2694,
+        2686,
         2780
        ],
        [
-        2690,
-        2787
+        2678,
+        2792
        ],
        [
-        2660,
-        2818
+        2678,
+        2799
        ],
        [
-        2656,
-        2818
+        2664,
+        2814
        ],
        [
-        2628,
-        2846
+        2652,
+        2814
        ],
        [
         2624,
-        2846
+        2842
        ],
        [
-        2602,
+        2620,
+        2842
+       ],
+       [
+        2594,
         2868
        ],
        [
-        2602,
+        2594,
         2872
        ],
        [
-        2588,
-        2886
-       ],
-       [
-        2584,
-        2886
-       ],
-       [
         2580,
-        2890
+        2886
        ],
        [
         2568,
-        2890
+        2886
        ],
        [
         2564,
-        2894
+        2890
        ],
        [
-        2560,
-        2894
+        2556,
+        2890
        ],
        [
-        2526,
-        2928
+        2548,
+        2898
        ],
        [
-        2526,
+        2544,
+        2898
+       ],
+       [
+        2522,
+        2920
+       ],
+       [
+        2518,
         2932
        ],
        [
-        2512,
-        2946
-       ],
-       [
-        2508,
-        2946
-       ],
-       [
         2504,
-        2950
+        2946
        ],
        [
-        2500,
-        2950
+        2496,
+        2946
        ],
        [
         2492,
-        2958
+        2950
        ],
        [
         2488,
-        2958
+        2950
        ],
        [
-        2466,
+        2458,
         2980
        ],
        [
-        2464,
-        2985
+        2459,
+        2988
        ],
        [
         2397,
         3030
        ],
        [
-        2335,
-        3067
+        2390,
+        3034
+       ],
+       [
+        2384,
+        3034
+       ],
+       [
+        2376,
+        3042
+       ],
+       [
+        2364,
+        3046
+       ],
+       [
+        2354,
+        3056
+       ],
+       [
+        2329,
+        3070
+       ],
+       [
+        2316,
+        3070
+       ],
+       [
+        2308,
+        3078
+       ],
+       [
+        2304,
+        3078
+       ],
+       [
+        2296,
+        3086
+       ],
+       [
+        2288,
+        3086
+       ],
+       [
+        2268,
+        3102
+       ],
+       [
+        2264,
+        3102
+       ],
+       [
+        2260,
+        3106
+       ],
+       [
+        2252,
+        3106
        ],
        [
         2242,
@@ -10951,6 +10554,14 @@
        [
         2151,
         3154
+       ],
+       [
+        2144,
+        3154
+       ],
+       [
+        2138,
+        3159
        ],
        [
         2056,
@@ -11077,16 +10688,8 @@
         2961
        ],
        [
-        721,
-        2940
-       ],
-       [
-        721,
+        717,
         2936
-       ],
-       [
-        713,
-        2928
        ],
        [
         713,
@@ -11101,44 +10704,40 @@
         2912
        ],
        [
-        693,
+        697,
+        2904
+       ],
+       [
+        697,
         2900
        ],
        [
-        693,
-        2896
+        689,
+        2892
        ],
        [
-        677,
-        2876
+        689,
+        2888
        ],
        [
-        677,
-        2872
-       ],
-       [
-        673,
-        2868
-       ],
-       [
-        673,
-        2864
-       ],
-       [
-        664,
-        2849
-       ],
-       [
-        663,
-        2843
+        674,
+        2869
        ],
        [
         666,
-        2839
+        2850
        ],
        [
-        679,
-        2842
+        667,
+        2841
+       ],
+       [
+        672,
+        2840
+       ],
+       [
+        686,
+        2846
        ],
        [
         763,
@@ -11429,6 +11028,14 @@
         245
        ],
        [
+        1251,
+        237
+       ],
+       [
+        1255,
+        237
+       ],
+       [
         1271,
         221
        ],
@@ -11453,12 +11060,12 @@
         205
        ],
        [
-        1307,
-        197
+        1335,
+        173
        ],
        [
-        1311,
-        197
+        1339,
+        173
        ],
        [
         1347,
@@ -11469,23 +11076,15 @@
         165
        ],
        [
-        1363,
-        153
+        1371,
+        145
        ],
        [
-        1367,
-        153
+        1375,
+        145
        ],
        [
-        1403,
-        117
-       ],
-       [
-        1407,
-        117
-       ],
-       [
-        1431,
+        1427,
         93
        ],
        [
@@ -11544,430 +11143,494 @@
      "sub_solar_lat": -1.506,
      "sub_solar_lon": -21.302,
      "sun_altitude_median_deg": 7.8,
-     "share_of_disc": 0.0065,
+     "share_of_disc": 0.0072,
      "label_at": [
-      3019.9,
-      1671.4
+      3030.0,
+      1643.1
      ],
      "outline": [
       [
        [
-        2924,
-        1558
+        3091,
+        1338
        ],
        [
-        2919,
-        1564
+        3074,
+        1358
        ],
        [
-        2932,
-        1574
+        3078,
+        1363
        ],
        [
-        2934,
-        1687
+        3078,
+        1380
        ],
        [
-        2936,
-        1689
+        3066,
+        1400
        ],
        [
-        2943,
-        1689
+        3066,
+        1411
        ],
        [
-        2955,
-        1677
+        3082,
+        1427
        ],
        [
-        2964,
-        1677
+        3082,
+        1431
        ],
        [
-        2968,
-        1681
+        3086,
+        1435
        ],
        [
-        2972,
-        1681
+        3086,
+        1456
+       ],
+       [
+        3082,
+        1460
+       ],
+       [
+        3082,
+        1464
+       ],
+       [
+        3070,
+        1476
+       ],
+       [
+        3070,
+        1507
+       ],
+       [
+        3074,
+        1511
+       ],
+       [
+        3074,
+        1552
+       ],
+       [
+        3070,
+        1556
+       ],
+       [
+        3066,
+        1567
+       ],
+       [
+        3078,
+        1587
+       ],
+       [
+        3078,
+        1592
+       ],
+       [
+        3070,
+        1600
+       ],
+       [
+        3063,
+        1594
+       ],
+       [
+        3060,
+        1594
+       ],
+       [
+        3041,
+        1612
+       ],
+       [
+        3033,
+        1604
+       ],
+       [
+        3033,
+        1600
+       ],
+       [
+        3011,
+        1578
        ],
        [
         2996,
-        1705
+        1578
        ],
        [
-        3000,
-        1705
+        2984,
+        1590
        ],
        [
-        3026,
-        1731
+        2977,
+        1592
        ],
        [
-        3026,
+        2971,
+        1590
+       ],
+       [
+        2947,
+        1566
+       ],
+       [
+        2943,
+        1566
+       ],
+       [
+        2931,
+        1558
+       ],
+       [
+        2920,
+        1558
+       ],
+       [
+        2913,
+        1565
+       ],
+       [
+        2932,
+        1579
+       ],
+       [
+        2934,
+        1690
+       ],
+       [
+        2947,
+        1677
+       ],
+       [
+        2956,
+        1677
+       ],
+       [
+        2960,
+        1681
+       ],
+       [
+        2964,
+        1681
+       ],
+       [
+        3022,
         1735
        ],
        [
-        3030,
-        1739
-       ],
-       [
-        3030,
+        3022,
         1772
        ],
        [
-        3026,
-        1776
+        3014,
+        1784
        ],
        [
-        3026,
-        1780
-       ],
-       [
-        3018,
-        1788
-       ],
-       [
-        3018,
+        3014,
         1791
+       ],
+       [
+        3028,
+        1805
        ],
        [
         3032,
         1805
        ],
        [
-        3038,
-        1803
-       ],
-       [
-        3074,
+        3066,
         1839
        ],
        [
-        3074,
+        3066,
         1843
        ],
        [
-        3077,
-        1846
-       ],
-       [
-        3084,
-        1751
-       ],
-       [
-        3073,
-        1740
-       ],
-       [
-        3073,
-        1724
-       ],
-       [
-        3061,
-        1711
+        3070,
+        1847
        ],
        [
         3070,
-        1703
+        1859
        ],
        [
-        3086,
+        3074,
+        1863
+       ],
+       [
+        3074,
+        1878
+       ],
+       [
+        3085,
+        1745
+       ],
+       [
+        3077,
+        1752
+       ],
+       [
+        3069,
+        1744
+       ],
+       [
+        3069,
+        1732
+       ],
+       [
+        3059,
+        1717
+       ],
+       [
+        3065,
+        1711
+       ],
+       [
+        3072,
+        1713
+       ],
+       [
+        3076,
+        1717
+       ],
+       [
+        3083,
         1717
        ],
        [
         3086,
-        1614
+        1714
        ],
        [
-        3082,
-        1541
+        3086,
+        1613
        ],
        [
-        3082,
-        1548
+        3078,
+        1495
        ],
        [
-        3074,
-        1560
+        3109,
+        1458
        ],
        [
-        3074,
-        1571
-       ],
-       [
-        3082,
-        1579
-       ],
-       [
-        3084,
-        1586
-       ],
-       [
-        3074,
-        1596
-       ],
-       [
-        3068,
-        1594
-       ],
-       [
-        3046,
-        1616
-       ],
-       [
-        3037,
-        1608
-       ],
-       [
-        3041,
-        1600
-       ],
-       [
-        3019,
-        1578
-       ],
-       [
-        3015,
-        1578
-       ],
-       [
-        3011,
-        1574
-       ],
-       [
-        3000,
-        1578
-       ],
-       [
-        2988,
-        1590
-       ],
-       [
-        2979,
-        1590
-       ],
-       [
-        2955,
-        1566
-       ],
-       [
-        2951,
-        1566
-       ],
-       [
-        2939,
-        1558
+        3103,
+        1407
        ]
       ],
       [
        [
-        2940,
-        1010
-       ],
-       [
-        2932,
+        2928,
         1018
        ],
        [
         2924,
-        1018
+        1022
        ],
        [
-        2910,
-        1032
+        2920,
+        1022
        ],
        [
-        2910,
-        1035
+        2906,
+        1036
        ],
        [
-        2914,
-        1039
+        2906,
+        1043
        ],
        [
-        2918,
-        1051
-       ],
-       [
-        2926,
-        1059
-       ],
-       [
-        2926,
+        2922,
         1063
        ],
        [
-        2930,
-        1067
+        2922,
+        1071
        ],
        [
-        2930,
+        2926,
         1075
        ],
        [
-        2934,
-        1079
-       ],
-       [
-        2934,
-        1104
+        2926,
+        1091
        ],
        [
         2930,
-        1108
-       ],
-       [
-        2930,
-        1124
+        1096
        ],
        [
         2926,
-        1128
+        1100
        ],
        [
         2926,
-        1139
+        1116
        ],
        [
-        2930,
-        1143
+        2922,
+        1120
        ],
        [
-        2930,
+        2922,
         1151
        ],
        [
-        2934,
+        2926,
         1155
        ],
        [
-        2934,
-        1179
+        2926,
+        1163
        ],
        [
-        2938,
-        1183
+        2930,
+        1167
        ],
        [
-        2938,
+        2930,
         1215
        ],
        [
-        2942,
+        2934,
         1219
        ],
        [
-        2942,
+        2934,
         1223
        ],
        [
-        2950,
+        2942,
         1231
        ],
        [
-        2950,
+        2942,
         1235
        ],
        [
-        2958,
+        2950,
         1247
        ],
        [
+        2950,
+        1259
+       ],
+       [
+        2954,
+        1263
+       ],
+       [
+        2954,
+        1291
+       ],
+       [
         2958,
-        1267
-       ],
-       [
-        2962,
-        1271
-       ],
-       [
-        2962,
-        1304
+        1295
        ],
        [
         2954,
-        1312
+        1300
        ],
        [
         2954,
-        1320
+        1308
        ],
        [
-        2950,
-        1324
+        2946,
+        1316
        ],
        [
-        2950,
+        2946,
+        1328
+       ],
+       [
+        2942,
+        1335
+       ],
+       [
+        2946,
         1339
        ],
        [
-        2968,
+        2946,
+        1343
+       ],
+       [
+        2960,
+        1357
+       ],
+       [
+        2971,
         1357
        ],
        [
         2975,
-        1357
+        1353
+       ],
+       [
+        2983,
+        1353
        ],
        [
         2987,
         1349
        ],
        [
-        3000,
-        1349
-       ],
-       [
-        3004,
+        2992,
         1353
        ],
        [
-        3015,
+        3011,
         1353
        ],
        [
-        3023,
-        1345
-       ],
-       [
-        3027,
-        1345
-       ],
-       [
-        3041,
-        1331
-       ],
-       [
-        3041,
+        3037,
         1327
        ],
        [
-        3049,
-        1313
+        3037,
+        1323
        ],
        [
-        3024,
-        1212
+        3041,
+        1319
        ],
        [
-        2989,
-        1102
+        3041,
+        1315
        ],
        [
-        2969,
-        1049
+        3047,
+        1305
        ],
        [
-        2957,
+        3038,
+        1265
+       ],
+       [
+        3011,
+        1168
+       ],
+       [
+        2973,
+        1059
+       ],
+       [
+        2953,
+        1040
+       ],
+       [
+        2953,
         1032
        ],
        [
-        2957,
-        1024
-       ],
-       [
-        2943,
-        1010
+        2939,
+        1018
        ]
       ]
      ]
@@ -11984,11 +11647,11 @@
      "colongitude_deg": 111.37,
      "sub_solar_lat": -1.506,
      "sub_solar_lon": -21.373,
-     "sun_altitude_median_deg": 19.4,
-     "share_of_disc": 0.2235,
+     "sun_altitude_median_deg": 19.5,
+     "share_of_disc": 0.2212,
      "label_at": [
-      2363.1,
-      1692.8
+      2357.7,
+      1691.2
      ],
      "outline": [
       [
@@ -12025,24 +11688,16 @@
         94
        ],
        [
-        1431,
+        1427,
         94
        ],
        [
-        1407,
-        118
+        1375,
+        146
        ],
        [
-        1403,
-        118
-       ],
-       [
-        1367,
-        154
-       ],
-       [
-        1363,
-        154
+        1371,
+        146
        ],
        [
         1351,
@@ -12053,12 +11708,20 @@
         166
        ],
        [
-        1311,
-        198
+        1339,
+        174
        ],
        [
-        1307,
-        198
+        1335,
+        174
+       ],
+       [
+        1319,
+        190
+       ],
+       [
+        1315,
+        190
        ],
        [
         1299,
@@ -12083,6 +11746,14 @@
        [
         1271,
         222
+       ],
+       [
+        1255,
+        238
+       ],
+       [
+        1251,
+        238
        ],
        [
         1243,
@@ -12337,76 +12008,68 @@
         3054
        ],
        [
-        1225,
-        3046
+        1243,
+        3048
        ],
        [
-        1147,
-        3034
+        1182,
+        3040
        ],
        [
-        1078,
-        3019
+        1099,
+        3024
        ],
        [
         1023,
         3004
        ],
        [
-        953,
-        2981
+        970,
+        2987
        ],
        [
-        873,
-        2949
+        906,
+        2963
        ],
        [
-        802,
-        2915
+        834,
+        2931
        ],
        [
-        749,
-        2886
+        763,
+        2894
        ],
        [
-        679,
+        678,
         2843
        ],
        [
-        666,
-        2840
-       ],
-       [
-        664,
-        2844
+        667,
+        2842
        ],
        [
         667,
-        2854
+        2850
        ],
        [
-        678,
-        2872
+        675,
+        2869
        ],
        [
-        678,
-        2876
-       ],
-       [
-        686,
-        2884
-       ],
-       [
-        686,
+        690,
         2888
        ],
        [
-        694,
-        2896
+        690,
+        2892
        ],
        [
-        694,
+        698,
         2900
+       ],
+       [
+        698,
+        2904
        ],
        [
         706,
@@ -12421,16 +12084,8 @@
         2924
        ],
        [
-        714,
-        2928
-       ],
-       [
-        722,
+        718,
         2936
-       ],
-       [
-        722,
-        2940
        ],
        [
         742,
@@ -12521,8 +12176,16 @@
         3117
        ],
        [
-        1079,
-        3137
+        1087,
+        3140
+       ],
+       [
+        1095,
+        3141
+       ],
+       [
+        1106,
+        3147
        ],
        [
         1165,
@@ -12557,1248 +12220,1280 @@
         3240
        ],
        [
-        1847,
-        3229
+        1802,
+        3234
        ],
        [
-        1932,
-        3216
+        1890,
+        3223
        ],
        [
         1996,
         3203
        ],
        [
-        2119,
-        3165
+        2056,
+        3186
        ],
        [
-        2181,
-        3141
+        2138,
+        3158
        ],
        [
-        2242,
-        3114
+        2144,
+        3153
        ],
        [
-        2304,
-        3083
+        2151,
+        3153
        ],
        [
-        2361,
-        3051
+        2244,
+        3113
        ],
        [
-        2464,
-        2984
+        2252,
+        3105
        ],
        [
-        2465,
+        2260,
+        3105
+       ],
+       [
+        2264,
+        3101
+       ],
+       [
+        2268,
+        3101
+       ],
+       [
+        2288,
+        3085
+       ],
+       [
+        2296,
+        3085
+       ],
+       [
+        2316,
+        3069
+       ],
+       [
+        2329,
+        3069
+       ],
+       [
+        2354,
+        3055
+       ],
+       [
+        2364,
+        3045
+       ],
+       [
+        2376,
+        3041
+       ],
+       [
+        2384,
+        3033
+       ],
+       [
+        2390,
+        3033
+       ],
+       [
+        2457,
+        2989
+       ],
+       [
+        2457,
         2980
        ],
        [
         2488,
-        2957
-       ],
-       [
-        2492,
-        2957
-       ],
-       [
-        2500,
         2949
        ],
        [
-        2512,
+        2492,
+        2949
+       ],
+       [
+        2496,
         2945
        ],
        [
-        2525,
+        2504,
+        2945
+       ],
+       [
+        2517,
         2932
        ],
        [
-        2525,
-        2928
+        2521,
+        2920
        ],
        [
-        2560,
-        2893
+        2544,
+        2897
+       ],
+       [
+        2548,
+        2897
+       ],
+       [
+        2556,
+        2889
        ],
        [
         2564,
-        2893
+        2889
        ],
        [
         2568,
-        2889
+        2885
        ],
        [
         2580,
-        2889
-       ],
-       [
-        2584,
         2885
        ],
        [
-        2588,
-        2885
-       ],
-       [
-        2601,
+        2593,
         2872
        ],
        [
-        2601,
+        2593,
         2868
        ],
        [
-        2624,
-        2845
+        2652,
+        2813
        ],
        [
-        2628,
-        2845
+        2664,
+        2813
        ],
        [
-        2656,
-        2817
+        2677,
+        2799
        ],
        [
-        2660,
-        2817
+        2677,
+        2792
        ],
        [
-        2689,
-        2787
-       ],
-       [
-        2693,
+        2685,
         2780
        ],
        [
-        2693,
+        2685,
         2768
+       ],
+       [
+        2700,
+        2753
        ],
        [
         2708,
         2753
        ],
        [
-        2719,
-        2753
+        2725,
+        2736
        ],
        [
-        2726,
-        2746
+        2725,
+        2732
        ],
        [
-        2741,
+        2733,
         2720
        ],
        [
-        2741,
+        2733,
         2708
        ],
        [
-        2765,
-        2684
-       ],
-       [
-        2765,
+        2761,
         2680
        ],
        [
-        2769,
-        2676
-       ],
-       [
-        2769,
+        2761,
         2668
        ],
        [
-        2789,
+        2781,
         2648
        ],
        [
-        2797,
+        2789,
         2628
        ],
        [
-        2825,
-        2600
+        2813,
+        2604
        ],
        [
-        2825,
+        2817,
         2592
        ],
        [
-        2845,
+        2837,
         2572
        ],
        [
-        2845,
+        2837,
+        2552
+       ],
+       [
+        2841,
         2548
        ],
        [
+        2841,
+        2544
+       ],
+       [
+        2856,
+        2529
+       ],
+       [
         2860,
-        2533
+        2529
        ],
        [
-        2864,
-        2533
+        2872,
+        2517
        ],
        [
-        2889,
-        2512
+        2876,
+        2517
        ],
        [
-        2889,
-        2508
+        2901,
+        2492
        ],
        [
-        2906,
-        2491
+        2901,
+        2488
        ],
        [
-        2913,
-        2479
+        2905,
+        2484
        ],
        [
-        2909,
+        2905,
         2475
        ],
        [
-        2909,
+        2901,
+        2471
+       ],
+       [
+        2901,
         2444
        ],
        [
-        2917,
+        2909,
         2436
        ],
        [
-        2917,
+        2909,
         2432
        ],
        [
-        2941,
+        2933,
         2408
        ],
        [
-        2941,
+        2933,
         2404
        ],
        [
-        2957,
+        2949,
         2376
        ],
        [
-        2957,
+        2949,
         2360
        ],
        [
-        2961,
+        2953,
         2356
        ],
        [
-        2961,
+        2953,
         2332
        ],
        [
-        2965,
+        2957,
         2328
        ],
        [
-        2965,
+        2957,
+        2316
+       ],
+       [
+        2961,
         2312
        ],
        [
-        2969,
-        2308
-       ],
-       [
-        2969,
-        2252
-       ],
-       [
-        2973,
+        2961,
         2248
        ],
        [
-        2973,
+        2965,
+        2244
+       ],
+       [
+        2965,
         2236
        ],
        [
-        2977,
+        2969,
         2232
        ],
        [
-        2977,
+        2969,
         2220
        ],
        [
-        2981,
+        2973,
         2216
        ],
        [
-        2985,
-        2204
+        2973,
+        2208
        ],
        [
-        3013,
+        3005,
         2176
        ],
        [
-        3013,
+        3005,
         2172
        ],
        [
-        3017,
+        3009,
         2168
        ],
        [
-        3017,
+        3009,
         2156
        ],
        [
-        3029,
+        3021,
         2144
        ],
        [
-        3029,
+        3021,
+        2132
+       ],
+       [
+        3025,
         2128
        ],
        [
-        3033,
-        2124
-       ],
-       [
-        3033,
+        3025,
         2116
        ],
        [
-        3037,
+        3029,
         2112
        ],
        [
-        3037,
-        2096
+        3029,
+        2100
+       ],
+       [
+        3048,
+        2081
        ],
        [
         3052,
         2081
        ],
        [
-        3056,
-        2081
+        3061,
+        2072
        ],
        [
-        3069,
+        3061,
         2068
        ],
        [
-        3069,
+        3065,
         2064
        ],
        [
-        3073,
-        2060
+        3065,
+        2039
        ],
        [
-        3073,
-        2051
+        3061,
+        2035
        ],
        [
-        3069,
-        2047
-       ],
-       [
-        3069,
+        3061,
         2031
        ],
        [
-        3057,
+        3049,
         2019
        ],
        [
-        3057,
+        3049,
         2016
        ],
        [
-        3081,
+        3073,
         1992
        ],
        [
-        3081,
+        3073,
         1979
        ],
        [
-        3057,
+        3049,
         1955
        ],
        [
-        3057,
+        3049,
+        1952
+       ],
+       [
+        3053,
         1948
        ],
        [
-        3065,
-        1940
+        3053,
+        1944
        ],
        [
         3069,
-        1928
+        1916
        ],
        [
-        3079,
-        1918
+        3069,
+        1904
        ],
        [
-        3077,
-        1915
-       ],
-       [
-        3077,
+        3073,
         1900
        ],
        [
-        3081,
-        1896
-       ],
-       [
-        3081,
-        1867
-       ],
-       [
-        3077,
+        3073,
         1863
        ],
        [
-        3077,
+        3069,
+        1859
+       ],
+       [
+        3069,
         1847
        ],
        [
-        3073,
+        3065,
         1843
        ],
        [
-        3073,
+        3065,
         1839
-       ],
-       [
-        3038,
-        1804
        ],
        [
         3032,
         1806
        ],
        [
-        3017,
+        3028,
+        1806
+       ],
+       [
+        3013,
         1791
        ],
        [
-        3017,
-        1788
+        3013,
+        1784
        ],
        [
-        3025,
-        1780
-       ],
-       [
-        3025,
-        1776
-       ],
-       [
-        3029,
+        3021,
         1772
        ],
        [
-        3029,
-        1739
-       ],
-       [
-        3025,
+        3021,
         1735
        ],
        [
-        3025,
-        1731
-       ],
-       [
-        2972,
-        1682
-       ],
-       [
-        2968,
-        1682
-       ],
-       [
         2964,
+        1682
+       ],
+       [
+        2960,
+        1682
+       ],
+       [
+        2956,
         1678
        ],
        [
-        2955,
+        2947,
         1678
        ],
        [
-        2943,
-        1690
+        2931,
+        1694
        ],
        [
-        2936,
-        1690
+        2928,
+        1694
        ],
        [
-        2921,
-        1675
+        2913,
+        1679
        ],
        [
-        2921,
+        2913,
+        1648
+       ],
+       [
+        2917,
         1644
        ],
        [
-        2925,
-        1640
-       ],
-       [
-        2925,
+        2917,
         1619
        ],
        [
-        2921,
+        2913,
         1615
        ],
        [
-        2921,
+        2913,
         1607
        ],
        [
-        2901,
+        2893,
         1587
        ],
        [
-        2901,
+        2893,
         1580
        ],
        [
-        2924,
-        1557
-       ],
-       [
-        2939,
-        1557
-       ],
-       [
-        2943,
-        1561
-       ],
-       [
-        2955,
+        2908,
         1565
        ],
        [
-        2979,
+        2912,
+        1565
+       ],
+       [
+        2920,
+        1557
+       ],
+       [
+        2931,
+        1557
+       ],
+       [
+        2935,
+        1561
+       ],
+       [
+        2947,
+        1565
+       ],
+       [
+        2971,
         1589
        ],
        [
-        2988,
+        2977,
+        1591
+       ],
+       [
+        2984,
         1589
        ],
        [
-        3000,
+        2996,
         1577
        ],
        [
-        3004,
+        3011,
         1577
        ],
        [
-        3008,
-        1573
-       ],
-       [
-        3019,
-        1577
-       ],
-       [
-        3042,
+        3034,
         1600
        ],
        [
-        3038,
-        1608
+        3034,
+        1604
        ],
        [
-        3045,
-        1615
+        3041,
+        1611
        ],
        [
-        3068,
+        3060,
         1593
        ],
        [
-        3074,
-        1595
+        3063,
+        1593
        ],
        [
-        3083,
-        1585
-       ],
-       [
-        3081,
-        1579
-       ],
-       [
-        3073,
-        1571
-       ],
-       [
-        3073,
-        1560
-       ],
-       [
-        3081,
-        1548
-       ],
-       [
-        3081,
-        1515
+        3070,
+        1599
        ],
        [
         3077,
+        1592
+       ],
+       [
+        3077,
+        1587
+       ],
+       [
+        3065,
+        1567
+       ],
+       [
+        3069,
+        1556
+       ],
+       [
+        3073,
+        1552
+       ],
+       [
+        3073,
         1511
        ],
        [
-        3077,
-        1491
+        3069,
+        1507
        ],
        [
-        3073,
-        1487
-       ],
-       [
-        3073,
-        1480
-       ],
-       [
-        3077,
+        3069,
         1476
        ],
        [
-        3077,
-        1472
+        3081,
+        1464
        ],
        [
-        3089,
+        3081,
         1460
        ],
        [
-        3089,
-        1452
+        3085,
+        1456
        ],
        [
-        3093,
-        1448
-       ],
-       [
-        3093,
-        1439
-       ],
-       [
-        3089,
+        3085,
         1435
        ],
        [
-        3089,
+        3081,
+        1431
+       ],
+       [
+        3081,
         1427
        ],
        [
-        3073,
+        3065,
         1411
        ],
        [
+        3065,
+        1400
+       ],
+       [
+        3077,
+        1380
+       ],
+       [
+        3077,
+        1363
+       ],
+       [
         3073,
-        1396
+        1359
        ],
        [
-        3081,
-        1384
-       ],
-       [
-        3081,
+        3073,
         1351
        ],
        [
-        3069,
+        3061,
         1339
        ],
        [
-        3069,
-        1324
+        3061,
+        1332
        ],
        [
-        3073,
-        1320
+        3065,
+        1328
        ],
        [
-        3073,
+        3065,
         1312
        ],
        [
-        3082,
-        1303
+        3081,
+        1295
        ],
        [
-        3082,
-        1298
+        3069,
+        1283
        ],
        [
-        3077,
-        1287
-       ],
-       [
-        3077,
-        1276
-       ],
-       [
-        3073,
+        3069,
         1271
        ],
        [
-        3073,
-        1259
+        3065,
+        1267
        ],
        [
-        3064,
+        3065,
+        1263
+       ],
+       [
+        3051,
         1250
-       ],
-       [
-        3055,
-        1250
-       ],
-       [
-        3046,
-        1259
-       ],
-       [
-        3046,
-        1268
-       ],
-       [
-        3050,
-        1272
-       ],
-       [
-        3050,
-        1280
-       ],
-       [
-        3054,
-        1284
-       ],
-       [
-        3054,
-        1303
-       ],
-       [
-        3050,
-        1307
-       ],
-       [
-        3050,
-        1315
-       ],
-       [
-        3046,
-        1319
        ],
        [
         3042,
-        1331
+        1259
        ],
        [
-        3027,
-        1346
+        3042,
+        1276
        ],
        [
-        3023,
-        1346
+        3046,
+        1280
        ],
        [
-        3015,
+        3046,
+        1288
+       ],
+       [
+        3050,
+        1292
+       ],
+       [
+        3050,
+        1303
+       ],
+       [
+        3046,
+        1307
+       ],
+       [
+        3038,
+        1327
+       ],
+       [
+        3011,
         1354
        ],
        [
-        3004,
+        2992,
         1354
-       ],
-       [
-        3000,
-        1350
        ],
        [
         2987,
         1350
        ],
        [
-        2975,
-        1358
-       ],
-       [
-        2968,
-        1358
-       ],
-       [
-        2949,
-        1339
-       ],
-       [
-        2949,
-        1324
-       ],
-       [
-        2953,
-        1320
-       ],
-       [
-        2953,
-        1312
-       ],
-       [
-        2961,
-        1304
-       ],
-       [
-        2961,
-        1271
-       ],
-       [
-        2957,
-        1267
-       ],
-       [
-        2957,
-        1247
-       ],
-       [
-        2953,
-        1243
-       ],
-       [
-        2949,
-        1231
-       ],
-       [
-        2941,
-        1223
-       ],
-       [
-        2941,
-        1219
-       ],
-       [
-        2937,
-        1215
-       ],
-       [
-        2937,
-        1183
-       ],
-       [
-        2933,
-        1179
-       ],
-       [
-        2933,
-        1155
-       ],
-       [
-        2929,
-        1151
-       ],
-       [
-        2929,
-        1143
-       ],
-       [
-        2925,
-        1139
-       ],
-       [
-        2925,
-        1128
-       ],
-       [
-        2929,
-        1124
-       ],
-       [
-        2929,
-        1108
-       ],
-       [
-        2933,
-        1104
-       ],
-       [
-        2933,
-        1079
-       ],
-       [
-        2929,
-        1075
-       ],
-       [
-        2929,
-        1067
-       ],
-       [
-        2925,
-        1063
-       ],
-       [
-        2925,
-        1059
-       ],
-       [
-        2917,
-        1051
-       ],
-       [
-        2917,
-        1047
-       ],
-       [
-        2913,
-        1043
-       ],
-       [
-        2909,
-        1032
-       ],
-       [
-        2924,
-        1017
-       ],
-       [
-        2932,
-        1017
-       ],
-       [
-        2940,
-        1009
-       ],
-       [
-        2943,
-        1009
-       ],
-       [
-        2958,
-        1024
-       ],
-       [
-        2958,
-        1032
-       ],
-       [
-        2962,
-        1036
-       ],
-       [
-        2962,
-        1040
+        2983,
+        1354
        ],
        [
         2975,
-        1053
+        1354
        ],
        [
-        2980,
-        1053
-       ],
-       [
-        2989,
-        1044
-       ],
-       [
-        2989,
-        1012
-       ],
-       [
-        2991,
-        1009
-       ],
-       [
-        2982,
-        988
-       ],
-       [
-        2974,
-        980
-       ],
-       [
-        2967,
-        986
-       ],
-       [
-        2956,
-        986
-       ],
-       [
-        2941,
-        971
-       ],
-       [
-        2941,
-        968
-       ],
-       [
-        2956,
-        953
+        2971,
+        1358
        ],
        [
         2960,
-        953
+        1358
        ],
        [
-        2963,
-        950
+        2945,
+        1343
        ],
        [
-        2962,
-        943
+        2945,
+        1339
        ],
        [
         2941,
-        900
+        1335
        ],
        [
-        2935,
-        898
+        2945,
+        1328
        ],
        [
-        2931,
-        902
+        2945,
+        1316
+       ],
+       [
+        2953,
+        1308
+       ],
+       [
+        2953,
+        1300
+       ],
+       [
+        2957,
+        1296
+       ],
+       [
+        2953,
+        1291
+       ],
+       [
+        2953,
+        1263
+       ],
+       [
+        2949,
+        1259
+       ],
+       [
+        2949,
+        1247
+       ],
+       [
+        2945,
+        1243
+       ],
+       [
+        2941,
+        1231
+       ],
+       [
+        2933,
+        1223
+       ],
+       [
+        2933,
+        1219
+       ],
+       [
+        2929,
+        1215
+       ],
+       [
+        2929,
+        1167
+       ],
+       [
+        2925,
+        1163
+       ],
+       [
+        2925,
+        1155
+       ],
+       [
+        2921,
+        1151
+       ],
+       [
+        2921,
+        1120
+       ],
+       [
+        2925,
+        1116
+       ],
+       [
+        2925,
+        1100
+       ],
+       [
+        2929,
+        1095
+       ],
+       [
+        2925,
+        1091
+       ],
+       [
+        2925,
+        1075
+       ],
+       [
+        2921,
+        1071
+       ],
+       [
+        2921,
+        1063
+       ],
+       [
+        2905,
+        1043
+       ],
+       [
+        2905,
+        1036
+       ],
+       [
+        2920,
+        1021
        ],
        [
         2924,
+        1021
+       ],
+       [
+        2928,
+        1017
+       ],
+       [
+        2939,
+        1017
+       ],
+       [
+        2954,
+        1032
+       ],
+       [
+        2954,
+        1040
+       ],
+       [
+        2972,
+        1057
+       ],
+       [
+        2981,
+        1048
+       ],
+       [
+        2981,
+        1040
+       ],
+       [
+        2985,
+        1036
+       ],
+       [
+        2985,
+        1012
+       ],
+       [
+        2990,
+        1007
+       ],
+       [
+        2987,
+        999
+       ],
+       [
+        2980,
+        990
+       ],
+       [
+        2976,
+        990
+       ],
+       [
+        2970,
+        984
+       ],
+       [
+        2963,
+        990
+       ],
+       [
+        2952,
+        990
+       ],
+       [
+        2937,
+        975
+       ],
+       [
+        2937,
+        968
+       ],
+       [
+        2952,
+        953
+       ],
+       [
+        2956,
+        953
+       ],
+       [
+        2962,
+        947
+       ],
+       [
+        2955,
+        929
+       ],
+       [
+        2945,
+        919
+       ],
+       [
+        2945,
+        911
+       ],
+       [
+        2936,
         902
        ],
        [
-        2905,
+        2916,
+        902
+       ],
+       [
+        2901,
+        887
+       ],
+       [
+        2901,
         883
        ],
        [
-        2905,
+        2897,
         879
        ],
        [
-        2901,
-        875
+        2897,
+        871
        ],
        [
-        2901,
+        2893,
+        867
+       ],
+       [
+        2893,
         859
        ],
        [
-        2876,
-        834
-       ],
-       [
         2872,
-        834
+        838
        ],
        [
-        2857,
+        2868,
+        838
+       ],
+       [
+        2853,
+        823
+       ],
+       [
+        2853,
         819
        ],
        [
-        2857,
-        815
+        2845,
+        811
        ],
        [
-        2849,
+        2845,
         807
        ],
        [
-        2849,
+        2841,
         803
        ],
        [
-        2845,
-        799
+        2841,
+        795
        ],
        [
-        2845,
+        2837,
         791
        ],
        [
-        2841,
-        787
+        2837,
+        783
        ],
        [
-        2841,
+        2833,
         779
        ],
        [
-        2837,
-        775
+        2833,
+        767
        ],
        [
-        2837,
+        2829,
         763
        ],
        [
-        2825,
-        743
-       ],
-       [
-        2825,
-        723
+        2829,
+        755
        ],
        [
         2821,
-        719
+        747
+       ],
+       [
+        2821,
+        727
        ],
        [
         2813,
-        699
+        715
        ],
        [
-        2804,
-        690
+        2813,
+        707
        ],
        [
-        2800,
-        690
-       ],
-       [
-        2781,
+        2777,
         671
        ],
        [
-        2781,
+        2777,
+        667
+       ],
+       [
+        2773,
         663
        ],
        [
-        2777,
-        659
+        2773,
+        647
        ],
        [
-        2777,
+        2769,
         643
        ],
        [
         2769,
-        635
+        639
        ],
        [
-        2769,
+        2761,
         631
        ],
        [
+        2761,
+        627
+       ],
+       [
         2748,
-        610
+        614
        ],
        [
         2744,
-        610
+        614
+       ],
+       [
+        2736,
+        606
        ],
        [
         2732,
+        606
+       ],
+       [
+        2724,
         598
        ],
        [
-        2728,
+        2720,
         598
        ],
        [
         2705,
-        575
+        583
        ],
        [
         2701,
-        563
+        571
        ],
        [
-        2685,
-        547
+        2689,
+        559
        ],
        [
-        2685,
-        543
+        2689,
+        555
        ],
        [
         2677,
-        535
+        543
        ],
        [
-        2667,
-        510
+        2673,
+        531
        ],
        [
-        2587,
-        432
+        2665,
+        523
        ],
        [
-        2547,
-        397
+        2665,
+        508
        ],
        [
-        2540,
+        2615,
+        458
+       ],
+       [
+        2543,
         394
        ],
        [
-        2518,
-        373
+        2536,
+        398
        ],
        [
-        2504,
+        2508,
+        366
+       ],
+       [
+        2496,
         362
        ],
        [
-        2500,
-        362
-       ],
-       [
-        2486,
-        348
-       ],
-       [
-        2431,
-        308
+        2462,
+        330
        ],
        [
         2360,
         262
        ],
        [
-        2356,
+        2348,
         262
        ],
        [
-        2352,
-        258
-       ],
-       [
-        2348,
-        258
-       ],
-       [
-        2340,
+        2336,
         250
        ],
        [
-        2328,
+        2324,
         246
        ],
        [
-        2318,
-        237
-       ],
-       [
-        2278,
-        215
+        2311,
+        233
        ],
        [
         2196,
