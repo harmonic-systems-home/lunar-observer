@@ -44,6 +44,12 @@ published only with Rick's individual approval.
 The privacy check accepts an image's latitude/longitude only when both are whole degrees, and blocks any
 other location field (altitude, GPS time, accuracy, XMP/IPTC places). The compass heading is allowed.
 
+**Exception: the Moon's coordinates** (Rick's decision, 2026-12-19). The coordinate reference published with a
+Moon image (`geo` in `journal.json`: libration, distance, lunar north's direction, time) is calculated from the real
+site, not the rounded one, because the grid and the measuring tools need it. These values depend on the observing
+site, so they are limited to 3 decimals for the libration, 2 for lunar north's direction and 1 for the distance.
+Image metadata and every stated position stay at whole degrees.
+
 ## Automated checks
 
 - `scripts/privacy-check.sh` scans files for coordinate-like values, private IPs, MAC addresses, serials, personal email addresses and image GPS metadata.
