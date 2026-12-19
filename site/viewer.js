@@ -176,7 +176,7 @@ export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, su
   v.setAttribute("role", "dialog"); v.setAttribute("aria-modal", "true"); v.setAttribute("aria-label", title || "Image viewer");
   v.innerHTML = `<div class="vbar"><strong class="vtitle"></strong><span class="vtools">${tools}</span>
       ${geo ? `<label title="Turn the image so lunar north is up"><input type="checkbox" class="vnorth"> North up</label>` : ""}
-      <span class="vmodes"><button type="button" class="vmeasure" data-mode="measure" aria-pressed="false" title="Drag a line to measure; its ends snap to guide crossings and circle centres">📏 Measure</button>
+      <span class="vmodes"><button type="button" class="vmeasure" data-mode="measure" aria-pressed="false" title="Draw a line to measure, then adjust it; its ends snap to guide crossings and circle centres">📏 Measure</button>
       <button type="button" class="vmeasure" data-mode="guide" aria-pressed="false" title="Drag guide segments along edges (a shadow's sides); measuring snaps to where their lines cross">⟋ Guides</button>
       <button type="button" class="vmeasure" data-mode="circle" aria-pressed="false" title="Drag across a crater from rim to rim; scroll over it (or Shift+scroll) to resize">◯ Circle</button>
       <button type="button" class="vclear" hidden>Clear</button></span>
@@ -246,15 +246,28 @@ export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, su
 
   // ---- aids: a measuring line, guide segments (graphical alignment aids) and circles, all in image pixels.
   // Handles at the ends adjust; the middle of a line moves it; a circle has a centre and a side handle. ----
-  let mode = null, line = null, guides = [], circles = [], sel = null, drag = null, endKey = "b";   // endKey: the line end the arrow keys nudge
+  let mode = null, lines = [], line = null, guides = [], circles = [], sel = null, drag = null, endKey = "b";   // line: the chosen one of lines (the readout's); endKey: its end that the arrow keys nudge
   const read = v.querySelector(".vread"), clearBtn = v.querySelector(".vclear");
   v.querySelectorAll("[data-mode]").forEach(b => b.addEventListener("click", () => {
     mode = mode === b.dataset.mode ? null : b.dataset.mode;
     v.querySelectorAll("[data-mode]").forEach(x => x.setAttribute("aria-pressed", x.dataset.mode === mode));
-    stage.classList.toggle("measuring", Boolean(mode));
+    if (mode === "measure" && line) sel = { kind: "line", obj: line };
     draw();
   }));
-  clearBtn.addEventListener("click", () => { line = null; guides = []; circles = []; sel = null; draw(); });
+  // The measuring lines. Measure draws one; after that a press elsewhere moves the image, and ⌘-drag (Ctrl-drag
+  // off the Mac) draws another. Each line keeps its own shadow profile.
+  const isMac = /Mac|iPhone|iPad/.test(navigator.platform), addKey = e => isMac ? e.metaKey : e.ctrlKey;
+  const profs = new WeakMap();
+  function chooseLine(l) { if (l !== line) { if (line && prof?.line === line) profs.set(line, prof); line = l || null; prof = profs.get(line) || null; } }
+  function removeLine(l) { lines = lines.filter(x => x !== l); if (line === l) chooseLine(lines[lines.length - 1]); }
+  const drawsNew = e => mode && (mode !== "measure" || !lines.length || addKey(e));
+  const hintEl = v.querySelector(".vhint"), hint0 = hintEl.textContent;
+  function showMode(adding = false) {
+    stage.classList.toggle("measuring", Boolean(drawsNew({ metaKey: adding, ctrlKey: adding })));
+    hintEl.textContent = mode !== "measure" ? hint0 : !lines.length ? "Measuring: drag from one point to another · scroll or pinch to zoom · Esc closes"
+      : `Measuring: drag an end or the middle of the line to adjust it · drag elsewhere to move the image · ${isMac ? "⌘" : "Ctrl"}-drag draws another line · arrow keys nudge the chosen end · Delete removes the line · Esc closes`;
+  }
+  clearBtn.addEventListener("click", () => { lines = []; chooseLine(null); guides = []; circles = []; sel = null; draw(); });
   const tol = () => 12 / (base * z);
   const crossings = () => {
     const out = [];
@@ -317,9 +330,10 @@ export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, su
   function hit(p) {                                      // handles first, then bodies
     const T = tol(), near = q => Math.hypot(q[0] - p[0], q[1] - p[1]) < T, may = k => !mode || mode === k;
     if (may("circle")) for (const c of circles) if (near(side(c))) return { kind: "circle", obj: c, part: "move" };   // the centre is a snap point, not a handle
-    if (may("measure") && line) for (const k of ["a", "b"]) if (near(line[k])) return { kind: "line", obj: line, part: k };
+    const own = [...lines].sort((l, m) => (m === line) - (l === line));     // the chosen line first
+    if (may("measure")) for (const l of own) for (const k of ["b", "a"]) if (near(l[k])) return { kind: "line", obj: l, part: k };
     if (may("guide")) for (const g of guides) for (const k of ["a", "b"]) if (near(g[k])) return { kind: "guide", obj: g, part: k };
-    if (may("measure") && line && segDist(p, line.a, line.b) < T) return { kind: "line", obj: line, part: "body" };
+    if (may("measure")) for (const l of own) if (segDist(p, l.a, l.b) < T) return { kind: "line", obj: l, part: "body" };
     if (may("guide")) for (const g of guides) if (segDist(p, g.a, g.b) < T) return { kind: "guide", obj: g, part: "body" };
     if (may("circle")) for (const c of circles) if (rimDist(p, c) < T || inPoly(p, c.pts)) return { kind: "circle", obj: c, part: "select" };
     return null;
@@ -342,7 +356,9 @@ export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, su
       const on = sel?.obj === c ? " sel" : "";
       h += `<path class="circ${on}" d="${c.path}"/><circle class="ctr" cx="${c.c[0]}" cy="${c.c[1]}" r="1"/>` + handle(side(c), "c");
     }
-    if (line) h += `<line class="meas${sel?.obj === line ? " sel" : ""}" x1="${line.a[0]}" y1="${line.a[1]}" x2="${line.b[0]}" y2="${line.b[1]}"/>` + ["a", "b"].map(k => handle(line[k], sel?.obj === line && k === endKey ? "act" : "")).join("");
+    for (const l of lines) h += `<line class="meas${sel?.obj === l ? " sel" : l !== line ? " other" : ""}" x1="${l.a[0]}" y1="${l.a[1]}" x2="${l.b[0]}" y2="${l.b[1]}"/>`
+      + ["a", "b"].map(k => handle(l[k], l !== line ? "other" : sel?.obj === l && k === endKey ? "act" : "")).join("");
+    showMode();
     msvg.innerHTML = h;
     const showCircle = sel?.kind === "circle" ? sel.obj : (!line && circles.length ? circles[circles.length - 1] : null);
     if (showCircle) { read.hidden = false; read.innerHTML = circleReadout(showCircle); }
@@ -595,23 +611,24 @@ export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, su
     if (e.target.closest(".vread")) return;                            // the readout's tabs are ordinary buttons
     stage.setPointerCapture(e.pointerId);
     if (pts.size === 0 && !drag) {
-      const p = toImage(e), h = hit(p);
+      const p = toImage(e), h = mode === "measure" && addKey(e) ? null : hit(p);
+      if (h?.kind === "line") chooseLine(h.obj);
       if (h && !(mode && h.part === "select")) {                      // with a tool on, clicking inside a circle starts a new aid
         sel = { kind: h.kind, obj: h.obj }; moved = 0;
         if (h.kind === "line" && h.part !== "body") endKey = h.part;
         if (h.part !== "select") { drag = { id: e.pointerId, ...h, start: p, orig: copy(h.obj) }; draw(); return; }
         draw();
-      } else if (mode) {
+      } else if (drawsNew(e)) {
         if (h) sel = { kind: h.kind, obj: h.obj };
         moved = 0;
-        if (mode === "measure") { const q = snap(p); line = { a: q, b: [...q] }; endKey = "b"; sel = { kind: "line", obj: line }; drag = { id: e.pointerId, kind: "line", obj: line, part: "b", isNew: true }; }
+        if (mode === "measure") { const q = snap(p); const l = { a: q, b: [...q] }; lines.push(l); chooseLine(l); endKey = "b"; sel = { kind: "line", obj: line }; drag = { id: e.pointerId, kind: "line", obj: line, part: "b", isNew: true }; }
         if (mode === "guide") { const g = { a: p, b: [...p] }; guides.push(g); sel = { kind: "guide", obj: g }; drag = { id: e.pointerId, kind: "guide", obj: g, part: "b", isNew: true }; }
         if (mode === "circle") { const c = shape({ c: p, r: 0, s: null }); circles.push(c); sel = { kind: "circle", obj: c }; drag = { id: e.pointerId, kind: "circle", obj: c, part: "new", start: p, isNew: true }; }
         draw(); return;
-      } else if (sel) { sel = null; draw(); }
+      } else if (sel && !mode) { sel = null; draw(); }
     }
     if (drag) {                                                        // a second finger: drop the edit, pinch instead
-      if (drag.isNew) { guides = guides.filter(g => g !== drag.obj); circles = circles.filter(c => c !== drag.obj); if (drag.obj === line && drag.isNew) line = null; }
+      if (drag.isNew) { guides = guides.filter(g => g !== drag.obj); circles = circles.filter(c => c !== drag.obj); if (drag.kind === "line") removeLine(drag.obj); }
       else { Object.assign(drag.obj, drag.orig); if (drag.kind === "circle") shape(drag.obj); }
       drag = null; draw();
     }
@@ -708,16 +725,19 @@ export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, su
     }
     if ((e.key === "Delete" || e.key === "Backspace") && sel && !e.target.closest("input, textarea")) {
       e.preventDefault();
-      if (sel.kind === "line") line = null;
+      if (sel.kind === "line") removeLine(sel.obj);
       guides = guides.filter(g => g !== sel.obj); circles = circles.filter(c => c !== sel.obj);
-      sel = null; draw();
+      sel = mode === "measure" && line ? { kind: "line", obj: line } : null; draw();
     }
+    if (mode === "measure" && (e.key === "Meta" || e.key === "Control")) showMode(addKey(e));
   };
+  const keyUp = e => { if (e.key === "Meta" || e.key === "Control") showMode(); };
+  const keyUpAll = () => showMode();
   const resize = () => { const k = base; fit(); tx *= base / k; ty *= base / k; apply(); };
   function teardown() {
     open = false;
     v.remove(); document.body.classList.remove("viewing");
-    document.removeEventListener("keydown", key); window.removeEventListener("resize", resize);
+    document.removeEventListener("keydown", key); document.removeEventListener("keyup", keyUp); window.removeEventListener("blur", keyUpAll); window.removeEventListener("resize", resize);
   }
   // Close from the page (✕, Esc, a link): step back over the viewer's history entry; popstate tears down.
   function close(then) {
@@ -728,7 +748,7 @@ export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, su
   }
   v.close = close;
   v.querySelector(".vclose").addEventListener("click", () => close());
-  document.addEventListener("keydown", key); window.addEventListener("resize", resize);
+  document.addEventListener("keydown", key); document.addEventListener("keyup", keyUp); window.addEventListener("blur", keyUpAll); window.addEventListener("resize", resize);
   fit(); apply();
   v.querySelector(".vclose").focus();
   onOpen?.(v);
