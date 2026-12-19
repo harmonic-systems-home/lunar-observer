@@ -163,6 +163,7 @@ body.viewing { overflow: hidden; }
 .viewer .vmline { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: hidden; }
 .viewer .vread { position: absolute; left: 12px; bottom: 12px; max-width: min(560px, calc(100% - 24px)); background: rgba(10, 10, 12, .88);
   border: 1px solid #444; border-radius: 8px; padding: 8px 12px; font-size: 13px; line-height: 1.45; color: #eee; }
+.viewer .vread.right { left: auto; right: 12px; }
 .viewer .vread .muted { color: #9a9a9a; }
 .viewer .mtabs { display: flex; gap: 4px; margin: -2px 0 6px; }
 .viewer .mtabs button { background: none; border: 1px solid #555; color: #ccc; border-radius: 6px; padding: 2px 10px; cursor: pointer; font: inherit; font-size: 12px; }
@@ -181,6 +182,7 @@ body.viewing { overflow: hidden; }
 .viewer .vmline circle.ctr { fill: #ff9ad5; stroke: #000; stroke-width: calc(1px / var(--k)); r: calc(3.5px / var(--k)); }
 .viewer .vmline circle.cross { fill: none; stroke: #7fdcff; stroke-width: calc(1.5px / var(--k)); r: calc(6px / var(--k)); }
 .viewer .vmline circle.h { fill: rgba(0,0,0,.35); stroke: #ffcc33; stroke-width: calc(2px / var(--k)); r: calc(6px / var(--k)); }
+.viewer .vmline circle.h.act { fill: rgba(255,204,51,.45); }
 .viewer .vmline circle.h.g { stroke: #7fdcff; }
 .viewer .vmline circle.h.c { stroke: #ff9ad5; }
 .viewer .vmeasure[data-mode=circle][aria-pressed=true] { background: #ff9ad5; border-color: #ff9ad5; color: #000; }
@@ -190,6 +192,12 @@ body.viewing { overflow: hidden; }
 .viewer .mprof .tick { stroke: #777; stroke-dasharray: 3 3; } .viewer .mprof text.tick { fill: #999; stroke: none; }
 .viewer .mprof .m-sum { stroke: #8be28b; fill: #8be28b; } .viewer .mprof .m-dark { stroke: #5fd0ff; fill: #5fd0ff; } .viewer .mprof .m-half { stroke: #ffcc33; fill: #ffcc33; } .viewer .mprof .m-fade { stroke: #ff9ad5; fill: #ff9ad5; }
 .viewer .mprof text { font-size: 9px; stroke: none; transform: none !important; text-anchor: middle; }
+.viewer .mprof.live { cursor: ew-resize; touch-action: none; }
+.viewer .mprof .tick.act { stroke: #fff; } .viewer .mprof text.tick.act { fill: #fff; stroke: none; }
+.viewer .mtiles { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 6px 0; }
+.viewer .mtile { display: flex; flex-direction: column; line-height: 1.25; }
+.viewer .mtile strong { font-size: 20px; font-variant-numeric: tabular-nums; } .viewer .mtile.main strong { font-size: 30px; line-height: 1.1; color: #ffcc33; }
+.viewer .mhelp summary { cursor: pointer; color: #9fd3ff; } .viewer .mhelp p { margin: 4px 0; color: #9a9a9a; }
 .viewer .vread button.linkish { color: #9fd3ff; }
 .viewer .vmark { display: inline-flex; gap: 6px; align-items: center; flex-wrap: wrap; margin: 2px 0; }
 .viewer .vmark input { background: #111; color: #eee; border: 1px solid #555; border-radius: 4px; padding: 2px 6px; font: inherit; min-width: 12em; }
