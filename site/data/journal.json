@@ -25,11 +25,11 @@
    "assets": [
     {
      "key": "55ed668c3c2a0a21",
-     "image": "images/journal/mosaic_2026-12-19T07-25_55ed668c.jpg",
-     "thumb": "images/journal/thumbs/mosaic_2026-12-19T07-25_55ed668c.jpg",
+     "image": "images/journal/mosaic_2026-12-19T07-25_01c1b0f1.jpg",
+     "thumb": "images/journal/thumbs/mosaic_2026-12-19T07-25_01c1b0f1.jpg",
      "kind": "mosaic",
-     "full": "images/journal/full/mosaic_2026-12-19T07-25_55ed668c.jpg",
-     "full_bytes": 1126323,
+     "full": "images/journal/full/mosaic_2026-12-19T07-25_01c1b0f1.jpg",
+     "full_bytes": 1127217,
      "capture_utc": "2026-12-19T07:25:00Z",
      "capture_local": "2026-12-18T23:25:00-08:00",
      "camera": "ZWO ASI482MC",
@@ -206,15 +206,33 @@
       "sub_earth_lat": -5.5289,
       "sub_earth_lon": -8.5173,
       "mirrored": false,
+      "format": 1,
+      "width": 3324,
+      "height": 2569,
       "sub_solar_lat": -1.296,
       "sub_solar_lon": 57.105,
       "utc": "2026-12-19T07:27:33Z",
+      "method": "craters+map",
+      "placed": {
+       "by": "craters",
+       "craters": 114,
+       "left_px": 1.11,
+       "error": {
+        "centre_px": 0.18,
+        "size_percent": 0.013,
+        "turn_deg": 0.008
+       },
+       "map": {
+        "places": 2095,
+        "left_px": 0.79
+       }
+      },
       "distance_radii": 215.241,
       "zenith_up_north_deg": -74.57,
       "observer_lat": 37.693,
       "observer_lon": -121.9183
      },
-     "report": "images/journal/reports/mosaic_2026-12-19T07-25_55ed668c.pdf"
+     "report": "images/journal/reports/mosaic_2026-12-19T07-25_01c1b0f1.pdf"
     }
    ],
    "observations": [],
@@ -249,11 +267,11 @@
    "assets": [
     {
      "key": "afc8c39334bd3180",
-     "image": "images/journal/mosaic_2026-12-19T07-19_afc8c393.jpg",
-     "thumb": "images/journal/thumbs/mosaic_2026-12-19T07-19_afc8c393.jpg",
+     "image": "images/journal/mosaic_2026-12-19T07-19_e1456509.jpg",
+     "thumb": "images/journal/thumbs/mosaic_2026-12-19T07-19_e1456509.jpg",
      "kind": "mosaic",
-     "full": "images/journal/full/mosaic_2026-12-19T07-19_afc8c393.jpg",
-     "full_bytes": 1118520,
+     "full": "images/journal/full/mosaic_2026-12-19T07-19_e1456509.jpg",
+     "full_bytes": 1119414,
      "capture_utc": "2026-12-19T07:19:00Z",
      "capture_local": "2026-12-18T23:19:00-08:00",
      "camera": "ZWO ASI482MC",
@@ -430,15 +448,33 @@
       "sub_earth_lat": -5.5251,
       "sub_earth_lon": -8.5085,
       "mirrored": false,
+      "format": 1,
+      "width": 3325,
+      "height": 2534,
       "sub_solar_lat": -1.296,
       "sub_solar_lon": 57.156,
       "utc": "2026-12-19T07:21:35Z",
+      "method": "craters+map",
+      "placed": {
+       "by": "craters",
+       "craters": 101,
+       "left_px": 1.11,
+       "error": {
+        "centre_px": 0.19,
+        "size_percent": 0.014,
+        "turn_deg": 0.008
+       },
+       "map": {
+        "places": 2103,
+        "left_px": 0.92
+       }
+      },
       "distance_radii": 215.196,
       "zenith_up_north_deg": -74.34,
       "observer_lat": 37.693,
       "observer_lon": -121.9183
      },
-     "report": "images/journal/reports/mosaic_2026-12-19T07-19_afc8c393.pdf"
+     "report": "images/journal/reports/mosaic_2026-12-19T07-19_e1456509.pdf"
     }
    ],
    "observations": [],
@@ -473,11 +509,11 @@
    "assets": [
     {
      "key": "fdf919b5fb3ea22c",
-     "image": "images/journal/mosaic_2026-12-18T01-22_fdf919b5.jpg",
-     "thumb": "images/journal/thumbs/mosaic_2026-12-18T01-22_fdf919b5.jpg",
+     "image": "images/journal/mosaic_2026-12-18T01-22_c20011f8.jpg",
+     "thumb": "images/journal/thumbs/mosaic_2026-12-18T01-22_c20011f8.jpg",
      "kind": "mosaic",
-     "full": "images/journal/full/mosaic_2026-12-18T01-22_fdf919b5.jpg",
-     "full_bytes": 1187948,
+     "full": "images/journal/full/mosaic_2026-12-18T01-22_c20011f8.jpg",
+     "full_bytes": 1188837,
      "capture_utc": "2026-12-18T01:22:00Z",
      "capture_local": "2026-12-17T17:22:00-08:00",
      "camera": "ZWO ASI482MC",
@@ -622,15 +658,33 @@
       "sub_earth_lat": -3.9831,
       "sub_earth_lon": -7.8879,
       "mirrored": false,
+      "format": 1,
+      "width": 1989,
+      "height": 3297,
       "sub_solar_lat": -1.319,
       "sub_solar_lon": 72.316,
       "utc": "2026-12-18T01:24:35Z",
+      "method": "craters+map",
+      "placed": {
+       "by": "craters",
+       "craters": 143,
+       "left_px": 1.01,
+       "error": {
+        "centre_px": 0.16,
+        "size_percent": 0.012,
+        "turn_deg": 0.007
+       },
+       "map": {
+        "places": 1734,
+        "left_px": 0.7
+       }
+      },
       "distance_radii": 218.76,
       "zenith_up_north_deg": 1.84,
       "observer_lat": 37.693,
       "observer_lon": -121.9183
      },
-     "report": "images/journal/reports/mosaic_2026-12-18T01-22_fdf919b5.pdf"
+     "report": "images/journal/reports/mosaic_2026-12-18T01-22_c20011f8.pdf"
     }
    ],
    "observations": [],
@@ -665,11 +719,11 @@
    "assets": [
     {
      "key": "b96c4e0e5fd68a6f",
-     "image": "images/journal/mosaic_2026-12-18T01-15_b96c4e0e.jpg",
-     "thumb": "images/journal/thumbs/mosaic_2026-12-18T01-15_b96c4e0e.jpg",
+     "image": "images/journal/mosaic_2026-12-18T01-15_122f2f38.jpg",
+     "thumb": "images/journal/thumbs/mosaic_2026-12-18T01-15_122f2f38.jpg",
      "kind": "mosaic",
-     "full": "images/journal/full/mosaic_2026-12-18T01-15_b96c4e0e.jpg",
-     "full_bytes": 1205312,
+     "full": "images/journal/full/mosaic_2026-12-18T01-15_122f2f38.jpg",
+     "full_bytes": 1206199,
      "capture_utc": "2026-12-18T01:15:00Z",
      "capture_local": "2026-12-17T17:15:00-08:00",
      "camera": "ZWO ASI482MC",
@@ -814,15 +868,33 @@
       "sub_earth_lat": -3.9675,
       "sub_earth_lon": -7.866,
       "mirrored": false,
+      "format": 1,
+      "width": 2437,
+      "height": 3397,
       "sub_solar_lat": -1.319,
       "sub_solar_lon": 72.38,
       "utc": "2026-12-18T01:16:59Z",
+      "method": "craters+map",
+      "placed": {
+       "by": "craters",
+       "craters": 164,
+       "left_px": 1.01,
+       "error": {
+        "centre_px": 0.15,
+        "size_percent": 0.011,
+        "turn_deg": 0.006
+       },
+       "map": {
+        "places": 1644,
+        "left_px": 0.46
+       }
+      },
       "distance_radii": 218.811,
       "zenith_up_north_deg": 3.89,
       "observer_lat": 37.693,
       "observer_lon": -121.9183
      },
-     "report": "images/journal/reports/mosaic_2026-12-18T01-15_b96c4e0e.pdf"
+     "report": "images/journal/reports/mosaic_2026-12-18T01-15_122f2f38.pdf"
     }
    ],
    "observations": [],
@@ -857,11 +929,11 @@
    "assets": [
     {
      "key": "18dbb423582b99a1",
-     "image": "images/journal/mosaic_2026-12-18T01-09_18dbb423.jpg",
-     "thumb": "images/journal/thumbs/mosaic_2026-12-18T01-09_18dbb423.jpg",
+     "image": "images/journal/mosaic_2026-12-18T01-09_232126e1.jpg",
+     "thumb": "images/journal/thumbs/mosaic_2026-12-18T01-09_232126e1.jpg",
      "kind": "mosaic",
-     "full": "images/journal/full/mosaic_2026-12-18T01-09_18dbb423.jpg",
-     "full_bytes": 1104945,
+     "full": "images/journal/full/mosaic_2026-12-18T01-09_232126e1.jpg",
+     "full_bytes": 1105835,
      "capture_utc": "2026-12-18T01:09:00Z",
      "capture_local": "2026-12-17T17:09:00-08:00",
      "camera": "ZWO ASI482MC",
@@ -1004,15 +1076,33 @@
       "sub_earth_lat": -3.9564,
       "sub_earth_lon": -7.8506,
       "mirrored": false,
+      "format": 1,
+      "width": 2012,
+      "height": 3270,
       "sub_solar_lat": -1.319,
       "sub_solar_lon": 72.426,
       "utc": "2026-12-18T01:11:33Z",
+      "method": "craters+map",
+      "placed": {
+       "by": "craters",
+       "craters": 131,
+       "left_px": 1.02,
+       "error": {
+        "centre_px": 0.17,
+        "size_percent": 0.012,
+        "turn_deg": 0.007
+       },
+       "map": {
+        "places": 1717,
+        "left_px": 0.56
+       }
+      },
       "distance_radii": 218.848,
       "zenith_up_north_deg": 5.29,
       "observer_lat": 37.693,
       "observer_lon": -121.9183
      },
-     "report": "images/journal/reports/mosaic_2026-12-18T01-09_18dbb423.pdf"
+     "report": "images/journal/reports/mosaic_2026-12-18T01-09_232126e1.pdf"
     }
    ],
    "observations": [],
@@ -1047,11 +1137,11 @@
    "assets": [
     {
      "key": "b8e50e08a767aa9a",
-     "image": "images/journal/mosaic_2026-12-17T04-31_eb199bfd.jpg",
-     "thumb": "images/journal/thumbs/mosaic_2026-12-17T04-31_eb199bfd.jpg",
+     "image": "images/journal/mosaic_2026-12-17T04-31_bbe07efb.jpg",
+     "thumb": "images/journal/thumbs/mosaic_2026-12-17T04-31_bbe07efb.jpg",
      "kind": "mosaic",
-     "full": "images/journal/full/mosaic_2026-12-17T04-31_eb199bfd.jpg",
-     "full_bytes": 1179013,
+     "full": "images/journal/full/mosaic_2026-12-17T04-31_bbe07efb.jpg",
+     "full_bytes": 1179908,
      "capture_utc": "2026-12-17T04:31:00Z",
      "capture_local": "2026-12-16T20:31:00-08:00",
      "camera": "ZWO ASI482MC",
@@ -1215,15 +1305,33 @@
       "sub_earth_lat": -3.1637,
       "sub_earth_lon": -8.2612,
       "mirrored": false,
+      "format": 1,
+      "width": 3995,
+      "height": 3480,
       "sub_solar_lat": -1.334,
       "sub_solar_lon": 82.877,
       "utc": "2026-12-17T04:33:16Z",
+      "method": "craters+map",
+      "placed": {
+       "by": "craters",
+       "craters": 158,
+       "left_px": 1.02,
+       "error": {
+        "centre_px": 0.17,
+        "size_percent": 0.012,
+        "turn_deg": 0.007
+       },
+       "map": {
+        "places": 1376,
+        "left_px": 0.7
+       }
+      },
       "distance_radii": 222.353,
       "zenith_up_north_deg": -60.96,
       "observer_lat": 37.693,
       "observer_lon": -121.9183
      },
-     "report": "images/journal/reports/mosaic_2026-12-17T04-31_eb199bfd.pdf"
+     "report": "images/journal/reports/mosaic_2026-12-17T04-31_bbe07efb.pdf"
     }
    ],
    "observations": [],
@@ -1258,11 +1366,11 @@
    "assets": [
     {
      "key": "a3db278318d26478",
-     "image": "images/journal/mosaic_2026-12-17T04-24_35395812.jpg",
-     "thumb": "images/journal/thumbs/mosaic_2026-12-17T04-24_35395812.jpg",
+     "image": "images/journal/mosaic_2026-12-17T04-24_794a0557.jpg",
+     "thumb": "images/journal/thumbs/mosaic_2026-12-17T04-24_794a0557.jpg",
      "kind": "mosaic",
-     "full": "images/journal/full/mosaic_2026-12-17T04-24_35395812.jpg",
-     "full_bytes": 1164040,
+     "full": "images/journal/full/mosaic_2026-12-17T04-24_794a0557.jpg",
+     "full_bytes": 1164933,
      "capture_utc": "2026-12-17T04:24:00Z",
      "capture_local": "2026-12-16T20:24:00-08:00",
      "camera": "ZWO ASI482MC",
@@ -1426,15 +1534,33 @@
       "sub_earth_lat": -3.151,
       "sub_earth_lon": -8.2429,
       "mirrored": false,
+      "format": 1,
+      "width": 3986,
+      "height": 3426,
       "sub_solar_lat": -1.334,
       "sub_solar_lon": 82.935,
       "utc": "2026-12-17T04:26:26Z",
+      "method": "craters+map",
+      "placed": {
+       "by": "craters",
+       "craters": 166,
+       "left_px": 0.89,
+       "error": {
+        "centre_px": 0.14,
+        "size_percent": 0.01,
+        "turn_deg": 0.006
+       },
+       "map": {
+        "places": 1370,
+        "left_px": 0.57
+       }
+      },
       "distance_radii": 222.318,
       "zenith_up_north_deg": -59.9,
       "observer_lat": 37.693,
       "observer_lon": -121.9183
      },
-     "report": "images/journal/reports/mosaic_2026-12-17T04-24_35395812.pdf"
+     "report": "images/journal/reports/mosaic_2026-12-17T04-24_794a0557.pdf"
     }
    ],
    "observations": [],
@@ -1469,11 +1595,11 @@
    "assets": [
     {
      "key": "f509b10e06144d5a",
-     "image": "images/journal/mosaic_2026-12-17T04-09_253cdd42.jpg",
-     "thumb": "images/journal/thumbs/mosaic_2026-12-17T04-09_253cdd42.jpg",
+     "image": "images/journal/mosaic_2026-12-17T04-09_a7fb3a05.jpg",
+     "thumb": "images/journal/thumbs/mosaic_2026-12-17T04-09_a7fb3a05.jpg",
      "kind": "mosaic",
-     "full": "images/journal/full/mosaic_2026-12-17T04-09_253cdd42.jpg",
-     "full_bytes": 1138911,
+     "full": "images/journal/full/mosaic_2026-12-17T04-09_a7fb3a05.jpg",
+     "full_bytes": 1139805,
      "capture_utc": "2026-12-17T04:09:00Z",
      "capture_local": "2026-12-16T20:09:00-08:00",
      "camera": "ZWO ASI482MC",
@@ -1632,15 +1758,33 @@
       "sub_earth_lat": -3.1238,
       "sub_earth_lon": -8.203,
       "mirrored": false,
+      "format": 1,
+      "width": 3982,
+      "height": 3394,
       "sub_solar_lat": -1.335,
       "sub_solar_lon": 83.056,
       "utc": "2026-12-17T04:12:02Z",
+      "method": "craters+map",
+      "placed": {
+       "by": "craters",
+       "craters": 165,
+       "left_px": 0.92,
+       "error": {
+        "centre_px": 0.15,
+        "size_percent": 0.01,
+        "turn_deg": 0.006
+       },
+       "map": {
+        "places": 1378,
+        "left_px": 0.54
+       }
+      },
       "distance_radii": 222.249,
       "zenith_up_north_deg": -57.48,
       "observer_lat": 37.693,
       "observer_lon": -121.9183
      },
-     "report": "images/journal/reports/mosaic_2026-12-17T04-09_253cdd42.pdf"
+     "report": "images/journal/reports/mosaic_2026-12-17T04-09_a7fb3a05.pdf"
     }
    ],
    "observations": [],
@@ -1672,7 +1816,7 @@
      "thumb": "images/journal/thumbs/stack_2026-12-17T02-13_868c8e57.jpg",
      "kind": "stack",
      "full": "images/journal/stack_2026-12-17T02-13_868c8e57.jpg",
-     "full_bytes": 96994,
+     "full_bytes": 97881,
      "capture_utc": "2026-12-17T02:13:49Z",
      "capture_local": "2026-12-16T18:13:49-08:00",
      "camera": "DWARF 3 TELE",
@@ -1689,16 +1833,30 @@
       "format": "16-bit PNG from the DWARF"
      },
      "geo": {
-      "cx": 1008.8,
-      "cy": 559.6,
-      "r": 333.5,
-      "north_deg": -18.5,
+      "cx": 1008.4,
+      "cy": 559.7,
+      "r": 333.0,
+      "north_deg": -18.4,
       "sub_earth_lat": -2.839,
       "sub_earth_lon": -7.7636,
       "mirrored": false,
+      "format": 1,
+      "width": 1920,
+      "height": 1080,
       "sub_solar_lat": -1.336,
       "sub_solar_lon": 84.231,
       "utc": "2026-12-17T01:53:00Z",
+      "method": "craters",
+      "placed": {
+       "by": "craters",
+       "craters": 46,
+       "left_px": 1.97,
+       "error": {
+        "centre_px": 0.61,
+        "size_percent": 0.045,
+        "turn_deg": 0.026
+       }
+      },
       "distance_radii": 222.101,
       "zenith_up_north_deg": -21.39,
       "observer_lat": 37.693,
@@ -1738,11 +1896,11 @@
    "assets": [
     {
      "key": "2aa296732ad33c47",
-     "image": "images/journal/mosaic_2026-12-16T04-08_f05a6e69.jpg",
-     "thumb": "images/journal/thumbs/mosaic_2026-12-16T04-08_f05a6e69.jpg",
+     "image": "images/journal/mosaic_2026-12-16T04-08_5e504777.jpg",
+     "thumb": "images/journal/thumbs/mosaic_2026-12-16T04-08_5e504777.jpg",
      "kind": "mosaic",
-     "full": "images/journal/full/mosaic_2026-12-16T04-08_f05a6e69.jpg",
-     "full_bytes": 768800,
+     "full": "images/journal/full/mosaic_2026-12-16T04-08_5e504777.jpg",
+     "full_bytes": 769695,
      "capture_utc": "2026-12-16T04:08:00Z",
      "capture_local": "2026-12-15T20:08:00-08:00",
      "camera": "ZWO ASI482MC",
@@ -1892,15 +2050,33 @@
       "sub_earth_lat": -1.7927,
       "sub_earth_lon": -7.5853,
       "mirrored": false,
+      "format": 1,
+      "width": 3458,
+      "height": 3458,
       "sub_solar_lat": -1.351,
       "sub_solar_lon": 95.237,
       "utc": "2026-12-16T04:09:43Z",
+      "method": "craters+map",
+      "placed": {
+       "by": "craters",
+       "craters": 103,
+       "left_px": 1.07,
+       "error": {
+        "centre_px": 0.24,
+        "size_percent": 0.015,
+        "turn_deg": 0.009
+       },
+       "map": {
+        "places": 1005,
+        "left_px": 0.81
+       }
+      },
       "distance_radii": 225.737,
       "zenith_up_north_deg": -59.82,
       "observer_lat": 37.693,
       "observer_lon": -121.9183
      },
-     "report": "images/journal/reports/mosaic_2026-12-16T04-08_f05a6e69.pdf"
+     "report": "images/journal/reports/mosaic_2026-12-16T04-08_5e504777.pdf"
     }
    ],
    "observations": [
@@ -1954,11 +2130,11 @@
    "assets": [
     {
      "key": "e8c35abda4521a14",
-     "image": "images/journal/mosaic_2026-12-16T04-04_bb541391.jpg",
-     "thumb": "images/journal/thumbs/mosaic_2026-12-16T04-04_bb541391.jpg",
+     "image": "images/journal/mosaic_2026-12-16T04-04_28e0e048.jpg",
+     "thumb": "images/journal/thumbs/mosaic_2026-12-16T04-04_28e0e048.jpg",
      "kind": "mosaic",
-     "full": "images/journal/full/mosaic_2026-12-16T04-04_bb541391.jpg",
-     "full_bytes": 769823,
+     "full": "images/journal/full/mosaic_2026-12-16T04-04_28e0e048.jpg",
+     "full_bytes": 770717,
      "capture_utc": "2026-12-16T04:04:00Z",
      "capture_local": "2026-12-15T20:04:00-08:00",
      "camera": "ZWO ASI482MC",
@@ -2102,21 +2278,39 @@
      },
      "geo": {
       "cx": 1738.5,
-      "cy": 1633.7,
-      "r": 1568.8,
+      "cy": 1633.6,
+      "r": 1568.9,
       "north_deg": -59.07,
       "sub_earth_lat": -1.7838,
       "sub_earth_lon": -7.5734,
       "mirrored": false,
+      "format": 1,
+      "width": 3467,
+      "height": 3467,
       "sub_solar_lat": -1.351,
       "sub_solar_lon": 95.274,
       "utc": "2026-12-16T04:05:18Z",
+      "method": "craters+map",
+      "placed": {
+       "by": "craters",
+       "craters": 99,
+       "left_px": 1.13,
+       "error": {
+        "centre_px": 0.26,
+        "size_percent": 0.016,
+        "turn_deg": 0.009
+       },
+       "map": {
+        "places": 1004,
+        "left_px": 0.9
+       }
+      },
       "distance_radii": 225.709,
       "zenith_up_north_deg": -59.2,
       "observer_lat": 37.693,
       "observer_lon": -121.9183
      },
-     "report": "images/journal/reports/mosaic_2026-12-16T04-04_bb541391.pdf"
+     "report": "images/journal/reports/mosaic_2026-12-16T04-04_28e0e048.pdf"
     }
    ],
    "observations": [],
@@ -2148,7 +2342,7 @@
      "thumb": "images/journal/thumbs/stack_2026-12-16T02-44_cdb57a2d.jpg",
      "kind": "stack",
      "full": "images/journal/stack_2026-12-16T02-44_cdb57a2d.jpg",
-     "full_bytes": 90976,
+     "full_bytes": 91862,
      "capture_utc": "2026-12-16T02:44:34Z",
      "capture_local": "2026-12-15T18:44:34-08:00",
      "camera": "DWARF 3 TELE",
@@ -2165,16 +2359,30 @@
       "format": "16-bit PNG from the DWARF"
      },
      "geo": {
-      "cx": 963.0,
-      "cy": 556.5,
-      "r": 328.6,
-      "north_deg": -36.4,
+      "cx": 962.7,
+      "cy": 556.6,
+      "r": 328.3,
+      "north_deg": -36.33,
       "sub_earth_lat": -1.571,
       "sub_earth_lon": -7.2607,
       "mirrored": false,
+      "format": 1,
+      "width": 1920,
+      "height": 1080,
       "sub_solar_lat": -1.352,
       "sub_solar_lon": 96.13,
       "utc": "2026-12-16T02:24:00Z",
+      "method": "craters",
+      "placed": {
+       "by": "craters",
+       "craters": 28,
+       "left_px": 1.85,
+       "error": {
+        "centre_px": 0.86,
+        "size_percent": 0.059,
+        "turn_deg": 0.034
+       }
+      },
       "distance_radii": 225.305,
       "zenith_up_north_deg": -39.56,
       "observer_lat": 37.693,
@@ -2211,7 +2419,7 @@
      "thumb": "images/journal/thumbs/stack_2026-12-15T02-22_63004bfc.jpg",
      "kind": "stack",
      "full": "images/journal/stack_2026-12-15T02-22_63004bfc.jpg",
-     "full_bytes": 89102,
+     "full_bytes": 89990,
      "capture_utc": "2026-12-15T02:22:38Z",
      "capture_local": "2026-12-14T18:22:38-08:00",
      "camera": "DWARF 3 TELE",
@@ -2228,16 +2436,30 @@
       "format": "16-bit PNG from the DWARF"
      },
      "geo": {
-      "cx": 978.0,
-      "cy": 531.2,
-      "r": 324.8,
-      "north_deg": -39.74,
+      "cx": 977.7,
+      "cy": 531.3,
+      "r": 324.3,
+      "north_deg": -39.66,
       "sub_earth_lat": -0.1254,
       "sub_earth_lon": -6.261,
       "mirrored": false,
+      "format": 1,
+      "width": 1920,
+      "height": 1080,
       "sub_solar_lat": -1.367,
       "sub_solar_lon": 108.484,
       "utc": "2026-12-15T02:02:00Z",
+      "method": "craters",
+      "placed": {
+       "by": "craters",
+       "craters": 15,
+       "left_px": 1.01,
+       "error": {
+        "centre_px": 0.62,
+        "size_percent": 0.035,
+        "turn_deg": 0.02
+       }
+      },
       "distance_radii": 228.033,
       "zenith_up_north_deg": -40.38,
       "observer_lat": 37.693,
@@ -2274,7 +2496,7 @@
      "thumb": "images/journal/thumbs/stack_2026-12-14T03-06_d1196973.jpg",
      "kind": "stack",
      "full": "images/journal/stack_2026-12-14T03-06_d1196973.jpg",
-     "full_bytes": 72090,
+     "full_bytes": 72977,
      "capture_utc": "2026-12-14T03:06:58Z",
      "capture_local": "2026-12-13T19:06:58-08:00",
      "camera": "DWARF 3 TELE",
@@ -2291,16 +2513,24 @@
       "format": "16-bit PNG from the DWARF"
      },
      "geo": {
-      "cx": 971.1,
+      "cx": 970.8,
       "cy": 586.1,
-      "r": 321.2,
-      "north_deg": -54.66,
+      "r": 320.7,
+      "north_deg": -54.57,
       "sub_earth_lat": 1.1653,
       "sub_earth_lon": -5.268,
       "mirrored": false,
+      "format": 1,
+      "width": 1920,
+      "height": 1080,
       "sub_solar_lat": -1.381,
       "sub_solar_lon": 120.227,
       "utc": "2026-12-14T02:53:00Z",
+      "method": "matched",
+      "placed": {
+       "by": "another picture",
+       "craters": 929
+      },
       "distance_radii": 230.582,
       "zenith_up_north_deg": -52.86,
       "observer_lat": 37.693,
@@ -2337,7 +2567,7 @@
      "thumb": "images/journal/thumbs/stack_2026-12-13T01-32_9994e9ee.jpg",
      "kind": "stack",
      "full": "images/journal/stack_2026-12-13T01-32_9994e9ee.jpg",
-     "full_bytes": 79347,
+     "full_bytes": 80235,
      "capture_utc": "2026-12-13T01:32:32Z",
      "capture_local": "2026-12-12T17:32:32-08:00",
      "camera": "DWARF 3 TELE",
@@ -2354,16 +2584,24 @@
       "format": "16-bit PNG from the DWARF"
      },
      "geo": {
-      "cx": 981.0,
-      "cy": 563.5,
-      "r": 319.9,
-      "north_deg": -38.01,
+      "cx": 980.6,
+      "cy": 563.6,
+      "r": 319.4,
+      "north_deg": -37.93,
       "sub_earth_lat": 2.7214,
       "sub_earth_lon": -3.6797,
       "mirrored": false,
+      "format": 1,
+      "width": 1920,
+      "height": 1080,
       "sub_solar_lat": -1.395,
       "sub_solar_lon": 133.209,
       "utc": "2026-12-13T01:18:00Z",
+      "method": "matched",
+      "placed": {
+       "by": "another picture",
+       "craters": 269
+      },
       "distance_radii": 231.693,
       "zenith_up_north_deg": -40.09,
       "observer_lat": 37.693,
@@ -2403,11 +2641,11 @@
    "assets": [
     {
      "key": "7bed784180e72d28",
-     "image": "images/journal/mosaic_2026-11-26T04-41_2c425727.jpg",
-     "thumb": "images/journal/thumbs/mosaic_2026-11-26T04-41_2c425727.jpg",
+     "image": "images/journal/mosaic_2026-11-26T04-41_ceaa3e00.jpg",
+     "thumb": "images/journal/thumbs/mosaic_2026-11-26T04-41_ceaa3e00.jpg",
      "kind": "mosaic",
-     "full": "images/journal/full/mosaic_2026-11-26T04-41_2c425727.jpg",
-     "full_bytes": 1864465,
+     "full": "images/journal/full/mosaic_2026-11-26T04-41_ceaa3e00.jpg",
+     "full_bytes": 1865358,
      "capture_utc": "2026-11-26T04:41:00Z",
      "capture_local": "2026-11-25T20:41:00-08:00",
      "camera": "ZWO ASI482MC",
@@ -2584,15 +2822,33 @@
       "sub_earth_lat": -5.0831,
       "sub_earth_lon": 1.3709,
       "mirrored": false,
+      "format": 1,
+      "width": 3464,
+      "height": 3454,
       "sub_solar_lat": -1.506,
       "sub_solar_lon": -21.605,
       "utc": "2026-11-26T04:42:55Z",
+      "method": "craters+map",
+      "placed": {
+       "by": "craters",
+       "craters": 199,
+       "left_px": 1.01,
+       "error": {
+        "centre_px": 0.13,
+        "size_percent": 0.008,
+        "turn_deg": 0.005
+       },
+       "map": {
+        "places": 3064,
+        "left_px": 0.59
+       }
+      },
       "distance_radii": 205.054,
       "zenith_up_north_deg": 57.74,
       "observer_lat": 37.693,
       "observer_lon": -121.9183
      },
-     "report": "images/journal/reports/mosaic_2026-11-26T04-41_2c425727.pdf"
+     "report": "images/journal/reports/mosaic_2026-11-26T04-41_ceaa3e00.pdf"
     }
    ],
    "observations": [],
@@ -2627,11 +2883,11 @@
    "assets": [
     {
      "key": "5377653e57aded24",
-     "image": "images/journal/mosaic_2026-11-26T04-03_ae4b9dca.jpg",
-     "thumb": "images/journal/thumbs/mosaic_2026-11-26T04-03_ae4b9dca.jpg",
+     "image": "images/journal/mosaic_2026-11-26T04-03_6aeaf5a4.jpg",
+     "thumb": "images/journal/thumbs/mosaic_2026-11-26T04-03_6aeaf5a4.jpg",
      "kind": "mosaic",
-     "full": "images/journal/full/mosaic_2026-11-26T04-03_ae4b9dca.jpg",
-     "full_bytes": 6283686,
+     "full": "images/journal/full/mosaic_2026-11-26T04-03_6aeaf5a4.jpg",
+     "full_bytes": 6284577,
      "capture_utc": "2026-11-26T04:03:00Z",
      "capture_local": "2026-11-25T20:03:00-08:00",
      "camera": "ZWO ASI662MC",
@@ -3222,15 +3478,33 @@
       "sub_earth_lat": -5.0483,
       "sub_earth_lon": 1.3462,
       "mirrored": false,
+      "format": 1,
+      "width": 7098,
+      "height": 7093,
       "sub_solar_lat": -1.506,
       "sub_solar_lon": -21.3,
       "utc": "2026-11-26T04:06:44Z",
+      "method": "craters+map",
+      "placed": {
+       "by": "craters",
+       "craters": 140,
+       "left_px": 1.19,
+       "error": {
+        "centre_px": 0.2,
+        "size_percent": 0.012,
+        "turn_deg": 0.007
+       },
+       "map": {
+        "places": 3035,
+        "left_px": 0.88
+       }
+      },
       "distance_radii": 205.426,
       "zenith_up_north_deg": 55.57,
       "observer_lat": 37.693,
       "observer_lon": -121.9183
      },
-     "report": "images/journal/reports/mosaic_2026-11-26T04-03_ae4b9dca.pdf"
+     "report": "images/journal/reports/mosaic_2026-11-26T04-03_6aeaf5a4.pdf"
     }
    ],
    "observations": [],
@@ -9249,11 +9523,11 @@
     "source": "composite: orthographic at the mean libration"
    },
    "lighting": "waning",
-   "made_local": "2026-12-19 10:55",
-   "image": "images/journal/composite_2026-12-19T18-55_cd06d03f.jpg",
-   "thumb": "images/journal/thumbs/composite_2026-12-19T18-55_cd06d03f.jpg",
-   "full": "images/journal/full/composite_2026-12-19T18-55_cd06d03f.jpg",
-   "full_bytes": 1768839,
+   "made_local": "2026-12-19 16:46",
+   "image": "images/journal/composite_2026-12-20T00-46_b5b34583.jpg",
+   "thumb": "images/journal/thumbs/composite_2026-12-20T00-46_b5b34583.jpg",
+   "full": "images/journal/full/composite_2026-12-20T00-46_b5b34583.jpg",
+   "full_bytes": 1767518,
    "width": 3296,
    "height": 3296,
    "disc": {
@@ -9405,11 +9679,11 @@
        ],
        [
         2774,
-        663
+        659
        ],
        [
         2778,
-        667
+        663
        ],
        [
         2778,
@@ -9565,19 +9839,19 @@
        ],
        [
         2973,
-        1058
+        1059
        ],
        [
-        2997,
-        1122
+        2991,
+        1105
        ],
        [
-        3016,
-        1181
+        3015,
+        1178
        ],
        [
-        3036,
-        1253
+        3031,
+        1234
        ],
        [
         3047,
@@ -10135,7 +10409,7 @@
        ],
        [
         3087,
-        1613
+        1614
        ],
        [
         3087,
@@ -10162,12 +10436,12 @@
         1744
        ],
        [
-        3081,
-        1822
+        3082,
+        1810
        ],
        [
         3074,
-        1879
+        1878
        ],
        [
         3074,
@@ -10179,7 +10453,7 @@
        ],
        [
         3061,
-        1965
+        1964
        ],
        [
         3074,
@@ -10258,8 +10532,8 @@
         2150
        ],
        [
-        2992,
-        2229
+        2993,
+        2226
        ],
        [
         2962,
@@ -11165,511 +11439,6 @@
      ]
     },
     {
-     "id": "DWARF_2026-11-25_20-07",
-     "role": "terminator",
-     "kind": "dwarf",
-     "camera": "DWARF 3",
-     "night": "2026-11-25",
-     "local_time": "2026-11-25 20:07",
-     "journal": null,
-     "lit_percent": 96,
-     "colongitude_deg": 111.3,
-     "sub_solar_lat": -1.506,
-     "sub_solar_lon": -21.302,
-     "sun_altitude_median_deg": 7.8,
-     "share_of_disc": 0.0072,
-     "label_at": [
-      3030.0,
-      1643.1
-     ],
-     "outline": [
-      [
-       [
-        3091,
-        1338
-       ],
-       [
-        3074,
-        1358
-       ],
-       [
-        3078,
-        1363
-       ],
-       [
-        3078,
-        1380
-       ],
-       [
-        3066,
-        1400
-       ],
-       [
-        3066,
-        1411
-       ],
-       [
-        3082,
-        1427
-       ],
-       [
-        3082,
-        1431
-       ],
-       [
-        3086,
-        1435
-       ],
-       [
-        3086,
-        1456
-       ],
-       [
-        3082,
-        1460
-       ],
-       [
-        3082,
-        1464
-       ],
-       [
-        3070,
-        1476
-       ],
-       [
-        3070,
-        1507
-       ],
-       [
-        3074,
-        1511
-       ],
-       [
-        3074,
-        1552
-       ],
-       [
-        3070,
-        1556
-       ],
-       [
-        3066,
-        1567
-       ],
-       [
-        3078,
-        1587
-       ],
-       [
-        3078,
-        1592
-       ],
-       [
-        3070,
-        1600
-       ],
-       [
-        3063,
-        1594
-       ],
-       [
-        3060,
-        1594
-       ],
-       [
-        3041,
-        1612
-       ],
-       [
-        3033,
-        1604
-       ],
-       [
-        3033,
-        1600
-       ],
-       [
-        3011,
-        1578
-       ],
-       [
-        2996,
-        1578
-       ],
-       [
-        2984,
-        1590
-       ],
-       [
-        2977,
-        1592
-       ],
-       [
-        2971,
-        1590
-       ],
-       [
-        2947,
-        1566
-       ],
-       [
-        2943,
-        1566
-       ],
-       [
-        2931,
-        1558
-       ],
-       [
-        2920,
-        1558
-       ],
-       [
-        2913,
-        1565
-       ],
-       [
-        2932,
-        1579
-       ],
-       [
-        2934,
-        1690
-       ],
-       [
-        2947,
-        1677
-       ],
-       [
-        2956,
-        1677
-       ],
-       [
-        2960,
-        1681
-       ],
-       [
-        2964,
-        1681
-       ],
-       [
-        3022,
-        1735
-       ],
-       [
-        3022,
-        1772
-       ],
-       [
-        3014,
-        1784
-       ],
-       [
-        3014,
-        1791
-       ],
-       [
-        3028,
-        1805
-       ],
-       [
-        3032,
-        1805
-       ],
-       [
-        3066,
-        1839
-       ],
-       [
-        3066,
-        1843
-       ],
-       [
-        3070,
-        1847
-       ],
-       [
-        3070,
-        1859
-       ],
-       [
-        3074,
-        1863
-       ],
-       [
-        3074,
-        1878
-       ],
-       [
-        3085,
-        1745
-       ],
-       [
-        3077,
-        1752
-       ],
-       [
-        3069,
-        1744
-       ],
-       [
-        3069,
-        1732
-       ],
-       [
-        3059,
-        1717
-       ],
-       [
-        3065,
-        1711
-       ],
-       [
-        3072,
-        1713
-       ],
-       [
-        3076,
-        1717
-       ],
-       [
-        3083,
-        1717
-       ],
-       [
-        3086,
-        1714
-       ],
-       [
-        3086,
-        1613
-       ],
-       [
-        3078,
-        1495
-       ],
-       [
-        3109,
-        1458
-       ],
-       [
-        3103,
-        1407
-       ]
-      ],
-      [
-       [
-        2928,
-        1018
-       ],
-       [
-        2924,
-        1022
-       ],
-       [
-        2920,
-        1022
-       ],
-       [
-        2906,
-        1036
-       ],
-       [
-        2906,
-        1043
-       ],
-       [
-        2922,
-        1063
-       ],
-       [
-        2922,
-        1071
-       ],
-       [
-        2926,
-        1075
-       ],
-       [
-        2926,
-        1091
-       ],
-       [
-        2930,
-        1096
-       ],
-       [
-        2926,
-        1100
-       ],
-       [
-        2926,
-        1116
-       ],
-       [
-        2922,
-        1120
-       ],
-       [
-        2922,
-        1151
-       ],
-       [
-        2926,
-        1155
-       ],
-       [
-        2926,
-        1163
-       ],
-       [
-        2930,
-        1167
-       ],
-       [
-        2930,
-        1215
-       ],
-       [
-        2934,
-        1219
-       ],
-       [
-        2934,
-        1223
-       ],
-       [
-        2942,
-        1231
-       ],
-       [
-        2942,
-        1235
-       ],
-       [
-        2950,
-        1247
-       ],
-       [
-        2950,
-        1259
-       ],
-       [
-        2954,
-        1263
-       ],
-       [
-        2954,
-        1291
-       ],
-       [
-        2958,
-        1295
-       ],
-       [
-        2954,
-        1300
-       ],
-       [
-        2954,
-        1308
-       ],
-       [
-        2946,
-        1316
-       ],
-       [
-        2946,
-        1328
-       ],
-       [
-        2942,
-        1335
-       ],
-       [
-        2946,
-        1339
-       ],
-       [
-        2946,
-        1343
-       ],
-       [
-        2960,
-        1357
-       ],
-       [
-        2971,
-        1357
-       ],
-       [
-        2975,
-        1353
-       ],
-       [
-        2983,
-        1353
-       ],
-       [
-        2987,
-        1349
-       ],
-       [
-        2992,
-        1353
-       ],
-       [
-        3011,
-        1353
-       ],
-       [
-        3037,
-        1327
-       ],
-       [
-        3037,
-        1323
-       ],
-       [
-        3041,
-        1319
-       ],
-       [
-        3041,
-        1315
-       ],
-       [
-        3047,
-        1305
-       ],
-       [
-        3038,
-        1265
-       ],
-       [
-        3011,
-        1168
-       ],
-       [
-        2973,
-        1059
-       ],
-       [
-        2953,
-        1040
-       ],
-       [
-        2953,
-        1032
-       ],
-       [
-        2939,
-        1018
-       ]
-      ]
-     ]
-    },
-    {
      "id": "2026-11-25_20-11",
      "role": "terminator",
      "kind": "mosaic",
@@ -11682,9 +11451,9 @@
      "sub_solar_lat": -1.506,
      "sub_solar_lon": -21.373,
      "sun_altitude_median_deg": 19.5,
-     "share_of_disc": 0.2212,
+     "share_of_disc": 0.2213,
      "label_at": [
-      2357.7,
+      2357.8,
       1691.2
      ],
      "outline": [
@@ -12842,12 +12611,12 @@
         1565
        ],
        [
-        2971,
-        1589
+        2975,
+        1593
        ],
        [
-        2977,
-        1591
+        2980,
+        1589
        ],
        [
         2984,
@@ -13403,11 +13172,11 @@
        ],
        [
         2777,
-        667
+        663
        ],
        [
         2773,
-        663
+        659
        ],
        [
         2773,
@@ -13704,6 +13473,503 @@
        [
         1728,
         78
+       ]
+      ]
+     ]
+    },
+    {
+     "id": "DWARF_2026-11-25_20-07",
+     "role": "terminator",
+     "kind": "dwarf",
+     "camera": "DWARF 3",
+     "night": "2026-11-25",
+     "local_time": "2026-11-25 20:07",
+     "journal": null,
+     "lit_percent": 96,
+     "colongitude_deg": 111.3,
+     "sub_solar_lat": -1.506,
+     "sub_solar_lon": -21.302,
+     "sun_altitude_median_deg": 7.8,
+     "share_of_disc": 0.0072,
+     "label_at": [
+      3030.0,
+      1643.2
+     ],
+     "outline": [
+      [
+       [
+        3091,
+        1338
+       ],
+       [
+        3074,
+        1358
+       ],
+       [
+        3078,
+        1363
+       ],
+       [
+        3078,
+        1380
+       ],
+       [
+        3066,
+        1400
+       ],
+       [
+        3066,
+        1411
+       ],
+       [
+        3082,
+        1427
+       ],
+       [
+        3082,
+        1431
+       ],
+       [
+        3086,
+        1435
+       ],
+       [
+        3086,
+        1456
+       ],
+       [
+        3082,
+        1460
+       ],
+       [
+        3082,
+        1464
+       ],
+       [
+        3070,
+        1476
+       ],
+       [
+        3070,
+        1507
+       ],
+       [
+        3074,
+        1511
+       ],
+       [
+        3074,
+        1552
+       ],
+       [
+        3070,
+        1556
+       ],
+       [
+        3066,
+        1567
+       ],
+       [
+        3078,
+        1587
+       ],
+       [
+        3078,
+        1592
+       ],
+       [
+        3070,
+        1600
+       ],
+       [
+        3063,
+        1594
+       ],
+       [
+        3060,
+        1594
+       ],
+       [
+        3041,
+        1612
+       ],
+       [
+        3033,
+        1604
+       ],
+       [
+        3033,
+        1600
+       ],
+       [
+        3011,
+        1578
+       ],
+       [
+        2996,
+        1578
+       ],
+       [
+        2984,
+        1590
+       ],
+       [
+        2980,
+        1590
+       ],
+       [
+        2975,
+        1594
+       ],
+       [
+        2947,
+        1566
+       ],
+       [
+        2943,
+        1566
+       ],
+       [
+        2931,
+        1558
+       ],
+       [
+        2920,
+        1558
+       ],
+       [
+        2914,
+        1564
+       ],
+       [
+        2932,
+        1579
+       ],
+       [
+        2934,
+        1690
+       ],
+       [
+        2947,
+        1677
+       ],
+       [
+        2956,
+        1677
+       ],
+       [
+        2960,
+        1681
+       ],
+       [
+        2964,
+        1681
+       ],
+       [
+        3022,
+        1735
+       ],
+       [
+        3022,
+        1772
+       ],
+       [
+        3014,
+        1784
+       ],
+       [
+        3014,
+        1791
+       ],
+       [
+        3028,
+        1805
+       ],
+       [
+        3032,
+        1805
+       ],
+       [
+        3066,
+        1839
+       ],
+       [
+        3066,
+        1843
+       ],
+       [
+        3070,
+        1847
+       ],
+       [
+        3070,
+        1859
+       ],
+       [
+        3074,
+        1863
+       ],
+       [
+        3074,
+        1877
+       ],
+       [
+        3085,
+        1745
+       ],
+       [
+        3077,
+        1752
+       ],
+       [
+        3069,
+        1744
+       ],
+       [
+        3069,
+        1732
+       ],
+       [
+        3059,
+        1717
+       ],
+       [
+        3065,
+        1711
+       ],
+       [
+        3072,
+        1713
+       ],
+       [
+        3076,
+        1717
+       ],
+       [
+        3083,
+        1717
+       ],
+       [
+        3086,
+        1714
+       ],
+       [
+        3086,
+        1614
+       ],
+       [
+        3078,
+        1495
+       ],
+       [
+        3109,
+        1458
+       ],
+       [
+        3103,
+        1407
+       ]
+      ],
+      [
+       [
+        2928,
+        1018
+       ],
+       [
+        2924,
+        1022
+       ],
+       [
+        2920,
+        1022
+       ],
+       [
+        2906,
+        1036
+       ],
+       [
+        2906,
+        1043
+       ],
+       [
+        2922,
+        1063
+       ],
+       [
+        2922,
+        1071
+       ],
+       [
+        2926,
+        1075
+       ],
+       [
+        2926,
+        1091
+       ],
+       [
+        2930,
+        1096
+       ],
+       [
+        2926,
+        1100
+       ],
+       [
+        2926,
+        1116
+       ],
+       [
+        2922,
+        1120
+       ],
+       [
+        2922,
+        1151
+       ],
+       [
+        2926,
+        1155
+       ],
+       [
+        2926,
+        1163
+       ],
+       [
+        2930,
+        1167
+       ],
+       [
+        2930,
+        1215
+       ],
+       [
+        2934,
+        1219
+       ],
+       [
+        2934,
+        1223
+       ],
+       [
+        2942,
+        1231
+       ],
+       [
+        2942,
+        1235
+       ],
+       [
+        2950,
+        1247
+       ],
+       [
+        2950,
+        1259
+       ],
+       [
+        2954,
+        1263
+       ],
+       [
+        2954,
+        1291
+       ],
+       [
+        2958,
+        1295
+       ],
+       [
+        2954,
+        1300
+       ],
+       [
+        2954,
+        1308
+       ],
+       [
+        2946,
+        1316
+       ],
+       [
+        2946,
+        1328
+       ],
+       [
+        2942,
+        1335
+       ],
+       [
+        2946,
+        1339
+       ],
+       [
+        2946,
+        1343
+       ],
+       [
+        2960,
+        1357
+       ],
+       [
+        2971,
+        1357
+       ],
+       [
+        2975,
+        1353
+       ],
+       [
+        2983,
+        1353
+       ],
+       [
+        2987,
+        1349
+       ],
+       [
+        2992,
+        1353
+       ],
+       [
+        3011,
+        1353
+       ],
+       [
+        3037,
+        1327
+       ],
+       [
+        3037,
+        1323
+       ],
+       [
+        3045,
+        1311
+       ],
+       [
+        3047,
+        1304
+       ],
+       [
+        3010,
+        1165
+       ],
+       [
+        2974,
+        1062
+       ],
+       [
+        2953,
+        1040
+       ],
+       [
+        2953,
+        1032
+       ],
+       [
+        2939,
+        1018
        ]
       ]
      ]
