@@ -51,9 +51,17 @@ test("the finder's filter: in view, in sunlight, near the terminator", () => {
 
 test("the finder's ring is a circle on the surface: round at the centre, narrow toward the limb", () => {
   const g = { ...geo, sub_earth_lat: 0, sub_earth_lon: 0, north_deg: 0 };
-  const box = (lon) => { const d = findSVG(g, 1000, { name: "X", sel_lat: 0, sel_lon: lon, diameter_km: 300 }).match(/<path d="([^"]+)"/)[1];
+  const box = (lon) => { const d = findSVG(g, 1000, { name: "X", sel_lat: 0, sel_lon: lon, diameter_km: 300 }).match(/<path class="ring" d="([^"]+)"/)[1];
     const p = d.match(/-?[\d.]+,-?[\d.]+/g).map((t) => t.split(",").map(Number)), span = (i) => Math.max(...p.map((v) => v[i])) - Math.min(...p.map((v) => v[i]));
     return span(0) / span(1); };
   assert.ok(Math.abs(box(0) - 1) < 0.01); assert.ok(Math.abs(box(60) - 0.5) < 0.02);
   assert.equal(findSVG(g, 1000, { name: "X", sel_lat: 0, sel_lon: 120, diameter_km: 300 }), "");
+});
+
+test("the finder's ring is the feature's true size, however small; with no size in the catalogue there is none", () => {
+  const g = { ...geo, sub_earth_lat: 0, sub_earth_lon: 0, north_deg: 0 };
+  const svg = (km) => findSVG(g, 1000, { name: "X", sel_lat: 0, sel_lon: 0, diameter_km: km });
+  const wide = (km) => { const x = svg(km).match(/class="ring" d="([^"]+)"/)[1].match(/-?[\d.]+,/g).map(parseFloat); return Math.max(...x) - Math.min(...x); };
+  for (const km of [20, 300]) assert.ok(Math.abs(wide(km) - g.r * km / 1737.4) < 0.015 * g.r * km / 1737.4 + 0.2, `${km} km: ${wide(km)}`);
+  assert.doesNotMatch(svg(null), /class="ring"/);
 });

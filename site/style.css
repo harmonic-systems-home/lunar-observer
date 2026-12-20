@@ -128,7 +128,7 @@ body.busy { cursor: progress; }
 .cgrid .gmajor { stroke: rgba(130, 205, 255, .9); stroke-width: 1.8; }
 .cgrid .glimb { stroke: rgba(130, 205, 255, .4); stroke-width: 1; }
 .cgrid text { fill: #bfe6ff; stroke: #000; stroke-width: .25em; paint-order: stroke; text-anchor: middle; font-family: system-ui, sans-serif; }
-.cfind path { fill: none; stroke: #ff6a3d; stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.cfind path { fill: none; stroke: #ff6a3d; stroke-opacity: .7; stroke-width: 2; vector-effect: non-scaling-stroke; } .cfind .ring { stroke-opacity: .45; }
 .cfind text { fill: #ff8a63; stroke: #000; stroke-width: .25em; paint-order: stroke; font-weight: 700; font-family: system-ui, sans-serif; }
 .unfound { display: none !important; }
 .finder { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; margin: 4px 0 12px; }
@@ -167,7 +167,7 @@ body.viewing { overflow: hidden; }
 .viewer .cpieces path { stroke-width: calc(2px / var(--z)); }
 .viewer .cgrid .gminor, .viewer .cgrid .glimb { stroke-width: calc(1px / var(--z)); }
 .viewer .cgrid .gmajor { stroke-width: calc(1.8px / var(--z)); }
-.viewer .cfind path { stroke-width: calc(2.5px / var(--z)); }
+.viewer .cfind path { stroke-width: calc(2px / var(--z)); }
 
 /* Measuring in the viewer */
 .viewer .vmeasure { background: none; border: 1px solid #666; color: #eee; border-radius: 6px; padding: 2px 10px; cursor: pointer; font: inherit; }
