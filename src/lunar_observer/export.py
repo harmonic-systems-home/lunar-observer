@@ -15,6 +15,7 @@ from pathlib import Path
 
 from . import estimate as est
 from . import lunation
+from .facing import facing
 from .edits import EDITS_URL
 from .catalog import Catalog
 from .config import SITE
@@ -71,7 +72,7 @@ def _instrument(label: str, assets: list[dict]) -> str:
 
 
 def journal_json(cat: Catalog, con: sqlite3.Connection, approx: tuple[int, int] | None = None,
-                 site_dir: Path = SITE) -> dict:
+                 site_dir: Path = SITE, place_of=None) -> dict:
     labels = {k: m["label"] for k, m in cat.effort["methods"].items()}
     sessions = []
     for s in con.execute(
@@ -85,7 +86,7 @@ def journal_json(cat: Catalog, con: sqlite3.Connection, approx: tuple[int, int] 
             "camera": a["camera"], "telescope": a["telescope"], "exposure_s": a["exposure_s"], "gain": a["gain"],
             "iso": a["iso"], "frames_captured": a["frames_captured"], "frames_stacked": a["frames_stacked"],
             "width": a["width"], "height": a["height"],
-            "processing": _public_processing(a["processing"]), "geo": _geo(a["processing"]),
+            "processing": _public_processing(a["processing"]), "geo": _geo(a["processing"], (lambda: place_of(s["site_id"])) if place_of else None),
             **report_info(a["public_path"], site_dir),
         } for a in con.execute("SELECT * FROM assets WHERE session_id=? AND public_approved_utc IS NOT NULL"
                                " ORDER BY capture_utc", (s["id"],))]
@@ -152,8 +153,8 @@ def composites_json(con: sqlite3.Connection, site_dir: Path = SITE) -> list[dict
 
 
 def build(cat: Catalog, con: sqlite3.Connection, approx: tuple[int, int] | None = None,
-          edits_doc: dict | None = None) -> dict[str, dict]:
-    files = {"catalog.json": catalog_json(cat), "journal.json": journal_json(cat, con, approx)}
+          edits_doc: dict | None = None, place_of=None) -> dict[str, dict]:
+    files = {"catalog.json": catalog_json(cat), "journal.json": journal_json(cat, con, approx, place_of=place_of)}
     if edits_doc is not None:
         files["edits.json"] = edits_doc  # fallback copy for when the Worker can't be reached
     files["meta.json"] = {"schema": SCHEMA_VERSION, "generated_utc": now(), "mode": "live",
@@ -238,15 +239,23 @@ def _public_processing(raw: str | None) -> dict | None:
     return p or None
 
 
-def _geo(raw: str | None) -> dict | None:
+# Decimals of the values that depend on the place: what a kilometre changes, so finer digits would mean nothing.
+PLACE_DECIMALS = {"sub_earth_lat": 4, "sub_earth_lon": 4, "distance_radii": 3, "zenith_up_north_deg": 2}
+
+
+def _geo(raw: str | None, place=None) -> dict | None:
     """Where the Moon sits in the image, for the coordinate grid: disc centre and radius (pixels of the
     original), lunar north's angle from image-up (counterclockwise), the libration (sub-Earth point),
-    and how far away we were in Moon radii (distance_radii, for the perspective)."""
+    and how far away we were in Moon radii (distance_radii, for the perspective). What depends on the
+    observing place is calculated afresh for `place()` (places.published_place), never copied from the private
+    record; without a place or a time there are no coordinates."""
     sel = (json.loads(raw) if raw else {}).get("selenographic") or {}
-    if not all(sel.get(k) is not None for k in GEO_FIELDS[:6]):
+    if not all(sel.get(k) is not None for k in (*GEO_FIELDS[:6], "utc")) or place is None:
         return None
-    return {k: sel.get(k) for k in GEO_FIELDS} | {k: sel[k] for k in ("distance_radii", "sub_solar_lat", "sub_solar_lon", "utc", "source", "note")
-                                                  if sel.get(k) is not None}
+    seen = facing(sel["utc"], *place())
+    return ({k: sel.get(k) for k in GEO_FIELDS} | {k: sel[k] for k in ("sub_solar_lat", "sub_solar_lon", "utc", "note")
+                                                   if sel.get(k) is not None}
+            | {k: round(seen[k], n) for k, n in PLACE_DECIMALS.items()})
 
 
 # ---- session reports (Moon Mosaic report.pdf), published beside the image -----------------------------

@@ -3,7 +3,7 @@ name = "lunar-observer"
 version = "0.1.0"
 description = "Planner and photographic journal for the Astronomical League lunar observing programs"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = ["astropy>=6.0"]   # the Moon as seen from a place, for published coordinates
 
 [project.scripts]
 lunar-observer = "lunar_observer.cli:main"

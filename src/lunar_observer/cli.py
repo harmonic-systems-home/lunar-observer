@@ -14,7 +14,7 @@ from . import config as cfgmod
 from . import db
 from . import estimate as est
 from . import export
-from . import importers
+from . import importers, places
 from .catalog import Catalog
 
 SITES = [("home-backyard", "Home backyard patio", "Pleasanton, CA"),
@@ -191,7 +191,8 @@ def cmd_export(a, cfg):
             print(f"session report {f}")
         for f in export.ensure_rights():
             print(f"credit and licence added: {f}")
-    files = export.build(cat, con, cfg.approx_location(), doc if src != "none" else None)
+    files = export.build(cat, con, cfg.approx_location(), doc if src != "none" else None,
+                         place_of=lambda site_id: places.published_place(cfg, site_id))
     changed = export.write(files, dry_run=a.dry_run)
     verb = "would change" if a.dry_run else "wrote"
     print(f"{verb}: {', '.join(changed) if changed else 'nothing (up to date)'}")

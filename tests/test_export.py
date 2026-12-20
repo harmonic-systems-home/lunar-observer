@@ -53,9 +53,14 @@ def test_rights_metadata():
 def test_geo_published_only_when_complete():
     import json
     from lunar_observer import export
-    full = {"cx": 10, "cy": 12, "r": 8, "north_deg": -3.5, "sub_earth_lat": -5.9, "sub_earth_lon": 2.1, "mirrored": False}
+    full = {"cx": 10, "cy": 12, "r": 8, "north_deg": -3.5, "sub_earth_lat": -5.9, "sub_earth_lon": 2.1, "mirrored": False,
+            "utc": "2030-01-01T03:00:00Z", "source": "private details"}
     raw = json.dumps({"stacker": "PSS", "selenographic": full})
-    assert export._geo(raw)["north_deg"] == -3.5
+    place = lambda: (10.0, 20.0)
+    geo = export._geo(raw, place)
+    assert geo["north_deg"] == -3.5 and "source" not in geo
+    assert geo["sub_earth_lat"] != -5.9                      # calculated for the place, not copied
+    assert export._geo(raw) is None                          # no place, no coordinates
     assert "selenographic" not in export._public_processing(raw)
-    assert export._geo(json.dumps({"selenographic": {**full, "r": None}})) is None
-    assert export._geo(None) is None
+    assert export._geo(json.dumps({"selenographic": {**full, "r": None}}), place) is None
+    assert export._geo(None, place) is None

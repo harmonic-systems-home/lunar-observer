@@ -44,11 +44,21 @@ published only with Rick's individual approval.
 The privacy check accepts an image's latitude/longitude only when both are whole degrees, and blocks any
 other location field (altitude, GPS time, accuracy, XMP/IPTC places). The compass heading is allowed.
 
-**Exception: the Moon's coordinates** (Rick's decision, 2026-12-19). The coordinate reference published with a
-Moon image (`geo` in `journal.json`: libration, distance, lunar north's direction, time) is calculated from the real
-site, not the rounded one, because the grid and the measuring tools need it. These values depend on the observing
-site, so they are limited to 3 decimals for the libration, 2 for lunar north's direction and 1 for the distance.
-Image metadata and every stated position stay at whole degrees.
+**The Moon's coordinates** (Rick's decision, 2026-12-19). Libration, distance and the direction of the zenith depend
+on where a picture was taken. The records on the Mac keep the real place. `export` calculates the published values
+again (`places.py`, `facing.py`):
+
+- from a **private place** (Rick's home, someone else's home): as seen from that place's fixed reference point,
+  within 1 km of it. That changes libration by about 0.0001° and the zenith's direction by about 0.01°.
+- from a **public place**: as seen from the place itself.
+
+A site is private unless `sites.toml` in the data folder says it's public, and an unlisted site stops the export.
+Both that file and the reference points are private, like the site. The point is fixed because rounding, or a new
+offset each time, would average out to the real place as pictures are added. Image metadata and every stated position
+stay at whole degrees.
+
+Moon Mosaic's session reports don't do this yet: they give the Moon's altitude, azimuth and tilt, to 0.1°, from
+the real site.
 
 ## Automated checks
 
