@@ -686,7 +686,7 @@ function viewEffort() {
   return h;
 }
 
-const CONTACT_EMAIL = "popperbiz@gmail.com";   // published at Rick's request (2026-12-19) -- privacy-check: allow
+const CONTACT_EMAIL = "lunar@harmonicsystems.com";   // published on purpose: docs/privacy.md
 
 function viewContact() {
   return `<h2>Contact</h2>
