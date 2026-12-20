@@ -21,6 +21,16 @@ def test_mosaic_tiles_reads_last_plan_and_pss_share(tmp_path):
     assert [x["id"] for x in t] == [2, 4]
     assert t[0]["pss_percent"] == 62 and t[0]["frames_stacked_setting"] == 43   # best quarter of 175 recorded
     assert t[1]["pss_percent"] == 25 and t[1]["frames_stacked_setting"] == 50
+    r = importers.mosaic_tiles(tmp_path, pss=False)                             # the Rust stacker's share isn't rounded
+    assert r[0]["stack_percent"] == 62.5 and r[0]["frames_stacked_setting"] == 44 and "pss_percent" not in r[0]
+
+
+def test_mosaic_processing_names_the_tools_that_were_used():
+    tiles = [{"frames_recorded": 175, "frames_stacked_setting": 43}]
+    old = importers._mosaic_processing({"stacker": "Planetary System Stacker"}, tiles)
+    assert old["stitch"] == "Hugin" and old["stack_rule"].startswith("PSS")
+    new = importers._mosaic_processing({"stacker": "the Rust stacker", "stitcher": "the Rust stitcher"}, tiles)
+    assert new["stitch"] == "the Rust stitcher" and "PSS" not in new["stack_rule"]
 
 
 # ---- ASIStudio ------------------------------------------------------------------------------

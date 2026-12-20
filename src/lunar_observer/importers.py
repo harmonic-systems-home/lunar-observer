@@ -53,13 +53,20 @@ def _existing(con: sqlite3.Connection, external_id: str, digest: str) -> bool:
                 or con.execute("SELECT 1 FROM assets WHERE sha256=?", (digest,)).fetchone())
 
 
-def mosaic_tiles(run: Path) -> list[dict]:
+def _uses_pss(st: dict) -> bool:
+    """Whether Planetary System Stacker stacked a run (one with no stacker recorded is older, so yes)."""
+    name = (st.get("stacker") or "PSS").lower()
+    return "pss" in name or "planetary system stacker" in name
+
+
+def mosaic_tiles(run: Path, pss: bool = True) -> list[dict]:
     """Per-tile capture and stacking settings from the app's session.ndjson (last plan, last line per tile).
 
     The app records `captured` frames per tile and saves only the sharpest `frames` of them (since
-    2026-12-02); Celestron-Workbench's moon_process.py then has PSS stack the share that equals the
-    best quarter of the recorded frames: -s round(100 * min(1, 0.25 * captured / frames)). That is the
-    documented setting; PSS does not report the count it actually stacked.
+    2026-12-02); Celestron-Workbench's moon_process.py then stacks the share that equals the best
+    quarter of the recorded frames: min(1, 0.25 * captured / frames). PSS takes it as a whole percent
+    (-s) and does not report the count it actually stacked; the Rust stacker takes it to four decimals.
+    Either way it's the setting that is recorded here, not a count read back.
     """
     nd = run / "captures" / "session.ndjson"
     if not nd.exists():
@@ -80,8 +87,9 @@ def mosaic_tiles(run: Path) -> list[dict]:
         saved = r.get("frames")
         recorded = r.get("captured") or saved
         share = min(1.0, 0.25 * (recorded or 1) / max(1, saved or 1))
-        pct = max(1, min(100, round(share * 100)))
-        out.append({"id": tid, "frames_recorded": recorded, "frames_saved": saved, "pss_percent": pct,
+        pct = max(1, min(100, round(share * 100))) if pss else round(share * 100, 2)
+        out.append({"id": tid, "frames_recorded": recorded, "frames_saved": saved,
+                    "pss_percent" if pss else "stack_percent": pct,
                     "frames_stacked_setting": round(pct / 100 * saved) if saved else None,
                     "exposure_us": r.get("exposureUs"), "gain": r.get("gain")})
     return out
@@ -102,12 +110,14 @@ def _selenographic(run: Path) -> dict | None:
 def _mosaic_processing(st: dict, tiles: list[dict], run: Path | None = None) -> dict:
     rec = sorted({t["frames_recorded"] for t in tiles if t["frames_recorded"]})
     stk = sorted({t["frames_stacked_setting"] for t in tiles if t["frames_stacked_setting"]})
+    rule = ("PSS Surface mode, best 25% of each tile's recorded frames (setting from moon_process.py;"
+            " PSS does not report the count it stacked)") if _uses_pss(st) else \
+        "best 25% of each tile's recorded frames (setting from moon_process.py)"
     span = lambda v: None if not v else (str(v[0]) if v[0] == v[-1] else f"{v[0]}-{v[-1]}")
     return {"stacker": st.get("stacker"), "tiles_stacked": st.get("tiles_stacked"),
-            "frames_captured_is": "per tile", "stitch": "Hugin", "orientation": st.get("orientation"),
+            "frames_captured_is": "per tile", "stitch": st.get("stitcher") or "Hugin", "orientation": st.get("orientation"),
             "quick_stacked_tiles": st.get("quick_stacked") or [],
-            "stack_rule": ("PSS Surface mode, best 25% of each tile's recorded frames (setting from moon_process.py;"
-                           " PSS does not report the count it stacked)") if tiles else None,
+            "stack_rule": rule if tiles else None,
             "frames_recorded_per_tile": span(rec), "frames_stacked_per_tile_setting": span(stk),
             "tiles": tiles or None, "selenographic": _selenographic(run) if run else None}
 
@@ -137,7 +147,7 @@ def import_moon_mosaic(con: sqlite3.Connection, run: Path, site_id: str | None =
     stitch_path = run / "processing" / "stitch.json"
     if stitch_path.exists():
         st = {**json.loads(stitch_path.read_text()), **st}
-    tiles = mosaic_tiles(run)
+    tiles = mosaic_tiles(run, _uses_pss(st))
     if _existing(con, external, digest):
         if refresh:
             row = con.execute("SELECT id FROM sessions WHERE external_id=?", (external,)).fetchone()

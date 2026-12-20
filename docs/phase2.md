@@ -14,6 +14,8 @@ Moon Mosaic stacking: Celestron-Workbench's `moon_process.py` has PSS stack the 
 recorded frames (since 2026-10-31; the app saves only the sharpest frames since 2026-12-02, so the PSS percent
 is scaled to match). The importer records that setting per tile (for example 43–44 of 174–176 recorded frames)
 and the site shows it as a setting, not a measured count.
+Since 2026-12-19 the runs are stacked and stitched by Celestron-Workbench's own Rust tools, at the same best
+quarter; `processing/stitch.json` names the `stacker` and the `stitcher` (none recorded means Hugin).
 
 ASIStudio quirk: ASICap writes `StartCapture` with a `Z` but in local time, with `TimeZone` giving the offset.
 The importer converts it and checks it against the UTC file-name prefix; if they disagree it uses the file name.
