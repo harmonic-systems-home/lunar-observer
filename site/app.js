@@ -1235,7 +1235,11 @@ function route(keepViewer) {
   document.querySelectorAll("nav a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + view));
   $("#main").innerHTML = VIEWS[view]();
   if (view === "requirements") {
-    ["#f-path", "#f-state", "#f-method", "#f-text"].forEach(s => $(s).addEventListener("input", renderReqTable));
+    // The filters are remembered in this browser, so coming back to the list finds them as they were.
+    const F = ["#f-path", "#f-state", "#f-method", "#f-text"];
+    let saved = {}; try { saved = JSON.parse(localStorage.getItem("lo-reqfilters") || "{}"); } catch {}
+    F.forEach(s => { const el = $(s); if (saved[s] != null && (el.tagName !== "SELECT" || [...el.options].some(o => o.value === saved[s]))) el.value = saved[s];
+      el.addEventListener("input", () => { try { localStorage.setItem("lo-reqfilters", JSON.stringify(Object.fromEntries(F.map(x => [x, $(x).value])))); } catch {} renderReqTable(); }); });
     renderReqTable();
   }
   document.body.classList.toggle("wide", view === "gallery");
