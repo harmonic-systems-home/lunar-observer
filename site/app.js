@@ -686,6 +686,15 @@ function viewEffort() {
   return h;
 }
 
+const CONTACT_EMAIL = "popperbiz@gmail.com";   // published at Rick's request (2026-12-19) -- privacy-check: allow
+
+function viewContact() {
+  return `<h2>Contact</h2>
+  <p><strong>${esc(D.meta.observer)}</strong><br><a href="mailto:${CONTACT_EMAIL}?subject=Lunar%20Observer">${CONTACT_EMAIL}</a></p>
+  <p>Questions and corrections are welcome, about the photos, their lunar coordinates or the data. If you're using them
+  for research and need a more precise observing location than the <a href="#about">published one</a>, please say what it's for.</p>`;
+}
+
 function viewAbout() {
   return `<h2>About</h2>
   <p>A practical log of working through the Astronomical League's lunar observing programs from home, by
@@ -706,7 +715,7 @@ function viewAbout() {
 All observations from the same site use the same offset.</p>
   <p>Images and capture times are not altered. Libration, distance and zenith direction are calculated for the published
 coordinates; the offset changes them by about 0.0001°, 0.001 lunar radii and 0.01°. The precise location correction may be
-made available for scientific research requiring greater geographic precision.</p>
+made available for scientific research requiring greater geographic precision: <a href="#contact">contact me</a>.</p>
   <h2>Equipment</h2>
   <ul><li>Naked eye</li><li>Nikon Monarch M7 8×42 binoculars (8.3° field)</li>
   <li>DWARF 3 smart telescope: quick whole-Moon stacks</li>
@@ -729,7 +738,7 @@ made available for scientific research requiring greater geographic precision.</
 
 // The gallery (photos and journal entries) is the landing page; "#journal" and its entry anchors
 // ("#journal-18") still lead to it.
-const VIEWS = {gallery: viewJournal, journal: viewJournal, progress: viewProgress, requirements: viewRequirements, effort: viewEffort, about: viewAbout};
+const VIEWS = {gallery: viewJournal, journal: viewJournal, progress: viewProgress, requirements: viewRequirements, effort: viewEffort, about: viewAbout, contact: viewContact};
 function route(keepViewer) {
   if (!D.meta) return;
   if (keepViewer !== true) { document.querySelector(".viewer")?.remove(); document.body.classList.remove("viewing"); }   // never left over a new view
@@ -752,7 +761,7 @@ $("#editbtn").addEventListener("click", () => {
   if (!p) return;
   EDIT.pass = p; try { localStorage.setItem("lo-pass", p); } catch {}
   updateEditButton();
-  if (/^#(progress|requirements|effort|about)/.test(location.hash)) location.hash = "#gallery"; else rerender();
+  if (/^#(progress|requirements|effort|about|contact)/.test(location.hash)) location.hash = "#gallery"; else rerender();
 });
 updateEditButton();
 $("#night").addEventListener("click", () => {

@@ -61,6 +61,9 @@ public statement is on the About page and in [moon-coordinates.md](moon-coordina
 Moon Mosaic's session reports don't do this yet: they give the Moon's altitude, azimuth and tilt, to 0.1°, from
 the real site. Pictures aren't altered either, so one turned zenith up shows the real zenith. Rick accepts both.
 
+**Contact address** (Rick's decision, 2026-12-19): the email address on the Contact page is published on purpose. It's set in
+one place, `CONTACT_EMAIL` in `site/app.js`.
+
 ## Automated checks
 
 - `scripts/privacy-check.sh` scans files for coordinate-like values, private IPs, MAC addresses, serials, personal email addresses and image GPS metadata.
