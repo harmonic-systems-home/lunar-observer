@@ -758,7 +758,25 @@ async function edit(op, args, opts = {}) {
   finally { EDIT.busy = false; document.body.classList.remove("busy"); }
 }
 
-function rerender(keepViewer = false) { const y = window.scrollY; route(keepViewer === true); window.scrollTo(0, y); }
+// Re-drawing after a save keeps what's been typed or chosen in the other forms but not saved yet.
+function rerender(keepViewer = false) {
+  const y = window.scrollY, unsaved = [];
+  document.querySelectorAll("#main form[data-form]").forEach(f => {
+    const key = f.dataset.form + "|" + (f.dataset.id || f.dataset.key || f.dataset.asset || f.dataset.obs || "");
+    for (const el of f.elements) {
+      if (!el.name) continue;
+      const changed = el.tagName === "SELECT" ? [...el.options].some(o => o.selected !== o.defaultSelected) : el.value !== el.defaultValue;
+      if (changed) unsaved.push([key, el.name, el.value]);
+    }
+  });
+  route(keepViewer === true);
+  for (const [key, name, value] of unsaved) {
+    const [form, id] = key.split("|");
+    const f = [...document.querySelectorAll(`#main form[data-form="${form}"]`)].find(x => (x.dataset.id || x.dataset.key || x.dataset.asset || x.dataset.obs || "") === id);
+    if (f?.elements[name]) f.elements[name].value = value;
+  }
+  window.scrollTo(0, y);
+}
 function toast(msg, bad) {
   let t = $("#toast"); if (!t) { t = document.createElement("div"); t.id = "toast"; document.body.append(t); }
   t.textContent = msg; t.className = bad ? "bad" : ""; t.hidden = false;
@@ -1105,12 +1123,14 @@ async function wirePlan() {
   if (location.hash.startsWith("#plan-")) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
 
-// Review: every linked piece of evidence, the ones still to review ("captured") first, each with its photo.
+// Review: every linked piece of evidence, each with its photo.
 function viewReview() {
   const R_ = reqs(), obs = new Map(D.edits.observations.map(o => [o.id, o]));
   const where = new Map();
   for (const s of D.sessions) { where.set(s.key, s); for (const a of s.assets || []) where.set(a.key, {...s, asset: a}); }
-  const ev = [...D.edits.evidence].sort((a, b) => (a.state !== "captured") - (b.state !== "captured") || a.requirement.localeCompare(b.requirement));
+  // A fixed order (by photo, then requirement), so rows don't move as they're reviewed; the ones to review are tinted.
+  const when = e => { const o = obs.get(e.observation), w = where.get(e.asset) || where.get(o?.session); return w?.start_local || ""; };
+  const ev = [...D.edits.evidence].sort((a, b) => when(a).localeCompare(when(b)) || a.requirement.localeCompare(b.requirement));
   const pending = ev.filter(e => e.state === "captured").length, ed = editing();
   let h = `<h2>Review</h2><p class="muted">${pending} of ${ev.length} linked observation${ev.length === 1 ? "" : "s"} still to review. An observation counts
     toward a path only once it's marked verified (or submitted, accepted), and only if it has what the requirement asks for.
