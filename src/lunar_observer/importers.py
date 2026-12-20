@@ -107,6 +107,17 @@ def _selenographic(run: Path) -> dict | None:
     return (json.loads(f.read_text()).get("selenographic") or None) if f.exists() else None
 
 
+def _aperture(log: dict) -> int | None:
+    """The telescope's aperture, from the run log's equipment."""
+    return ((log.get("equipment") or {}).get("telescope") or {}).get("aperture_mm")
+
+
+def _with_counts(tiles: list[dict], st: dict) -> list[dict]:
+    """The tiles, each with the stacker's own count of the frames it used, where it reported one."""
+    used = {c["tile"]: c["used"] for c in st.get("frames_stacked") or []}
+    return [{**t, "frames_stacked": used[t["id"]]} if t["id"] in used else t for t in tiles]
+
+
 def _mosaic_processing(st: dict, tiles: list[dict], run: Path | None = None) -> dict:
     rec = sorted({t["frames_recorded"] for t in tiles if t["frames_recorded"]})
     stk = sorted({t["frames_stacked_setting"] for t in tiles if t["frames_stacked_setting"]})
@@ -136,7 +147,8 @@ def import_moon_mosaic(con: sqlite3.Connection, run: Path, site_id: str | None =
     if not jpeg.exists():
         raise ValueError(f"{run}: no {jpeg.name} (run moon-process.sh / moon_finish.py first)")
     log_path = run.parent / "Run log.json"
-    entry = json.loads(log_path.read_text())["runs"].get(name) if log_path.exists() else None
+    log = json.loads(log_path.read_text()) if log_path.exists() else {"runs": {}}
+    entry = log["runs"].get(name)
     if not entry or entry.get("kind") != "capture":
         raise ValueError(f"{run}: no capture entry for {name} in {log_path}")
     rec_path = run / "captures" / "run-record.json"
@@ -147,7 +159,8 @@ def import_moon_mosaic(con: sqlite3.Connection, run: Path, site_id: str | None =
     stitch_path = run / "processing" / "stitch.json"
     if stitch_path.exists():
         st = {**json.loads(stitch_path.read_text()), **st}
-    tiles = mosaic_tiles(run, _uses_pss(st))
+    tiles = _with_counts(mosaic_tiles(run, _uses_pss(st)), st)
+    processing = json.dumps({**_mosaic_processing(st, tiles, run), "aperture_mm": _aperture(log)})
     if _existing(con, external, digest):
         if refresh:
             row = con.execute("SELECT id FROM sessions WHERE external_id=?", (external,)).fetchone()
@@ -161,7 +174,7 @@ def import_moon_mosaic(con: sqlite3.Connection, run: Path, site_id: str | None =
                                     (digest, str(jpeg), meta.get("ImageWidth"), meta.get("ImageHeight"), a["id"]))
                     con.execute("UPDATE assets SET processing=?, frames_captured=COALESCE(?, frames_captured)"
                                 " WHERE session_id=? AND kind='mosaic'",
-                                (json.dumps(_mosaic_processing(st, tiles, run)), _uniform([t["frames_recorded"] for t in tiles]),
+                                (processing, _uniform([t["frames_recorded"] for t in tiles]),
                                  row["id"]))
                 return row["id"]
         raise Skip(external)
@@ -186,7 +199,7 @@ def import_moon_mosaic(con: sqlite3.Connection, run: Path, site_id: str | None =
              entry.get("camera"), "Celestron NexStar Evolution 8 EdgeHD",
              entry["exposure_ms"] / 1000 if entry.get("exposure_ms") is not None else None, entry.get("gain"),
              _uniform([t["frames_recorded"] for t in tiles]) or entry.get("frames_per_tile"), None, 2032,
-             json.dumps(_mosaic_processing(st, tiles, run)),
+             processing,
              json.dumps({"importer": "moon-mosaic", "run_log": str(log_path), "run_record": str(rec_path) if rec else None,
                          "tiff": str(run / st["image"]) if st.get("image") else None,
                          "times": "Run log local start/end, America/Los_Angeles"})))

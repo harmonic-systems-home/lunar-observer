@@ -183,13 +183,14 @@ const fmtDay = (iso, opts) => new Date(iso).toLocaleDateString(undefined, opts);
 
 const editing = () => Boolean(EDIT.pass);
 // A mosaic's frames, all per tile: recorded, saved (left out when that was all of them), and the share stacked,
-// which is the stacker's setting and not a count read back.
+// which is the stacker's own count where it reported one, or else its setting.
 function tileFrames(a) {
   const tiles = a.processing?.tiles; if (!tiles?.length) return null;
   const span = k => { const v = tiles.map(t => t[k]).filter(n => n != null), lo = Math.min(...v), hi = Math.max(...v);
     return v.length ? lo === hi ? `${lo}` : `${lo}–${hi}` : null; };
-  const rec = span("frames_recorded"), saved = span("frames_saved"), stk = span("frames_stacked_setting");
-  return rec && stk ? [`frames per tile: ${rec} recorded, ${saved && saved !== rec ? `${saved} saved, ` : ""}best ${stk} stacked (25%, stacker setting)`] : null;
+  const rec = span("frames_recorded"), saved = span("frames_saved"), counted = tiles.every(t => t.frames_stacked != null),
+    stk = span(counted ? "frames_stacked" : "frames_stacked_setting");
+  return rec && stk ? [`frames per tile: ${rec} recorded, ${saved && saved !== rec ? `${saved} saved, ` : ""}best ${stk} stacked${counted ? "" : " (25%, stacker setting)"}`] : null;
 }
 const markersOf = key => (D.edits.markers || []).filter(m => m.asset === key);
 const obsOfAsset = key => (D.edits.observations || []).find(o => o.asset === key && o.modality === "imaging");

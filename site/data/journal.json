@@ -29,7 +29,7 @@
      "thumb": "images/journal/thumbs/mosaic_2026-12-20T07-00_d1e80c89.jpg",
      "kind": "mosaic",
      "full": "images/journal/full/mosaic_2026-12-20T07-00_d1e80c89.jpg",
-     "full_bytes": 1666856,
+     "full_bytes": 1706256,
      "capture_utc": "2026-12-20T07:00:00Z",
      "capture_local": "2026-12-19T23:00:00-08:00",
      "camera": "ZWO ASI482MC",
@@ -41,6 +41,31 @@
      "frames_stacked": null,
      "width": 3382,
      "height": 2883,
+     "capture": {
+      "camera": "ZWO ASI482MC",
+      "telescope": "Celestron NexStar Evolution 8 EdgeHD",
+      "aperture_mm": 203,
+      "focal_length_mm": 2032,
+      "exposure_ms": [
+       1.5,
+       1.5
+      ],
+      "gain": [
+       205,
+       205
+      ],
+      "tiles": 15,
+      "frames_recorded": [
+       910,
+       913
+      ],
+      "frames_saved": [
+       364,
+       366
+      ],
+      "stacker": "the Rust stacker",
+      "stitcher": "the Rust stitcher"
+     },
      "processing": {
       "stacker": "the Rust stacker",
       "tiles_stacked": 15,
@@ -187,7 +212,8 @@
         "exposure_us": 1500,
         "gain": 205
        }
-      ]
+      ],
+      "aperture_mm": 203
      },
      "geo": {
       "cx": 1657.5,
@@ -262,7 +288,7 @@
      "thumb": "images/journal/thumbs/mosaic_2026-12-20T06-36_2cf31759.jpg",
      "kind": "mosaic",
      "full": "images/journal/full/mosaic_2026-12-20T06-36_2cf31759.jpg",
-     "full_bytes": 1736782,
+     "full_bytes": 1779230,
      "capture_utc": "2026-12-20T06:36:00Z",
      "capture_local": "2026-12-19T22:36:00-08:00",
      "camera": "ZWO ASI482MC",
@@ -274,6 +300,31 @@
      "frames_stacked": null,
      "width": 3365,
      "height": 2904,
+     "capture": {
+      "camera": "ZWO ASI482MC",
+      "telescope": "Celestron NexStar Evolution 8 EdgeHD",
+      "aperture_mm": 203,
+      "focal_length_mm": 2032,
+      "exposure_ms": [
+       1.5,
+       1.5
+      ],
+      "gain": [
+       205,
+       205
+      ],
+      "tiles": 15,
+      "frames_recorded": [
+       905,
+       913
+      ],
+      "frames_saved": [
+       362,
+       366
+      ],
+      "stacker": "the Rust stacker",
+      "stitcher": "the Rust stitcher"
+     },
      "processing": {
       "stacker": "the Rust stacker",
       "tiles_stacked": 15,
@@ -420,7 +471,8 @@
         "exposure_us": 1500,
         "gain": 205
        }
-      ]
+      ],
+      "aperture_mm": 203
      },
      "geo": {
       "cx": 1640.9,
@@ -495,7 +547,7 @@
      "thumb": "images/journal/thumbs/mosaic_2026-12-19T07-25_01c1b0f1.jpg",
      "kind": "mosaic",
      "full": "images/journal/full/mosaic_2026-12-19T07-25_01c1b0f1.jpg",
-     "full_bytes": 1127217,
+     "full_bytes": 1141973,
      "capture_utc": "2026-12-19T07:25:00Z",
      "capture_local": "2026-12-18T23:25:00-08:00",
      "camera": "ZWO ASI482MC",
@@ -507,6 +559,31 @@
      "frames_stacked": null,
      "width": 3324,
      "height": 2569,
+     "capture": {
+      "camera": "ZWO ASI482MC",
+      "telescope": "Celestron NexStar Evolution 8 EdgeHD",
+      "aperture_mm": 203,
+      "focal_length_mm": 2032,
+      "exposure_ms": [
+       1.5,
+       1.5
+      ],
+      "gain": [
+       225,
+       225
+      ],
+      "tiles": 16,
+      "frames_recorded": [
+       910,
+       913
+      ],
+      "frames_saved": [
+       364,
+       366
+      ],
+      "stacker": "Planetary System Stacker",
+      "stitcher": "Hugin"
+     },
      "processing": {
       "stacker": "Planetary System Stacker",
       "tiles_stacked": 16,
@@ -662,7 +739,8 @@
         "exposure_us": 1500,
         "gain": 225
        }
-      ]
+      ],
+      "aperture_mm": 203
      },
      "geo": {
       "cx": 1639.7,
@@ -737,7 +815,7 @@
      "thumb": "images/journal/thumbs/mosaic_2026-12-19T07-19_e1456509.jpg",
      "kind": "mosaic",
      "full": "images/journal/full/mosaic_2026-12-19T07-19_e1456509.jpg",
-     "full_bytes": 1119414,
+     "full_bytes": 1134267,
      "capture_utc": "2026-12-19T07:19:00Z",
      "capture_local": "2026-12-18T23:19:00-08:00",
      "camera": "ZWO ASI482MC",
@@ -749,6 +827,31 @@
      "frames_stacked": null,
      "width": 3325,
      "height": 2534,
+     "capture": {
+      "camera": "ZWO ASI482MC",
+      "telescope": "Celestron NexStar Evolution 8 EdgeHD",
+      "aperture_mm": 203,
+      "focal_length_mm": 2032,
+      "exposure_ms": [
+       1.5,
+       1.5
+      ],
+      "gain": [
+       225,
+       225
+      ],
+      "tiles": 16,
+      "frames_recorded": [
+       908,
+       913
+      ],
+      "frames_saved": [
+       364,
+       366
+      ],
+      "stacker": "Planetary System Stacker",
+      "stitcher": "Hugin"
+     },
      "processing": {
       "stacker": "Planetary System Stacker",
       "tiles_stacked": 16,
@@ -904,7 +1007,8 @@
         "exposure_us": 1500,
         "gain": 225
        }
-      ]
+      ],
+      "aperture_mm": 203
      },
      "geo": {
       "cx": 1642.8,
@@ -979,7 +1083,7 @@
      "thumb": "images/journal/thumbs/mosaic_2026-12-18T01-22_c20011f8.jpg",
      "kind": "mosaic",
      "full": "images/journal/full/mosaic_2026-12-18T01-22_c20011f8.jpg",
-     "full_bytes": 1188837,
+     "full_bytes": 1206736,
      "capture_utc": "2026-12-18T01:22:00Z",
      "capture_local": "2026-12-17T17:22:00-08:00",
      "camera": "ZWO ASI482MC",
@@ -991,6 +1095,31 @@
      "frames_stacked": null,
      "width": 1989,
      "height": 3297,
+     "capture": {
+      "camera": "ZWO ASI482MC",
+      "telescope": "Celestron NexStar Evolution 8 EdgeHD",
+      "aperture_mm": 203,
+      "focal_length_mm": 2032,
+      "exposure_ms": [
+       1.5,
+       1.5
+      ],
+      "gain": [
+       225,
+       225
+      ],
+      "tiles": 12,
+      "frames_recorded": [
+       907,
+       913
+      ],
+      "frames_saved": [
+       363,
+       366
+      ],
+      "stacker": "Planetary System Stacker",
+      "stitcher": "Hugin"
+     },
      "processing": {
       "stacker": "Planetary System Stacker",
       "tiles_stacked": 12,
@@ -1114,7 +1243,8 @@
         "exposure_us": 1500,
         "gain": 225
        }
-      ]
+      ],
+      "aperture_mm": 203
      },
      "geo": {
       "cx": 336.4,
@@ -1189,7 +1319,7 @@
      "thumb": "images/journal/thumbs/mosaic_2026-12-18T01-15_122f2f38.jpg",
      "kind": "mosaic",
      "full": "images/journal/full/mosaic_2026-12-18T01-15_122f2f38.jpg",
-     "full_bytes": 1206199,
+     "full_bytes": 1223845,
      "capture_utc": "2026-12-18T01:15:00Z",
      "capture_local": "2026-12-17T17:15:00-08:00",
      "camera": "ZWO ASI482MC",
@@ -1201,6 +1331,31 @@
      "frames_stacked": null,
      "width": 2437,
      "height": 3397,
+     "capture": {
+      "camera": "ZWO ASI482MC",
+      "telescope": "Celestron NexStar Evolution 8 EdgeHD",
+      "aperture_mm": 203,
+      "focal_length_mm": 2032,
+      "exposure_ms": [
+       1.5,
+       1.5
+      ],
+      "gain": [
+       225,
+       225
+      ],
+      "tiles": 12,
+      "frames_recorded": [
+       902,
+       913
+      ],
+      "frames_saved": [
+       361,
+       366
+      ],
+      "stacker": "Planetary System Stacker",
+      "stitcher": "Hugin"
+     },
      "processing": {
       "stacker": "Planetary System Stacker",
       "tiles_stacked": 12,
@@ -1324,7 +1479,8 @@
         "exposure_us": 1500,
         "gain": 225
        }
-      ]
+      ],
+      "aperture_mm": 203
      },
      "geo": {
       "cx": 711.7,
@@ -1399,7 +1555,7 @@
      "thumb": "images/journal/thumbs/mosaic_2026-12-18T01-09_232126e1.jpg",
      "kind": "mosaic",
      "full": "images/journal/full/mosaic_2026-12-18T01-09_232126e1.jpg",
-     "full_bytes": 1105835,
+     "full_bytes": 1120459,
      "capture_utc": "2026-12-18T01:09:00Z",
      "capture_local": "2026-12-17T17:09:00-08:00",
      "camera": "ZWO ASI482MC",
@@ -1411,6 +1567,31 @@
      "frames_stacked": null,
      "width": 2012,
      "height": 3270,
+     "capture": {
+      "camera": "ZWO ASI482MC",
+      "telescope": "Celestron NexStar Evolution 8 EdgeHD",
+      "aperture_mm": 203,
+      "focal_length_mm": 2032,
+      "exposure_ms": [
+       1.5,
+       1.5
+      ],
+      "gain": [
+       225,
+       225
+      ],
+      "tiles": 12,
+      "frames_recorded": [
+       912,
+       913
+      ],
+      "frames_saved": [
+       365,
+       366
+      ],
+      "stacker": "Planetary System Stacker",
+      "stitcher": "Hugin"
+     },
      "processing": {
       "stacker": "Planetary System Stacker",
       "tiles_stacked": 12,
@@ -1532,7 +1713,8 @@
         "exposure_us": 1500,
         "gain": 225
        }
-      ]
+      ],
+      "aperture_mm": 203
      },
      "geo": {
       "cx": 358.4,
@@ -1607,7 +1789,7 @@
      "thumb": "images/journal/thumbs/mosaic_2026-12-17T04-31_bbe07efb.jpg",
      "kind": "mosaic",
      "full": "images/journal/full/mosaic_2026-12-17T04-31_bbe07efb.jpg",
-     "full_bytes": 1179908,
+     "full_bytes": 1200915,
      "capture_utc": "2026-12-17T04:31:00Z",
      "capture_local": "2026-12-16T20:31:00-08:00",
      "camera": "ZWO ASI482MC",
@@ -1619,6 +1801,31 @@
      "frames_stacked": null,
      "width": 3995,
      "height": 3480,
+     "capture": {
+      "camera": "ZWO ASI482MC",
+      "telescope": "Celestron NexStar Evolution 8 EdgeHD",
+      "aperture_mm": 203,
+      "focal_length_mm": 2032,
+      "exposure_ms": [
+       1.5,
+       1.5
+      ],
+      "gain": [
+       225,
+       225
+      ],
+      "tiles": 14,
+      "frames_recorded": [
+       907,
+       913
+      ],
+      "frames_saved": [
+       363,
+       366
+      ],
+      "stacker": "Planetary System Stacker",
+      "stitcher": "Hugin"
+     },
      "processing": {
       "stacker": "Planetary System Stacker",
       "tiles_stacked": 14,
@@ -1761,7 +1968,8 @@
         "exposure_us": 1500,
         "gain": 225
        }
-      ]
+      ],
+      "aperture_mm": 203
      },
      "geo": {
       "cx": 1948.4,
@@ -1836,7 +2044,7 @@
      "thumb": "images/journal/thumbs/mosaic_2026-12-17T04-24_794a0557.jpg",
      "kind": "mosaic",
      "full": "images/journal/full/mosaic_2026-12-17T04-24_794a0557.jpg",
-     "full_bytes": 1164933,
+     "full_bytes": 1185972,
      "capture_utc": "2026-12-17T04:24:00Z",
      "capture_local": "2026-12-16T20:24:00-08:00",
      "camera": "ZWO ASI482MC",
@@ -1848,6 +2056,31 @@
      "frames_stacked": null,
      "width": 3986,
      "height": 3426,
+     "capture": {
+      "camera": "ZWO ASI482MC",
+      "telescope": "Celestron NexStar Evolution 8 EdgeHD",
+      "aperture_mm": 203,
+      "focal_length_mm": 2032,
+      "exposure_ms": [
+       1.5,
+       1.5
+      ],
+      "gain": [
+       225,
+       225
+      ],
+      "tiles": 14,
+      "frames_recorded": [
+       854,
+       913
+      ],
+      "frames_saved": [
+       342,
+       366
+      ],
+      "stacker": "Planetary System Stacker",
+      "stitcher": "Hugin"
+     },
      "processing": {
       "stacker": "Planetary System Stacker",
       "tiles_stacked": 14,
@@ -1990,7 +2223,8 @@
         "exposure_us": 1500,
         "gain": 225
        }
-      ]
+      ],
+      "aperture_mm": 203
      },
      "geo": {
       "cx": 1842.8,
@@ -2065,7 +2299,7 @@
      "thumb": "images/journal/thumbs/mosaic_2026-12-17T04-09_a7fb3a05.jpg",
      "kind": "mosaic",
      "full": "images/journal/full/mosaic_2026-12-17T04-09_a7fb3a05.jpg",
-     "full_bytes": 1139805,
+     "full_bytes": 1159033,
      "capture_utc": "2026-12-17T04:09:00Z",
      "capture_local": "2026-12-16T20:09:00-08:00",
      "camera": "ZWO ASI482MC",
@@ -2077,6 +2311,31 @@
      "frames_stacked": null,
      "width": 3982,
      "height": 3394,
+     "capture": {
+      "camera": "ZWO ASI482MC",
+      "telescope": "Celestron NexStar Evolution 8 EdgeHD",
+      "aperture_mm": 203,
+      "focal_length_mm": 2032,
+      "exposure_ms": [
+       1.5,
+       1.5
+      ],
+      "gain": [
+       195,
+       195
+      ],
+      "tiles": 14,
+      "frames_recorded": [
+       908,
+       913
+      ],
+      "frames_saved": [
+       364,
+       366
+      ],
+      "stacker": "Planetary System Stacker",
+      "stitcher": "Hugin"
+     },
      "processing": {
       "stacker": "Planetary System Stacker",
       "tiles_stacked": 14,
@@ -2214,7 +2473,8 @@
         "exposure_us": 1500,
         "gain": 195
        }
-      ]
+      ],
+      "aperture_mm": 203
      },
      "geo": {
       "cx": 1919.3,
@@ -2282,7 +2542,7 @@
      "thumb": "images/journal/thumbs/stack_2026-12-17T02-13_868c8e57.jpg",
      "kind": "stack",
      "full": "images/journal/stack_2026-12-17T02-13_868c8e57.jpg",
-     "full_bytes": 97881,
+     "full_bytes": 98508,
      "capture_utc": "2026-12-17T02:13:49Z",
      "capture_local": "2026-12-16T18:13:49-08:00",
      "camera": "DWARF 3 TELE",
@@ -2294,6 +2554,28 @@
      "frames_stacked": 600,
      "width": 1920,
      "height": 1080,
+     "capture": {
+      "camera": "DWARF 3 TELE",
+      "telescope": "DWARF 3",
+      "focal_length_mm": 150,
+      "exposure_ms": [
+       6.25,
+       6.25
+      ],
+      "gain": [
+       0,
+       0
+      ],
+      "frames_recorded": [
+       600,
+       600
+      ],
+      "frames_stacked": [
+       600,
+       600
+      ],
+      "stacker": "DWARF on-device (software 1.5.4.1)"
+     },
      "processing": {
       "stacker": "DWARF on-device (software 1.5.4.1)",
       "format": "16-bit PNG from the DWARF"
@@ -2366,7 +2648,7 @@
      "thumb": "images/journal/thumbs/mosaic_2026-12-16T04-08_5e504777.jpg",
      "kind": "mosaic",
      "full": "images/journal/full/mosaic_2026-12-16T04-08_5e504777.jpg",
-     "full_bytes": 769695,
+     "full_bytes": 777239,
      "capture_utc": "2026-12-16T04:08:00Z",
      "capture_local": "2026-12-15T20:08:00-08:00",
      "camera": "ZWO ASI482MC",
@@ -2378,6 +2660,31 @@
      "frames_stacked": null,
      "width": 3458,
      "height": 3458,
+     "capture": {
+      "camera": "ZWO ASI482MC",
+      "telescope": "Celestron NexStar Evolution 8 EdgeHD",
+      "aperture_mm": 203,
+      "focal_length_mm": 2032,
+      "exposure_ms": [
+       1.5,
+       1.5
+      ],
+      "gain": [
+       195,
+       195
+      ],
+      "tiles": 13,
+      "frames_recorded": [
+       175,
+       176
+      ],
+      "frames_saved": [
+       70,
+       71
+      ],
+      "stacker": "Planetary System Stacker",
+      "stitcher": "Hugin"
+     },
      "processing": {
       "stacker": "Planetary System Stacker",
       "tiles_stacked": 13,
@@ -2506,7 +2813,8 @@
         "exposure_us": 1500,
         "gain": 195
        }
-      ]
+      ],
+      "aperture_mm": 203
      },
      "geo": {
       "cx": 1757.6,
@@ -2600,7 +2908,7 @@
      "thumb": "images/journal/thumbs/mosaic_2026-12-16T04-04_28e0e048.jpg",
      "kind": "mosaic",
      "full": "images/journal/full/mosaic_2026-12-16T04-04_28e0e048.jpg",
-     "full_bytes": 770717,
+     "full_bytes": 779052,
      "capture_utc": "2026-12-16T04:04:00Z",
      "capture_local": "2026-12-15T20:04:00-08:00",
      "camera": "ZWO ASI482MC",
@@ -2612,6 +2920,31 @@
      "frames_stacked": null,
      "width": 3467,
      "height": 3467,
+     "capture": {
+      "camera": "ZWO ASI482MC",
+      "telescope": "Celestron NexStar Evolution 8 EdgeHD",
+      "aperture_mm": 203,
+      "focal_length_mm": 2032,
+      "exposure_ms": [
+       1.5,
+       1.5
+      ],
+      "gain": [
+       195,
+       195
+      ],
+      "tiles": 13,
+      "frames_recorded": [
+       174,
+       176
+      ],
+      "frames_saved": [
+       70,
+       71
+      ],
+      "stacker": "Planetary System Stacker",
+      "stitcher": "Hugin"
+     },
      "processing": {
       "stacker": "Planetary System Stacker",
       "tiles_stacked": 13,
@@ -2740,7 +3073,8 @@
         "exposure_us": 1500,
         "gain": 195
        }
-      ]
+      ],
+      "aperture_mm": 203
      },
      "geo": {
       "cx": 1738.5,
@@ -2808,7 +3142,7 @@
      "thumb": "images/journal/thumbs/stack_2026-12-16T02-44_cdb57a2d.jpg",
      "kind": "stack",
      "full": "images/journal/stack_2026-12-16T02-44_cdb57a2d.jpg",
-     "full_bytes": 91862,
+     "full_bytes": 92499,
      "capture_utc": "2026-12-16T02:44:34Z",
      "capture_local": "2026-12-15T18:44:34-08:00",
      "camera": "DWARF 3 TELE",
@@ -2820,6 +3154,28 @@
      "frames_stacked": 600,
      "width": 1920,
      "height": 1080,
+     "capture": {
+      "camera": "DWARF 3 TELE",
+      "telescope": "DWARF 3",
+      "focal_length_mm": 150,
+      "exposure_ms": [
+       4,
+       4
+      ],
+      "gain": [
+       10,
+       10
+      ],
+      "frames_recorded": [
+       600,
+       600
+      ],
+      "frames_stacked": [
+       600,
+       600
+      ],
+      "stacker": "DWARF on-device (software 1.5.4.1)"
+     },
      "processing": {
       "stacker": "DWARF on-device (software 1.5.4.1)",
       "format": "16-bit PNG from the DWARF"
@@ -2885,7 +3241,7 @@
      "thumb": "images/journal/thumbs/stack_2026-12-15T02-22_63004bfc.jpg",
      "kind": "stack",
      "full": "images/journal/stack_2026-12-15T02-22_63004bfc.jpg",
-     "full_bytes": 89990,
+     "full_bytes": 90627,
      "capture_utc": "2026-12-15T02:22:38Z",
      "capture_local": "2026-12-14T18:22:38-08:00",
      "camera": "DWARF 3 TELE",
@@ -2897,6 +3253,28 @@
      "frames_stacked": 600,
      "width": 1920,
      "height": 1080,
+     "capture": {
+      "camera": "DWARF 3 TELE",
+      "telescope": "DWARF 3",
+      "focal_length_mm": 150,
+      "exposure_ms": [
+       5,
+       5
+      ],
+      "gain": [
+       10,
+       10
+      ],
+      "frames_recorded": [
+       600,
+       600
+      ],
+      "frames_stacked": [
+       600,
+       600
+      ],
+      "stacker": "DWARF on-device (software 1.5.4.1)"
+     },
      "processing": {
       "stacker": "DWARF on-device (software 1.5.4.1)",
       "format": "16-bit PNG from the DWARF"
@@ -2962,7 +3340,7 @@
      "thumb": "images/journal/thumbs/stack_2026-12-14T03-06_d1196973.jpg",
      "kind": "stack",
      "full": "images/journal/stack_2026-12-14T03-06_d1196973.jpg",
-     "full_bytes": 72977,
+     "full_bytes": 73605,
      "capture_utc": "2026-12-14T03:06:58Z",
      "capture_local": "2026-12-13T19:06:58-08:00",
      "camera": "DWARF 3 TELE",
@@ -2974,6 +3352,28 @@
      "frames_stacked": 400,
      "width": 1920,
      "height": 1080,
+     "capture": {
+      "camera": "DWARF 3 TELE",
+      "telescope": "DWARF 3",
+      "focal_length_mm": 150,
+      "exposure_ms": [
+       12.5,
+       12.5
+      ],
+      "gain": [
+       10,
+       10
+      ],
+      "frames_recorded": [
+       400,
+       400
+      ],
+      "frames_stacked": [
+       400,
+       400
+      ],
+      "stacker": "DWARF on-device (software 1.5.4.1)"
+     },
      "processing": {
       "stacker": "DWARF on-device (software 1.5.4.1)",
       "format": "16-bit PNG from the DWARF"
@@ -3033,7 +3433,7 @@
      "thumb": "images/journal/thumbs/stack_2026-12-13T01-32_9994e9ee.jpg",
      "kind": "stack",
      "full": "images/journal/stack_2026-12-13T01-32_9994e9ee.jpg",
-     "full_bytes": 80235,
+     "full_bytes": 80784,
      "capture_utc": "2026-12-13T01:32:32Z",
      "capture_local": "2026-12-12T17:32:32-08:00",
      "camera": "DWARF 3 TELE",
@@ -3045,6 +3445,27 @@
      "frames_stacked": 400,
      "width": 1920,
      "height": 1080,
+     "capture": {
+      "camera": "DWARF 3 TELE",
+      "telescope": "DWARF 3",
+      "exposure_ms": [
+       10,
+       10
+      ],
+      "gain": [
+       10,
+       10
+      ],
+      "frames_recorded": [
+       400,
+       400
+      ],
+      "frames_stacked": [
+       400,
+       400
+      ],
+      "stacker": "DWARF on-device (software 1.5.4.1)"
+     },
      "processing": {
       "stacker": "DWARF on-device (software 1.5.4.1)",
       "format": "16-bit PNG from the DWARF"
@@ -3111,7 +3532,7 @@
      "thumb": "images/journal/thumbs/mosaic_2026-11-26T04-41_ceaa3e00.jpg",
      "kind": "mosaic",
      "full": "images/journal/full/mosaic_2026-11-26T04-41_ceaa3e00.jpg",
-     "full_bytes": 1865358,
+     "full_bytes": 1894715,
      "capture_utc": "2026-11-26T04:41:00Z",
      "capture_local": "2026-11-25T20:41:00-08:00",
      "camera": "ZWO ASI482MC",
@@ -3123,6 +3544,31 @@
      "frames_stacked": null,
      "width": 3464,
      "height": 3454,
+     "capture": {
+      "camera": "ZWO ASI482MC",
+      "telescope": "Celestron NexStar Evolution 8 EdgeHD",
+      "aperture_mm": 203,
+      "focal_length_mm": 2032,
+      "exposure_ms": [
+       0.5,
+       0.5
+      ],
+      "gain": [
+       265,
+       265
+      ],
+      "tiles": 16,
+      "frames_recorded": [
+       174,
+       176
+      ],
+      "frames_saved": [
+       174,
+       176
+      ],
+      "stacker": "Planetary System Stacker",
+      "stitcher": "Hugin"
+     },
      "processing": {
       "stacker": "Planetary System Stacker",
       "tiles_stacked": 16,
@@ -3278,7 +3724,8 @@
         "exposure_us": null,
         "gain": null
        }
-      ]
+      ],
+      "aperture_mm": 203
      },
      "geo": {
       "cx": 1760.2,
@@ -3353,7 +3800,7 @@
      "thumb": "images/journal/thumbs/mosaic_2026-11-26T04-03_6aeaf5a4.jpg",
      "kind": "mosaic",
      "full": "images/journal/full/mosaic_2026-11-26T04-03_6aeaf5a4.jpg",
-     "full_bytes": 6284577,
+     "full_bytes": 6411135,
      "capture_utc": "2026-11-26T04:03:00Z",
      "capture_local": "2026-11-25T20:03:00-08:00",
      "camera": "ZWO ASI662MC",
@@ -3365,6 +3812,31 @@
      "frames_stacked": null,
      "width": 7098,
      "height": 7093,
+     "capture": {
+      "camera": "ZWO ASI662MC",
+      "telescope": "Celestron NexStar Evolution 8 EdgeHD",
+      "aperture_mm": 203,
+      "focal_length_mm": 2032,
+      "exposure_ms": [
+       1.42,
+       1.42
+      ],
+      "gain": [
+       300,
+       300
+      ],
+      "tiles": 62,
+      "frames_recorded": [
+       230,
+       232
+      ],
+      "frames_saved": [
+       230,
+       232
+      ],
+      "stacker": "Planetary System Stacker",
+      "stitcher": "Hugin"
+     },
      "processing": {
       "stacker": "Planetary System Stacker",
       "tiles_stacked": 62,
@@ -3934,7 +4406,8 @@
         "exposure_us": null,
         "gain": null
        }
-      ]
+      ],
+      "aperture_mm": 203
      },
      "geo": {
       "cx": 3615.8,
@@ -4001,7 +4474,7 @@
    "image": "images/journal/composite_2026-12-20T08-07_43c141f7.jpg",
    "thumb": "images/journal/thumbs/composite_2026-12-20T08-07_43c141f7.jpg",
    "full": "images/journal/full/composite_2026-12-20T08-07_43c141f7.jpg",
-   "full_bytes": 2073100,
+   "full_bytes": 2101678,
    "width": 3296,
    "height": 3296,
    "disc": {
@@ -10759,7 +11232,7 @@
    "image": "images/journal/composite_2026-12-20T00-46_b5b34583.jpg",
    "thumb": "images/journal/thumbs/composite_2026-12-20T00-46_b5b34583.jpg",
    "full": "images/journal/full/composite_2026-12-20T00-46_b5b34583.jpg",
-   "full_bytes": 1767518,
+   "full_bytes": 1789446,
    "width": 3296,
    "height": 3296,
    "disc": {

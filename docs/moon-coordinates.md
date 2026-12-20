@@ -81,7 +81,8 @@ py = cy − k · (x · sin a + y · cos a)
 - Namespace: `https://harmonic-systems-home.github.io/lunar-observer/ns/moon/1/`, prefix `moon`. It is a name,
   not a page. A format that old readers would misread gets a new number in both the namespace and `format`.
 - The properties have the same names as the JSON fields, and only those marked "In the XMP" are written.
-- They are simple text properties of one `rdf:Description`. Numbers are decimal with a point; `mirrored` is
+- They are simple text properties of one `rdf:Description`. Others may stand beside it in the packet, such as the
+  [capture details](capture-details.md); go by the namespace. Numbers are decimal with a point; `mirrored` is
   `True` or `False`.
 
 ```xml

@@ -191,12 +191,18 @@ def cmd_export(a, cfg):
             print(f"session report {f}")
         for f in export.ensure_rights():
             print(f"credit and licence added: {f}")
-    files = export.build(cat, con, cfg.approx_location(), doc if src != "none" else None,
-                         place_of=lambda site_id: places.published_place(cfg, site_id))
-    changed = export.write(files, dry_run=a.dry_run)
+    build = lambda: export.build(cat, con, cfg.approx_location(), doc if src != "none" else None,
+                                 place_of=lambda site_id: places.published_place(cfg, site_id))
+    files = build()
     if not a.dry_run:
-        for f in export.ensure_coordinates(files["journal.json"]):
-            print(f"coordinates written into {f}")
+        put = {"coordinates": export.ensure_coordinates(files["journal.json"]),
+               "capture details": export.ensure_capture(files["journal.json"])}
+        for what, where in put.items():
+            for f in where:
+                print(f"{what} written into {f}")
+        if any(put.values()):
+            files = build()                       # the JPEGs' sizes have changed
+    changed = export.write(files, dry_run=a.dry_run)
     verb = "would change" if a.dry_run else "wrote"
     print(f"{verb}: {', '.join(changed) if changed else 'nothing (up to date)'}")
     j = files["journal.json"]["sessions"]

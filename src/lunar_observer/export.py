@@ -88,7 +88,7 @@ def journal_json(cat: Catalog, con: sqlite3.Connection, approx: tuple[int, int] 
             "camera": a["camera"], "telescope": a["telescope"], "exposure_s": a["exposure_s"], "gain": a["gain"],
             "iso": a["iso"], "frames_captured": a["frames_captured"], "frames_stacked": a["frames_stacked"],
             "width": a["width"], "height": a["height"],
-            "processing": _public_processing(a["processing"]), "geo": _geo(a["processing"], (lambda: place_of(s["site_id"])) if place_of else None),
+            "capture": capture_details(a), "processing": _public_processing(a["processing"]), "geo": _geo(a["processing"], (lambda: place_of(s["site_id"])) if place_of else None),
             **report_info(a["public_path"], site_dir),
         } for a in con.execute("SELECT * FROM assets WHERE session_id=? AND public_approved_utc IS NOT NULL"
                                " ORDER BY capture_utc", (s["id"],))]
@@ -241,6 +241,79 @@ def _public_processing(raw: str | None) -> dict | None:
     return p or None
 
 
+# How a picture was captured (docs/capture-details.md): what is known, and nothing else.
+CAPTURE_FIELDS = ("camera", "telescope", "aperture_mm", "focal_length_mm", "exposure_ms", "gain", "tiles", "frames_recorded",
+                  "frames_saved", "frames_stacked", "stacker", "stitcher")
+
+
+def capture_details(a) -> dict:
+    """The details for journal.json and the public JPEGs. What can differ between a mosaic's tiles is
+    [lowest, highest]. frames_stacked is only ever a stacker's own count, never worked out from a setting."""
+    p = json.loads(a["processing"] or "null") or {}
+    tiles = p.get("tiles") or []
+
+    def span(key, one=None, scale=1):
+        v = [t.get(key) for t in tiles] if tiles else [one]
+        if any(x is None for x in v):
+            v = [] if one is None or key.startswith("frames") else [one]
+        return [round(min(v) * scale, 6), round(max(v) * scale, 6)] if v else None
+
+    stitched = a["kind"] == "mosaic"
+    known = {"camera": a["camera"], "telescope": a["telescope"], "aperture_mm": p.get("aperture_mm"),
+             "focal_length_mm": a["focal_length_mm"],
+             "exposure_ms": span("exposure_us", a["exposure_s"] and a["exposure_s"] * 1e6, 1e-3),
+             "gain": span("gain", a["gain"]), "tiles": p.get("tiles_stacked") if stitched else None,
+             "frames_recorded": span("frames_recorded", None if stitched else a["frames_captured"]),
+             "frames_saved": span("frames_saved"),
+             "frames_stacked": span("frames_stacked", None if stitched else a["frames_stacked"]),
+             "stacker": p.get("stacker"), "stitcher": p.get("stitch") if stitched else None}
+    whole = lambda v: [whole(x) for x in v] if isinstance(v, list) else int(v) if isinstance(v, float) and v == int(v) else v
+    return {k: whole(v) for k, v in known.items() if v is not None}
+
+
+def capture_xmp(capture: dict) -> dict[str, str]:
+    """The details as XMP text: "205" where all tiles are alike, "910-913" where they differ."""
+    said = lambda v: str(v[0]) if isinstance(v, list) and v[0] == v[1] else f"{v[0]}-{v[1]}" if isinstance(v, list) else str(v)
+    return {k: said(capture[k]) for k in CAPTURE_FIELDS if k in capture}
+
+
+def capture_exif(capture: dict, iso=None) -> dict[str, float | str]:
+    """The EXIF tags that fit: the exposure only if every tile had the same."""
+    ms = capture.get("exposure_ms")
+    tags = {"Model": capture.get("camera"), "ExposureTime": ms[0] / 1000 if ms and ms[0] == ms[1] else None,
+            "FocalLength": capture.get("focal_length_mm"), "ISO": int(iso) if iso else None}
+    return {k: v for k, v in tags.items() if v is not None}
+
+
+def ensure_capture(journal: dict, site_dir: Path = SITE) -> list[str]:
+    """Put each picture's capture details in its public JPEGs, where they hold something else. Pixels aren't touched."""
+    done = []
+    for a in (a for s in journal["sessions"] for a in s["assets"]):
+        if not a.get("image") or not a.get("capture"):
+            continue
+        want, exif = capture_xmp(a["capture"]), capture_exif(a["capture"], a.get("iso"))
+        for rel in (a["image"], full_path(a["image"])):
+            f = site_dir / rel
+            if not f.exists():
+                continue
+            now_exif = json.loads(subprocess.run([*EXIFTOOL_MOON, "-j", "-n", *(f"-EXIF:{k}" for k in exif), str(f)],
+                                                 capture_output=True, text=True, check=True).stdout)[0]
+            same = all(k in now_exif and (abs(now_exif[k] - v) <= 1e-4 * abs(v) if isinstance(v, (int, float)) else str(now_exif[k]) == v)
+                       for k, v in exif.items())
+            if not same or _xmp(f, "capture") != want:
+                subprocess.run([*EXIFTOOL_MOON, "-q", "-q", "-n", "-overwrite_original", "-XMP-capture:all=",
+                                *(f"-XMP-capture:{k}={v}" for k, v in want.items()),
+                                *(f"-EXIF:{k}={v}" for k, v in exif.items()), str(f)], check=True)
+                done.append(str(rel))
+    return done
+
+
+def _xmp(f: Path, group: str) -> dict[str, str]:
+    """What a JPEG holds in one of our XMP groups, as text."""
+    out = subprocess.run([*EXIFTOOL_MOON, "-X", f"-XMP-{group}:all", str(f)], capture_output=True, text=True, check=True).stdout
+    return {k: html.unescape(v) for k, v in re.findall(rf"<XMP-{group}:(\w+)>([^<]*)<", out)}
+
+
 # Copied when the record has them. Not "source": in words, it tells how far the picture was from zenith up.
 GEO_OPTIONAL = ("format", "width", "height", "sub_solar_lat", "sub_solar_lon", "utc", "method", "note", "placed")
 # Decimals of the values that depend on the place: what a kilometre changes, so finer digits would mean nothing.
@@ -295,9 +368,7 @@ def ensure_coordinates(journal: dict, site_dir: Path = SITE) -> list[str]:
             now_has = json.loads(subprocess.run([*EXIFTOOL_MOON, "-j", "-n", "-ImageWidth", "-ImageHeight", "-XMP-moon:all", str(f)],
                                                 capture_output=True, text=True, check=True).stdout)[0]
             want = xmp_record(geo, now_has["ImageWidth"], now_has["ImageHeight"])
-            out = subprocess.run([*EXIFTOOL_MOON, "-X", "-XMP-moon:all", str(f)], capture_output=True, text=True, check=True).stdout
-            has = {k: html.unescape(v) for k, v in re.findall(r"<XMP-moon:(\w+)>([^<]*)<", out)}
-            if has != want:
+            if _xmp(f, "moon") != want:
                 subprocess.run([*EXIFTOOL_MOON, "-q", "-overwrite_original", "-XMP-moon:all=",
                                 *(f"-XMP-moon:{k}={v}" for k, v in want.items()), str(f)], check=True)
                 done.append(str(rel))

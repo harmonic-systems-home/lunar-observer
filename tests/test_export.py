@@ -125,3 +125,40 @@ def test_full_copy_keeps_the_picture_data_and_drops_private_details(tmp_path):
     tags = subprocess.run(["exiftool", "-n", "-s3", "-GPSLatitude", "-EXIF:Model", "-XMP-dc:Creator", str(dest)],
                           capture_output=True, text=True).stdout.split("\n")
     assert tags[:3] == ["38", "Test cam", export.CREATOR] and [p.name for p in dest.parent.iterdir()] == ["out.jpg"]
+
+
+def _asset(**kw):
+    return {"kind": "mosaic", "camera": "Test cam", "telescope": "Test scope", "focal_length_mm": 2032.0, "exposure_s": 0.0015,
+            "gain": 205.0, "frames_captured": 365, "frames_stacked": None, "processing": None, **kw}
+
+
+def test_capture_details_give_ranges_and_only_real_stacked_counts():
+    tile = {"exposure_us": 1500, "gain": 205, "frames_recorded": 910, "frames_saved": 364, "frames_stacked_setting": 227}
+    p = {"stacker": "S", "stitch": "T", "tiles_stacked": 2, "aperture_mm": 203, "tiles": [tile, {**tile, "frames_recorded": 913, "frames_stacked": 228}]}
+    c = export.capture_details(_asset(processing=json.dumps(p)))
+    assert c["frames_recorded"] == [910, 913] and c["exposure_ms"] == [1.5, 1.5] and c["tiles"] == 2
+    assert "frames_stacked" not in c                                  # one tile has no count of its own
+    p["tiles"][0]["frames_stacked"] = 226
+    c = export.capture_details(_asset(processing=json.dumps(p)))
+    x = export.capture_xmp(c)
+    assert (x["frames_stacked"], x["frames_saved"], x["exposure_ms"], x["focal_length_mm"]) == ("226-228", "364", "1.5", "2032")
+    assert export.capture_exif(c) == {"Model": "Test cam", "ExposureTime": 0.0015, "FocalLength": 2032}
+    old = export.capture_details(_asset(processing=json.dumps({"tiles": [{"frames_recorded": 175}]})))   # tiles without an exposure
+    assert old["exposure_ms"] == [1.5, 1.5] and old["gain"] == [205, 205]
+    one = export.capture_details(_asset(kind="stack", gain=0.0, frames_captured=400, frames_stacked=380))
+    assert one["gain"] == [0, 0] and one["frames_stacked"] == [380, 380] and "stitcher" not in one and "tiles" not in one
+
+
+def test_capture_details_go_into_the_public_jpeg_once_beside_the_coordinates(tmp_path):
+    import base64
+    import shutil
+    if not shutil.which("exiftool"):
+        pytest.skip("needs exiftool")
+    (tmp_path / "images").mkdir()
+    f = tmp_path / "images" / "a.jpg"
+    f.write_bytes(base64.b64decode(JPEG_1PX))
+    geo = {"format": 1, "width": 1, "height": 1, "cx": 0.5, "cy": 0.5, "r": 0.4, "north_deg": 1.5, "mirrored": False, "method": "craters"}
+    j = {"sessions": [{"assets": [{"image": "images/a.jpg", "geo": geo, "iso": None, "capture": export.capture_details(_asset())}]}]}
+    assert export.ensure_coordinates(j, tmp_path) and export.ensure_capture(j, tmp_path) == ["images/a.jpg"]
+    assert export.ensure_coordinates(j, tmp_path) == export.ensure_capture(j, tmp_path) == []
+    assert export._xmp(f, "capture")["camera"] == "Test cam" and export._xmp(f, "moon")["cx"] == "0.5"
