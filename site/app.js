@@ -4,6 +4,7 @@
 // Progress is computed here with the same rules the Worker enforces (rules.js).
 import * as R from "./rules.js?v=dev";
 import { openViewer, gridSVG, findSVG, featureShown, matchNames, project } from "./viewer.js?v=dev";
+import { planNights, local, zoned, RULES as PLAN } from "./plan.js?v=dev";
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const STATE_LABEL = {none: "not observed", captured: "captured, pending review", insufficient: "insufficient",
@@ -873,6 +874,178 @@ function viewEffort() {
   return h;
 }
 
+// ---- The week ahead (#plan) ------------------------------------------------------------------------
+// Moon geometry is computed here (sky.js); cloud comes from Open-Meteo (free, no key, CORS), fetched by
+// the visitor's browser for the published reference point and kept for an hour.
+const PLAN_TZ = "America/Los_Angeles";
+const FC_MODELS = ["ecmwf_ifs025", "gfs_seamless", "icon_seamless", "ukmo_seamless", "gem_seamless"];
+const FC_NAMES = {ecmwf_ifs025: "ECMWF", gfs_seamless: "GFS", icon_seamless: "ICON", ukmo_seamless: "UK Met Office", gem_seamless: "GEM"};
+
+// The observing point: the published reference point used most often (home), from the journal.
+function planPlace() {
+  const n = new Map();
+  for (const s of D.journal.sessions) for (const a of s.assets || []) {
+    const g = a.geo; if (g?.observer_lat == null) continue;
+    const k = `${g.observer_lat.toFixed(2)},${g.observer_lon.toFixed(2)}`; n.set(k, (n.get(k) || 0) + 1);
+  }
+  const best = [...n].sort((a, b) => b[1] - a[1])[0];
+  if (!best) return null;
+  const [lat, lon] = best[0].split(",").map(Number);
+  return {lat, lon};
+}
+
+// Requirements still to do on some path (choose-N groups already filled are left out), with those paths.
+function outstanding() {
+  const out = new Map();
+  for (const pid of PATH_ORDER) {
+    const pr = D.progress.paths[pid]; if (pr.complete) continue;
+    const list = R.pathRequirements(D.catalog, pid), filled = {};
+    for (const r of list) if (r.choose && R.COUNTING.has(pr.requirements[r.id])) filled[r.choose.group] = (filled[r.choose.group] || 0) + 1;
+    for (const r of list) {
+      if (R.COUNTING.has(pr.requirements[r.id]) || (r.choose && (filled[r.choose.group] || 0) >= r.choose.count)) continue;
+      if (r.together && r.together[0] !== r.id) continue;          // one sketch map counts as tasks 1-3
+      if (!out.has(r.id)) out.set(r.id, {...r, paths: []});
+      out.get(r.id).paths.push(pid);
+    }
+  }
+  return [...out.values()];
+}
+
+async function fetchForecast(place) {
+  const key = "lo-forecast", where = `${place.lat},${place.lon}`;
+  let cached = null;
+  try { cached = JSON.parse(localStorage.getItem(key) || "null"); } catch {}
+  if (cached?.where === where && Date.now() - cached.fetched < 36e5) return cached;
+  const base = `https://api.open-meteo.com/v1/forecast?latitude=${place.lat}&longitude=${place.lon}&timeformat=unixtime&forecast_days=9`;
+  try {
+    const get = async (q) => { const r = await fetch(base + q, {signal: AbortSignal.timeout(12000)}); if (!r.ok) throw new Error(r.status); return r.json(); };
+    const [main, models] = await Promise.all([
+      get("&hourly=cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high,precipitation_probability"),
+      get(`&hourly=cloud_cover&models=${FC_MODELS.join(",")}`).catch(() => null)]);
+    const fc = {where, fetched: Date.now(), hourly: main.hourly, models: models?.hourly || null};
+    try { localStorage.setItem(key, JSON.stringify(fc)); } catch {}
+    return fc;
+  } catch (e) {
+    if (cached?.where === where && Date.now() - cached.fetched < 2 * 864e5) return {...cached, stale: true};
+    return {error: String(e.message || e)};
+  }
+}
+
+function forecastMap(fc) {
+  if (!fc?.hourly) return null;
+  const h = fc.hourly, m = fc.models, map = new Map();
+  h.time.forEach((t, i) => {
+    const models = m ? FC_MODELS.map(k => m[`cloud_cover_${k}`]?.[i]).filter(v => v != null) : [];
+    map.set(t * 1000, {total: h.cloud_cover[i], low: h.cloud_cover_low[i], mid: h.cloud_cover_mid[i], high: h.cloud_cover_high[i],
+      precip: h.precipitation_probability?.[i], models, agree: models.filter(v => v <= PLAN.clear).length});
+  });
+  return map;
+}
+
+function viewPlan() {
+  return `<h2>The week ahead</h2><div id="plan"><p class="muted">Working out the Moon and fetching the cloud forecast…</p></div>`;
+}
+
+const fmtT = (ms, o = {hour: "2-digit", minute: "2-digit", hourCycle: "h23"}) => new Intl.DateTimeFormat(undefined, {timeZone: PLAN_TZ, ...o}).format(ms);
+const nightName = (n) => new Intl.DateTimeFormat(undefined, {timeZone: "UTC", weekday: "short", day: "numeric", month: "short"})
+  .format(Date.UTC(n.date.y, n.date.m - 1, n.date.d));
+const RATING = {good: "Good", fair: "Fair", poor: "Cloudy", unknown: "No forecast", "no-moon": "Moon not up"};
+function spans(hours) {            // "17–23, 02–05": runs of consecutive hours
+  const out = [];
+  for (const h of hours) { const last = out[out.length - 1]; if (last && h.t - last[1] === 36e5) last[1] = h.t; else out.push([h.t, h.t]); }
+  return out.map(([a, b]) => `${fmtT(a)}–${fmtT(b + 36e5)}`).join(", ");
+}
+const phaseName = (m) => m.lit > 0.985 ? "full" : m.lit < 0.02 ? "new" : `${m.waxing ? "waxing" : "waning"} ${m.lit < 0.47 ? "crescent" : m.lit < 0.53 ? "quarter" : "gibbous"}`;
+const groupOf = (r) => `${D.catalog.programs.find(p => p.id === r.program).name}: ${r.section}`;
+
+async function wirePlan() {
+  const box = $("#plan"), place = planPlace();
+  if (!box) return;
+  if (!place) { box.innerHTML = `<p>No published observing point yet.</p>`; return; }
+  const fc = await fetchForecast(place);
+  if (!document.body.contains(box)) return;
+  const now = Date.now(), p = local(now, PLAN_TZ);
+  let start = zoned(p.y, p.m, p.d, 16, PLAN_TZ);
+  if (p.h < 8) start -= 864e5;                          // before 08:00 "tonight" is the night now ending
+  const features = new Map(D.catalog.features.map(f => [f.name, f]));
+  const all = outstanding(), anyNight = all.filter(r => r.lighting?.class === "any");
+  const reqList = all.filter(r => r.lighting?.class !== "any" && r.lighting?.class !== "event");
+  const nights = planNights({start, nights: 8, place, tz: PLAN_TZ, forecast: forecastMap(fc), requirements: reqList, features, now});
+  const P = paths();
+  // Rows: one per program section with tasks to do; columns: the nights.
+  const groups = new Map();
+  for (const r of reqList) { const g = groupOf(r); if (!groups.has(g)) groups.set(g, {name: g, total: 0, choose: r.choose, cls: r.lighting?.class}); groups.get(g).total++; }
+  nights.forEach((n, i) => n.tasks.forEach(t => { const g = groups.get(groupOf(t.req)); (g.nights ||= {})[i] ||= []; g.nights[i].push(t); }));
+  const cellSky = (n, ts) => { const hs = ts.flatMap(t => t.when); return n.rating === "unknown" || !hs.some(h => h.sky) ? "unknown"
+    : hs.some(h => h.sky === "clear") ? "good" : hs.some(h => h.sky === "partly") ? "fair" : "poor"; };
+  const fcNote = fc.error ? `<strong>No cloud forecast</strong> (${esc(fc.error)}): Moon geometry only.`
+    : `Cloud: <a href="https://open-meteo.com/">Open-Meteo</a>, fetched ${fmtT(fc.fetched)}${fc.stale ? " <strong>(couldn't refresh: older forecast)</strong>" : ""}.`;
+  let h = `<p class="small muted">Nights from ${esc(D.meta.region)}, times ${esc(PLAN_TZ.replace("_", " "))}. ${fcNote}
+    Compare <a href="https://clearoutside.com/forecast/${place.lat}/${place.lon}">Clear Outside</a> (seeing, fog).
+    Suggestions only: nothing is credited until observed, linked and reviewed.</p>`;
+  // Best chances: clear nights, with the kinds of task that fit their clear hours.
+  const best = nights.map((n, i) => {
+    const counts = new Map();
+    for (const t of n.tasks) if (t.clear) counts.set(groupOf(t.req), (counts.get(groupOf(t.req)) || 0) + 1);
+    return {n, i, counts: [...counts].sort((a, b) => b[1] - a[1])};
+  }).filter(b => b.n.rating === "good" || (b.n.rating === "fair" && b.counts.length));
+  h += `<h3>Best chances</h3>` + (best.length ? `<ul>${best.map(({n, i, counts}) => `<li><a href="#plan-${i}"><strong>${esc(nightName(n))}</strong></a>
+    <span class="badge sky-${n.rating}">${RATING[n.rating]}</span> <span class="small">clear ${spans(n.hours.filter(x => x.usable && !x.past && x.sky === "clear")) || "only in patches"}:
+    ${counts.slice(0, 5).map(([g, k]) => `${esc(g.replace(/^[^:]+: /, ""))} (${k})`).join(", ")}${counts.length > 5 ? ", …" : ""}</span></li>`).join("")}</ul>`
+    : `<p>${fc.error ? "No forecast to judge by." : "No clear nights with the Moon up are forecast this week."}</p>`);
+  h += `<h3>When each kind of task fits</h3><div class="scroll"><table class="plangrid"><thead><tr><th>Still to do</th>
+    ${nights.map((n, i) => `<th><a href="#plan-${i}">${esc(nightName(n))}</a><br><span class="small muted">${Math.round(n.moon.lit * 100)}%${n.moon.full ? " full" : ""}</span></th>`).join("")}</tr></thead><tbody>`;
+  for (const g of [...groups.values()].filter(g => g.nights)) {
+    h += `<tr><td>${esc(g.name)} <span class="small muted">${g.total} to do${g.choose ? `, any ${g.choose.count}` : ""}</span></td>`;
+    h += nights.map((n, i) => { const ts = g.nights[i]; if (!ts) return `<td></td>`;
+      const k = cellSky(n, ts); return `<td><a class="chip sky-${k}" href="#plan-${i}" title="${esc(nightName(n))}: ${ts.length} task${ts.length > 1 ? "s" : ""}, ${RATING[k] || k}">${ts.length}</a></td>`; }).join("");
+    h += `</tr>`;
+  }
+  const none = [...groups.values()].filter(g => !g.nights);
+  const anyNames = anyNight.map(r => esc(r.name.replace(/ \(.*\)$/, "")));
+  h += `</tbody></table></div><p class="small muted">Green: clear forecast during the hours that suit those tasks; amber: partly cloudy;
+    red: cloudy; grey: no forecast. ${none.length ? `Not this week: ${none.map(g => esc(g.name)).join("; ")}.` : ""}
+    Eclipses, occultations and conjunctions aren't predicted here yet.</p>
+    ${anyNames.length ? `<p class="small"><strong>Any clear night with the Moon up</strong> (${anyNames.length}): ${anyNames.join("; ")}.</p>` : ""}`;
+  nights.forEach((n, i) => {
+    const m = n.moon, up = n.hours.filter(x => x.usable && !x.past), clear = up.filter(x => x.sky === "clear");
+    const models = up.filter(x => x.fc?.models?.length);
+    const agree = models.length ? Math.round(100 * models.reduce((a, x) => a + x.fc.agree / x.fc.models.length, 0) / models.length) : null;
+    h += `<section class="night card" id="plan-${i}"><div class="nhead"><strong>${esc(nightName(n))}</strong>
+      <span class="badge sky-${n.rating === "no-moon" ? "unknown" : n.rating}">${RATING[n.rating]}</span>
+      <span class="small muted">Moon ${phaseName(m)}, ${Math.round(m.lit * 100)}% lit, ${m.age.toFixed(1)} days old${m.full ? `; full at ${fmtT(m.full)}` : ""}${m.newMoon ? `; new at ${fmtT(m.newMoon)}` : ""}</span></div>`;
+    h += `<div class="strip" role="img" aria-label="Hourly cloud and Moon altitude">${n.hours.map(x => {
+      const cls = [x.sky ? "sky-" + x.sky : "sky-unknown", x.dark ? "" : "day", x.up ? "up" : "down", x.past ? "past" : ""].join(" ");
+      const tip = `${fmtT(x.t)}: Moon ${Math.round(x.moon)}°, Sun ${Math.round(x.sun)}°` + (x.fc ? `; cloud ${x.fc.total}% (low ${x.fc.low}, mid ${x.fc.mid}, high ${x.fc.high})` +
+        (x.fc.models.length ? `; ${x.fc.agree} of ${x.fc.models.length} models clear` : "") + (x.fc.precip ? `; rain ${x.fc.precip}%` : "") : "");
+      return `<span class="${cls}" title="${esc(tip)}"><b>${fmtT(x.t, {hour: "2-digit", hourCycle: "h23"})}</b><i style="height:${Math.max(0, Math.round(x.moon / 90 * 100))}%"></i></span>`; }).join("")}</div>`;
+    h += `<p class="small">${up.length ? `Moon above ${PLAN.minMoonAlt}° in a dark sky ${spans(up)}` : "The Moon isn't above the trees in a dark sky this night"}${
+      n.rating !== "unknown" && up.length ? `; ${clear.length ? `clear ${spans(clear)}` : "no clear hours forecast"}` : ""}${
+      agree != null ? ` <span class="muted">(models agree it's clear ${agree}% of the time)</span>` : ""}.</p>`;
+    const byGroup = new Map();
+    for (const t of n.tasks) { const g = groupOf(t.req); if (!byGroup.has(g)) byGroup.set(g, []); byGroup.get(g).push(t); }
+    for (const [g, ts] of byGroup) {
+      h += `<details><summary>${esc(g)} <span class="muted">(${ts.length})</span></summary><ul class="small">${ts.map(t =>
+        `<li><strong>${esc(t.req.name)}</strong> <span class="muted">${esc(t.why)}; ${spans(t.when)}; ${t.req.paths.map(p => esc(P[p].name.replace(/ \(partial\)/, ""))).join(", ")}</span></li>`).join("")}</ul></details>`;
+    }
+    h += `</section>`;
+  });
+  h += `<details class="small"><summary>How this is worked out</summary><ul>
+    <li>Moon and Sun positions are computed in the browser (Meeus, <i>Astronomical Algorithms</i>), to about 0.2° in altitude.</li>
+    <li>An hour counts when the Sun is ${-PLAN.darkSun}° or more below the horizon and the Moon at least ${PLAN.minMoonAlt}° up
+      (crescents near new Moon: Sun ${-PLAN.twilightSun}° down, Moon ${PLAN.crescentAlt}° up).</li>
+    <li>Cloud: an hour is clear when low and mid cloud are at most ${PLAN.clear}% (high, thin cloud counts half), partly cloudy up to ${PLAN.partly}%.
+      Open-Meteo's best model sets the colour; the model count (${FC_MODELS.map(k => FC_NAMES[k]).join(", ")}) shows how sure it is.
+      Seeing and fog aren't included.</li>
+    <li>Lighting: "full Moon" means within ${PLAN.fullHours / 24} days of full; "about N days old" within ${PLAN.ageDays} day;
+      terminator, sunrise and sunset tasks when the Sun is 0–${PLAN.lowSun}° over the feature (morning or evening as asked);
+      "midday" within ${PLAN.middayFromNoon}° of local noon; Lunar II tasks with no set lighting near the terminator.
+      Features more than ${PLAN.limb}° from the centre of the disk are left out. These are planning guides, not the programs' rules.</li>
+    <li>Tasks already verified, and choose-N groups already filled, are left out.</li></ul></details>`;
+  box.innerHTML = h;
+  if (location.hash.startsWith("#plan-")) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}
+
 const CONTACT_EMAIL = "lunar@harmonicsystems.com";   // published on purpose: docs/privacy.md
 
 function viewContact() {
@@ -920,12 +1093,14 @@ made available for scientific research requiring greater geographic precision: <
   it doesn't steer a telescope or identify features.</p>
   <h2>Data sources</h2>
   <ul><li>Requirements: Astronomical League program pages and checklists (retrieved 2026-12-16)</li>
-  <li>Feature positions: USGS/IAU Gazetteer of Planetary Nomenclature (public domain)</li></ul>`;
+  <li>Feature positions: USGS/IAU Gazetteer of Planetary Nomenclature (public domain)</li>
+  <li>Cloud forecast on the Plan page: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0), from the ECMWF, NOAA GFS,
+  DWD ICON, UK Met Office and Environment Canada GEM models</li></ul>`;
 }
 
 // The gallery (photos and journal entries) is the landing page; "#journal" and its entry anchors
 // ("#journal-18") still lead to it.
-const VIEWS = {gallery: viewJournal, journal: viewJournal, progress: viewProgress, requirements: viewRequirements, effort: viewEffort, about: viewAbout, contact: viewContact};
+const VIEWS = {gallery: viewJournal, journal: viewJournal, progress: viewProgress, requirements: viewRequirements, effort: viewEffort, plan: viewPlan, about: viewAbout, contact: viewContact};
 function route(keepViewer) {
   if (!D.meta) return;
   if (keepViewer !== true) { document.querySelector(".viewer")?.remove(); document.body.classList.remove("viewing"); }   // never left over a new view
@@ -939,6 +1114,7 @@ function route(keepViewer) {
   }
   document.body.classList.toggle("wide", view === "gallery");
   if (view !== "gallery") closeFind();
+  if (view === "plan") wirePlan();
   if (view === "gallery") { wireJournal(); if (editing()) wireEditing(); }
   if (anchor) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
@@ -949,7 +1125,7 @@ $("#editbtn").addEventListener("click", () => {
   if (!p) return;
   EDIT.pass = p; try { localStorage.setItem("lo-pass", p); } catch {}
   updateEditButton();
-  if (/^#(progress|requirements|effort|about|contact)/.test(location.hash)) location.hash = "#gallery"; else rerender();
+  if (/^#(progress|requirements|effort|plan|about|contact)/.test(location.hash)) location.hash = "#gallery"; else rerender();
 });
 updateEditButton();
 $("#night").addEventListener("click", () => {

@@ -28,7 +28,7 @@ jobs:
       - name: Privacy check
         run: scripts/privacy-check.sh
       - name: Version the scripts (browsers fetch new code after each deploy instead of a cached copy)
-        run: sed -i "s/?v=dev/?v=${GITHUB_SHA::8}/g" site/index.html site/app.js
+        run: sed -i "s/?v=dev/?v=${GITHUB_SHA::8}/g" site/index.html site/app.js site/plan.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

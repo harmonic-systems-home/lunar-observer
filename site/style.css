@@ -225,3 +225,28 @@ body.viewing { overflow: hidden; }
 .viewer .vmark { display: inline-flex; gap: 6px; align-items: center; flex-wrap: wrap; margin: 2px 0; }
 .viewer .vmark input { background: #111; color: #eee; border: 1px solid #555; border-radius: 4px; padding: 2px 6px; font: inherit; min-width: 12em; }
 .viewer .vbtn { background: #ff9ad5; color: #000; border: 0; border-radius: 6px; padding: 3px 10px; cursor: pointer; font: inherit; }
+
+/* The week ahead (#plan) */
+.sky-good, .sky-clear { --sky: #3f9a5c; } .sky-fair, .sky-partly { --sky: #d9a23a; } .sky-poor, .sky-cloudy { --sky: #c9524c; }
+.sky-unknown { --sky: #9a988f; }
+:root[data-theme="night"] .sky-good, :root[data-theme="night"] .sky-clear { --sky: #f44; }
+:root[data-theme="night"] .sky-fair, :root[data-theme="night"] .sky-partly { --sky: #a22; }
+:root[data-theme="night"] .sky-poor, :root[data-theme="night"] .sky-cloudy { --sky: #400; }
+:root[data-theme="night"] .sky-unknown { --sky: #200; }
+.plangrid th, .plangrid td { text-align: center; white-space: nowrap; padding: 4px; }
+.plangrid th:first-child, .plangrid td:first-child { text-align: left; white-space: normal; min-width: 14em; }
+.chip { display: inline-block; min-width: 2em; padding: 1px 6px; border-radius: 10px; background: var(--sky); color: #fff;
+  font-weight: 600; text-decoration: none; }
+.badge { display: inline-block; padding: 0 8px; border-radius: 10px; background: var(--sky); color: #fff; font-size: .85rem; font-weight: 600; }
+:root[data-theme="night"] .chip, :root[data-theme="night"] .badge { color: #000; }
+.night { margin: 12px 0; }
+.nhead { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.strip { display: grid; grid-template-columns: repeat(17, 1fr); gap: 2px; margin: 8px 0 4px; }
+.strip span { position: relative; height: 44px; background: var(--sky); border-radius: 3px; overflow: hidden; }
+.strip span.day { opacity: .35; } .strip span.down:not(.day) { opacity: .6; } .strip span.past { opacity: .2; }
+.strip span.up:not(.day) { outline: 2px solid var(--fg); outline-offset: -2px; }
+.strip b { position: absolute; top: 2px; left: 0; right: 0; text-align: center; font-size: .72rem; color: #fff; z-index: 1; }
+.strip i { position: absolute; bottom: 0; left: 30%; right: 30%; background: rgba(255,255,255,.75); border-radius: 2px 2px 0 0; }
+:root[data-theme="night"] .strip b { color: #000; } :root[data-theme="night"] .strip i { background: #f66; }
+.night details { margin: 2px 0; } .night summary { cursor: pointer; }
+.night ul { margin: 4px 0 8px; padding-left: 20px; }
