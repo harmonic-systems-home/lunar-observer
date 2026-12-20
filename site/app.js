@@ -224,7 +224,7 @@ function viewJournal() {
     Day = days since that lunation's new Moon.${editing() ? ` <strong>Editing</strong> as ${esc(EDIT.by)}.` : ""}</p>
     ${editing() ? logForm() + featureList() : ""}
     ${finderBar()}
-    <div class="journal"><aside class="jrail" aria-label="Sessions"><button type="button" class="jtop" data-top>↑ Top</button>${crail}${rail}</aside><div class="jentries">${entries}${centries}</div></div>`;
+    <div class="journal"><aside class="jrail" aria-label="Sessions"><div class="jtop"><button type="button" data-top>↑ Top</button>${findButton()}</div>${crail}${rail}</aside><div class="jentries">${entries}${centries}</div></div>`;
 }
 
 // ---- terminator composites: one full Moon from the low-Sun parts of many nights -----------------------
@@ -331,29 +331,105 @@ function drawFinds() {
   document.querySelectorAll(".jentries .jlnhead").forEach(h => { let e = h.nextElementSibling, any = false;
     for (; e && !e.matches(".jlnhead"); e = e.nextElementSibling) any ||= e.matches(".jentry:not(.unfound)");
     hide(h, !any); });
-  const n = $("#findnote");
-  if (n) {
-    const what = [...hows.map(k => k === "lit" ? "in sunlight" : "near the terminator"), ...(lights.length === 1 ? [lights[0]] : [])].join(", ");
-    n.textContent = !FIND ? (filter ? `${match} ${lights[0]} photo${match === 1 ? "" : "s"}.` : "")
-      : filter ? `${FIND.name}: ${match} of ${shown + far} photos (${what}).` : `${FIND.name}: in view on ${shown} of ${shown + far} photos.`;
-  }
-  document.querySelectorAll("input[data-only=lit], input[data-only=terminator]").forEach(b => { b.disabled = !FIND; b.closest("label").classList.toggle("off", !FIND); });
+  const what = [...hows.map(k => k === "lit" ? "in sunlight" : "near the terminator"), ...(lights.length === 1 ? [lights[0]] : [])].join(", ");
+  const note = !FIND ? (filter ? `${match} ${lights[0]} photo${match === 1 ? "" : "s"}.` : "")
+    : filter ? `${FIND.name}: ${match} of ${shown + far} photos (${what}).` : `${FIND.name}: in view on ${shown} of ${shown + far} photos.`;
+  document.querySelectorAll(".findnote").forEach(n => { n.textContent = [note, markedOnly() && "Only photos with marked features."].filter(Boolean).join(" "); });
+  const any = Boolean(FIND || filter || markedOnly());
+  document.querySelectorAll("[data-findreset]").forEach(b => { b.hidden = !any; });
+  document.querySelectorAll("[data-findopen]").forEach(b => b.classList.toggle("active", any));
+  drawFindPanel();
 }
+function setMarkedOnly(on) { try { localStorage.setItem("lo-marked", on ? "1" : "0"); } catch {} }
 function markedOnly() { try { return localStorage.getItem("lo-marked") === "1"; } catch { return false; } }
-const onlyBox = (k, text, title) => `<label title="${title}"><input type="checkbox" data-only="${k}"${ONLY[k] ? " checked" : ""}> ${text}</label>`;
+const onlyBox = (k, text, title) => `<label title="${title}"><input type="checkbox" data-only="${k}"> ${text}</label>`;
+const findButton = (cls = "") => `<button type="button" class="${cls}" data-findopen aria-haspopup="dialog" title="Find a feature, and choose which photos to show">🔍 Find</button>`;
 function finderBar() {
-  return `<div class="finder small"><span class="findbox"><label>Find a feature on the photos
-      <input id="findfeat" list="allfeats" placeholder="e.g. Copernicus" autocomplete="off" value="${esc(FIND?.name || "")}"></label>
-      <button type="button" id="findclear" title="Clear the search (Esc)" aria-label="Clear the search"${FIND ? "" : " hidden"}>✕</button></span>
-    ${prefBox("grid", "Show lunar coordinates")}
-    <span id="findnote" class="muted"></span>
-    <span class="only" role="group" aria-label="Only photos"><span>Only photos:</span>
-      <label><input type="checkbox" id="onlymarked"${markedOnly() ? " checked" : ""}> with marked features</label>
+  return `<div class="finder small">${findButton()} <button type="button" data-findreset hidden title="Clear the search and show all photos">✕ Clear</button>
+    <span class="findnote muted"></span> ${prefBox("grid", "Show lunar coordinates")}</div>`;
+}
+
+// The Find panel: one for the whole page, beside the gallery or over an open photo. It stays open while the
+// photos behind it are moved and zoomed.
+let findPanel = null;
+function makeFindPanel() {
+  const p = document.createElement("div");
+  p.id = "findpanel"; p.setAttribute("role", "dialog"); p.setAttribute("aria-label", "Find"); p.hidden = true;
+  p.innerHTML = `<div class="fphead"><strong>Find</strong><button type="button" data-fpclose aria-label="Close Find" title="Close (Esc)">✕</button></div>
+    <div class="findbox"><input id="findfeat" list="allfeats" placeholder="Feature, e.g. Copernicus" aria-label="Feature" autocomplete="off">
+      <button type="button" id="findclear" title="Clear the search (Esc)" aria-label="Clear the search" hidden>✕</button></div>
+    <div id="findinfo"></div>
+    <fieldset><legend>Only show photos</legend>
       ${onlyBox("lit", "with the feature in sunlight", "In view, and not in the dark")}
       ${onlyBox("terminator", "with the feature near the terminator", "Some of it has the Sun up to 10° high, when relief stands out")}
       ${onlyBox("waxing", "waxing", "Morning light: shadows point west on the Moon")}
-      ${onlyBox("waning", "waning", "Evening light: shadows point east on the Moon")}</span>
-    <datalist id="allfeats">${D.catalog.features.filter(f => f.sel_lat != null).map(featOption).join("")}</datalist></div>`;
+      ${onlyBox("waning", "waning", "Evening light: shadows point east on the Moon")}
+      <label><input type="checkbox" id="onlymarked"> with marked features</label></fieldset>
+    <p><span class="findnote"></span> <button type="button" class="linkish" data-findreset hidden>Clear all</button></p>
+    <datalist id="allfeats">${D.catalog.features.filter(f => f.sel_lat != null).map(featOption).join("")}</datalist>`;
+  document.body.append(p);
+  const ff = $("#findfeat", p), fx = $("#findclear", p);
+  const clear = () => { ff.value = ""; fx.hidden = true; FIND = null; findChanged(); ff.focus(); };
+  fx.addEventListener("click", clear);
+  ff.addEventListener("input", () => {
+    fx.hidden = !ff.value;
+    const name = R.matchFeature(D.catalog, ff.value);
+    FIND = D.catalog.features.find(f => f.name === name && f.sel_lat != null) || null;
+    findChanged();
+  });
+  p.addEventListener("change", e => {
+    if (e.target.dataset.only) { ONLY[e.target.dataset.only] = e.target.checked; drawFinds(); }
+    if (e.target.id === "onlymarked") { setMarkedOnly(e.target.checked); rerender(true); }
+  });
+  // Its keys are its own: the viewer behind it also listens for Esc, the arrows and Delete.
+  p.addEventListener("keydown", e => {
+    e.stopPropagation();
+    if (e.key === "Escape") { e.preventDefault(); if (e.target === ff && ff.value) clear(); else closeFind(); }
+  });
+  p.querySelector("[data-fpclose]").addEventListener("click", () => closeFind());
+  return p;
+}
+const viewerOpen = () => document.querySelector(".viewer");
+function findChanged() { drawFinds(); viewerOpen()?.showFind(FIND, true); }
+let findOpener = null;
+function openFind(from) {
+  findPanel ??= makeFindPanel();
+  if (!findPanel.hidden && from) { closeFind(); return; }
+  findOpener = from || null;
+  findPanel.hidden = false;
+  const top = viewerOpen() ? $(".viewer .vbar").getBoundingClientRect().bottom + 8 : Math.min(Math.max(8, from.getBoundingClientRect().bottom + 6), innerHeight * 0.4);
+  findPanel.style.setProperty("--top", `${Math.round(top)}px`);
+  // In the gallery, beside the thumbnails, so what the filters leave can be seen; on a narrow window, at the left.
+  const rail = $(".jrail")?.getBoundingClientRect();
+  findPanel.style.left = !viewerOpen() && rail && rail.right + 360 < innerWidth ? `${Math.round(rail.right + 8)}px` : "";
+  drawFinds();
+  $("#findfeat").focus(); $("#findfeat").select();
+}
+function closeFind() { if (!findPanel || findPanel.hidden) return; findPanel.hidden = true; if (findOpener?.isConnected) findOpener.focus(); }
+function resetFind() {
+  FIND = null; for (const k in ONLY) ONLY[k] = false;
+  if (findPanel) { $("#findfeat").value = ""; $("#findclear").hidden = true; }
+  if (markedOnly()) { setMarkedOnly(false); rerender(true); }
+  findChanged();
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest?.("[data-findopen], [data-findreset]"); if (!b) return;
+  if (b.matches("[data-findopen]")) openFind(b); else resetFind();
+});
+// The panel's own state, with what's known about the feature, and how it shows on the open photo.
+function drawFindPanel() {
+  if (!findPanel) return;
+  findPanel.querySelectorAll("[data-only]").forEach(b => { b.checked = ONLY[b.dataset.only];
+    if (b.matches("[data-only=lit], [data-only=terminator]")) { b.disabled = !FIND; b.closest("label").classList.toggle("off", !FIND); } });
+  $("legend", findPanel).textContent = viewerOpen() ? "In the gallery, only show photos" : "Only show photos";
+  $("#onlymarked").checked = markedOnly();
+  const at = (v, p, n) => `${Math.abs(v).toFixed(1)}° ${v >= 0 ? p : n}`, box = $("#findinfo"), typed = $("#findfeat").value.trim();
+  const v = viewerOpen(), here = FIND && v?.findStatus?.(FIND);
+  box.innerHTML = !FIND ? (typed ? `<span class="muted">No feature called “${esc(typed)}” yet: keep typing, or choose from the list.</span>` : "")
+    : `<strong>${esc(FIND.name)}</strong> <span class="muted">${[FIND.type && esc(FIND.type), FIND.diameter_km && `${Math.round(FIND.diameter_km)} km`,
+        `${at(FIND.sel_lat, "N", "S")}, ${at(FIND.sel_lon, "E", "W")}`].filter(Boolean).join(" · ")}</span>`
+      + (here ? `<br>On this photo: ${!here.inView ? "not in view" : here.alt == null ? "in view" : `${!here.lit ? "in the dark" : here.terminator ? "near the terminator" : "in sunlight"}, Sun ${
+          here.alt < 0 ? `${Math.abs(here.alt).toFixed(0)}° below the horizon` : `${here.alt.toFixed(0)}° high`}`}.` : "");
 }
 
 // Where the Sun was for a point of an image: the image's sub-solar point, or for a composite, the colongitude
@@ -613,26 +689,15 @@ function wireJournal() {
   const zoom = fig => { const geo = fig.dataset.geo ? JSON.parse(fig.dataset.geo) : null;
     const asset = fig.dataset.asset;
     openViewer(fig, {title: fig.dataset.title || "", geo, sunFor: sunFinder(fig, geo), features: D.catalog.features,
+      findTool: geo ? findButton("vfind") : "",
       onMarker: editing() && asset ? (x, y, name, note) => edit("marker.add", {asset, x, y, name, note}, {keepViewer: true}) : null,
-      tools: [...fig.querySelectorAll(".jtools .vt label")].map(l => l.outerHTML).join(" "), onOpen: applyPrefs}); };
+      tools: [...fig.querySelectorAll(".jtools .vt label")].map(l => l.outerHTML).join(" "), onOpen: v => { applyPrefs(v); v.showFind(FIND, false); drawFindPanel(); }, onClose: () => { closeFind(); drawFindPanel(); }}); };
   document.querySelectorAll(".jfig a.zoomable").forEach(a => a.addEventListener("click", e => {
     const fig = a.closest(".jfig");
     if (fig.classList.contains("marking") || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
     e.preventDefault(); zoom(fig);
   }));
   document.querySelectorAll(".jfig [data-zoom]").forEach(b => b.addEventListener("click", () => zoom(b.closest(".jfig"))));
-  $("#onlymarked")?.addEventListener("change", e => { try { localStorage.setItem("lo-marked", e.target.checked ? "1" : "0"); } catch {} rerender(); });
-  const ff = $("#findfeat");
-  const fx = $("#findclear"), clearFind = () => { ff.value = ""; FIND = null; fx.hidden = true; drawFinds(); ff.focus(); };
-  fx?.addEventListener("click", clearFind);
-  ff?.addEventListener("keydown", e => { if (e.key === "Escape" && ff.value) { e.preventDefault(); clearFind(); } });
-  if (ff) ff.addEventListener("input", () => {
-    fx.hidden = !ff.value;
-    const name = R.matchFeature(D.catalog, ff.value);
-    FIND = D.catalog.features.find(f => f.name === name && f.sel_lat != null) || null;
-    drawFinds();
-  });
-  document.querySelectorAll("input[data-only]").forEach(b => b.addEventListener("change", () => { ONLY[b.dataset.only] = b.checked; drawFinds(); }));
   drawFinds();
   thumbs.forEach(t => t.addEventListener("click", () => {
     pinned = t.dataset.target;
@@ -751,6 +816,7 @@ function route(keepViewer) {
     renderReqTable();
   }
   document.body.classList.toggle("wide", view === "gallery");
+  if (view !== "gallery") closeFind();
   if (view === "gallery") { wireJournal(); if (editing()) wireEditing(); }
   if (anchor) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }

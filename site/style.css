@@ -45,7 +45,8 @@ footer { border-top: 1px solid var(--line); padding: 12px 16px 24px; color: var(
 body.wide header, body.wide main, body.wide footer { max-width: 1680px; }
 .journal { display: grid; grid-template-columns: clamp(220px, 24vw, 400px) minmax(0, 1fr); gap: 20px; align-items: start; }
 .jrail { position: sticky; top: 8px; max-height: calc(100vh - 16px); overflow-y: auto; overscroll-behavior: contain; padding-right: 4px; }
-.jtop { position: sticky; top: 0; z-index: 1; width: 100%; margin: 0 0 8px; padding: 3px 0; font-size: .8rem; }
+.jtop { position: sticky; top: 0; z-index: 1; display: flex; gap: 6px; margin: 0 0 8px; background: var(--bg); }
+.jtop button { flex: 1; padding: 3px 0; font-size: .8rem; }
 .jgroup { margin-bottom: 14px; }
 .jln { font-size: .8rem; font-weight: 600; margin: 0 0 6px; }
 .jthumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 6px; }
@@ -68,7 +69,7 @@ body.wide header, body.wide main, body.wide footer { max-width: 1680px; }
   .journal { grid-template-columns: minmax(0, 1fr); }
   .jrail { display: flex; gap: 12px; overflow-x: auto; overflow-y: hidden; max-height: none; top: 0; z-index: 2;
     background: var(--bg); padding: 6px 0; border-bottom: 1px solid var(--line); }
-  .jtop { width: auto; flex: none; position: static; padding: 0 8px; margin: 0; }
+  .jtop { flex: none; flex-direction: column; position: static; margin: 0; } .jtop button { padding: 0 8px; }
   .jgroup { display: flex; gap: 6px; align-items: flex-start; margin: 0; flex: none; }
   .jln { writing-mode: vertical-rl; transform: rotate(180deg); margin: 0; white-space: nowrap; }
   .jthumbs { display: flex; gap: 6px; }
@@ -131,9 +132,15 @@ body.busy { cursor: progress; }
 .cfind text { fill: #ff8a63; stroke: #000; stroke-width: .25em; paint-order: stroke; font-weight: 700; font-family: system-ui, sans-serif; }
 .unfound { display: none !important; }
 .finder { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; margin: 4px 0 12px; }
-.finder .only { display: flex; flex-wrap: wrap; gap: 4px 14px; flex-basis: 100%; } .finder label.off { opacity: .5; }
-.findbox { display: inline-flex; align-items: center; gap: 4px; } .findbox button { padding: 2px 8px; } .findbox button[hidden] { display: none; }
-.finder input[type=text], .finder input:not([type]) { min-width: 14em; }
+.findnote:empty { display: none; } [data-findreset][hidden] { display: none; } [data-findopen].active { border-color: #ff6a3d; box-shadow: inset 0 0 0 1px #ff6a3d; }
+#findpanel { position: fixed; z-index: 1100; top: var(--top, 60px); left: 16px; width: min(340px, calc(100vw - 32px)); box-sizing: border-box; max-height: calc(100vh - var(--top, 60px) - 12px); overflow-y: auto;
+  background: var(--card); color: var(--fg); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 30px rgba(0,0,0,.45); padding: 10px 14px; font-size: .9rem; }
+#findpanel[hidden] { display: none; }
+#findpanel .fphead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; } #findpanel .fphead button { padding: 2px 8px; }
+#findpanel fieldset { border: 0; padding: 0; margin: 10px 0 6px; } #findpanel legend { font-weight: 600; padding: 0; margin-bottom: 2px; }
+#findpanel fieldset label { display: block; padding: 3px 0; } #findpanel label.off { opacity: .5; } #findpanel p { margin: 6px 0 0; } #findinfo:not(:empty) { margin-top: 8px; }
+.findbox { display: flex; align-items: center; gap: 4px; } .findbox input { flex: 1; min-width: 0; } .findbox button { padding: 2px 8px; } .findbox button[hidden] { display: none; }
+.viewer .vfind { background: none; border: 1px solid #666; color: #eee; border-radius: 6px; padding: 2px 10px; cursor: pointer; font: inherit; }
 .jtools .report { display: inline-flex; gap: 4px; align-items: center; }
 .jtools .vt { display: inline-flex; flex-wrap: wrap; gap: 6px 18px; }
 button.linkish { background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; cursor: pointer; font: inherit; }

@@ -191,14 +191,15 @@ export function featureShown(geo, W, H, f, sunFor) {
 // geo: the image's selenographic reference (or null); sunFor(lat, lon, px, py): the sub-solar point {lat, lon, how}
 // that applies there (or null); features: catalogue features [{name, sel_lat, sel_lon, diameter_km}] for the
 // circle tool's "nearest crater".
+// findTool: HTML for a Find button; the returned element has showFind(feature, go) and findStatus(feature).
 // onMarker(x, y, name, note): when signed in to edit, saves a circle's centre as a feature marker (x, y as
 // fractions of the image); resolves to the saved marker or null.
-export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, sunFor = () => null, features = [], onMarker = null } = {}) {
+export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, sunFor = () => null, features = [], onMarker = null, findTool = "", onClose } = {}) {
   const W = +fig.dataset.w, H = +fig.dataset.h, full = fig.dataset.full;
   const v = document.createElement("div");
   v.className = "viewer " + [...fig.classList].filter(c => c.startsWith("show-") || c === "always-marks").join(" ");
   v.setAttribute("role", "dialog"); v.setAttribute("aria-modal", "true"); v.setAttribute("aria-label", title || "Image viewer");
-  v.innerHTML = `<div class="vbar"><strong class="vtitle"></strong><span class="vtools">${tools}</span>
+  v.innerHTML = `<div class="vbar"><strong class="vtitle"></strong>${findTool}<span class="vtools">${tools}</span>
       ${geo ? `<label title="Turn the image so lunar north is up"><input type="checkbox" class="vnorth"> North up</label>` : ""}
       <span class="vmodes"><button type="button" class="vmeasure" data-mode="measure" aria-pressed="false" title="Draw a line to measure, then adjust it; its ends snap to guide crossings and circle centres">📏 Measure</button>
       <button type="button" class="vmeasure" data-mode="guide" aria-pressed="false" title="Drag guide segments along edges (a shadow's sides); measuring snaps to where their lines cross">⟋ Guides</button>
@@ -267,6 +268,21 @@ export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, su
     north.addEventListener("change", () => { try { localStorage.setItem("lo-northup", north.checked ? "1" : "0"); } catch {} setRot(); });
     if (north.checked) rot = geo.north_deg;
   }
+
+  // A feature from the finder: its ring, and how it shows here. go: zoom to it, if it's in view.
+  v.findStatus = f => geo && featureShown(geo, W, H, f, sunFor);
+  v.showFind = (f, go) => {
+    const svg = jimg.querySelector("svg.cfind"); if (!svg || !geo) return;
+    const seen = f && v.findStatus(f).inView;
+    svg.innerHTML = seen ? findSVG(geo, W, f) : "";
+    if (!seen || !go) return;
+    const q = project(geo, f.sel_lat, f.sel_lon), size = Math.max(W / 55, 2 * geo.r * (f.diameter_km || 20) / 2 / MOON_KM);
+    z = Math.min(maxZ(), Math.max(1, 0.3 * Math.min(stage.clientWidth, stage.clientHeight) / (size * base)));
+    const k = z * base, t = rot * RAD, u = q.x - W / 2, w = q.y - H / 2;
+    tx = stage.clientWidth / 2 - k * (u * Math.cos(t) - w * Math.sin(t) + W / 2);
+    ty = stage.clientHeight / 2 - k * (u * Math.sin(t) + w * Math.cos(t) + H / 2);
+    apply();
+  };
 
   // ---- aids: a measuring line, guide segments (graphical alignment aids) and circles, all in image pixels.
   // Handles at the ends adjust; the middle of a line moves it; a circle has a centre and a side handle. ----
@@ -760,7 +776,7 @@ export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, su
   const resize = () => { const k = base; fit(); tx *= base / k; ty *= base / k; apply(); };
   function teardown() {
     open = false;
-    v.remove(); document.body.classList.remove("viewing");
+    v.remove(); document.body.classList.remove("viewing"); onClose?.();
     document.removeEventListener("keydown", key); document.removeEventListener("keyup", keyUp); window.removeEventListener("blur", keyUpAll); window.removeEventListener("resize", resize);
   }
   // Close from the page (✕, Esc, a link): step back over the viewer's history entry; popstate tears down.
