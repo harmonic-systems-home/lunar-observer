@@ -28,7 +28,10 @@ Mac: lunar-observer import/export ── reads edits.json: keeps removed session
   shows immediately. If the Worker can't be reached, the site uses the last snapshot (`site/data/edits.json`).
 - Removing a session hides it at once. The next time the Mac exports, its image files are deleted from the site;
   restoring brings them back on the following export.
-- The password is kept in the browser's local storage on that device; **Done editing** forgets it.
+- After the password is entered, the site asks whether to remember it on this device (local storage) or only in this tab
+  (Cancel, for a shared device). **Edit** / **Done editing**, in the header or in the photo viewer, turns editing on and off
+  without asking again; **sign out** (beside "Editing as" in the gallery) forgets it, and so does a refused password.
+- Linking a photo's observation offers only the imaging paths.
 
 ## Status
 

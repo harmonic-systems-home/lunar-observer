@@ -13,7 +13,9 @@ const PATH_ORDER = ["lunar.eyes-only", "lunar.binocular", "lunar.visual", "lunar
   "lunar2.visual", "lunar2.imaging", "evo.visual", "evo.imaging"];
 let D = {};
 let EDIT = { pass: null, by: "Rick", marking: null, pending: null, busy: false };
-try { EDIT.pass = localStorage.getItem("lo-pass") || null; } catch {}
+// The password is kept (in this browser, or only this tab on a shared device) until it's refused or
+// "sign out" is chosen; the Edit button only turns editing on and off.
+try { EDIT.pass = localStorage.getItem("lo-pass") || sessionStorage.getItem("lo-pass") || null; EDIT.on = Boolean(EDIT.pass) && localStorage.getItem("lo-editing") === "1"; } catch {}
 
 async function load() {
   const names = ["meta", "catalog", "journal"];
@@ -182,7 +184,7 @@ function discThumb(a) {
 const camShort = c => !c ? "" : /^DWARF/i.test(c) ? "DWARF3" : c.replace(/^ZWO\s+/i, "");
 const fmtDay = (iso, opts) => new Date(iso).toLocaleDateString(undefined, opts);
 
-const editing = () => Boolean(EDIT.pass);
+const editing = () => Boolean(EDIT.pass && EDIT.on);
 // A mosaic's frames, all per tile: recorded, saved (left out when that was all of them), and the share stacked,
 // which is the stacker's own count where it reported one, or else its setting.
 function tileFrames(a) {
@@ -228,7 +230,7 @@ function viewJournal() {
     ${g.sessions.map(s => s.assets.length ? s.assets.map(a => thumb(s, a)).join("") : thumb(s, null)).join("")}</div></div>`).join("");
   const entries = groups.map(g => `<h2 class="jlnhead">${lnTitle(g)}</h2>` + g.sessions.map(entry).join("")).join("");
   return `<p class="muted small">Grouped by Meeus Lunation Number (LN 0 began with the new Moon of 2000 January 6).
-    Day = days since that lunation's new Moon.${editing() ? ` <strong>Editing</strong> as ${esc(EDIT.by)}.` : ""}</p>
+    Day = days since that lunation's new Moon.${editing() ? ` <strong>Editing</strong> as ${esc(EDIT.by)} <button type="button" class="linkish" data-signout title="Forget the saved password on this device">sign out</button>.` : ""}</p>
     ${editing() ? logForm() : ""}
     ${finderBar()}
     <div class="journal"><aside class="jrail" aria-label="Sessions"><div class="jtop"><button type="button" data-top>↑ Top</button><span class="fbtn">${findButton()}<button type="button" data-findreset hidden aria-label="Clear the search" title="Clear the search and show all photos">✕</button></span></div>${crail}${rail}</aside><div class="jentries">${entries}${centries}</div></div>`;
@@ -461,7 +463,8 @@ document.addEventListener("input", e => {
   const box = e.target; if (!box.matches?.("[data-feats]")) return;
   featBox = box; box.setAttribute("role", "combobox"); box.setAttribute("aria-autocomplete", "list"); box.setAttribute("aria-controls", "featlist");
   const text = box.dataset.feats === "many" ? box.value.slice(box.value.lastIndexOf(",") + 1) : box.value;
-  const found = matchNames(D.catalog.features, text, R.foldName);
+  const found = box.dataset.feats === "req" ? matchNames(reqChoices(box), text, R.foldName).slice(0, 40)
+    : matchNames(D.catalog.features, text, R.foldName);
   fillOptions(box, featList, found.length === 1 && found[0].name === text.trim() ? [] : found);
   placeFeats();
 });
@@ -480,6 +483,12 @@ window.addEventListener("keydown", e => {
   else return;
   e.preventDefault(); e.stopPropagation();
 }, true);
+// The requirements of the path chosen beside a "req" box, as "Name (id)".
+function reqChoices(box) {
+  const pid = box.form?.elements.path?.value;
+  return pid ? R.pathRequirements(D.catalog, pid).map(r => ({name: `${r.name} (${r.id})`})) : [];
+}
+const reqIdOf = (t) => (String(t).match(/\(([^()\s]+)\)\s*$/)?.[1] || String(t)).trim();
 function pick(name) { setFind(D.catalog.features.find(f => f.name === name)); viewerOpen()?.showFind(FIND, true); }
 // A search made on an open photo ends with it: the gallery goes back to its own search, or none.
 let galleryFind = null;
@@ -635,7 +644,7 @@ function imageEditor(s, a, marks, o) {
       <td><button type="button" data-act="confirm" data-id="${m.id}" data-on="${m.confirmed ? 0 : 1}">${m.confirmed ? "✓ Confirmed (undo)" : "Confirm"}</button>
       <button type="button" data-act="unmark" data-id="${m.id}">Remove</button></td></tr>`).join("")}</tbody></table>
       <p class="small muted">Dashed rings aren't confirmed yet; only confirmed markers show to visitors.</p>` : ""}
-    ${newer.length ? `<p><button type="button" data-act="observe" data-asset="${k}">${o ? `Add ${newer.length} newly marked feature(s) to the observation` : `Record imaging observation of ${catalogued.length} marked feature(s)`}</button></p>`
+    ${newer.length ? `<p><button type="button" class="primary" data-act="observe" data-asset="${k}">${o ? `Add ${newer.length} newly marked feature(s) to the observation` : `Record imaging observation of ${catalogued.length} marked feature(s)`}</button></p>`
       : !o && marks.length ? `<p class="small warn">None of the markers is named after a catalogued feature yet.</p>` : ""}
     ${o ? obsEditor(o) : ""}
   </div>`;
@@ -644,10 +653,13 @@ function imageEditor(s, a, marks, o) {
 function obsEditor(o) {
   const ev = D.edits.evidence.filter(e => e.observation === o.id);
   const linked = new Set(ev.map(e => e.requirement + "|" + e.path));
-  const cands = R.candidates(D.catalog, o.features, o.modality).filter(c => !linked.has(c.requirement + "|" + c.path));
+  // A photo is linked to the imaging paths only; visual paths that also accept images (Lunar's regular path) are left out.
+  const imagingPath = p => { const m = R.pathModalities(D.catalog, p); return m.length === 1 && m[0] === "imaging"; };
+  const pathOK = p => o.modality !== "imaging" || imagingPath(p);
+  const cands = R.candidates(D.catalog, o.features, o.modality).filter(c => pathOK(c.path) && !linked.has(c.requirement + "|" + c.path));
   const R_ = Object.fromEntries(D.catalog.requirements.map(r => [r.id, r]));
   const f = (k, lbl, rows = 1) => `<label>${lbl}<textarea name="${k}" rows="${rows}">${esc(o[k] || "")}</textarea></label>`;
-  const okPaths = Object.keys(D.progress.paths).filter(p => R.pathModalities(D.catalog, p).includes(o.modality));
+  const okPaths = Object.keys(D.progress.paths).filter(p => R.pathModalities(D.catalog, p).includes(o.modality) && pathOK(p));
   return `<div class="editor obs">
     <h4>Observation (${esc(o.modality)}): ${esc(o.features.join(", ") || "no features")}</h4>
     <form data-form="obs" data-id="${o.id}">${f("description", "Written description", 3)}${f("notes", "Notes")}
@@ -668,9 +680,8 @@ function obsEditor(o) {
         · lighting: ${esc(c.lighting.class || "")}${c.evidence.length ? " · asks for " + esc(c.evidence.map(v => R.EVIDENCE_LABELS[v] || v).join(", ")) : ""}</div></td>
       <td><button type="button" data-act="link" data-obs="${o.id}" data-req="${esc(c.requirement)}" data-path="${esc(c.path)}">Link</button></td></tr>`).join("")}</tbody></table>`
       : `<p class="small muted">No other requirements name these features.</p>`}
-    <form class="row" data-form="linkid" data-obs="${o.id}"><label class="grow">Other requirement (e.g. a whole-Moon task)<input name="req" list="reqs" placeholder="lunar2.001"></label>
+    <form class="row" data-form="linkid" data-obs="${o.id}"><label class="grow">Other requirement (e.g. a whole-Moon task): type any part of its name<input name="req" data-feats="req" autocomplete="off" placeholder="rays"></label>
       <label>Path<select name="path">${okPaths.map(p => `<option value="${p}">${esc(PATH_NAME(p))}</option>`).join("")}</select></label><button>Link</button></form>
-    <datalist id="reqs">${D.catalog.requirements.map(r => `<option value="${esc(r.id)}">${esc(r.name)}</option>`).join("")}</datalist>
   </div>`;
 }
 
@@ -729,8 +740,31 @@ function toast(msg, bad) {
   t.textContent = msg; t.className = bad ? "bad" : ""; t.hidden = false;
   clearTimeout(toast.t); toast.t = setTimeout(() => { t.hidden = true; }, bad ? 6000 : 2000);
 }
-function signOut() { EDIT.pass = null; try { localStorage.removeItem("lo-pass"); } catch {} updateEditButton(); rerender(); }
-function updateEditButton() { const b = $("#editbtn"); if (b) b.textContent = EDIT.pass ? "Done editing" : "Edit"; }
+function signOut() { EDIT.pass = null; EDIT.on = false; try { localStorage.removeItem("lo-pass"); sessionStorage.removeItem("lo-pass"); localStorage.removeItem("lo-editing"); } catch {} afterEditToggle(); }
+function updateEditButton() {
+  const t = editing() ? "Done editing" : "Edit";
+  document.querySelectorAll("#editbtn, .viewer [data-viewedit]").forEach(b => { b.textContent = t; b.setAttribute("aria-pressed", editing()); });
+}
+// Edit: turn editing on (asking for the password only if none is saved) or off (the password stays).
+function toggleEditing() {
+  if (!editing() && !EDIT.pass) {
+    const p = prompt("Password to edit (markers, evidence reviews, session notes, removals):");
+    if (!p) return;
+    EDIT.pass = p;
+    const keep = confirm("Remember the password on this device?\n\nChoose Cancel on a shared device: it's then forgotten when this tab closes.");
+    try { (keep ? localStorage : sessionStorage).setItem("lo-pass", p); } catch {}
+  }
+  EDIT.on = !editing();
+  try { localStorage.setItem("lo-editing", EDIT.on ? "1" : "0"); } catch {}
+  afterEditToggle();
+}
+function afterEditToggle() {
+  updateEditButton();
+  const v = viewerOpen();
+  if (!v && editing() && /^#(progress|requirements|effort|plan|about|contact)/.test(location.hash)) { location.hash = "#gallery"; return; }
+  rerender(Boolean(v));
+  v?.redraw?.();
+}
 
 function wireEditing() {
   const main = $("#main");
@@ -761,7 +795,7 @@ function wireEditing() {
       case "marker": if (await edit("marker.add", {asset: d.asset, x: EDIT.pending.x, y: EDIT.pending.y, name: v.name, note: v.note})) { EDIT.pending = null; rerender(); } break;
       case "obs": await edit("observation.update", {id: d.id, ...v}); break;
       case "review": await edit("evidence.review", {id: d.id, state: v.state, note: v.note}); break;
-      case "linkid": await edit("evidence.link", {requirement: v.req.trim(), path: v.path, observation: d.obs}); break;
+      case "linkid": await edit("evidence.link", {requirement: reqIdOf(v.req), path: v.path, observation: d.obs}); break;
       case "session": await edit("session.update", {key: d.key, sky: v.sky, seeing: v.seeing, transparency: v.transparency, notes: v.notes}); break;
       case "remove": await edit("session.remove", {key: d.key, reason: v.reason}); break;
       case "restore": await edit("session.restore", {key: d.key}); break;
@@ -797,8 +831,9 @@ function wireJournal() {
   const zoom = fig => { const geo = fig.dataset.geo ? JSON.parse(fig.dataset.geo) : null;
     const asset = fig.dataset.asset;
     openViewer(fig, {title: fig.dataset.title || "", geo, sunFor: sunFinder(fig, geo), features: D.catalog.features,
-      findTool: geo ? `<span class="fbtn">${findButton("vfind")}<button type="button" class="vfind" data-findclear hidden aria-label="Clear the search" title="Clear the search">✕</button></span>` : "",
-      onMarker: editing() && asset ? (x, y, name, note) => edit("marker.add", {asset, x, y, name, note}, {keepViewer: true}) : null,
+      findTool: (geo ? `<span class="fbtn">${findButton("vfind")}<button type="button" class="vfind" data-findclear hidden aria-label="Clear the search" title="Clear the search">✕</button></span>` : "")
+        + (asset ? `<button type="button" class="vfind" data-viewedit aria-pressed="${editing()}" title="Edit: save circles as feature markers">${editing() ? "Done editing" : "Edit"}</button>` : ""),
+      onMarker: asset ? (x, y, name, note) => edit("marker.add", {asset, x, y, name, note}, {keepViewer: true}) : null, canMark: editing,
       tools: [...fig.querySelectorAll(".jtools .vt label")].map(l => l.outerHTML).join(" "), onOpen: v => { galleryFind = FIND; applyPrefs(v); v.showFind(FIND, false); drawFinds(); }, onClose: () => { closeFind(); setFind(galleryFind); }}); };
   document.querySelectorAll(".jfig a.zoomable").forEach(a => a.addEventListener("click", e => {
     const fig = a.closest(".jfig");
@@ -1119,13 +1154,10 @@ function route(keepViewer) {
   if (anchor) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
 window.addEventListener("hashchange", route);
-$("#editbtn").addEventListener("click", () => {
-  if (EDIT.pass) { signOut(); return; }
-  const p = prompt("Password to edit (markers, evidence reviews, session notes, removals):");
-  if (!p) return;
-  EDIT.pass = p; try { localStorage.setItem("lo-pass", p); } catch {}
-  updateEditButton();
-  if (/^#(progress|requirements|effort|plan|about|contact)/.test(location.hash)) location.hash = "#gallery"; else rerender();
+$("#editbtn").addEventListener("click", toggleEditing);
+document.addEventListener("click", e => {
+  if (e.target.closest(".viewer [data-viewedit]")) toggleEditing();
+  if (e.target.closest("[data-signout]")) signOut();
 });
 updateEditButton();
 $("#night").addEventListener("click", () => {

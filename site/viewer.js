@@ -202,9 +202,9 @@ export function featureShown(geo, W, H, f, sunFor) {
 // that applies there (or null); features: catalogue features [{name, sel_lat, sel_lon, diameter_km}] for the
 // circle tool's "nearest crater".
 // findTool: HTML for a Find button; the returned element has showFind(feature, go) and findStatus(feature).
-// onMarker(x, y, name, note): when signed in to edit, saves a circle's centre as a feature marker (x, y as
+// onMarker(x, y, name, note), offered while canMark() is true (signed in to edit): saves a circle's centre as a feature marker (x, y as
 // fractions of the image); resolves to the saved marker or null.
-export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, sunFor = () => null, features = [], onMarker = null, findTool = "", onClose } = {}) {
+export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, sunFor = () => null, features = [], onMarker = null, canMark = () => true, findTool = "", onClose } = {}) {
   const W = +fig.dataset.w, H = +fig.dataset.h, full = fig.dataset.full;
   const v = document.createElement("div");
   v.className = "viewer " + [...fig.classList].filter(c => c.startsWith("show-") || c === "always-marks").join(" ");
@@ -421,7 +421,8 @@ export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, su
     const right = read.classList.contains("right");
     if (covers(right) && !covers(!right)) read.classList.toggle("right");
   }
-  const drawLine = draw;                                 // the readout's tabs redraw through this
+  const drawLine = draw;
+  v.redraw = () => draw();                               // e.g. after signing in to edit                                 // the readout's tabs redraw through this
   const dmsC = (v, p, n) => `${Math.abs(v).toFixed(2)}°${v >= 0 ? p : n}`;
   function circleReadout(c) {
     if (!c.s) return `Circle: <strong>${(2 * c.r).toFixed(0)} px</strong> across<br><span class="muted">`
@@ -441,7 +442,7 @@ export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, su
     }
     const match = best && km && bd < Math.max(km, best.diameter_km) ? best : null;
     if (match) rows.push(`Nearest catalogued: <strong>${match.name.replace(/[<&>]/g, "")}</strong>, ${match.diameter_km.toFixed(1)} km (IAU), centre ${bd.toFixed(1)} km away`);
-    if (onMarker) {
+    if (onMarker && canMark()) {
       if (c.markName == null) c.markName = match ? match.name : "";
       rows.push(`<span class="vmark">Feature <input class="mname" data-feats="one" autocomplete="off" value="${c.markName.replace(/["<&>]/g, "")}">`
         + ` <button type="button" class="vbtn" data-mark>Save as a marker</button></span>`);
@@ -533,7 +534,7 @@ export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, su
   read.addEventListener("click", async e => {
     const mk = e.target.closest("[data-mark]");
     const mc = sel?.kind === "circle" ? sel.obj : (!line && circles.length ? circles[circles.length - 1] : null);
-    if (mk && onMarker && mc) {
+    if (mk && onMarker && canMark() && mc) {
       const name = (read.querySelector(".mname")?.value || "").trim();
       if (!name) { read.querySelector(".mname")?.focus(); return; }
       const ctr = mc.s ? ` at ${dmsC(mc.s.lat, "N", "S")} ${dmsC(mc.s.lon, "E", "W")}` : "";
