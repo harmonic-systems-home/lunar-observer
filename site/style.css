@@ -131,8 +131,12 @@ body.busy { cursor: progress; }
 .cfind path { fill: none; stroke: #ff6a3d; stroke-opacity: .7; stroke-width: 2; vector-effect: non-scaling-stroke; } .cfind .ring { stroke-opacity: .45; }
 .cfind text { fill: #ff8a63; stroke: #000; stroke-width: .25em; paint-order: stroke; font-weight: 700; font-family: system-ui, sans-serif; }
 .unfound { display: none !important; }
+/* Find with its ✕ joined on, while there's a search to clear */
+.fbtn { display: inline-flex; } .jtop .fbtn { flex: 1; } .jtop .fbtn [data-findreset] { flex: none; padding: 3px 8px; }
+.fbtn [data-findopen]:not(:has(+ [hidden])) { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.fbtn [data-findopen] + button { border-top-left-radius: 0; border-bottom-left-radius: 0; margin-left: -1px; }
 .finder { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; margin: 4px 0 12px; }
-.findnote:empty { display: none; } [data-findreset][hidden] { display: none; } [data-findopen].active { border-color: #ff6a3d; box-shadow: inset 0 0 0 1px #ff6a3d; }
+.findnote:empty { display: none; } [data-findreset][hidden], [data-findclear][hidden] { display: none; } [data-findopen].active { border-color: #ff6a3d; box-shadow: inset 0 0 0 1px #ff6a3d; }
 #findpanel { position: fixed; z-index: 1100; top: var(--top, 60px); left: 16px; width: min(340px, calc(100vw - 32px)); box-sizing: border-box; max-height: calc(100vh - var(--top, 60px) - 12px); overflow-y: auto;
   background: var(--card); color: var(--fg); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 30px rgba(0,0,0,.45); padding: 10px 14px; font-size: .9rem; }
 #findpanel[hidden], #findpanel.one fieldset, #findpanel.one .fpall { display: none; }

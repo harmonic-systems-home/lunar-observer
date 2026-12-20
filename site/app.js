@@ -224,7 +224,7 @@ function viewJournal() {
     Day = days since that lunation's new Moon.${editing() ? ` <strong>Editing</strong> as ${esc(EDIT.by)}.` : ""}</p>
     ${editing() ? logForm() + featureList() : ""}
     ${finderBar()}
-    <div class="journal"><aside class="jrail" aria-label="Sessions"><div class="jtop"><button type="button" data-top>↑ Top</button>${findButton()}</div>${crail}${rail}</aside><div class="jentries">${entries}${centries}</div></div>`;
+    <div class="journal"><aside class="jrail" aria-label="Sessions"><div class="jtop"><button type="button" data-top>↑ Top</button><span class="fbtn">${findButton()}<button type="button" data-findreset hidden aria-label="Clear the search" title="Clear the search and show all photos">✕</button></span></div>${crail}${rail}</aside><div class="jentries">${entries}${centries}</div></div>`;
 }
 
 // ---- terminator composites: one full Moon from the low-Sun parts of many nights -----------------------
@@ -338,6 +338,7 @@ function drawFinds() {
   const any = Boolean(FIND || filter || markedOnly());
   document.querySelectorAll("[data-findreset]").forEach(b => { b.hidden = !any; });
   document.querySelectorAll("[data-findopen]").forEach(b => b.classList.toggle("active", b.closest(".viewer") ? Boolean(FIND) : any));
+  document.querySelectorAll("[data-findclear]").forEach(b => { b.hidden = !FIND; });
   drawFindPanel();
 }
 function setMarkedOnly(on) { try { localStorage.setItem("lo-marked", on ? "1" : "0"); } catch {} }
@@ -369,7 +370,7 @@ function makeFindPanel() {
     <datalist id="allfeats"></datalist>`;
   document.body.append(p);
   const ff = $("#findfeat", p), fx = $("#findclear", p);
-  const clear = () => { ff.value = ""; fx.hidden = true; FIND = null; findChanged(); ff.focus(); };
+  const clear = () => { clearFind(); ff.focus(); };
   fx.addEventListener("click", clear);
   ff.addEventListener("input", () => {
     fx.hidden = !ff.value;
@@ -400,6 +401,11 @@ function setFind(f) {
   if (findPanel) { $("#findfeat").value = f?.name || ""; $("#findclear").hidden = !f; }
   drawFinds();
 }
+// Clearing the gallery's search on an open photo clears it in the gallery too; its filters stay.
+function clearFind() {
+  if (FIND && FIND === galleryFind) galleryFind = null;
+  setFind(null); viewerOpen()?.showFind(null);
+}
 const viewerOpen = () => document.querySelector(".viewer");
 function findChanged() { drawFinds(); viewerOpen()?.showFind(FIND, true); }
 let findOpener = null;
@@ -424,8 +430,11 @@ function resetFind() {
   findChanged();
 }
 document.addEventListener("click", e => {
-  const b = e.target.closest?.("[data-findopen], [data-findreset]"); if (!b) return;
-  if (b.matches("[data-findopen]")) openFind(b); else resetFind();
+  const b = e.target.closest?.("[data-findopen], [data-findreset], [data-findclear]"); if (!b) return;
+  if (b.matches("[data-findopen]")) { openFind(b); return; }
+  const next = b.closest(".fbtn")?.querySelector("[data-findopen]");
+  if (b.matches("[data-findclear]")) clearFind(); else resetFind();
+  if (next?.isConnected) next.focus({ preventScroll: true });       // the ✕ just clicked is gone
 });
 // The panel's own state, with what's known about the feature, and how it shows on the open photo.
 function drawFindPanel() {
@@ -704,9 +713,9 @@ function wireJournal() {
   const zoom = fig => { const geo = fig.dataset.geo ? JSON.parse(fig.dataset.geo) : null;
     const asset = fig.dataset.asset;
     openViewer(fig, {title: fig.dataset.title || "", geo, sunFor: sunFinder(fig, geo), features: D.catalog.features,
-      findTool: geo ? findButton("vfind") : "",
+      findTool: geo ? `<span class="fbtn">${findButton("vfind")}<button type="button" class="vfind" data-findclear hidden aria-label="Clear the search" title="Clear the search">✕</button></span>` : "",
       onMarker: editing() && asset ? (x, y, name, note) => edit("marker.add", {asset, x, y, name, note}, {keepViewer: true}) : null,
-      tools: [...fig.querySelectorAll(".jtools .vt label")].map(l => l.outerHTML).join(" "), onOpen: v => { galleryFind = FIND; applyPrefs(v); v.showFind(FIND, false); drawFindPanel(); }, onClose: () => { closeFind(); setFind(galleryFind); }}); };
+      tools: [...fig.querySelectorAll(".jtools .vt label")].map(l => l.outerHTML).join(" "), onOpen: v => { galleryFind = FIND; applyPrefs(v); v.showFind(FIND, false); drawFinds(); }, onClose: () => { closeFind(); setFind(galleryFind); }}); };
   document.querySelectorAll(".jfig a.zoomable").forEach(a => a.addEventListener("click", e => {
     const fig = a.closest(".jfig");
     if (fig.classList.contains("marking") || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
