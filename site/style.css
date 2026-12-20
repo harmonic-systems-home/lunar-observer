@@ -279,3 +279,6 @@ body.viewing { overflow: hidden; }
 .viewer .vpos { display: none; margin-left: auto; font-variant-numeric: tabular-nums; color: #9fd3ff; min-width: 13em; text-align: right; }
 .viewer.show-grid .vpos { display: inline; }
 .viewer.show-grid .vpos + .vclose { margin-left: 0; }
+
+.saved-note { align-self: center; margin-left: 8px; font-size: .85rem; color: var(--muted); }
+.saved-note.ok { color: var(--ok); font-weight: 600; }

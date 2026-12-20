@@ -753,11 +753,24 @@ async function edit(op, args, opts = {}) {
     if (r.status === 401) { signOut(); toast("Wrong password; signed out.", true); return null; }
     if (!r.ok) { toast(j.error || `Save failed (${r.status})`, true); return null; }
     D.edits = j.doc; derive(); rerender(opts.keepViewer); toast("Saved.");
+    if (savedFlash) { const f = [...document.querySelectorAll("#main form[data-form]")].find(x => formKey(x) === savedFlash); if (f) flash(f, "✓ Saved", true); }
     return j.result;
   } catch (e) { toast("Couldn't reach the server: " + e.message, true); return null; }
-  finally { EDIT.busy = false; document.body.classList.remove("busy"); }
+  finally { EDIT.busy = false; savedFlash = null; document.body.classList.remove("busy"); }
 }
 
+// Which form this is (survives a re-draw), whether anything in it differs from what was saved, and a
+// short note beside its Save button.
+const formKey = f => f.dataset.form + "|" + (f.dataset.id || f.dataset.key || f.dataset.asset || f.dataset.obs || "");
+const fieldChanged = el => el.tagName === "SELECT" ? [...el.options].some(o => o.selected !== o.defaultSelected) : el.value !== el.defaultValue;
+const formChanged = f => [...f.elements].some(el => el.name && fieldChanged(el));
+let savedFlash = null;
+function flash(f, text, ok) {
+  const b = [...f.querySelectorAll("button")].find(x => x.type !== "button"); if (!b) return;
+  f.querySelector(".saved-note")?.remove();
+  const n = document.createElement("span"); n.className = "saved-note" + (ok ? " ok" : ""); n.textContent = text; b.after(n);
+  setTimeout(() => n.remove(), 2500);
+}
 // Re-drawing after a save keeps what's been typed or chosen in the other forms but not saved yet.
 function rerender(keepViewer = false) {
   const y = window.scrollY, unsaved = [];
@@ -831,6 +844,10 @@ function wireEditing() {
   main.onsubmit = async ev => {
     const f = ev.target.closest("form[data-form]"); if (!f) return;
     ev.preventDefault();
+    // Saving a form with nothing changed sends nothing, and says so beside its button.
+    if (["obs", "review", "session"].includes(f.dataset.form) && !formChanged(f)) { flash(f, "Nothing changed"); return; }
+    const key = formKey(f);
+    savedFlash = key;
     const v = Object.fromEntries(new FormData(f)), d = f.dataset;
     const list = t => String(t || "").split(",").map(x => x.trim()).filter(Boolean);
     switch (d.form) {
@@ -849,6 +866,7 @@ function wireEditing() {
         break;
       }
     }
+    savedFlash = null;
   };
 }
 
