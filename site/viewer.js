@@ -272,7 +272,8 @@ export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, su
   // Live coordinates under the pointer (shown while the lunar grid is on).
   const pos = v.querySelector(".vpos");
   if (pos) {
-    const f = (x, p, n) => `${Math.abs(x).toFixed(2)}°${x >= 0 ? p : n}`;
+    // "10.9°S 6.1°W", the usual notation; a second decimal once zoomed in past full size, where 0.1° (3 km) is coarse.
+    const f = (x, p, n) => `${Math.abs(x).toFixed(z * base * devicePixelRatio >= 1 ? 2 : 1)}°${x >= 0 ? p : n}`;
     stage.addEventListener("pointermove", e => {
       if (!v.classList.contains("show-grid")) return;
       const [px, py] = toImage(e), g = unproject(geo, px, py);
