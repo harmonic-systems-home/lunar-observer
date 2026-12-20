@@ -176,6 +176,16 @@ export function findShadow(at, k, sum, dir, L) {
   return p;
 }
 
+// The features whose name holds every word typed, or part of one, wherever it comes: names that start with the
+// text first, then those with a word that does, then the rest, each by name. fold: how names are compared.
+export function matchNames(features, text, fold) {
+  const t = fold(text), words = t.split(" ");
+  if (!t) return [];
+  const rank = n => n.startsWith(t) ? 0 : words.every(w => (" " + n.replace(/[^\p{L}\p{N}]+/gu, " ")).includes(" " + w)) ? 1 : 2;
+  return features.map(f => ({ f, n: fold(f.name) })).filter(({ n }) => words.every(w => n.includes(w)))
+    .map(o => ({ ...o, k: rank(o.n) })).sort((a, b) => a.k - b.k || (a.n < b.n ? -1 : 1)).map(o => o.f);
+}
+
 // How a feature shows on a photo W by H pixels: in view (on this side, inside the frame), with any of it in
 // sunlight, and near the terminator (some of it with the Sun 0° to 10° up, when relief stands out). sunFor: as below.
 export function featureShown(geo, W, H, f, sunFor) {

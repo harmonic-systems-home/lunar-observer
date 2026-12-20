@@ -1,7 +1,8 @@
 // The shadow profile (site/viewer.js) on a synthetic image. Run: node --test tests/js/*.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
-import { findShadow, findSVG, featureShown, project, unproject } from "../../site/viewer.js";
+import { findShadow, findSVG, featureShown, matchNames, project, unproject } from "../../site/viewer.js";
+import { foldName } from "../../site/rules.js";
 
 // A bright peak left of x = 100, a shadow 6 px wide from x = 100 to 120 at y = 50, lit ground with a slope beyond.
 const soft = (d) => 1 / (1 + Math.exp(-d / 0.6));
@@ -64,4 +65,15 @@ test("the finder's ring is the feature's true size, however small; with no size 
   const wide = (km) => { const x = svg(km).match(/class="ring" d="([^"]+)"/)[1].match(/-?[\d.]+,/g).map(parseFloat); return Math.max(...x) - Math.min(...x); };
   for (const km of [20, 300]) assert.ok(Math.abs(wide(km) - g.r * km / 1737.4) < 0.015 * g.r * km / 1737.4 + 0.2, `${km} km: ${wide(km)}`);
   assert.doesNotMatch(svg(null), /class="ring"/);
+});
+
+test("the finder matches any part of a name, best matches first", () => {
+  const all = ["Mare Crisium", "Römer", "Promontorium Laplace", "Copernicus", "Laplace A", "Le Monnier"].map((name) => ({ name }));
+  const m = (t) => matchNames(all, t, foldName).map((f) => f.name);
+  assert.deepEqual(m("perni"), ["Copernicus"]);
+  assert.deepEqual(m("crisi"), ["Mare Crisium"]);
+  assert.deepEqual(m("ROM"), ["Römer", "Promontorium Laplace"]);
+  assert.deepEqual(m("lapl"), ["Laplace A", "Promontorium Laplace"]);
+  assert.deepEqual(m("lap pro"), ["Promontorium Laplace"]);
+  assert.deepEqual(m(" "), []); assert.deepEqual(m("xyz"), []);
 });

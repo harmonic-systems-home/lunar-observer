@@ -3,7 +3,7 @@
 // removals) come from the edits document via the Worker, with data/edits.json as the fallback copy.
 // Progress is computed here with the same rules the Worker enforces (rules.js).
 import * as R from "./rules.js?v=dev";
-import { openViewer, gridSVG, findSVG, featureShown, project } from "./viewer.js?v=dev";
+import { openViewer, gridSVG, findSVG, featureShown, matchNames, project } from "./viewer.js?v=dev";
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const STATE_LABEL = {none: "not observed", captured: "captured, pending review", insufficient: "insufficient",
@@ -186,6 +186,15 @@ const editing = () => Boolean(EDIT.pass);
 const featOption = ({name}) => { const plain = name.normalize("NFD").replace(/\p{M}/gu, "");
   return `<option value="${esc(name)}"${plain !== name.normalize("NFD") ? ` label="${esc(plain)}"` : ""}>`; };
 const featureList = () => `<datalist id="feats">${D.catalog.features.map(featOption).join("")}</datalist>`;
+// A mosaic's frames, all per tile: recorded, saved (left out when that was all of them), and the share stacked,
+// which is the stacker's setting and not a count read back.
+function tileFrames(a) {
+  const tiles = a.processing?.tiles; if (!tiles?.length) return null;
+  const span = k => { const v = tiles.map(t => t[k]).filter(n => n != null), lo = Math.min(...v), hi = Math.max(...v);
+    return v.length ? lo === hi ? `${lo}` : `${lo}–${hi}` : null; };
+  const rec = span("frames_recorded"), saved = span("frames_saved"), stk = span("frames_stacked_setting");
+  return rec && stk ? [`frames per tile: ${rec} recorded, ${saved && saved !== rec ? `${saved} saved, ` : ""}best ${stk} stacked (25%, stacker setting)`] : null;
+}
 const markersOf = key => (D.edits.markers || []).filter(m => m.asset === key);
 const obsOfAsset = key => (D.edits.observations || []).find(o => o.asset === key && o.modality === "imaging");
 const obsOfSession = k => (D.edits.observations || []).filter(o => o.session === k && !o.asset);
@@ -357,8 +366,9 @@ function makeFindPanel() {
   const p = document.createElement("div");
   p.id = "findpanel"; p.setAttribute("role", "dialog"); p.setAttribute("aria-label", "Find"); p.hidden = true;
   p.innerHTML = `<div class="fphead"><strong>Find</strong><button type="button" data-fpclose aria-label="Close Find" title="Close (Esc)">✕</button></div>
-    <div class="findbox"><input id="findfeat" list="allfeats" placeholder="Feature, e.g. Copernicus" aria-label="Feature" autocomplete="off">
+    <div class="findbox"><input id="findfeat" placeholder="Feature, e.g. Copernicus" aria-label="Feature" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="findlist" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
       <button type="button" id="findclear" title="Clear the search (Esc)" aria-label="Clear the search" hidden>✕</button></div>
+    <ul id="findlist" role="listbox" aria-label="Matching features" hidden></ul>
     <div id="findinfo"></div>
     <fieldset><legend>Only show photos</legend>
       ${onlyBox("lit", "with the feature in sunlight", "In view, and not in the dark")}
@@ -366,8 +376,7 @@ function makeFindPanel() {
       ${onlyBox("waxing", "waxing", "Morning light: shadows point west on the Moon")}
       ${onlyBox("waning", "waning", "Evening light: shadows point east on the Moon")}
       <label><input type="checkbox" id="onlymarked"> with marked features</label></fieldset>
-    <p class="fpall"><span class="findnote"></span> <button type="button" class="linkish" data-findreset hidden>Clear all</button></p>
-    <datalist id="allfeats"></datalist>`;
+    <p class="fpall"><span class="findnote"></span> <button type="button" class="linkish" data-findreset hidden>Clear all</button></p>`;
   document.body.append(p);
   const ff = $("#findfeat", p), fx = $("#findclear", p);
   const clear = () => { clearFind(); ff.focus(); };
@@ -376,8 +385,14 @@ function makeFindPanel() {
     fx.hidden = !ff.value;
     const name = R.matchFeature(D.catalog, ff.value);
     FIND = D.catalog.features.find(f => f.name === name && f.sel_lat != null) || null;
+    suggest(ff.value);
     findChanged();
   });
+  const list = $("#findlist", p);
+  list.addEventListener("pointerdown", e => { if (e.pointerType === "mouse") e.preventDefault(); });   // the box keeps the keyboard
+  list.addEventListener("click", e => { const li = e.target.closest("li"); if (!li) return;
+    pick(li.dataset.name);
+    if (e.pointerType && e.pointerType !== "mouse") ff.blur(); });                      // a tap: put the on-screen keyboard away
   p.addEventListener("change", e => {
     if (e.target.dataset.only) { ONLY[e.target.dataset.only] = e.target.checked; drawFinds(); }
     if (e.target.id === "onlymarked") { setMarkedOnly(e.target.checked); rerender(true); }
@@ -385,20 +400,44 @@ function makeFindPanel() {
   // Its keys are its own: the viewer behind it also listens for Esc, the arrows and Delete.
   p.addEventListener("keydown", e => {
     e.stopPropagation();
-    // After the browser has put in a suggestion picked with the same Enter. It stays open for a name it
-    // doesn't know, or a feature that isn't on the open photo.
-    if (e.key === "Enter" && e.target === ff) { e.preventDefault(); setTimeout(() => {
-      const v = viewerOpen(); if (FIND ? !v || v.findStatus(FIND)?.inView : !ff.value.trim()) closeFind(); }); }
+    // Enter takes the suggestion chosen with the arrows, or the first one if what's typed isn't a whole name. It
+    // stays open for a name it doesn't know, or a feature that isn't on the open photo.
+    if (e.key === "Enter" && e.target === ff && !e.isComposing) {
+      e.preventDefault();
+      const li = list.querySelector("[aria-selected=true]") || !FIND && list.querySelector("li");
+      if (li) pick(li.dataset.name);
+      const v = viewerOpen(); if (FIND ? !v || v.findStatus(FIND)?.inView : !ff.value.trim()) closeFind();
+    }
+    if ((e.key === "ArrowDown" || e.key === "ArrowUp") && e.target === ff && !list.hidden) {
+      e.preventDefault();
+      const all = [...list.children], at = all.findIndex(li => li.ariaSelected === "true"), n = all.length,
+        to = e.key === "ArrowDown" ? (at + 1) % n : (at <= 0 ? n : at) - 1;
+      all.forEach((li, i) => li.setAttribute("aria-selected", i === to));
+      ff.setAttribute("aria-activedescendant", all[to].id); all[to].scrollIntoView({ block: "nearest" });
+    }
     if (e.key === "Escape") { e.preventDefault(); if (e.target === ff && ff.value) clear(); else closeFind(); }
   });
   p.querySelector("[data-fpclose]").addEventListener("click", () => closeFind());
   return p;
 }
+// The suggestions under the box: our own, as a browser's own list may only match how a name starts (iPad).
+// On an open photo, only what's on it.
+function suggest(text) {
+  const v = viewerOpen(), list = $("#findlist"), ff = $("#findfeat");
+  const found = text ? matchNames(D.catalog.features.filter(f => f.sel_lat != null), text, R.foldName)
+    .filter(f => !v || v.findStatus(f)?.inView) : [];
+  const show = found.length > 0 && !(found.length === 1 && found[0] === FIND);
+  list.innerHTML = show ? found.map((f, i) => `<li role="option" id="fopt${i}" data-name="${esc(f.name)}" aria-selected="false">${esc(f.name)}${
+    f.diameter_km ? ` <span class="muted">${Math.round(f.diameter_km) || "<1"} km</span>` : ""}</li>`).join("") : "";
+  list.hidden = !show; list.scrollTop = 0;
+  ff.setAttribute("aria-expanded", show); ff.removeAttribute("aria-activedescendant");
+}
+function pick(name) { setFind(D.catalog.features.find(f => f.name === name)); viewerOpen()?.showFind(FIND, true); }
 // A search made on an open photo ends with it: the gallery goes back to its own search, or none.
 let galleryFind = null;
 function setFind(f) {
   FIND = f;
-  if (findPanel) { $("#findfeat").value = f?.name || ""; $("#findclear").hidden = !f; }
+  if (findPanel) { $("#findfeat").value = f?.name || ""; $("#findclear").hidden = !f; suggest(""); }
   drawFinds();
 }
 // Clearing the gallery's search on an open photo clears it in the gallery too; its filters stay.
@@ -425,7 +464,7 @@ function openFind(from) {
 function closeFind() { if (!findPanel || findPanel.hidden) return; findPanel.hidden = true; if (findOpener?.isConnected) findOpener.focus(); }
 function resetFind() {
   FIND = null; for (const k in ONLY) ONLY[k] = false;
-  if (findPanel) { $("#findfeat").value = ""; $("#findclear").hidden = true; }
+  if (findPanel) { $("#findfeat").value = ""; $("#findclear").hidden = true; suggest(""); }
   if (markedOnly()) { setMarkedOnly(false); rerender(true); }
   findChanged();
 }
@@ -445,11 +484,7 @@ function drawFindPanel() {
   const at = (v, p, n) => `${Math.abs(v).toFixed(1)}° ${v >= 0 ? p : n}`, box = $("#findinfo"), typed = $("#findfeat").value.trim();
   const v = viewerOpen(), here = FIND && v?.findStatus?.(FIND);
   findPanel.classList.toggle("one", Boolean(v));
-  if (findPanel.listFor !== v) {                          // suggest what's on this photo, or in the gallery, everything
-    findPanel.listFor = v;
-    $("#allfeats").innerHTML = D.catalog.features.filter(f => f.sel_lat != null && (!v || v.findStatus(f)?.inView)).map(featOption).join("");
-  }
-  box.innerHTML = !FIND ? (typed ? `<span class="muted">No feature called “${esc(typed)}” yet: keep typing, or choose from the list.</span>` : "")
+  box.innerHTML = !FIND ? (typed && $("#findlist").hidden ? `<span class="muted">No feature ${v ? "on this photo" : "in the catalog"} matches “${esc(typed)}”.</span>` : "")
     : `<strong>${esc(FIND.name)}</strong> <span class="muted">${[FIND.type && esc(FIND.type), FIND.diameter_km && `${Math.round(FIND.diameter_km)} km`,
         `${at(FIND.sel_lat, "N", "S")}, ${at(FIND.sel_lon, "E", "W")}`].filter(Boolean).join(" · ")}</span>`
       + (here ? `<br>On this photo: ${!here.inView ? "not in view" : here.alt == null ? "in view" : `${!here.lit ? "in the dark" : here.terminator ? "near the terminator" : "in sunlight"}, Sun ${
@@ -526,10 +561,10 @@ function figure(s, a) {
       ${a.geo ? prefBox("grid", "Lunar coordinates") : ""}</span>
       ${fileLinks(a, "Moon Mosaic's report for this run: plan, capture, processing")}</p>
     <figcaption>${[a.telescope, a.camera, a.exposure_s != null && `${+(a.exposure_s * 1000).toFixed(2)} ms`, a.gain != null && `gain ${a.gain}`,
-      a.iso != null && `ISO ${a.iso}`, a.frames_captured != null && `${a.frames_captured} frames${a.processing?.frames_captured_is ? " " + esc(a.processing.frames_captured_is) : ""}`,
+      a.iso != null && `ISO ${a.iso}`, ...(tileFrames(a) || [a.frames_captured != null && `${a.frames_captured} frames${a.processing?.frames_captured_is ? " " + esc(a.processing.frames_captured_is) : ""}`,
       a.frames_stacked != null ? `stacked: ${a.frames_stacked}`
         : a.processing?.frames_stacked_per_tile_setting ? `stacked: best 25% (${a.processing.frames_stacked_per_tile_setting} per tile, stacker setting)`
-        : "stacked: not recorded", a.processing?.stacker].filter(Boolean).map(esc).join(" · ")}</figcaption>
+        : "stacked: not recorded"]), a.processing?.stacker].filter(Boolean).map(esc).join(" · ")}</figcaption>
     ${!ed && o ? `<p class="small"><strong>Identified:</strong> ${esc(o.features.join(", "))}${o.description ? " — " + esc(o.description) : ""}</p>` : ""}
     ${ed ? imageEditor(s, a, marks, o) : ""}
   </figure>`;
