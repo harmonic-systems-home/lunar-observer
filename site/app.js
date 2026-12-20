@@ -1140,8 +1140,8 @@ function viewReview() {
   for (const e of ev) {
     const o = obs.get(e.observation), w = where.get(e.asset) || where.get(o?.session), a = w?.asset;
     const gaps = R.missing(D.catalog, D.edits, e);
-    h += `<tr class="${e.state === "captured" ? "pendrow" : ""}"><td>${w ? `<a href="#journal-${w.id}" title="Open in the gallery">${a ? discThumb(a) : ""}
-        <span>${esc(fmtDay(w.start_local, {month: "short", day: "numeric", year: "numeric"}))}</span></a>` : ""}</td>
+    h += `<tr class="${e.state === "captured" ? "pendrow" : ""}"><td>${w ? `<span class="rphoto">${a ? `<button type="button" class="linkish" data-peek="${esc(a.key)}" title="Look at the photo and its markers here">${discThumb(a)}</button>` : ""}
+        <a href="#journal-${w.id}" title="Open in the gallery">${esc(fmtDay(w.start_local, {month: "short", day: "numeric", year: "numeric"}))}</a></span>` : ""}</td>
       <td><b>${esc(R_[e.requirement]?.name || e.requirement)}</b> <span class="muted">${esc(e.requirement)}</span><div class="muted">${esc(PATH_NAME(e.path))}</div>
         ${gaps.length ? `<div class="warn">Missing before it can count: ${esc(gaps.join(", "))}</div>` : `<div class="okc">Has what the requirement asks for</div>`}</td>
       <td>${esc(o?.modality || "")}${o?.features?.length ? `: ${esc(o.features.join(", "))}` : ""}${o?.description ? `<div class="muted">${esc(o.description)}</div>` : ""}</td>
@@ -1150,6 +1150,26 @@ function viewReview() {
         : `<span class="st st-${e.state}">${esc(STATE_LABEL[e.state] || e.state)}</span>${e.note ? `<div class="muted">${esc(e.note)}</div>` : ""}`}</td></tr>`;
   }
   return h + `</tbody></table></div>`;
+}
+
+// A photo opened over the Review page, markers showing, so the place in the list is kept.
+function wireReview() {
+  const main = $("#main");
+  if (main.dataset.peek) return;                       // #main stays; one listener is enough
+  main.dataset.peek = "1";
+  main.addEventListener("click", e => {
+    const b = e.target.closest("[data-peek]"); if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    const s = D.sessions.find(x => (x.assets || []).some(a => a.key === b.dataset.peek)), a = s?.assets.find(x => x.key === b.dataset.peek);
+    if (!a) return;
+    const box = document.createElement("div"); box.hidden = true; box.innerHTML = figure(s, a); document.body.append(box);
+    const fig = box.querySelector(".jfig"); fig.classList.add("show-marks");
+    const geo = fig.dataset.geo ? JSON.parse(fig.dataset.geo) : null;
+    openViewer(fig, {title: fig.dataset.title || "", geo, sunFor: sunFinder(fig, geo), features: D.catalog.features,
+      tools: [...fig.querySelectorAll(".jtools .vt label")].map(l => l.outerHTML).join(" "),
+      onOpen: v => { v.classList.add("show-marks"); v.querySelector("input[data-pref=labels]")?.closest("label")?.remove(); },
+      onClose: () => box.remove()});
+  }, true);
 }
 
 const CONTACT_EMAIL = "lunar@harmonicsystems.com";   // published on purpose: docs/privacy.md
@@ -1221,7 +1241,7 @@ function route(keepViewer) {
   document.body.classList.toggle("wide", view === "gallery");
   if (view !== "gallery") closeFind();
   if (view === "plan") wirePlan();
-  if (view === "review" && editing()) wireEditing();
+  if (view === "review") { if (editing()) wireEditing(); wireReview(); }
   if (view === "gallery") { wireJournal(); if (editing()) wireEditing(); }
   if (anchor) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }

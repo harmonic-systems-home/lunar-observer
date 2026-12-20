@@ -267,8 +267,9 @@ body.viewing { overflow: hidden; }
 .jmark.open .mreqs { display: block; }
 
 /* Review page */
-.review td:first-child a { display: flex; flex-direction: column; align-items: center; gap: 2px; text-decoration: none; width: 84px; }
-.review td:first-child .jdisc, .review td:first-child > a > img { width: 72px; height: 72px; }
+.review .rphoto { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 84px; }
+.review .rphoto button { width: 72px; text-decoration: none; }
+.review .rphoto .jdisc, .review .rphoto img { width: 72px; }
 .review .pendrow td { background: color-mix(in srgb, var(--pend) 8%, transparent); }
 .review form.row { display: flex; flex-wrap: wrap; gap: 4px; }
 .review .jdisc { position: relative; display: block; aspect-ratio: 1; overflow: hidden; border-radius: 4px; background: #000; }
