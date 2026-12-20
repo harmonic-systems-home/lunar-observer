@@ -382,8 +382,8 @@ def full_info(public_path: str | None, site_dir: Path = SITE) -> dict:
 
 
 def ensure_full(con: sqlite3.Connection, approx: tuple[int, int] | None, site_dir: Path = SITE) -> list[str]:
-    """Make missing full-resolution copies (same sanitizing as the public image, no resize) for public
-    images whose original is larger than MAX_EDGE, for people who want them as wallpaper."""
+    """Make missing full-resolution copies for public images whose original is larger than MAX_EDGE, to
+    measure from or use as wallpaper."""
     made = []
     for a in con.execute("SELECT public_path, original_path, width, height FROM assets"
                          " WHERE public_approved_utc IS NOT NULL AND public_path IS NOT NULL"):
@@ -391,7 +391,7 @@ def ensure_full(con: sqlite3.Connection, approx: tuple[int, int] | None, site_di
             continue
         src, dest = Path(a["original_path"]), site_dir / full_path(a["public_path"])
         if src.exists() and not dest.exists():
-            make_public_image(src, dest, approx, max_edge=None, quality=92)
+            make_full_image(src, dest, approx)
             made.append(str(dest))
     return made
 
@@ -416,6 +416,40 @@ def _year(src: Path) -> str:
     return y if y.isdigit() else str(dt.date.today().year)
 
 
+# What a full-resolution copy keeps of its original's details; everything else is dropped.
+KEEP_EXIF = ["Make", "Model", "DateTimeOriginal", "ExposureTime", "FNumber", "ISO", "FocalLength"]
+
+
+def make_full_image(src: Path, dest: Path, approx: tuple[int, int] | None = None) -> None:
+    """The full-resolution public copy. A JPEG keeps its exact picture data: it isn't compressed again, only
+    its embedded details are replaced (all removed but the colour profile and KEEP_EXIF; then the rounded
+    position, credit and licence). Anything else is made into a JPEG."""
+    with src.open("rb") as f:
+        is_jpeg = f.read(3) == b"\xff\xd8\xff"
+    if not is_jpeg:
+        make_public_image(src, dest, approx, max_edge=None, quality=92)
+        return
+    if not shutil.which("exiftool"):
+        raise SystemExit("Needs exiftool to make public images.")
+    _check_upright(src)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dest.with_name(f".{dest.stem}.tmp.jpg")           # nothing unsanitized is ever at the public path
+    try:
+        shutil.copyfile(src, tmp)
+        subprocess.run(["exiftool", "-q", "-q", "-overwrite_original", "-all=", "-trailer:all=", "--ICC_Profile:all",
+                        "-tagsFromFile", "@", *(f"-EXIF:{t}" for t in KEEP_EXIF),
+                        *gps_args(approx), *rights_args(_year(src)), str(tmp)], check=True)
+        tmp.replace(dest)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
+def _check_upright(src: Path) -> None:
+    o = subprocess.run(["exiftool", "-n", "-s3", "-Orientation", str(src)], capture_output=True, text=True).stdout.strip()
+    if o not in ("", "1"):
+        raise SystemExit(f"{src}: EXIF orientation {o}; rotate it first so markers stay correct.")
+
+
 def make_public_image(src: Path, dest: Path, approx: tuple[int, int] | None = None,
                       max_edge: int | None = MAX_EDGE, quality: int = 90) -> None:
     """A capped-size JPEG with maker notes and identifiers removed (macOS sips + exiftool).
@@ -425,9 +459,7 @@ def make_public_image(src: Path, dest: Path, approx: tuple[int, int] | None = No
     """
     if not (shutil.which("sips") and shutil.which("exiftool")):
         raise SystemExit("Needs sips (macOS) and exiftool to make public images.")
-    o = subprocess.run(["exiftool", "-n", "-s3", "-Orientation", str(src)], capture_output=True, text=True).stdout.strip()
-    if o not in ("", "1"):
-        raise SystemExit(f"{src}: EXIF orientation {o}; rotate it first so markers stay correct.")
+    _check_upright(src)
     dest.parent.mkdir(parents=True, exist_ok=True)
     dims = subprocess.run(["sips", "-g", "pixelWidth", "-g", "pixelHeight", str(src)], capture_output=True, text=True).stdout
     longest = max((int(l.split()[-1]) for l in dims.splitlines() if l.strip().startswith("pixel")), default=0)

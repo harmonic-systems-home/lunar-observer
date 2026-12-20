@@ -32,8 +32,10 @@ Every published image (and thumbnail) carries the credit and licence in EXIF and
 
 Moon images (DWARF, Moon Mosaic and ASIStudio stacks) and their sessions are published automatically, at most
 2000 px on the long side, in `site/images/` (Rick's decision, 2026-12-16). A larger original also gets a
-full-resolution copy in `site/images/journal/full/` (same sanitizing, credit and rounded location; JPEG quality 92)
-for anyone who wants it as wallpaper; the journal links each image's largest copy.
+full-resolution copy in `site/images/journal/full/` (same sanitizing, credit and rounded location)
+to measure from or use as wallpaper; the journal links each image's largest copy. It keeps the original JPEG's exact
+picture data: every embedded detail is removed except the colour profile, camera, capture time and exposure
+(`export.KEEP_EXIF`), and the image isn't compressed again.
 Moon Mosaic's session report (`report.pdf`) is published beside a public mosaic in `site/images/journal/reports/`,
 only after its text and metadata pass a check for coordinates, local paths and email addresses (the
 2026-11-17 report, for one, prints the home site's coordinates and is never published); the privacy check

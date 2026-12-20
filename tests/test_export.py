@@ -1,4 +1,7 @@
 import json
+
+import pytest
+
 from lunar_observer import export
 
 
@@ -103,3 +106,22 @@ def test_coordinates_go_into_the_public_jpeg_once(tmp_path):
 
 
 JPEG_1PX = "/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/wAALCAABAAEBAREA/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/9oACAEBAAA/APn+v//Z"
+
+
+def test_full_copy_keeps_the_picture_data_and_drops_private_details(tmp_path):
+    import shutil
+    import subprocess
+    if not shutil.which("exiftool"):
+        pytest.skip("needs exiftool")
+    src, dest = tmp_path / "src.jpg", tmp_path / "full" / "out.jpg"
+    shutil.copy(next((export.SITE / "images" / "journal" / "thumbs").glob("*.jpg")), src)
+    subprocess.run(["exiftool", "-q", "-q", "-overwrite_original", "-all=", "-GPSLatitude=12.34567", "-GPSLatitudeRef=N",
+                    "-SerialNumber=SECRET1", "-Comment=SECRET2", "-XMP-dc:Description=SECRET3", "-EXIF:Model=Test cam", str(src)], check=True)  # privacy-check: allow (made up)
+    src.write_bytes(src.read_bytes() + b"SECRET4")
+    export.make_full_image(src, dest, (38, -122))
+    out = dest.read_bytes()
+    scan = lambda b: b[b.rindex(b"\xff\xda"):b.rindex(b"\xff\xd9")]      # the compressed picture itself
+    assert scan(out) == scan(src.read_bytes()) and b"SECRET" not in out
+    tags = subprocess.run(["exiftool", "-n", "-s3", "-GPSLatitude", "-EXIF:Model", "-XMP-dc:Creator", str(dest)],
+                          capture_output=True, text=True).stdout.split("\n")
+    assert tags[:3] == ["38", "Test cam", export.CREATOR] and [p.name for p in dest.parent.iterdir()] == ["out.jpg"]
