@@ -337,7 +337,7 @@ function drawFinds() {
   document.querySelectorAll(".findnote").forEach(n => { n.textContent = [note, markedOnly() && "Only photos with marked features."].filter(Boolean).join(" "); });
   const any = Boolean(FIND || filter || markedOnly());
   document.querySelectorAll("[data-findreset]").forEach(b => { b.hidden = !any; });
-  document.querySelectorAll("[data-findopen]").forEach(b => b.classList.toggle("active", any));
+  document.querySelectorAll("[data-findopen]").forEach(b => b.classList.toggle("active", b.closest(".viewer") ? Boolean(FIND) : any));
   drawFindPanel();
 }
 function setMarkedOnly(on) { try { localStorage.setItem("lo-marked", on ? "1" : "0"); } catch {} }
@@ -350,7 +350,7 @@ function finderBar() {
 }
 
 // The Find panel: one for the whole page, beside the gallery or over an open photo. It stays open while the
-// photos behind it are moved and zoomed.
+// photos behind it are moved and zoomed. Over an open photo it's only about that photo: no filters, no counts.
 let findPanel = null;
 function makeFindPanel() {
   const p = document.createElement("div");
@@ -365,8 +365,8 @@ function makeFindPanel() {
       ${onlyBox("waxing", "waxing", "Morning light: shadows point west on the Moon")}
       ${onlyBox("waning", "waning", "Evening light: shadows point east on the Moon")}
       <label><input type="checkbox" id="onlymarked"> with marked features</label></fieldset>
-    <p><span class="findnote"></span> <button type="button" class="linkish" data-findreset hidden>Clear all</button></p>
-    <datalist id="allfeats">${D.catalog.features.filter(f => f.sel_lat != null).map(featOption).join("")}</datalist>`;
+    <p class="fpall"><span class="findnote"></span> <button type="button" class="linkish" data-findreset hidden>Clear all</button></p>
+    <datalist id="allfeats"></datalist>`;
   document.body.append(p);
   const ff = $("#findfeat", p), fx = $("#findclear", p);
   const clear = () => { ff.value = ""; fx.hidden = true; FIND = null; findChanged(); ff.focus(); };
@@ -384,6 +384,10 @@ function makeFindPanel() {
   // Its keys are its own: the viewer behind it also listens for Esc, the arrows and Delete.
   p.addEventListener("keydown", e => {
     e.stopPropagation();
+    // After the browser has put in a suggestion picked with the same Enter. It stays open for a name it
+    // doesn't know, or a feature that isn't on the open photo.
+    if (e.key === "Enter" && e.target === ff) { e.preventDefault(); setTimeout(() => {
+      const v = viewerOpen(); if (FIND ? !v || v.findStatus(FIND)?.inView : !ff.value.trim()) closeFind(); }); }
     if (e.key === "Escape") { e.preventDefault(); if (e.target === ff && ff.value) clear(); else closeFind(); }
   });
   p.querySelector("[data-fpclose]").addEventListener("click", () => closeFind());
@@ -421,10 +425,14 @@ function drawFindPanel() {
   if (!findPanel) return;
   findPanel.querySelectorAll("[data-only]").forEach(b => { b.checked = ONLY[b.dataset.only];
     if (b.matches("[data-only=lit], [data-only=terminator]")) { b.disabled = !FIND; b.closest("label").classList.toggle("off", !FIND); } });
-  $("legend", findPanel).textContent = viewerOpen() ? "In the gallery, only show photos" : "Only show photos";
   $("#onlymarked").checked = markedOnly();
   const at = (v, p, n) => `${Math.abs(v).toFixed(1)}° ${v >= 0 ? p : n}`, box = $("#findinfo"), typed = $("#findfeat").value.trim();
   const v = viewerOpen(), here = FIND && v?.findStatus?.(FIND);
+  findPanel.classList.toggle("one", Boolean(v));
+  if (findPanel.listFor !== v) {                          // suggest what's on this photo, or in the gallery, everything
+    findPanel.listFor = v;
+    $("#allfeats").innerHTML = D.catalog.features.filter(f => f.sel_lat != null && (!v || v.findStatus(f)?.inView)).map(featOption).join("");
+  }
   box.innerHTML = !FIND ? (typed ? `<span class="muted">No feature called “${esc(typed)}” yet: keep typing, or choose from the list.</span>` : "")
     : `<strong>${esc(FIND.name)}</strong> <span class="muted">${[FIND.type && esc(FIND.type), FIND.diameter_km && `${Math.round(FIND.diameter_km)} km`,
         `${at(FIND.sel_lat, "N", "S")}, ${at(FIND.sel_lon, "E", "W")}`].filter(Boolean).join(" · ")}</span>`

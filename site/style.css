@@ -135,7 +135,7 @@ body.busy { cursor: progress; }
 .findnote:empty { display: none; } [data-findreset][hidden] { display: none; } [data-findopen].active { border-color: #ff6a3d; box-shadow: inset 0 0 0 1px #ff6a3d; }
 #findpanel { position: fixed; z-index: 1100; top: var(--top, 60px); left: 16px; width: min(340px, calc(100vw - 32px)); box-sizing: border-box; max-height: calc(100vh - var(--top, 60px) - 12px); overflow-y: auto;
   background: var(--card); color: var(--fg); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 30px rgba(0,0,0,.45); padding: 10px 14px; font-size: .9rem; }
-#findpanel[hidden] { display: none; }
+#findpanel[hidden], #findpanel.one fieldset, #findpanel.one .fpall { display: none; }
 #findpanel .fphead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; } #findpanel .fphead button { padding: 2px 8px; }
 #findpanel fieldset { border: 0; padding: 0; margin: 10px 0 6px; } #findpanel legend { font-weight: 600; padding: 0; margin-bottom: 2px; }
 #findpanel fieldset label { display: block; padding: 3px 0; } #findpanel label.off { opacity: .5; } #findpanel p { margin: 6px 0 0; } #findinfo:not(:empty) { margin-top: 8px; }
