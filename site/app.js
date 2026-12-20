@@ -121,7 +121,7 @@ function viewProgress() {
       h += `<div class="card"><div><strong>${esc(p.name)}</strong></div>
         <div class="big">${x.total} <span class="muted small">/ ${x.need}</span></div>
         <div class="bar" role="img" aria-label="${pct}%"><span style="width:${pct}%"></span></div>
-        <div class="small muted">${pend ? `${pend} pending review · ` : ""}${x.substitute_credits ? `${x.substitute_credits} from substitutes · ` : ""}${cert ? esc(cert.state) : "not submitted"}</div>
+        <div class="small muted">${pend ? `<a href="#review">${pend} pending review</a> · ` : ""}${x.substitute_credits ? `${x.substitute_credits} from substitutes · ` : ""}${cert ? esc(cert.state) : "not submitted"}</div>
         <div class="small">${esc(p.note)}</div></div>`;
     }
     h += `</div>`;
@@ -133,7 +133,7 @@ function viewRequirements() {
   const progs = D.catalog.programs;
   const opts = (arr) => arr.map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join("");
   return `<div class="filters">
-    <select id="f-path" aria-label="Path">${opts(PATH_ORDER.map(p => [p, paths()[p].program.name + ": " + paths()[p].name]))}</select>
+    <select id="f-path" aria-label="Path"><option value="">Any path</option>${opts(PATH_ORDER.map(p => [p, paths()[p].program.name + ": " + paths()[p].name]))}</select>
     <select id="f-state" aria-label="Status"><option value="">Any status</option>${opts(Object.entries(STATE_LABEL))}</select>
     <select id="f-method" aria-label="Suggested method"><option value="">Any method</option>${opts(Object.entries(D.catalog.effort.methods).map(([k, m]) => [k, m.label]))}</select>
     <input id="f-text" type="search" placeholder="Search name or feature" aria-label="Search">
@@ -143,27 +143,33 @@ function viewRequirements() {
 function renderReqTable() {
   const path = $("#f-path").value, state = $("#f-state").value, method = $("#f-method").value;
   const text = $("#f-text").value.trim().toLowerCase();
-  const prog = paths()[path].program.id, states = D.progress.paths[path].requirements;
-  const items = D.catalog.estimates[path]?.methods || {};
-  const ev = D.evidence.filter(e => e.path === path && e.session);
-  const rows = D.catalog.requirements.filter(r => r.program === prog && r.id in states)
-    .filter(r => !state || states[r.id] === state)
-    .filter(r => !method || items[r.id]?.method === method)
+  // One path, or every path ("Any path"): a requirement is listed once, with its state on each path it belongs to.
+  const pids = path ? [path] : PATH_ORDER, P = paths();
+  const on = r => pids.filter(p => r.id in D.progress.paths[p].requirements);
+  const stateOn = (r, p) => D.progress.paths[p].requirements[r.id];
+  const itemOf = r => on(r).map(p => D.catalog.estimates[p]?.methods?.[r.id]).find(Boolean);
+  const ev = D.evidence.filter(e => pids.includes(e.path) && e.session);
+  const rows = D.catalog.requirements.filter(r => on(r).length)
+    .filter(r => !state || on(r).some(p => stateOn(r, p) === state))
+    .filter(r => !method || itemOf(r)?.method === method)
     .filter(r => !text || (r.name + " " + (r.features || []).join(" ")).toLowerCase().includes(text));
   const light = l => !l ? "" : l.age_days ? `${l.class === "midday" ? "midday, " : ""}day ${l.age_days.join(" or ")}` :
     ({research: "research the best time", any: "any phase", "near-new": `within ${l.max_hours_from_new || 72} h of new`}[l.class] || l.class.replace(/-/g, " "));
   $("#req-table").innerHTML = `<table><thead><tr><th>#</th><th>Requirement</th><th>Lighting</th><th>Suggested</th><th>Status</th></tr></thead><tbody>` +
     rows.map(r => {
-      const it = items[r.id], m = it ? D.catalog.effort.methods[it.method] : null;
+      const it = itemOf(r), m = it ? D.catalog.effort.methods[it.method] : null;
+      const ps = on(r), seen = ps.filter(p => stateOn(r, p) !== "none");
+      const status = path ? st(stateOn(r, path)) : seen.length
+        ? seen.map(p => `<div class="small">${esc(P[p].name.replace(/ \(partial\)/, ""))}: ${st(stateOn(r, p))}</div>`).join("") : st("none");
       const links = ev.filter(e => e.requirement === r.id).map(e =>
         `<a href="#journal-${e.session.id}" title="${esc(STATE_LABEL[e.state])}">${e.image ? "image" : "log"}</a>`).join(" ");
-      return `<tr><td>${esc(r.number ?? "")}</td><td><strong>${esc(r.name)}</strong>
+      return `<tr><td>${esc(r.number ?? "")}</td><td>${path ? "" : `<span class="small muted">${esc(P[ps[0]].program.name)} · </span>`}<strong>${esc(r.name)}</strong>
         ${r.substitute ? `<span class="small muted"> · optional, counts ${r.substitute.credit}</span>` : ""}
         ${r.choose ? `<span class="small muted"> · any ${r.choose.count}</span>` : ""}
         ${r.summary ? `<div class="small muted">${esc(r.summary)}</div>` : ""}</td>
         <td class="small">${esc(light(r.lighting))}</td>
         <td class="small">${m ? esc(m.label.split(",")[0]) + `<div class="muted">${esc(it.reason)}</div>` : ""}</td>
-        <td>${st(states[r.id])} ${links}</td></tr>`;
+        <td>${status} ${links}</td></tr>`;
     }).join("") + `</tbody></table><p class="small muted">${rows.length} shown</p>`;
 }
 
@@ -356,7 +362,7 @@ const onlyBox = (k, text, title) => `<label title="${title}"><input type="checkb
 const findButton = (cls = "") => `<button type="button" class="${cls}" data-findopen aria-haspopup="dialog" title="Find a feature, and choose which photos to show">🔍 Find</button>`;
 function finderBar() {
   return `<div class="finder small">${findButton()} <button type="button" data-findreset hidden title="Clear the search and show all photos">✕ Clear</button>
-    <span class="findnote muted"></span> ${prefBox("grid", "Show lunar coordinates")}</div>`;
+    <span class="findnote muted"></span> ${prefBox("labels", "Show marked features")} ${prefBox("grid", "Show lunar coordinates")}</div>`;
 }
 
 // The Find panel: one for the whole page, beside the gallery or over an open photo. It stays open while the
@@ -604,6 +610,24 @@ function fullSize(a) {
   return t ? ` (${t})` : "";
 }
 
+// A marker on a photo, with the requirements its observation is linked to: those naming the feature, and
+// whole-Moon ones (no features, e.g. Lunar rays). Tap or click the name to see them.
+function markerReqs(asset, feature) {
+  const R_ = reqs(), obs = new Map(D.edits.observations.filter(o => o.asset === asset).map(o => [o.id, o]));
+  return D.edits.evidence.filter(e => {
+    const o = obs.get(e.observation), r = R_[e.requirement];
+    return o && r && o.features.includes(feature) && (!(r.features || []).length || r.features.includes(feature));
+  }).map(e => ({name: R_[e.requirement].name, id: e.requirement, path: PATH_NAME(e.path), state: e.state}));
+}
+function markSpan(asset, m) {
+  const rs = m.feature ? markerReqs(asset, m.feature) : [];
+  const tip = rs.map(r => `${r.name} (${r.path}): ${STATE_LABEL[r.state] || r.state}`).join("\n");
+  return `<span class="jmark${m.confirmed ? "" : " unconf"}" style="left:${(m.x * 100).toFixed(3)}%;top:${(m.y * 100).toFixed(3)}%"><i></i>`
+    + (rs.length ? `<b class="has-reqs" role="button" tabindex="0" title="${esc(tip)}">${esc(m.feature || m.label)} <sup>${rs.length}</sup></b>`
+      + `<span class="mreqs">${rs.map(r => `<span><strong>${esc(r.name)}</strong> ${esc(r.path)} · <span class="st st-${r.state}">${esc(STATE_LABEL[r.state] || r.state)}</span></span>`).join("")}</span>`
+      : `<b>${esc(m.feature || m.label)}</b>`) + `</span>`;
+}
+
 function figure(s, a) {
   const marks = markersOf(a.key);
   const conf = marks;                       // the overlay shows every marker; unconfirmed ones are dashed
@@ -611,11 +635,11 @@ function figure(s, a) {
   const o = obsOfAsset(a.key);
   const ed = editing();
   const title = `${a.kind === "mosaic" ? "Mosaic" : "Stack"}, ${fmtDay(s.start_local, {month: "short", day: "numeric", year: "numeric"})} ${s.start_local.slice(11, 16)}`;
-  return `<figure class="jfig ${prefClasses()}${ed ? " always-marks" : ""}${EDIT.marking === a.key ? " marking" : ""}" data-asset="${esc(a.key)}"${figAttrs(a)} data-title="${esc(title)}">
+  return `<figure class="jfig ${prefClasses()}${EDIT.marking === a.key ? " always-marks marking" : ""}" data-asset="${esc(a.key)}"${figAttrs(a)} data-title="${esc(title)}">
     ${imageBlock(a, `${a.kind} of the Moon, ${s.start_local.slice(0, 10)}`,
-      marks.map(m => `<span class="jmark${m.confirmed ? "" : " unconf"}" style="left:${(m.x * 100).toFixed(3)}%;top:${(m.y * 100).toFixed(3)}%"><i></i><b>${esc(m.feature || m.label)}</b></span>`).join("")
+      marks.map(m => markSpan(a.key, m)).join("")
       + (EDIT.pending?.asset === a.key ? `<span class="jmark pending" style="left:${(EDIT.pending.x * 100).toFixed(3)}%;top:${(EDIT.pending.y * 100).toFixed(3)}%"><i></i><b>new</b></span>` : ""))}
-    <p class="small jtools"><span class="vt">${!ed && conf.length ? `${prefBox("labels", `Show ${conf.length} identified feature${conf.length > 1 ? "s" : ""}`)}${unsure ? ` <span class="muted">(dashed: not yet confirmed)</span>` : ""}` : ""}
+    <p class="small jtools"><span class="vt">${conf.length ? `${prefBox("labels", `Show ${conf.length} marked feature${conf.length > 1 ? "s" : ""}`)}${unsure ? ` <span class="muted">(dashed: not yet confirmed)</span>` : ""}` : ""}
       ${a.geo ? prefBox("grid", "Lunar coordinates") : ""}</span>
       ${fileLinks(a, "Moon Mosaic's report for this run: plan, capture, processing")}</p>
     <figcaption>${[a.telescope, a.camera, a.exposure_s != null && `${+(a.exposure_s * 1000).toFixed(2)} ms`, a.gain != null && `gain ${a.gain}`,
@@ -1081,6 +1105,33 @@ async function wirePlan() {
   if (location.hash.startsWith("#plan-")) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
 
+// Review: every linked piece of evidence, the ones still to review ("captured") first, each with its photo.
+function viewReview() {
+  const R_ = reqs(), obs = new Map(D.edits.observations.map(o => [o.id, o]));
+  const where = new Map();
+  for (const s of D.sessions) { where.set(s.key, s); for (const a of s.assets || []) where.set(a.key, {...s, asset: a}); }
+  const ev = [...D.edits.evidence].sort((a, b) => (a.state !== "captured") - (b.state !== "captured") || a.requirement.localeCompare(b.requirement));
+  const pending = ev.filter(e => e.state === "captured").length, ed = editing();
+  let h = `<h2>Review</h2><p class="muted">${pending} of ${ev.length} linked observation${ev.length === 1 ? "" : "s"} still to review. An observation counts
+    toward a path only once it's marked verified (or submitted, accepted), and only if it has what the requirement asks for.
+    ${ed ? "" : "<strong>Sign in with Edit to review.</strong>"}</p>`;
+  if (!ev.length) return h + `<p>Nothing linked yet: link requirements from a photo's observation in the gallery.</p>`;
+  h += `<div class="scroll"><table class="small review"><thead><tr><th>Photo</th><th>Requirement</th><th>Observation</th><th>Review</th></tr></thead><tbody>`;
+  for (const e of ev) {
+    const o = obs.get(e.observation), w = where.get(e.asset) || where.get(o?.session), a = w?.asset;
+    const gaps = R.missing(D.catalog, D.edits, e);
+    h += `<tr class="${e.state === "captured" ? "pendrow" : ""}"><td>${w ? `<a href="#journal-${w.id}" title="Open in the gallery">${a ? discThumb(a) : ""}
+        <span>${esc(fmtDay(w.start_local, {month: "short", day: "numeric", year: "numeric"}))}</span></a>` : ""}</td>
+      <td><b>${esc(R_[e.requirement]?.name || e.requirement)}</b> <span class="muted">${esc(e.requirement)}</span><div class="muted">${esc(PATH_NAME(e.path))}</div>
+        ${gaps.length ? `<div class="warn">Missing before it can count: ${esc(gaps.join(", "))}</div>` : `<div class="okc">Has what the requirement asks for</div>`}</td>
+      <td>${esc(o?.modality || "")}${o?.features?.length ? `: ${esc(o.features.join(", "))}` : ""}${o?.description ? `<div class="muted">${esc(o.description)}</div>` : ""}</td>
+      <td>${ed ? `<form class="row" data-form="review" data-id="${e.id}"><select name="state">${["captured", "insufficient", "verified", "submitted", "accepted"].map(v => `<option${v === e.state ? " selected" : ""}>${v}</option>`).join("")}</select>
+        <input name="note" placeholder="note (needed if insufficient)" value="${esc(e.note || "")}"><button>Save</button></form>`
+        : `<span class="st st-${e.state}">${esc(STATE_LABEL[e.state] || e.state)}</span>${e.note ? `<div class="muted">${esc(e.note)}</div>` : ""}`}</td></tr>`;
+  }
+  return h + `</tbody></table></div>`;
+}
+
 const CONTACT_EMAIL = "lunar@harmonicsystems.com";   // published on purpose: docs/privacy.md
 
 function viewContact() {
@@ -1135,7 +1186,7 @@ made available for scientific research requiring greater geographic precision: <
 
 // The gallery (photos and journal entries) is the landing page; "#journal" and its entry anchors
 // ("#journal-18") still lead to it.
-const VIEWS = {gallery: viewJournal, journal: viewJournal, progress: viewProgress, requirements: viewRequirements, effort: viewEffort, plan: viewPlan, about: viewAbout, contact: viewContact};
+const VIEWS = {gallery: viewJournal, journal: viewJournal, progress: viewProgress, requirements: viewRequirements, effort: viewEffort, plan: viewPlan, review: viewReview, about: viewAbout, contact: viewContact};
 function route(keepViewer) {
   if (!D.meta) return;
   if (keepViewer !== true) { document.querySelector(".viewer")?.remove(); document.body.classList.remove("viewing"); }   // never left over a new view
@@ -1150,11 +1201,25 @@ function route(keepViewer) {
   document.body.classList.toggle("wide", view === "gallery");
   if (view !== "gallery") closeFind();
   if (view === "plan") wirePlan();
+  if (view === "review" && editing()) wireEditing();
   if (view === "gallery") { wireJournal(); if (editing()) wireEditing(); }
   if (anchor) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
 window.addEventListener("hashchange", route);
 $("#editbtn").addEventListener("click", toggleEditing);
+// A marker's name with linked requirements opens the list (not the photo); anywhere else closes it.
+function toggleMarkReqs(e) {
+  const b = e.target.closest?.(".jmark b.has-reqs");
+  if (e.target.closest?.(".mreqs")) { e.preventDefault(); e.stopPropagation(); return; }
+  const open = b?.closest(".jmark");
+  document.querySelectorAll(".jmark.open").forEach(x => { if (x !== open) x.classList.remove("open"); });
+  if (!b || b.closest(".marking")) return;
+  e.preventDefault(); e.stopPropagation();
+  open.classList.toggle("open");
+}
+window.addEventListener("click", toggleMarkReqs, true);
+window.addEventListener("pointerdown", e => { if (e.target.closest?.(".viewer .jmark b.has-reqs, .viewer .mreqs")) e.stopPropagation(); }, true);
+window.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches?.(".jmark b.has-reqs")) toggleMarkReqs(e); }, true);
 document.addEventListener("click", e => {
   if (e.target.closest(".viewer [data-viewedit]")) toggleEditing();
   if (e.target.closest("[data-signout]")) signOut();
