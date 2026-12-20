@@ -10,7 +10,8 @@ stop after each for review.
   `scripts/privacy-check.sh` before committing (hook: `git config core.hooksPath .githooks`).
 - Private data lives in the data folder from `config/lunar-observer.local.toml`
   (currently on the Express drive under `Astrophotography/Lunar Observer/`). Never hard-code its path.
-- The home site comes from Celestron-Workbench's `config/site.local.toml`. Never write coordinates into the repo, logs or public output.
+- The home site comes from Celestron-Workbench's `config/site.local.toml`. Never write coordinates into the repo, logs or public output
+  (a private place's published reference point, `observer_lat`/`observer_lon`, is the one exception: docs/privacy.md).
 - Official AL documents are in `<data>/reference/astroleague/` with `SOURCES.json`. Don't commit them or quote them at length.
 - Never mark a requirement complete, sufficient or awarded automatically; never invent measurements or past observations.
 - No automatic telescope steering to features or automatic feature identification.

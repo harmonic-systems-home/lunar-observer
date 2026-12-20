@@ -15,7 +15,8 @@ would average out to the real place.
     latitude = 0.0
     longitude = 0.0
 
-`<data>/reference-points.json` (private) holds the points, each made once and then kept.
+`<data>/reference-points.json` holds the points, each made once and then kept. The point itself is published with the
+pictures; the real place, and how far and which way the point is from it, never are.
 """
 from __future__ import annotations
 
@@ -26,6 +27,7 @@ import tomllib
 
 KM_PER_DEG = 111.2
 MAX_KM = 1.0
+DECIMALS = 4      # of a published position: about 10 m, and the values are calculated from just these digits
 
 
 def _home(cfg) -> tuple[float, float]:
@@ -46,6 +48,10 @@ def _random_near(place: tuple[float, float]) -> tuple[float, float]:
             place[1] + km * math.sin(turn) / KM_PER_DEG / math.cos(math.radians(place[0])))
 
 
+def _published(place: tuple[float, float]) -> tuple[float, float]:
+    return round(place[0], DECIMALS), round(place[1], DECIMALS)
+
+
 def published_place(cfg, site_id: str | None) -> tuple[float, float]:
     """The place to calculate a site's published values from. An unlisted site stops the export: guessing could
     publish a home."""
@@ -61,7 +67,7 @@ def published_place(cfg, site_id: str | None) -> tuple[float, float]:
     if site.get("public") is True:
         if not real:
             raise SystemExit(f"Public site {site_id!r} needs its latitude and longitude in {f.name}.")
-        return real
+        return _published(real)
     real = real or _home(cfg)
     store = cfg.data_dir / "reference-points.json"
     points = json.loads(store.read_text()) if store.exists() else {}
@@ -71,4 +77,4 @@ def published_place(cfg, site_id: str | None) -> tuple[float, float]:
     point = tuple(points[site_id])
     if km_apart(real, point) > MAX_KM:
         raise SystemExit(f"The reference point of {site_id!r} is more than {MAX_KM:g} km from it: has the site moved?")
-    return point
+    return _published(point)

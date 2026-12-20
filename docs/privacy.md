@@ -53,12 +53,13 @@ again (`places.py`, `facing.py`):
 - from a **public place**: as seen from the place itself.
 
 A site is private unless `sites.toml` in the data folder says it's public, and an unlisted site stops the export.
-Both that file and the reference points are private, like the site. The point is fixed because rounding, or a new
-offset each time, would average out to the real place as pictures are added. Image metadata and every stated position
-stay at whole degrees.
+The point itself is published with each Moon picture (`observer_lat`, `observer_lon` in `journal.json` and in the JPEG's
+XMP). The real place, and the point's distance and direction from it, are not. The point is fixed because rounding, or a new
+offset each time, would average out to the real place as pictures are added. EXIF GPS fields, and photos of anything else, stay at whole degrees. The
+public statement is on the About page and in [moon-coordinates.md](moon-coordinates.md).
 
 Moon Mosaic's session reports don't do this yet: they give the Moon's altitude, azimuth and tilt, to 0.1°, from
-the real site.
+the real site. Pictures aren't altered either, so one turned zenith up shows the real zenith. Rick accepts both.
 
 ## Automated checks
 

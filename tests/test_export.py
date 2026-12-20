@@ -60,7 +60,46 @@ def test_geo_published_only_when_complete():
     geo = export._geo(raw, place)
     assert geo["north_deg"] == -3.5 and "source" not in geo
     assert geo["sub_earth_lat"] != -5.9                      # calculated for the place, not copied
+    assert (geo["observer_lat"], geo["observer_lon"]) == (10.0, 20.0)
     assert export._geo(raw) is None                          # no place, no coordinates
     assert "selenographic" not in export._public_processing(raw)
     assert export._geo(json.dumps({"selenographic": {**full, "r": None}}), place) is None
     assert export._geo(None, place) is None
+
+
+def test_xmp_record_is_scaled_to_the_copy():
+    import pytest
+    from lunar_observer import export
+    geo = {"format": 1, "width": 4000, "height": 3000, "cx": 2000.0, "cy": 1000.0, "r": 1600.0, "north_deg": 1.5, "mirrored": False,
+           "utc": "2030-01-01T03:00:00Z", "method": "craters", "placed": {"craters": 3}, "source": "x"}
+    x = export.xmp_record(geo, 2000, 1500)
+    assert (x["width"], x["cx"], x["r"], x["north_deg"], x["mirrored"]) == ("2000", "1000.0", "800.0", "1.5", "False")
+    assert "placed" not in x and "source" not in x
+    with pytest.raises(ValueError):
+        export.xmp_record(geo, 2000, 1000)
+
+
+def test_coordinates_go_into_the_public_jpeg_once(tmp_path):
+    import shutil
+    import subprocess
+    import pytest
+    from lunar_observer import export
+    if not shutil.which("exiftool"):
+        pytest.skip("needs exiftool")
+    import base64
+    (tmp_path / "images").mkdir()
+    f = tmp_path / "images" / "a.jpg"
+    f.write_bytes(base64.b64decode(JPEG_1PX))
+    geo = {"format": 1, "width": 1, "height": 1, "cx": 0.5, "cy": 0.5, "r": 0.4, "north_deg": 1.5, "mirrored": False,
+           "sub_earth_lat": 1.0, "sub_earth_lon": 2.0, "distance_radii": 220.0, "sub_solar_lat": 1.0, "sub_solar_lon": 3.0,
+           "utc": "2030-01-01T03:00:00Z", "method": "craters", "note": "a < b & c", "observer_lat": 10.0, "observer_lon": 20.0}
+    j = {"sessions": [{"assets": [{"image": "images/a.jpg", "geo": geo}]}]}
+    assert export.ensure_coordinates(j, tmp_path) == ["images/a.jpg"]
+    assert export.ensure_coordinates(j, tmp_path) == []
+    assert b"lunar-observer/ns/moon/1/" in f.read_bytes()
+    del geo["method"]
+    geo["r"] = 0.3
+    assert export.ensure_coordinates(j, tmp_path) == []          # incomplete records stay out
+
+
+JPEG_1PX = "/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/wAALCAABAAEBAREA/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/9oACAEBAAA/APn+v//Z"

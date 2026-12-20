@@ -701,6 +701,12 @@ function viewAbout() {
     <figure><img src="images/setting/setting_home-balcony_2026-11-19.jpg" alt="DWARF 3 and the Evolution 8 on tripods on a narrow back balcony at night, laptop and iPad on a table, Moon above tall trees" loading="lazy">
       <figcaption>Back balcony, 19 Nov 2026: the DWARF 3 (run from the iPad) and the Evolution 8 (run from the Mac) side by side.</figcaption></figure>
   </div>
+  <h2>Observing location</h2>
+  <p>To protect residential privacy, published observing coordinates incorporate a fixed geographic offset of less than 1 km.
+All observations from the same site use the same offset.</p>
+  <p>Images and capture times are not altered. Libration, distance and zenith direction are calculated for the published
+coordinates; the offset changes them by about 0.0001°, 0.001 lunar radii and 0.01°. The precise location correction may be
+made available for scientific research requiring greater geographic precision.</p>
   <h2>Equipment</h2>
   <ul><li>Naked eye</li><li>Nikon Monarch M7 8×42 binoculars (8.3° field)</li>
   <li>DWARF 3 smart telescope: quick whole-Moon stacks</li>

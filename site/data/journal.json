@@ -210,7 +210,9 @@
       "sub_solar_lon": 57.105,
       "utc": "2026-12-19T07:27:33Z",
       "distance_radii": 215.241,
-      "zenith_up_north_deg": -74.57
+      "zenith_up_north_deg": -74.57,
+      "observer_lat": 37.693,
+      "observer_lon": -121.9183
      },
      "report": "images/journal/reports/mosaic_2026-12-19T07-25_55ed668c.pdf"
     }
@@ -432,7 +434,9 @@
       "sub_solar_lon": 57.156,
       "utc": "2026-12-19T07:21:35Z",
       "distance_radii": 215.196,
-      "zenith_up_north_deg": -74.34
+      "zenith_up_north_deg": -74.34,
+      "observer_lat": 37.693,
+      "observer_lon": -121.9183
      },
      "report": "images/journal/reports/mosaic_2026-12-19T07-19_afc8c393.pdf"
     }
@@ -622,7 +626,9 @@
       "sub_solar_lon": 72.316,
       "utc": "2026-12-18T01:24:35Z",
       "distance_radii": 218.76,
-      "zenith_up_north_deg": 1.84
+      "zenith_up_north_deg": 1.84,
+      "observer_lat": 37.693,
+      "observer_lon": -121.9183
      },
      "report": "images/journal/reports/mosaic_2026-12-18T01-22_fdf919b5.pdf"
     }
@@ -812,7 +818,9 @@
       "sub_solar_lon": 72.38,
       "utc": "2026-12-18T01:16:59Z",
       "distance_radii": 218.811,
-      "zenith_up_north_deg": 3.89
+      "zenith_up_north_deg": 3.89,
+      "observer_lat": 37.693,
+      "observer_lon": -121.9183
      },
      "report": "images/journal/reports/mosaic_2026-12-18T01-15_b96c4e0e.pdf"
     }
@@ -1000,7 +1008,9 @@
       "sub_solar_lon": 72.426,
       "utc": "2026-12-18T01:11:33Z",
       "distance_radii": 218.848,
-      "zenith_up_north_deg": 5.29
+      "zenith_up_north_deg": 5.29,
+      "observer_lat": 37.693,
+      "observer_lon": -121.9183
      },
      "report": "images/journal/reports/mosaic_2026-12-18T01-09_18dbb423.pdf"
     }
@@ -1209,7 +1219,9 @@
       "sub_solar_lon": 82.877,
       "utc": "2026-12-17T04:33:16Z",
       "distance_radii": 222.353,
-      "zenith_up_north_deg": -60.96
+      "zenith_up_north_deg": -60.96,
+      "observer_lat": 37.693,
+      "observer_lon": -121.9183
      },
      "report": "images/journal/reports/mosaic_2026-12-17T04-31_eb199bfd.pdf"
     }
@@ -1418,7 +1430,9 @@
       "sub_solar_lon": 82.935,
       "utc": "2026-12-17T04:26:26Z",
       "distance_radii": 222.318,
-      "zenith_up_north_deg": -59.9
+      "zenith_up_north_deg": -59.9,
+      "observer_lat": 37.693,
+      "observer_lon": -121.9183
      },
      "report": "images/journal/reports/mosaic_2026-12-17T04-24_35395812.pdf"
     }
@@ -1622,7 +1636,9 @@
       "sub_solar_lon": 83.056,
       "utc": "2026-12-17T04:12:02Z",
       "distance_radii": 222.249,
-      "zenith_up_north_deg": -57.48
+      "zenith_up_north_deg": -57.48,
+      "observer_lat": 37.693,
+      "observer_lon": -121.9183
      },
      "report": "images/journal/reports/mosaic_2026-12-17T04-09_253cdd42.pdf"
     }
@@ -1684,7 +1700,9 @@
       "sub_solar_lon": 84.231,
       "utc": "2026-12-17T01:53:00Z",
       "distance_radii": 222.101,
-      "zenith_up_north_deg": -21.39
+      "zenith_up_north_deg": -21.39,
+      "observer_lat": 37.693,
+      "observer_lon": -121.9183
      }
     }
    ],
@@ -1878,7 +1896,9 @@
       "sub_solar_lon": 95.237,
       "utc": "2026-12-16T04:09:43Z",
       "distance_radii": 225.737,
-      "zenith_up_north_deg": -59.82
+      "zenith_up_north_deg": -59.82,
+      "observer_lat": 37.693,
+      "observer_lon": -121.9183
      },
      "report": "images/journal/reports/mosaic_2026-12-16T04-08_f05a6e69.pdf"
     }
@@ -2092,7 +2112,9 @@
       "sub_solar_lon": 95.274,
       "utc": "2026-12-16T04:05:18Z",
       "distance_radii": 225.709,
-      "zenith_up_north_deg": -59.2
+      "zenith_up_north_deg": -59.2,
+      "observer_lat": 37.693,
+      "observer_lon": -121.9183
      },
      "report": "images/journal/reports/mosaic_2026-12-16T04-04_bb541391.pdf"
     }
@@ -2154,7 +2176,9 @@
       "sub_solar_lon": 96.13,
       "utc": "2026-12-16T02:24:00Z",
       "distance_radii": 225.305,
-      "zenith_up_north_deg": -39.56
+      "zenith_up_north_deg": -39.56,
+      "observer_lat": 37.693,
+      "observer_lon": -121.9183
      }
     }
    ],
@@ -2215,7 +2239,9 @@
       "sub_solar_lon": 108.484,
       "utc": "2026-12-15T02:02:00Z",
       "distance_radii": 228.033,
-      "zenith_up_north_deg": -40.38
+      "zenith_up_north_deg": -40.38,
+      "observer_lat": 37.693,
+      "observer_lon": -121.9183
      }
     }
    ],
@@ -2276,7 +2302,9 @@
       "sub_solar_lon": 120.227,
       "utc": "2026-12-14T02:53:00Z",
       "distance_radii": 230.582,
-      "zenith_up_north_deg": -52.86
+      "zenith_up_north_deg": -52.86,
+      "observer_lat": 37.693,
+      "observer_lon": -121.9183
      }
     }
    ],
@@ -2337,7 +2365,9 @@
       "sub_solar_lon": 133.209,
       "utc": "2026-12-13T01:18:00Z",
       "distance_radii": 231.693,
-      "zenith_up_north_deg": -40.09
+      "zenith_up_north_deg": -40.09,
+      "observer_lat": 37.693,
+      "observer_lon": -121.9183
      }
     }
    ],
@@ -2558,7 +2588,9 @@
       "sub_solar_lon": -21.605,
       "utc": "2026-11-26T04:42:55Z",
       "distance_radii": 205.054,
-      "zenith_up_north_deg": 57.74
+      "zenith_up_north_deg": 57.74,
+      "observer_lat": 37.693,
+      "observer_lon": -121.9183
      },
      "report": "images/journal/reports/mosaic_2026-11-26T04-41_2c425727.pdf"
     }
@@ -3194,7 +3226,9 @@
       "sub_solar_lon": -21.3,
       "utc": "2026-11-26T04:06:44Z",
       "distance_radii": 205.426,
-      "zenith_up_north_deg": 55.57
+      "zenith_up_north_deg": 55.57,
+      "observer_lat": 37.693,
+      "observer_lon": -121.9183
      },
      "report": "images/journal/reports/mosaic_2026-11-26T04-03_ae4b9dca.pdf"
     }

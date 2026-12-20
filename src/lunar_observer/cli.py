@@ -194,6 +194,9 @@ def cmd_export(a, cfg):
     files = export.build(cat, con, cfg.approx_location(), doc if src != "none" else None,
                          place_of=lambda site_id: places.published_place(cfg, site_id))
     changed = export.write(files, dry_run=a.dry_run)
+    if not a.dry_run:
+        for f in export.ensure_coordinates(files["journal.json"]):
+            print(f"coordinates written into {f}")
     verb = "would change" if a.dry_run else "wrote"
     print(f"{verb}: {', '.join(changed) if changed else 'nothing (up to date)'}")
     j = files["journal.json"]["sessions"]

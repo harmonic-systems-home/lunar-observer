@@ -6,7 +6,9 @@ Only approved sessions and approved images appear in the journal. Private fields
 from __future__ import annotations
 
 import datetime as dt
+import html
 import json
+import re
 import shutil
 import sqlite3
 import subprocess
@@ -239,6 +241,8 @@ def _public_processing(raw: str | None) -> dict | None:
     return p or None
 
 
+# Copied when the record has them. Not "source": in words, it tells how far the picture was from zenith up.
+GEO_OPTIONAL = ("format", "width", "height", "sub_solar_lat", "sub_solar_lon", "utc", "method", "note", "placed")
 # Decimals of the values that depend on the place: what a kilometre changes, so finer digits would mean nothing.
 PLACE_DECIMALS = {"sub_earth_lat": 4, "sub_earth_lon": 4, "distance_radii": 3, "zenith_up_north_deg": 2}
 
@@ -252,10 +256,52 @@ def _geo(raw: str | None, place=None) -> dict | None:
     sel = (json.loads(raw) if raw else {}).get("selenographic") or {}
     if not all(sel.get(k) is not None for k in (*GEO_FIELDS[:6], "utc")) or place is None:
         return None
-    seen = facing(sel["utc"], *place())
-    return ({k: sel.get(k) for k in GEO_FIELDS} | {k: sel[k] for k in ("sub_solar_lat", "sub_solar_lon", "utc", "note")
+    here = place()
+    seen = facing(sel["utc"], *here)
+    return ({k: sel.get(k) for k in GEO_FIELDS} | {k: sel[k] for k in GEO_OPTIONAL
                                                    if sel.get(k) is not None}
-            | {k: round(seen[k], n) for k, n in PLACE_DECIMALS.items()})
+            | {k: round(seen[k], n) for k, n in PLACE_DECIMALS.items()}
+            | {"observer_lat": here[0], "observer_lon": here[1]})
+
+
+# ---- the coordinates inside the published JPEGs, as XMP (docs/moon-coordinates.md) -----------------------
+XMP_FIELDS = ("format", "width", "height", "cx", "cy", "r", "north_deg", "mirrored", "sub_earth_lat", "sub_earth_lon",
+              "distance_radii", "sub_solar_lat", "sub_solar_lon", "utc", "method", "note", "zenith_up_north_deg",
+              "observer_lat", "observer_lon")
+EXIFTOOL_MOON = ["exiftool", "-config", str(Path(__file__).parent / "exiftool-moon.config")]
+
+
+def xmp_record(geo: dict, width: int, height: int) -> dict[str, str]:
+    """A published record for a copy of the picture at this size, as XMP text."""
+    k = width / geo["width"]
+    if abs(height - geo["height"] * k) > 1.5:
+        raise ValueError(f"{width}x{height} isn't the picture's shape ({geo['width']}x{geo['height']})")
+    rec = {**geo, "width": width, "height": height, **{f: round(geo[f] * k, 2) for f in ("cx", "cy", "r")}}
+    return {f: str(rec[f]) for f in XMP_FIELDS if rec.get(f) is not None}
+
+
+def ensure_coordinates(journal: dict, site_dir: Path = SITE) -> list[str]:
+    """Put each published record in its picture's public JPEGs. Only complete records (docs/moon-coordinates.md),
+    and only where the JPEG holds something else. Pixels aren't touched."""
+    done = []
+    for a in (a for s in journal["sessions"] for a in s["assets"]):
+        geo = a.get("geo") or {}
+        if not a.get("image") or not all(geo.get(k) is not None for k in ("format", "width", "height", "method")):
+            continue
+        for rel in (a["image"], full_path(a["image"])):
+            f = site_dir / rel
+            if not f.exists():
+                continue
+            now_has = json.loads(subprocess.run([*EXIFTOOL_MOON, "-j", "-n", "-ImageWidth", "-ImageHeight", "-XMP-moon:all", str(f)],
+                                                capture_output=True, text=True, check=True).stdout)[0]
+            want = xmp_record(geo, now_has["ImageWidth"], now_has["ImageHeight"])
+            out = subprocess.run([*EXIFTOOL_MOON, "-X", "-XMP-moon:all", str(f)], capture_output=True, text=True, check=True).stdout
+            has = {k: html.unescape(v) for k, v in re.findall(r"<XMP-moon:(\w+)>([^<]*)<", out)}
+            if has != want:
+                subprocess.run([*EXIFTOOL_MOON, "-q", "-overwrite_original", "-XMP-moon:all=",
+                                *(f"-XMP-moon:{k}={v}" for k, v in want.items()), str(f)], check=True)
+                done.append(str(rel))
+    return done
 
 
 # ---- session reports (Moon Mosaic report.pdf), published beside the image -----------------------------
@@ -275,7 +321,6 @@ def report_info(public_path: str | None, site_dir: Path = SITE) -> dict:
 
 def pdf_problems(pdf: Path) -> list[str]:
     """Private data in a PDF's text or metadata (coordinates, local paths, email addresses)."""
-    import re
     if not shutil.which("pdftotext"):
         raise SystemExit("Needs pdftotext (brew install poppler) to check PDFs before publishing.")
     text = subprocess.run(["pdftotext", "-q", str(pdf), "-"], capture_output=True, text=True).stdout
