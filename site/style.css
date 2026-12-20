@@ -274,3 +274,8 @@ body.viewing { overflow: hidden; }
 .review form.row { display: flex; flex-wrap: wrap; gap: 4px; }
 .review .jdisc { position: relative; display: block; aspect-ratio: 1; overflow: hidden; border-radius: 4px; background: #000; }
 .review .jdisc img { position: absolute; max-width: none; height: auto; }
+
+/* Live lunar coordinates in the viewer bar, with the grid on */
+.viewer .vpos { display: none; margin-left: auto; font-variant-numeric: tabular-nums; color: #9fd3ff; min-width: 13em; text-align: right; }
+.viewer.show-grid .vpos { display: inline; }
+.viewer.show-grid .vpos + .vclose { margin-left: 0; }

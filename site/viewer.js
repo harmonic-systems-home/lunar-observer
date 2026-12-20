@@ -216,6 +216,7 @@ export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, su
       <button type="button" class="vmeasure" data-mode="circle" aria-pressed="false" title="Drag across a crater from rim to rim; scroll over it (or Shift+scroll) to resize">◯ Circle</button>
       <button type="button" class="vclear" hidden>Clear</button></span>
       <span class="vzoom muted"></span>${full ? `<a href="${full}" target="_blank" rel="noopener">Open the file</a>` : ""}
+      ${geo ? `<span class="vpos" aria-live="off" title="Lunar latitude and longitude under the pointer"></span>` : ""}
       <button type="button" class="vclose" aria-label="Close">✕</button></div>
     <div class="vstage"><div class="vcontent"><div class="vrotor"></div></div><div class="vread" hidden></div></div>
     <div class="vhint">Scroll or pinch to zoom · drag to move · double-click to zoom · drag a handle to adjust, the middle of a line to move it · arrow keys nudge its chosen end · Delete removes the selected aid · Esc closes</div>`;
@@ -268,6 +269,17 @@ export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, su
     const u = (sx - tx) / k - W / 2, w = (sy - ty) / k - H / 2;
     return [u * Math.cos(t) + w * Math.sin(t) + W / 2, -u * Math.sin(t) + w * Math.cos(t) + H / 2];
   };
+  // Live coordinates under the pointer (shown while the lunar grid is on).
+  const pos = v.querySelector(".vpos");
+  if (pos) {
+    const f = (x, p, n) => `${Math.abs(x).toFixed(2)}°${x >= 0 ? p : n}`;
+    stage.addEventListener("pointermove", e => {
+      if (!v.classList.contains("show-grid")) return;
+      const [px, py] = toImage(e), g = unproject(geo, px, py);
+      pos.textContent = g ? `${f(g.lat, "N", "S")} ${f(g.lon, "E", "W")}` : "off the Moon";
+    });
+    stage.addEventListener("pointerleave", () => { pos.textContent = ""; });
+  }
   const north = v.querySelector(".vnorth");
   if (north) {
     try { north.checked = localStorage.getItem("lo-northup") === "1"; } catch {}
