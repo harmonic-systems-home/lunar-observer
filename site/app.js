@@ -570,7 +570,8 @@ function imageBlock(item, alt, extra = "") {
   const big = item.full && item.full !== item.image;
   const k = Math.min(1, 2000 / Math.max(W || 1, H || 1));
   const srcset = big && W ? ` srcset="${esc(item.image)} ${Math.round(W * k)}w, ${esc(item.full)} ${W}w" sizes="(min-width: 1100px) 62vw, 96vw"` : "";
-  return `<div class="jimg"><a class="zoomable" href="${esc(item.full || item.image)}" title="Zoom in"><img src="${esc(item.image)}"${srcset} loading="lazy"${W && H ? ` width="${W}" height="${H}"` : ""} alt="${esc(alt)}"></a>
+  // --w and --h hold the picture's place before it has loaded, so the page doesn't grow while it's scrolled.
+  return `<div class="jimg"${W && H ? ` style="--w:${W};--h:${H}"` : ""}><a class="zoomable" href="${esc(item.full || item.image)}" title="Zoom in"><img src="${esc(item.image)}"${srcset} loading="lazy"${W && H ? ` width="${W}" height="${H}"` : ""} alt="${esc(alt)}"></a>
       ${extra}
       ${item.geo ? `<svg class="cgrid" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${gridSVG(item.geo, W)}</svg>
         <svg class="cfind" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"></svg>` : ""}</div>`;
@@ -807,9 +808,24 @@ function wireJournal() {
   thumbs.forEach(t => t.addEventListener("click", () => {
     pinned = t.dataset.target;
     select(pinned);
-    document.getElementById(pinned)?.scrollIntoView({behavior: "smooth", block: "start"});
+    goTo(pinned);
     history.replaceState(null, "", "#" + pinned);
   }));
+  // A smooth scroll can stop short (pictures loading on the way, a browser giving up on it): once the page is
+  // still, finish the move, unless the reader has scrolled by hand.
+  function goTo(id) {
+    const el = document.getElementById(id); if (!el) return;
+    el.scrollIntoView({behavior: "smooth", block: "start"});
+    let y = scrollY, still = 0, tries = 0;
+    const look = () => {
+      if (pinned !== id || !el.isConnected) return;
+      if (scrollY !== y) { y = scrollY; still = 0; } else still++;
+      if (still < 12) { requestAnimationFrame(look); return; }
+      el.scrollIntoView({behavior: "instant", block: "start"});           // no move if it's already there
+      if (scrollY !== y && ++tries < 5) { y = scrollY; still = 0; requestAnimationFrame(look); }
+    };
+    requestAnimationFrame(look);
+  }
   const update = () => {
     queued = false;
     if (!document.body.contains(rail)) return;

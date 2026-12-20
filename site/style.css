@@ -79,6 +79,8 @@ body.wide header, body.wide main, body.wide footer { max-width: 1680px; }
 
 /* Confirmed feature markers on journal images (hidden until "Show labels") */
 .jimg { position: relative; width: fit-content; max-width: 100%; margin: 0 auto; }
+.jentry .jimg[style] { width: min(100%, 88vh * var(--w) / var(--h), var(--w) * 1px); }
+.jentry .jimg[style] img { width: 100%; height: auto; max-height: none; aspect-ratio: var(--w) / var(--h); }
 .jmark { position: absolute; transform: translate(-50%, -50%); pointer-events: none; display: none; }
 .show-marks .jmark { display: block; }
 .jmark i { display: block; width: 14px; height: 14px; border: 2px solid #ffcc33; border-radius: 50%; box-shadow: 0 0 0 1px #000; }
