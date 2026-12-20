@@ -1155,8 +1155,8 @@ function viewReview() {
 // A photo opened over the Review page, markers showing, so the place in the list is kept.
 function wireReview() {
   const main = $("#main");
-  if (main.dataset.peek) return;                       // #main stays; one listener is enough
-  main.dataset.peek = "1";
+  if (main.dataset.peekWired) return;                  // #main stays; one listener is enough
+  main.dataset.peekWired = "1";
   main.addEventListener("click", e => {
     const b = e.target.closest("[data-peek]"); if (!b) return;
     e.preventDefault(); e.stopPropagation();
