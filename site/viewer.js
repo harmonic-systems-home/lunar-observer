@@ -220,9 +220,6 @@ export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, su
     <div class="vstage"><div class="vcontent"><div class="vrotor"></div></div><div class="vread" hidden></div></div>
     <div class="vhint">Scroll or pinch to zoom · drag to move · double-click to zoom · drag a handle to adjust, the middle of a line to move it · arrow keys nudge its chosen end · Delete removes the selected aid · Esc closes</div>`;
   v.querySelector(".vtitle").textContent = title;
-  if (onMarker) { const dl = document.createElement("datalist"); dl.id = "vfeats";
-    dl.innerHTML = features.map(f => { const n = f.name.replace(/["<&>]/g, ""), d = n.normalize("NFD"), plain = d.replace(/\p{M}/gu, "");
-      return `<option value="${n}"${plain !== d ? ` label="${plain}"` : ""}>`; }).join(""); v.append(dl); }
   const content = v.querySelector(".vcontent"), rotor = v.querySelector(".vrotor");
   const jimg = fig.querySelector(".jimg").cloneNode(true);
   // A fresh <img> (not the page's): one chosen from a srcset reports a density-scaled natural size, which
@@ -446,7 +443,7 @@ export function openViewer(fig, { title = "", tools = "", onOpen, geo = null, su
     if (match) rows.push(`Nearest catalogued: <strong>${match.name.replace(/[<&>]/g, "")}</strong>, ${match.diameter_km.toFixed(1)} km (IAU), centre ${bd.toFixed(1)} km away`);
     if (onMarker) {
       if (c.markName == null) c.markName = match ? match.name : "";
-      rows.push(`<span class="vmark">Feature <input class="mname" list="vfeats" autocomplete="off" value="${c.markName.replace(/["<&>]/g, "")}">`
+      rows.push(`<span class="vmark">Feature <input class="mname" data-feats="one" autocomplete="off" value="${c.markName.replace(/["<&>]/g, "")}">`
         + ` <button type="button" class="vbtn" data-mark>Save as a marker</button></span>`);
     }
     rows.push(`<span class="muted">A circle on the Moon's surface, drawn as it projects (an ellipse toward the limb). Drag rim to rim to make one;`

@@ -144,8 +144,9 @@ body.busy { cursor: progress; }
 #findpanel fieldset { border: 0; padding: 0; margin: 10px 0 6px; } #findpanel legend { font-weight: 600; padding: 0; margin-bottom: 2px; }
 #findpanel fieldset label { display: block; padding: 3px 0; } #findpanel label.off { opacity: .5; } #findpanel p { margin: 6px 0 0; } #findinfo:not(:empty) { margin-top: 8px; }
 .findbox { display: flex; align-items: center; gap: 4px; } .findbox input { flex: 1; min-width: 0; } .findbox button { padding: 2px 8px; } .findbox button[hidden] { display: none; }
-#findlist { list-style: none; margin: 6px 0 0; padding: 0; max-height: min(240px, 35vh); overflow-y: auto; border: 1px solid var(--line); border-radius: 6px; } #findlist[hidden] { display: none; }
-#findlist li { padding: 6px 8px; cursor: pointer; } #findlist li + li { border-top: 1px solid var(--line); } #findlist li:hover, #findlist [aria-selected=true] { background: var(--bar); }
+#findlist, #featlist { list-style: none; margin: 6px 0 0; padding: 0; max-height: min(240px, 35vh); overflow-y: auto; border: 1px solid var(--line); border-radius: 6px; } #findlist[hidden], #featlist[hidden] { display: none; }
+#featlist { position: fixed; z-index: 1200; margin: 0; background: var(--card); color: var(--fg); font-size: .9rem; box-shadow: 0 8px 30px rgba(0,0,0,.45); }
+:is(#findlist, #featlist) li { padding: 6px 8px; cursor: pointer; } :is(#findlist, #featlist) li + li { border-top: 1px solid var(--line); } :is(#findlist, #featlist) :is(li:hover, [aria-selected=true]) { background: var(--bar); }
 .viewer .vfind { background: none; border: 1px solid #666; color: #eee; border-radius: 6px; padding: 2px 10px; cursor: pointer; font: inherit; }
 .jtools .report { display: inline-flex; gap: 4px; align-items: center; }
 .jtools .vt { display: inline-flex; flex-wrap: wrap; gap: 6px 18px; }

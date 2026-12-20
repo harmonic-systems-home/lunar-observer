@@ -182,10 +182,6 @@ const camShort = c => !c ? "" : /^DWARF/i.test(c) ? "DWARF3" : c.replace(/^ZWO\s
 const fmtDay = (iso, opts) => new Date(iso).toLocaleDateString(undefined, opts);
 
 const editing = () => Boolean(EDIT.pass);
-// Accented names carry the plain spelling too, so the browser suggests "Römer" for "Romer".
-const featOption = ({name}) => { const plain = name.normalize("NFD").replace(/\p{M}/gu, "");
-  return `<option value="${esc(name)}"${plain !== name.normalize("NFD") ? ` label="${esc(plain)}"` : ""}>`; };
-const featureList = () => `<datalist id="feats">${D.catalog.features.map(featOption).join("")}</datalist>`;
 // A mosaic's frames, all per tile: recorded, saved (left out when that was all of them), and the share stacked,
 // which is the stacker's setting and not a count read back.
 function tileFrames(a) {
@@ -231,7 +227,7 @@ function viewJournal() {
   const entries = groups.map(g => `<h2 class="jlnhead">${lnTitle(g)}</h2>` + g.sessions.map(entry).join("")).join("");
   return `<p class="muted small">Grouped by Meeus Lunation Number (LN 0 began with the new Moon of 2000 January 6).
     Day = days since that lunation's new Moon.${editing() ? ` <strong>Editing</strong> as ${esc(EDIT.by)}.` : ""}</p>
-    ${editing() ? logForm() + featureList() : ""}
+    ${editing() ? logForm() : ""}
     ${finderBar()}
     <div class="journal"><aside class="jrail" aria-label="Sessions"><div class="jtop"><button type="button" data-top>↑ Top</button><span class="fbtn">${findButton()}<button type="button" data-findreset hidden aria-label="Clear the search" title="Clear the search and show all photos">✕</button></span></div>${crail}${rail}</aside><div class="jentries">${entries}${centries}</div></div>`;
 }
@@ -410,10 +406,7 @@ function makeFindPanel() {
     }
     if ((e.key === "ArrowDown" || e.key === "ArrowUp") && e.target === ff && !list.hidden) {
       e.preventDefault();
-      const all = [...list.children], at = all.findIndex(li => li.ariaSelected === "true"), n = all.length,
-        to = e.key === "ArrowDown" ? (at + 1) % n : (at <= 0 ? n : at) - 1;
-      all.forEach((li, i) => li.setAttribute("aria-selected", i === to));
-      ff.setAttribute("aria-activedescendant", all[to].id); all[to].scrollIntoView({ block: "nearest" });
+      stepOptions(ff, list, e.key === "ArrowDown");
     }
     if (e.key === "Escape") { e.preventDefault(); if (e.target === ff && ff.value) clear(); else closeFind(); }
   });
@@ -427,11 +420,64 @@ function suggest(text) {
   const found = text ? matchNames(D.catalog.features.filter(f => f.sel_lat != null), text, R.foldName)
     .filter(f => !v || v.findStatus(f)?.inView) : [];
   const show = found.length > 0 && !(found.length === 1 && found[0] === FIND);
-  list.innerHTML = show ? found.map((f, i) => `<li role="option" id="fopt${i}" data-name="${esc(f.name)}" aria-selected="false">${esc(f.name)}${
-    f.diameter_km ? ` <span class="muted">${Math.round(f.diameter_km) || "<1"} km</span>` : ""}</li>`).join("") : "";
-  list.hidden = !show; list.scrollTop = 0;
-  ff.setAttribute("aria-expanded", show); ff.removeAttribute("aria-activedescendant");
+  fillOptions(ff, list, show ? found : []);
 }
+function fillOptions(box, list, found) {
+  list.innerHTML = found.map((f, i) => `<li role="option" id="${list.id}${i}" data-name="${esc(f.name)}" aria-selected="false">${esc(f.name)}${
+    f.diameter_km ? ` <span class="muted">${Math.round(f.diameter_km) || "<1"} km</span>` : ""}</li>`).join("");
+  list.hidden = !found.length; list.scrollTop = 0;
+  box.setAttribute("aria-expanded", found.length > 0); box.removeAttribute("aria-activedescendant");
+}
+function stepOptions(box, list, down) {
+  const all = [...list.children], at = all.findIndex(li => li.getAttribute("aria-selected") === "true"), n = all.length,
+    to = down ? (at + 1) % n : (at <= 0 ? n : at) - 1;
+  all.forEach((li, i) => li.setAttribute("aria-selected", i === to));
+  box.setAttribute("aria-activedescendant", all[to].id); all[to].scrollIntoView({ block: "nearest" });
+}
+// The same suggestions for the boxes that name features when editing: data-feats="one" for a single name, or
+// "many" for names with commas between, where the last one typed is matched. Any other text can still be typed.
+const featList = document.createElement("ul");
+featList.id = "featlist"; featList.setAttribute("role", "listbox"); featList.setAttribute("aria-label", "Matching features"); featList.hidden = true;
+document.body.append(featList);
+let featBox = null;
+const hideFeats = () => { featList.hidden = true; featBox?.setAttribute("aria-expanded", false); featBox?.removeAttribute("aria-activedescendant"); };
+function placeFeats() {                                   // below the box, or above it where there's more room
+  if (featList.hidden) return;
+  if (!featBox.isConnected) { hideFeats(); return; }
+  const b = featBox.getBoundingClientRect(), vv = window.visualViewport, top = vv?.offsetTop || 0, bottom = top + (vv?.height || innerHeight);
+  const under = bottom - b.bottom - 12, over = b.top - top - 12, up = under < 160 && over > under;
+  Object.assign(featList.style, { left: `${b.left}px`, width: `${Math.max(220, b.width)}px`, maxHeight: `${Math.max(80, Math.min(240, up ? over : under))}px`,
+    top: up ? "" : `${b.bottom + 4}px`, bottom: up ? `${document.documentElement.clientHeight - b.top + 4}px` : "" });
+}
+function pickFeat(name) {
+  const many = featBox.dataset.feats === "many", at = many ? featBox.value.lastIndexOf(",") + 1 : 0;
+  featBox.value = (at ? featBox.value.slice(0, at) + " " : "") + name + (many ? ", " : "");
+  featBox.dispatchEvent(new Event("input", { bubbles: true }));
+  hideFeats();
+}
+document.addEventListener("input", e => {
+  const box = e.target; if (!box.matches?.("[data-feats]")) return;
+  featBox = box; box.setAttribute("role", "combobox"); box.setAttribute("aria-autocomplete", "list"); box.setAttribute("aria-controls", "featlist");
+  const text = box.dataset.feats === "many" ? box.value.slice(box.value.lastIndexOf(",") + 1) : box.value;
+  const found = matchNames(D.catalog.features, text, R.foldName);
+  fillOptions(box, featList, found.length === 1 && found[0].name === text.trim() ? [] : found);
+  placeFeats();
+});
+featList.addEventListener("pointerdown", e => { if (e.pointerType === "mouse") e.preventDefault(); });
+featList.addEventListener("click", e => { const li = e.target.closest("li"); if (li && featBox) { pickFeat(li.dataset.name); featBox.focus(); } });
+document.addEventListener("focusout", e => { if (e.target === featBox) setTimeout(() => { if (document.activeElement !== featBox) hideFeats(); }, 250); });
+window.addEventListener("scroll", placeFeats, { capture: true, passive: true }); window.addEventListener("resize", placeFeats);
+window.visualViewport?.addEventListener("resize", placeFeats); window.visualViewport?.addEventListener("scroll", placeFeats);
+// Before the viewer and the forms see them. Enter saves what's typed, unless a suggestion was chosen with the arrows.
+window.addEventListener("keydown", e => {
+  if (featList.hidden || e.target !== featBox || e.isComposing) return;
+  const chosen = featList.querySelector("[aria-selected=true]");
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") stepOptions(featBox, featList, e.key === "ArrowDown");
+  else if (e.key === "Enter" && chosen) pickFeat(chosen.dataset.name);
+  else if (e.key === "Escape") hideFeats();
+  else return;
+  e.preventDefault(); e.stopPropagation();
+}, true);
 function pick(name) { setFind(D.catalog.features.find(f => f.name === name)); viewerOpen()?.showFind(FIND, true); }
 // A search made on an open photo ends with it: the gallery goes back to its own search, or none.
 let galleryFind = null;
@@ -580,7 +626,7 @@ function imageEditor(s, a, marks, o) {
     <p class="small"><button type="button" data-act="mark" data-asset="${k}">${EDIT.marking === a.key ? "Stop marking" : "Mark features"}</button>
       ${EDIT.marking === a.key ? `<span class="muted">Click the image where the feature is.</span>` : ""}</p>
     ${pend ? `<form class="row" data-form="marker" data-asset="${k}">
-      <label class="grow">Feature (pick from the list, or type any name)<input name="name" list="feats" autocomplete="off" required></label>
+      <label class="grow">Feature (pick from the list, or type any name)<input name="name" data-feats="one" autocomplete="off" required></label>
       <label>Note<input name="note"></label><button>Save marker</button><button type="button" data-act="cancel">Cancel</button></form>` : ""}
     ${marks.length ? `<table class="small"><tbody>${marks.map(m => `<tr><td>${esc(m.feature || m.label)}${m.feature ? "" : ' <span class="warn">(not in the catalogue)</span>'}${m.note ? `<div class="muted">${esc(m.note)}</div>` : ""}</td>
       <td><button type="button" data-act="confirm" data-id="${m.id}" data-on="${m.confirmed ? 0 : 1}">${m.confirmed ? "✓ Confirmed (undo)" : "Confirm"}</button>
@@ -635,7 +681,7 @@ function sessionEditor(s) {
       <label class="grow">Notes<textarea name="notes" rows="2">${esc(s.notes || "")}</textarea></label><button>Save session</button></form>
     ${s.online ? `<form class="row" data-form="visualobs" data-key="${k}">
       <label>Seen with<select name="modality">${["eye", "binocular", "telescope"].map(v => `<option>${v}</option>`).join("")}</select></label>
-      <label class="grow">Features (comma-separated)<input name="features" list="feats"></label>
+      <label class="grow">Features (comma-separated)<input name="features" data-feats="many" autocomplete="off"></label>
       <label class="grow">Description<input name="description"></label><button>Add observation</button></form>` : ""}
     <form class="row" data-form="${s.removed ? "restore" : "remove"}" data-key="${k}">
       ${s.removed ? `<button>Restore to the public site</button>` : `<input name="reason" placeholder="reason (duplicate, defective…)"><button>Remove from the public site</button>`}</form>
@@ -651,7 +697,7 @@ function logForm() {
       <label>Site<select name="site"><option>Pleasanton, CA</option><option>Elsewhere</option></select></label>
       <label>Sky<input name="sky" size="8" value="clear"></label>
       <label>Seeing<select name="seeing">${["", ...R.SEEING].map(v => `<option>${v}</option>`).join("")}</select></label>
-      <label class="grow">Features seen (comma-separated)<input name="features" list="feats"></label>
+      <label class="grow">Features seen (comma-separated)<input name="features" data-feats="many" autocomplete="off"></label>
       <label class="grow">Description<input name="description"></label>
       <label class="grow">Notes<input name="notes"></label><button>Save</button></form></details>`;
 }
