@@ -393,6 +393,13 @@ function makeFindPanel() {
   p.querySelector("[data-fpclose]").addEventListener("click", () => closeFind());
   return p;
 }
+// A search made on an open photo ends with it: the gallery goes back to its own search, or none.
+let galleryFind = null;
+function setFind(f) {
+  FIND = f;
+  if (findPanel) { $("#findfeat").value = f?.name || ""; $("#findclear").hidden = !f; }
+  drawFinds();
+}
 const viewerOpen = () => document.querySelector(".viewer");
 function findChanged() { drawFinds(); viewerOpen()?.showFind(FIND, true); }
 let findOpener = null;
@@ -699,7 +706,7 @@ function wireJournal() {
     openViewer(fig, {title: fig.dataset.title || "", geo, sunFor: sunFinder(fig, geo), features: D.catalog.features,
       findTool: geo ? findButton("vfind") : "",
       onMarker: editing() && asset ? (x, y, name, note) => edit("marker.add", {asset, x, y, name, note}, {keepViewer: true}) : null,
-      tools: [...fig.querySelectorAll(".jtools .vt label")].map(l => l.outerHTML).join(" "), onOpen: v => { applyPrefs(v); v.showFind(FIND, false); drawFindPanel(); }, onClose: () => { closeFind(); drawFindPanel(); }}); };
+      tools: [...fig.querySelectorAll(".jtools .vt label")].map(l => l.outerHTML).join(" "), onOpen: v => { galleryFind = FIND; applyPrefs(v); v.showFind(FIND, false); drawFindPanel(); }, onClose: () => { closeFind(); setFind(galleryFind); }}); };
   document.querySelectorAll(".jfig a.zoomable").forEach(a => a.addEventListener("click", e => {
     const fig = a.closest(".jfig");
     if (fig.classList.contains("marking") || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
