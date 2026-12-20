@@ -10,10 +10,10 @@
    "site": "Pleasanton, CA",
    "approx_location": "38°N 122°W",
    "instrument": "Evolution 8 EdgeHD + ASI482MC, Moon Mosaic",
-   "sky": null,
+   "sky": "clear",
    "seeing": null,
    "transparency": null,
-   "notes": null,
+   "notes": "Clear, but with a glow around the Moon: the band was about 3 Moon diameters earlier in the evening and closer to 1 when these photos were taken.",
    "moon": {
     "altitude_deg": 49.5,
     "azimuth_deg": 252.0,
@@ -25,10 +25,10 @@
    "assets": [
     {
      "key": "0cbf8c695a9a7f4d",
-     "image": "images/journal/mosaic_2026-12-20T07-00_d1e80c89.jpg",
-     "thumb": "images/journal/thumbs/mosaic_2026-12-20T07-00_d1e80c89.jpg",
+     "image": "images/journal/mosaic_2026-12-20T07-00_fb77e917.jpg",
+     "thumb": "images/journal/thumbs/mosaic_2026-12-20T07-00_fb77e917.jpg",
      "kind": "mosaic",
-     "full": "images/journal/full/mosaic_2026-12-20T07-00_d1e80c89.jpg",
+     "full": "images/journal/full/mosaic_2026-12-20T07-00_fb77e917.jpg",
      "full_bytes": 1706256,
      "capture_utc": "2026-12-20T07:00:00Z",
      "capture_local": "2026-12-19T23:00:00-08:00",
@@ -249,7 +249,7 @@
       "observer_lat": 37.693,
       "observer_lon": -121.9183
      },
-     "report": "images/journal/reports/mosaic_2026-12-20T07-00_d1e80c89.pdf"
+     "report": "images/journal/reports/mosaic_2026-12-20T07-00_fb77e917.pdf"
     }
    ],
    "observations": [],
@@ -269,10 +269,10 @@
    "site": "Pleasanton, CA",
    "approx_location": "38°N 122°W",
    "instrument": "Evolution 8 EdgeHD + ASI482MC, Moon Mosaic",
-   "sky": null,
+   "sky": "clear",
    "seeing": null,
    "transparency": null,
-   "notes": null,
+   "notes": "Clear, but with a glow around the Moon: the band was about 3 Moon diameters earlier in the evening and closer to 1 when these photos were taken.",
    "moon": {
     "altitude_deg": 53.8,
     "azimuth_deg": 246.2,
@@ -284,10 +284,10 @@
    "assets": [
     {
      "key": "9945c9ec7e1db014",
-     "image": "images/journal/mosaic_2026-12-20T06-36_2cf31759.jpg",
-     "thumb": "images/journal/thumbs/mosaic_2026-12-20T06-36_2cf31759.jpg",
+     "image": "images/journal/mosaic_2026-12-20T06-36_bb89aaf2.jpg",
+     "thumb": "images/journal/thumbs/mosaic_2026-12-20T06-36_bb89aaf2.jpg",
      "kind": "mosaic",
-     "full": "images/journal/full/mosaic_2026-12-20T06-36_2cf31759.jpg",
+     "full": "images/journal/full/mosaic_2026-12-20T06-36_bb89aaf2.jpg",
      "full_bytes": 1779230,
      "capture_utc": "2026-12-20T06:36:00Z",
      "capture_local": "2026-12-19T22:36:00-08:00",
@@ -508,7 +508,7 @@
       "observer_lat": 37.693,
       "observer_lon": -121.9183
      },
-     "report": "images/journal/reports/mosaic_2026-12-20T06-36_2cf31759.pdf"
+     "report": "images/journal/reports/mosaic_2026-12-20T06-36_bb89aaf2.pdf"
     }
    ],
    "observations": [],
@@ -543,10 +543,10 @@
    "assets": [
     {
      "key": "55ed668c3c2a0a21",
-     "image": "images/journal/mosaic_2026-12-19T07-25_01c1b0f1.jpg",
-     "thumb": "images/journal/thumbs/mosaic_2026-12-19T07-25_01c1b0f1.jpg",
+     "image": "images/journal/mosaic_2026-12-19T07-25_d999efbe.jpg",
+     "thumb": "images/journal/thumbs/mosaic_2026-12-19T07-25_d999efbe.jpg",
      "kind": "mosaic",
-     "full": "images/journal/full/mosaic_2026-12-19T07-25_01c1b0f1.jpg",
+     "full": "images/journal/full/mosaic_2026-12-19T07-25_d999efbe.jpg",
      "full_bytes": 1141973,
      "capture_utc": "2026-12-19T07:25:00Z",
      "capture_local": "2026-12-18T23:25:00-08:00",
@@ -776,7 +776,7 @@
       "observer_lat": 37.693,
       "observer_lon": -121.9183
      },
-     "report": "images/journal/reports/mosaic_2026-12-19T07-25_01c1b0f1.pdf"
+     "report": "images/journal/reports/mosaic_2026-12-19T07-25_d999efbe.pdf"
     }
    ],
    "observations": [],
@@ -811,10 +811,10 @@
    "assets": [
     {
      "key": "afc8c39334bd3180",
-     "image": "images/journal/mosaic_2026-12-19T07-19_e1456509.jpg",
-     "thumb": "images/journal/thumbs/mosaic_2026-12-19T07-19_e1456509.jpg",
+     "image": "images/journal/mosaic_2026-12-19T07-19_56d5f9a2.jpg",
+     "thumb": "images/journal/thumbs/mosaic_2026-12-19T07-19_56d5f9a2.jpg",
      "kind": "mosaic",
-     "full": "images/journal/full/mosaic_2026-12-19T07-19_e1456509.jpg",
+     "full": "images/journal/full/mosaic_2026-12-19T07-19_56d5f9a2.jpg",
      "full_bytes": 1134267,
      "capture_utc": "2026-12-19T07:19:00Z",
      "capture_local": "2026-12-18T23:19:00-08:00",
@@ -1044,7 +1044,7 @@
       "observer_lat": 37.693,
       "observer_lon": -121.9183
      },
-     "report": "images/journal/reports/mosaic_2026-12-19T07-19_e1456509.pdf"
+     "report": "images/journal/reports/mosaic_2026-12-19T07-19_56d5f9a2.pdf"
     }
    ],
    "observations": [],
@@ -1079,10 +1079,10 @@
    "assets": [
     {
      "key": "fdf919b5fb3ea22c",
-     "image": "images/journal/mosaic_2026-12-18T01-22_c20011f8.jpg",
-     "thumb": "images/journal/thumbs/mosaic_2026-12-18T01-22_c20011f8.jpg",
+     "image": "images/journal/mosaic_2026-12-18T01-22_8c1492d2.jpg",
+     "thumb": "images/journal/thumbs/mosaic_2026-12-18T01-22_8c1492d2.jpg",
      "kind": "mosaic",
-     "full": "images/journal/full/mosaic_2026-12-18T01-22_c20011f8.jpg",
+     "full": "images/journal/full/mosaic_2026-12-18T01-22_8c1492d2.jpg",
      "full_bytes": 1206736,
      "capture_utc": "2026-12-18T01:22:00Z",
      "capture_local": "2026-12-17T17:22:00-08:00",
@@ -1280,7 +1280,7 @@
       "observer_lat": 37.693,
       "observer_lon": -121.9183
      },
-     "report": "images/journal/reports/mosaic_2026-12-18T01-22_c20011f8.pdf"
+     "report": "images/journal/reports/mosaic_2026-12-18T01-22_8c1492d2.pdf"
     }
    ],
    "observations": [],
@@ -1315,10 +1315,10 @@
    "assets": [
     {
      "key": "b96c4e0e5fd68a6f",
-     "image": "images/journal/mosaic_2026-12-18T01-15_122f2f38.jpg",
-     "thumb": "images/journal/thumbs/mosaic_2026-12-18T01-15_122f2f38.jpg",
+     "image": "images/journal/mosaic_2026-12-18T01-15_83840605.jpg",
+     "thumb": "images/journal/thumbs/mosaic_2026-12-18T01-15_83840605.jpg",
      "kind": "mosaic",
-     "full": "images/journal/full/mosaic_2026-12-18T01-15_122f2f38.jpg",
+     "full": "images/journal/full/mosaic_2026-12-18T01-15_83840605.jpg",
      "full_bytes": 1223845,
      "capture_utc": "2026-12-18T01:15:00Z",
      "capture_local": "2026-12-17T17:15:00-08:00",
@@ -1516,7 +1516,7 @@
       "observer_lat": 37.693,
       "observer_lon": -121.9183
      },
-     "report": "images/journal/reports/mosaic_2026-12-18T01-15_122f2f38.pdf"
+     "report": "images/journal/reports/mosaic_2026-12-18T01-15_83840605.pdf"
     }
    ],
    "observations": [],
@@ -1551,10 +1551,10 @@
    "assets": [
     {
      "key": "18dbb423582b99a1",
-     "image": "images/journal/mosaic_2026-12-18T01-09_232126e1.jpg",
-     "thumb": "images/journal/thumbs/mosaic_2026-12-18T01-09_232126e1.jpg",
+     "image": "images/journal/mosaic_2026-12-18T01-09_bf4122bb.jpg",
+     "thumb": "images/journal/thumbs/mosaic_2026-12-18T01-09_bf4122bb.jpg",
      "kind": "mosaic",
-     "full": "images/journal/full/mosaic_2026-12-18T01-09_232126e1.jpg",
+     "full": "images/journal/full/mosaic_2026-12-18T01-09_bf4122bb.jpg",
      "full_bytes": 1120459,
      "capture_utc": "2026-12-18T01:09:00Z",
      "capture_local": "2026-12-17T17:09:00-08:00",
@@ -1750,7 +1750,7 @@
       "observer_lat": 37.693,
       "observer_lon": -121.9183
      },
-     "report": "images/journal/reports/mosaic_2026-12-18T01-09_232126e1.pdf"
+     "report": "images/journal/reports/mosaic_2026-12-18T01-09_bf4122bb.pdf"
     }
    ],
    "observations": [],
@@ -1785,10 +1785,10 @@
    "assets": [
     {
      "key": "b8e50e08a767aa9a",
-     "image": "images/journal/mosaic_2026-12-17T04-31_bbe07efb.jpg",
-     "thumb": "images/journal/thumbs/mosaic_2026-12-17T04-31_bbe07efb.jpg",
+     "image": "images/journal/mosaic_2026-12-17T04-31_bb1fecc4.jpg",
+     "thumb": "images/journal/thumbs/mosaic_2026-12-17T04-31_bb1fecc4.jpg",
      "kind": "mosaic",
-     "full": "images/journal/full/mosaic_2026-12-17T04-31_bbe07efb.jpg",
+     "full": "images/journal/full/mosaic_2026-12-17T04-31_bb1fecc4.jpg",
      "full_bytes": 1200915,
      "capture_utc": "2026-12-17T04:31:00Z",
      "capture_local": "2026-12-16T20:31:00-08:00",
@@ -2005,7 +2005,7 @@
       "observer_lat": 37.693,
       "observer_lon": -121.9183
      },
-     "report": "images/journal/reports/mosaic_2026-12-17T04-31_bbe07efb.pdf"
+     "report": "images/journal/reports/mosaic_2026-12-17T04-31_bb1fecc4.pdf"
     }
    ],
    "observations": [],
@@ -2040,10 +2040,10 @@
    "assets": [
     {
      "key": "a3db278318d26478",
-     "image": "images/journal/mosaic_2026-12-17T04-24_794a0557.jpg",
-     "thumb": "images/journal/thumbs/mosaic_2026-12-17T04-24_794a0557.jpg",
+     "image": "images/journal/mosaic_2026-12-17T04-24_08bbcb69.jpg",
+     "thumb": "images/journal/thumbs/mosaic_2026-12-17T04-24_08bbcb69.jpg",
      "kind": "mosaic",
-     "full": "images/journal/full/mosaic_2026-12-17T04-24_794a0557.jpg",
+     "full": "images/journal/full/mosaic_2026-12-17T04-24_08bbcb69.jpg",
      "full_bytes": 1185972,
      "capture_utc": "2026-12-17T04:24:00Z",
      "capture_local": "2026-12-16T20:24:00-08:00",
@@ -2260,7 +2260,7 @@
       "observer_lat": 37.693,
       "observer_lon": -121.9183
      },
-     "report": "images/journal/reports/mosaic_2026-12-17T04-24_794a0557.pdf"
+     "report": "images/journal/reports/mosaic_2026-12-17T04-24_08bbcb69.pdf"
     }
    ],
    "observations": [],
@@ -2295,10 +2295,10 @@
    "assets": [
     {
      "key": "f509b10e06144d5a",
-     "image": "images/journal/mosaic_2026-12-17T04-09_a7fb3a05.jpg",
-     "thumb": "images/journal/thumbs/mosaic_2026-12-17T04-09_a7fb3a05.jpg",
+     "image": "images/journal/mosaic_2026-12-17T04-09_027a094c.jpg",
+     "thumb": "images/journal/thumbs/mosaic_2026-12-17T04-09_027a094c.jpg",
      "kind": "mosaic",
-     "full": "images/journal/full/mosaic_2026-12-17T04-09_a7fb3a05.jpg",
+     "full": "images/journal/full/mosaic_2026-12-17T04-09_027a094c.jpg",
      "full_bytes": 1159033,
      "capture_utc": "2026-12-17T04:09:00Z",
      "capture_local": "2026-12-16T20:09:00-08:00",
@@ -2510,7 +2510,7 @@
       "observer_lat": 37.693,
       "observer_lon": -121.9183
      },
-     "report": "images/journal/reports/mosaic_2026-12-17T04-09_a7fb3a05.pdf"
+     "report": "images/journal/reports/mosaic_2026-12-17T04-09_027a094c.pdf"
     }
    ],
    "observations": [],
@@ -2644,10 +2644,10 @@
    "assets": [
     {
      "key": "2aa296732ad33c47",
-     "image": "images/journal/mosaic_2026-12-16T04-08_5e504777.jpg",
-     "thumb": "images/journal/thumbs/mosaic_2026-12-16T04-08_5e504777.jpg",
+     "image": "images/journal/mosaic_2026-12-16T04-08_327890fb.jpg",
+     "thumb": "images/journal/thumbs/mosaic_2026-12-16T04-08_327890fb.jpg",
      "kind": "mosaic",
-     "full": "images/journal/full/mosaic_2026-12-16T04-08_5e504777.jpg",
+     "full": "images/journal/full/mosaic_2026-12-16T04-08_327890fb.jpg",
      "full_bytes": 777239,
      "capture_utc": "2026-12-16T04:08:00Z",
      "capture_local": "2026-12-15T20:08:00-08:00",
@@ -2850,7 +2850,7 @@
       "observer_lat": 37.693,
       "observer_lon": -121.9183
      },
-     "report": "images/journal/reports/mosaic_2026-12-16T04-08_5e504777.pdf"
+     "report": "images/journal/reports/mosaic_2026-12-16T04-08_327890fb.pdf"
     }
    ],
    "observations": [
@@ -2904,10 +2904,10 @@
    "assets": [
     {
      "key": "e8c35abda4521a14",
-     "image": "images/journal/mosaic_2026-12-16T04-04_28e0e048.jpg",
-     "thumb": "images/journal/thumbs/mosaic_2026-12-16T04-04_28e0e048.jpg",
+     "image": "images/journal/mosaic_2026-12-16T04-04_65530ae3.jpg",
+     "thumb": "images/journal/thumbs/mosaic_2026-12-16T04-04_65530ae3.jpg",
      "kind": "mosaic",
-     "full": "images/journal/full/mosaic_2026-12-16T04-04_28e0e048.jpg",
+     "full": "images/journal/full/mosaic_2026-12-16T04-04_65530ae3.jpg",
      "full_bytes": 779052,
      "capture_utc": "2026-12-16T04:04:00Z",
      "capture_local": "2026-12-15T20:04:00-08:00",
@@ -3110,7 +3110,7 @@
       "observer_lat": 37.693,
       "observer_lon": -121.9183
      },
-     "report": "images/journal/reports/mosaic_2026-12-16T04-04_28e0e048.pdf"
+     "report": "images/journal/reports/mosaic_2026-12-16T04-04_65530ae3.pdf"
     }
    ],
    "observations": [],
@@ -3528,10 +3528,10 @@
    "assets": [
     {
      "key": "7bed784180e72d28",
-     "image": "images/journal/mosaic_2026-11-26T04-41_ceaa3e00.jpg",
-     "thumb": "images/journal/thumbs/mosaic_2026-11-26T04-41_ceaa3e00.jpg",
+     "image": "images/journal/mosaic_2026-11-26T04-41_afb9f8bd.jpg",
+     "thumb": "images/journal/thumbs/mosaic_2026-11-26T04-41_afb9f8bd.jpg",
      "kind": "mosaic",
-     "full": "images/journal/full/mosaic_2026-11-26T04-41_ceaa3e00.jpg",
+     "full": "images/journal/full/mosaic_2026-11-26T04-41_afb9f8bd.jpg",
      "full_bytes": 1894715,
      "capture_utc": "2026-11-26T04:41:00Z",
      "capture_local": "2026-11-25T20:41:00-08:00",
@@ -3761,7 +3761,7 @@
       "observer_lat": 37.693,
       "observer_lon": -121.9183
      },
-     "report": "images/journal/reports/mosaic_2026-11-26T04-41_ceaa3e00.pdf"
+     "report": "images/journal/reports/mosaic_2026-11-26T04-41_afb9f8bd.pdf"
     }
    ],
    "observations": [],
@@ -3796,10 +3796,10 @@
    "assets": [
     {
      "key": "5377653e57aded24",
-     "image": "images/journal/mosaic_2026-11-26T04-03_6aeaf5a4.jpg",
-     "thumb": "images/journal/thumbs/mosaic_2026-11-26T04-03_6aeaf5a4.jpg",
+     "image": "images/journal/mosaic_2026-11-26T04-03_41c8a7ed.jpg",
+     "thumb": "images/journal/thumbs/mosaic_2026-11-26T04-03_41c8a7ed.jpg",
      "kind": "mosaic",
-     "full": "images/journal/full/mosaic_2026-11-26T04-03_6aeaf5a4.jpg",
+     "full": "images/journal/full/mosaic_2026-11-26T04-03_41c8a7ed.jpg",
      "full_bytes": 6411135,
      "capture_utc": "2026-11-26T04:03:00Z",
      "capture_local": "2026-11-25T20:03:00-08:00",
@@ -4443,7 +4443,7 @@
       "observer_lat": 37.693,
       "observer_lon": -121.9183
      },
-     "report": "images/journal/reports/mosaic_2026-11-26T04-03_6aeaf5a4.pdf"
+     "report": "images/journal/reports/mosaic_2026-11-26T04-03_41c8a7ed.pdf"
     }
    ],
    "observations": [],
