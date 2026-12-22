@@ -2,6 +2,562 @@
  "schema": 1,
  "sessions": [
   {
+   "id": 30,
+   "key": "moon-mosaic:2026-12-21_18-53",
+   "start_utc": "2026-12-22T02:53:00Z",
+   "start_local": "2026-12-21T18:53:00-08:00",
+   "end_local": "2026-12-21T18:59:00-08:00",
+   "site": "Pleasanton, CA",
+   "approx_location": "38°N 122°W",
+   "instrument": "Evolution 8 EdgeHD + ASI482MC, Moon Mosaic",
+   "sky": null,
+   "seeing": null,
+   "transparency": null,
+   "notes": "Patchy clouds about, but none in front of the Moon; otherwise clear. A glow band around the Moon about one Moon diameter wide. Less turbulence than the past few nights. Laptop at the back of the house.",
+   "moon": {
+    "altitude_deg": 47.7,
+    "azimuth_deg": 92.7,
+    "lit_percent": 94,
+    "phase": "waxing gibbous",
+    "age_days": 12.7,
+    "diameter_deg": 0.558
+   },
+   "assets": [
+    {
+     "key": "8c0083a849839e10",
+     "image": "images/journal/mosaic_2026-12-22T02-53_8c0083a8.jpg",
+     "thumb": "images/journal/thumbs/mosaic_2026-12-22T02-53_8c0083a8.jpg",
+     "kind": "mosaic",
+     "full": "images/journal/full/mosaic_2026-12-22T02-53_8c0083a8.jpg",
+     "full_bytes": 2054780,
+     "capture_utc": "2026-12-22T02:53:00Z",
+     "capture_local": "2026-12-21T18:53:00-08:00",
+     "camera": "ZWO ASI482MC",
+     "telescope": "Celestron NexStar Evolution 8 EdgeHD",
+     "exposure_s": 0.0007,
+     "gain": 235.0,
+     "iso": null,
+     "frames_captured": 364,
+     "frames_stacked": null,
+     "width": 3442,
+     "height": 3420,
+     "capture": {
+      "camera": "ZWO ASI482MC",
+      "telescope": "Celestron NexStar Evolution 8 EdgeHD",
+      "aperture_mm": 203,
+      "focal_length_mm": 2032,
+      "exposure_ms": [
+       0.7,
+       0.7
+      ],
+      "gain": [
+       235,
+       235
+      ],
+      "frames_recorded": [
+       902,
+       913
+      ],
+      "frames_saved": [
+       361,
+       366
+      ],
+      "stitcher": "the Rust stitcher"
+     },
+     "processing": {
+      "stacker": null,
+      "tiles_stacked": null,
+      "frames_captured_is": "per tile",
+      "stitch": "the Rust stitcher",
+      "orientation": "unmirrored and turned to altitude up (swapped, 2.7° of turn left)",
+      "quick_stacked_tiles": [],
+      "stack_rule": "PSS Surface mode, best 25% of each tile's recorded frames (setting from moon_process.py; PSS does not report the count it stacked)",
+      "frames_recorded_per_tile": "902-913",
+      "frames_stacked_per_tile_setting": "224-227",
+      "tiles": [
+       {
+        "id": 0,
+        "frames_recorded": 909,
+        "frames_saved": 364,
+        "pss_percent": 62,
+        "frames_stacked_setting": 226,
+        "exposure_us": 700,
+        "gain": 235
+       },
+       {
+        "id": 1,
+        "frames_recorded": 912,
+        "frames_saved": 365,
+        "pss_percent": 62,
+        "frames_stacked_setting": 226,
+        "exposure_us": 700,
+        "gain": 235
+       },
+       {
+        "id": 2,
+        "frames_recorded": 908,
+        "frames_saved": 364,
+        "pss_percent": 62,
+        "frames_stacked_setting": 226,
+        "exposure_us": 700,
+        "gain": 235
+       },
+       {
+        "id": 3,
+        "frames_recorded": 913,
+        "frames_saved": 366,
+        "pss_percent": 62,
+        "frames_stacked_setting": 227,
+        "exposure_us": 700,
+        "gain": 235
+       },
+       {
+        "id": 4,
+        "frames_recorded": 908,
+        "frames_saved": 364,
+        "pss_percent": 62,
+        "frames_stacked_setting": 226,
+        "exposure_us": 700,
+        "gain": 235
+       },
+       {
+        "id": 5,
+        "frames_recorded": 908,
+        "frames_saved": 364,
+        "pss_percent": 62,
+        "frames_stacked_setting": 226,
+        "exposure_us": 700,
+        "gain": 235
+       },
+       {
+        "id": 6,
+        "frames_recorded": 910,
+        "frames_saved": 364,
+        "pss_percent": 62,
+        "frames_stacked_setting": 226,
+        "exposure_us": 700,
+        "gain": 235
+       },
+       {
+        "id": 7,
+        "frames_recorded": 911,
+        "frames_saved": 365,
+        "pss_percent": 62,
+        "frames_stacked_setting": 226,
+        "exposure_us": 700,
+        "gain": 235
+       },
+       {
+        "id": 8,
+        "frames_recorded": 908,
+        "frames_saved": 364,
+        "pss_percent": 62,
+        "frames_stacked_setting": 226,
+        "exposure_us": 700,
+        "gain": 235
+       },
+       {
+        "id": 9,
+        "frames_recorded": 912,
+        "frames_saved": 365,
+        "pss_percent": 62,
+        "frames_stacked_setting": 226,
+        "exposure_us": 700,
+        "gain": 235
+       },
+       {
+        "id": 10,
+        "frames_recorded": 909,
+        "frames_saved": 364,
+        "pss_percent": 62,
+        "frames_stacked_setting": 226,
+        "exposure_us": 700,
+        "gain": 235
+       },
+       {
+        "id": 11,
+        "frames_recorded": 902,
+        "frames_saved": 361,
+        "pss_percent": 62,
+        "frames_stacked_setting": 224,
+        "exposure_us": 700,
+        "gain": 235
+       },
+       {
+        "id": 12,
+        "frames_recorded": 912,
+        "frames_saved": 365,
+        "pss_percent": 62,
+        "frames_stacked_setting": 226,
+        "exposure_us": 700,
+        "gain": 235
+       },
+       {
+        "id": 13,
+        "frames_recorded": 912,
+        "frames_saved": 365,
+        "pss_percent": 62,
+        "frames_stacked_setting": 226,
+        "exposure_us": 700,
+        "gain": 235
+       },
+       {
+        "id": 14,
+        "frames_recorded": 910,
+        "frames_saved": 364,
+        "pss_percent": 62,
+        "frames_stacked_setting": 226,
+        "exposure_us": 700,
+        "gain": 235
+       },
+       {
+        "id": 15,
+        "frames_recorded": 904,
+        "frames_saved": 362,
+        "pss_percent": 62,
+        "frames_stacked_setting": 224,
+        "exposure_us": 700,
+        "gain": 235
+       },
+       {
+        "id": 16,
+        "frames_recorded": 909,
+        "frames_saved": 364,
+        "pss_percent": 62,
+        "frames_stacked_setting": 226,
+        "exposure_us": 700,
+        "gain": 235
+       },
+       {
+        "id": 17,
+        "frames_recorded": 910,
+        "frames_saved": 364,
+        "pss_percent": 62,
+        "frames_stacked_setting": 226,
+        "exposure_us": 700,
+        "gain": 235
+       }
+      ],
+      "aperture_mm": 203
+     },
+     "geo": null,
+     "report": "images/journal/reports/mosaic_2026-12-22T02-53_8c0083a8.pdf"
+    }
+   ],
+   "observations": [],
+   "lunation": {
+    "ln": 333,
+    "new_moon_utc": "2026-12-09T00:52Z",
+    "next_new_moon_utc": "2027-01-07T20:24Z",
+    "age_days": 13.1
+   }
+  },
+  {
+   "id": 29,
+   "key": "moon-mosaic:2026-12-21_18-37-43",
+   "start_utc": "2026-12-22T02:37:00Z",
+   "start_local": "2026-12-21T18:37:00-08:00",
+   "end_local": "2026-12-21T18:45:00-08:00",
+   "site": "Pleasanton, CA",
+   "approx_location": "38°N 122°W",
+   "instrument": "Evolution 8 EdgeHD + ASI482MC, Moon Mosaic",
+   "sky": null,
+   "seeing": null,
+   "transparency": null,
+   "notes": "Patchy clouds about, but none in front of the Moon; otherwise clear. A glow band around the Moon about one Moon diameter wide. Less turbulence than the past few nights. Laptop at the back of the house.",
+   "moon": {
+    "altitude_deg": 44.6,
+    "azimuth_deg": 90.3,
+    "lit_percent": 94,
+    "phase": "waxing gibbous",
+    "age_days": 12.7,
+    "diameter_deg": 0.5576
+   },
+   "assets": [
+    {
+     "key": "94b41fea44af80ec",
+     "image": "images/journal/mosaic_2026-12-22T02-37_94b41fea.jpg",
+     "thumb": "images/journal/thumbs/mosaic_2026-12-22T02-37_94b41fea.jpg",
+     "kind": "mosaic",
+     "full": "images/journal/full/mosaic_2026-12-22T02-37_94b41fea.jpg",
+     "full_bytes": 1797626,
+     "capture_utc": "2026-12-22T02:37:00Z",
+     "capture_local": "2026-12-21T18:37:00-08:00",
+     "camera": "ZWO ASI482MC",
+     "telescope": "Celestron NexStar Evolution 8 EdgeHD",
+     "exposure_s": 0.001,
+     "gain": 195.0,
+     "iso": null,
+     "frames_captured": 365,
+     "frames_stacked": null,
+     "width": 3444,
+     "height": 3412,
+     "capture": {
+      "camera": "ZWO ASI482MC",
+      "telescope": "Celestron NexStar Evolution 8 EdgeHD",
+      "aperture_mm": 203,
+      "focal_length_mm": 2032,
+      "exposure_ms": [
+       1,
+       1
+      ],
+      "gain": [
+       195,
+       195
+      ],
+      "frames_recorded": [
+       884,
+       913
+      ],
+      "frames_saved": [
+       354,
+       366
+      ],
+      "stitcher": "the Rust stitcher"
+     },
+     "processing": {
+      "stacker": null,
+      "tiles_stacked": null,
+      "frames_captured_is": "per tile",
+      "stitch": "the Rust stitcher",
+      "orientation": "unmirrored and turned to altitude up (swapped, 1.7° of turn left)",
+      "quick_stacked_tiles": [],
+      "stack_rule": "PSS Surface mode, best 25% of each tile's recorded frames (setting from moon_process.py; PSS does not report the count it stacked)",
+      "frames_recorded_per_tile": "884-913",
+      "frames_stacked_per_tile_setting": "219-227",
+      "tiles": [
+       {
+        "id": 0,
+        "frames_recorded": 884,
+        "frames_saved": 354,
+        "pss_percent": 62,
+        "frames_stacked_setting": 219,
+        "exposure_us": 1000,
+        "gain": 195
+       },
+       {
+        "id": 1,
+        "frames_recorded": 910,
+        "frames_saved": 364,
+        "pss_percent": 62,
+        "frames_stacked_setting": 226,
+        "exposure_us": 1000,
+        "gain": 195
+       },
+       {
+        "id": 2,
+        "frames_recorded": 910,
+        "frames_saved": 364,
+        "pss_percent": 62,
+        "frames_stacked_setting": 226,
+        "exposure_us": 1000,
+        "gain": 195
+       },
+       {
+        "id": 3,
+        "frames_recorded": 912,
+        "frames_saved": 365,
+        "pss_percent": 62,
+        "frames_stacked_setting": 226,
+        "exposure_us": 1000,
+        "gain": 195
+       },
+       {
+        "id": 4,
+        "frames_recorded": 912,
+        "frames_saved": 365,
+        "pss_percent": 62,
+        "frames_stacked_setting": 226,
+        "exposure_us": 1000,
+        "gain": 195
+       },
+       {
+        "id": 5,
+        "frames_recorded": 909,
+        "frames_saved": 364,
+        "pss_percent": 62,
+        "frames_stacked_setting": 226,
+        "exposure_us": 1000,
+        "gain": 195
+       },
+       {
+        "id": 6,
+        "frames_recorded": 908,
+        "frames_saved": 364,
+        "pss_percent": 62,
+        "frames_stacked_setting": 226,
+        "exposure_us": 1000,
+        "gain": 195
+       },
+       {
+        "id": 7,
+        "frames_recorded": 913,
+        "frames_saved": 366,
+        "pss_percent": 62,
+        "frames_stacked_setting": 227,
+        "exposure_us": 1000,
+        "gain": 195
+       },
+       {
+        "id": 8,
+        "frames_recorded": 910,
+        "frames_saved": 364,
+        "pss_percent": 62,
+        "frames_stacked_setting": 226,
+        "exposure_us": 1000,
+        "gain": 195
+       },
+       {
+        "id": 9,
+        "frames_recorded": 913,
+        "frames_saved": 366,
+        "pss_percent": 62,
+        "frames_stacked_setting": 227,
+        "exposure_us": 1000,
+        "gain": 195
+       },
+       {
+        "id": 10,
+        "frames_recorded": 910,
+        "frames_saved": 364,
+        "pss_percent": 62,
+        "frames_stacked_setting": 226,
+        "exposure_us": 1000,
+        "gain": 195
+       },
+       {
+        "id": 11,
+        "frames_recorded": 908,
+        "frames_saved": 364,
+        "pss_percent": 62,
+        "frames_stacked_setting": 226,
+        "exposure_us": 1000,
+        "gain": 195
+       },
+       {
+        "id": 12,
+        "frames_recorded": 912,
+        "frames_saved": 365,
+        "pss_percent": 62,
+        "frames_stacked_setting": 226,
+        "exposure_us": 1000,
+        "gain": 195
+       },
+       {
+        "id": 13,
+        "frames_recorded": 913,
+        "frames_saved": 366,
+        "pss_percent": 62,
+        "frames_stacked_setting": 227,
+        "exposure_us": 1000,
+        "gain": 195
+       },
+       {
+        "id": 14,
+        "frames_recorded": 911,
+        "frames_saved": 365,
+        "pss_percent": 62,
+        "frames_stacked_setting": 226,
+        "exposure_us": 1000,
+        "gain": 195
+       },
+       {
+        "id": 15,
+        "frames_recorded": 910,
+        "frames_saved": 364,
+        "pss_percent": 62,
+        "frames_stacked_setting": 226,
+        "exposure_us": 1000,
+        "gain": 195
+       },
+       {
+        "id": 16,
+        "frames_recorded": 907,
+        "frames_saved": 363,
+        "pss_percent": 62,
+        "frames_stacked_setting": 225,
+        "exposure_us": 1000,
+        "gain": 195
+       },
+       {
+        "id": 17,
+        "frames_recorded": 912,
+        "frames_saved": 365,
+        "pss_percent": 62,
+        "frames_stacked_setting": 226,
+        "exposure_us": 1000,
+        "gain": 195
+       },
+       {
+        "id": 18,
+        "frames_recorded": 912,
+        "frames_saved": 365,
+        "pss_percent": 62,
+        "frames_stacked_setting": 226,
+        "exposure_us": 1000,
+        "gain": 195
+       },
+       {
+        "id": 19,
+        "frames_recorded": 911,
+        "frames_saved": 365,
+        "pss_percent": 62,
+        "frames_stacked_setting": 226,
+        "exposure_us": 1000,
+        "gain": 195
+       },
+       {
+        "id": 20,
+        "frames_recorded": 912,
+        "frames_saved": 365,
+        "pss_percent": 62,
+        "frames_stacked_setting": 226,
+        "exposure_us": 1000,
+        "gain": 195
+       },
+       {
+        "id": 21,
+        "frames_recorded": 910,
+        "frames_saved": 364,
+        "pss_percent": 62,
+        "frames_stacked_setting": 226,
+        "exposure_us": 1000,
+        "gain": 195
+       },
+       {
+        "id": 22,
+        "frames_recorded": 910,
+        "frames_saved": 364,
+        "pss_percent": 62,
+        "frames_stacked_setting": 226,
+        "exposure_us": 1000,
+        "gain": 195
+       },
+       {
+        "id": 23,
+        "frames_recorded": 912,
+        "frames_saved": 365,
+        "pss_percent": 62,
+        "frames_stacked_setting": 226,
+        "exposure_us": 1000,
+        "gain": 195
+       }
+      ],
+      "aperture_mm": 203
+     },
+     "geo": null,
+     "report": "images/journal/reports/mosaic_2026-12-22T02-37_94b41fea.pdf"
+    }
+   ],
+   "observations": [],
+   "lunation": {
+    "ln": 333,
+    "new_moon_utc": "2026-12-09T00:52Z",
+    "next_new_moon_utc": "2027-01-07T20:24Z",
+    "age_days": 13.1
+   }
+  },
+  {
    "id": 28,
    "key": "moon-mosaic:2026-12-19_23-00",
    "start_utc": "2026-12-20T07:00:00Z",

@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "next": 14,
+ "next": 31,
  "markers": [
   {
    "id": "m1",
@@ -79,6 +79,110 @@
    "confirmed": true,
    "at": "2026-12-17T23:52:07.012Z",
    "by": "Rick"
+  },
+  {
+   "id": "m14",
+   "asset": "7bed784180e72d28",
+   "session": "moon-mosaic:2026-11-25_20-41",
+   "x": 0.72369,
+   "y": 0.72815,
+   "feature": "Tycho",
+   "label": null,
+   "note": "circle 111.9 km across at 43.34°S 11.58°W",
+   "confirmed": true,
+   "at": "2026-12-20T21:55:46.731Z",
+   "by": "Rick"
+  },
+  {
+   "id": "m15",
+   "asset": "7bed784180e72d28",
+   "session": "moon-mosaic:2026-11-25_20-41",
+   "x": 0.30608,
+   "y": 0.57306,
+   "feature": "Copernicus",
+   "label": null,
+   "note": "circle 91.2 km across at 9.65°N 20.00°W",
+   "confirmed": true,
+   "at": "2026-12-20T21:55:49.092Z",
+   "by": "Rick"
+  },
+  {
+   "id": "m16",
+   "asset": "7bed784180e72d28",
+   "session": "moon-mosaic:2026-11-25_20-41",
+   "x": 0.24979,
+   "y": 0.69705,
+   "feature": "Kepler",
+   "label": null,
+   "note": "circle 34.8 km across at 8.09°N 38.03°W",
+   "confirmed": true,
+   "at": "2026-12-20T21:55:51.457Z",
+   "by": "Rick"
+  },
+  {
+   "id": "m17",
+   "asset": "7bed784180e72d28",
+   "session": "moon-mosaic:2026-11-25_20-41",
+   "x": 0.13042,
+   "y": 0.65718,
+   "feature": "Aristarchus",
+   "label": null,
+   "note": "circle 53.5 km across at 23.61°N 47.74°W",
+   "confirmed": true,
+   "at": "2026-12-20T21:55:53.384Z",
+   "by": "Rick"
+  },
+  {
+   "id": "m20",
+   "asset": "18dbb423582b99a1",
+   "session": "moon-mosaic:2026-12-17_17-09",
+   "x": 0.18625,
+   "y": 0.56512,
+   "feature": "Davy",
+   "label": null,
+   "note": "circle 31.2 km across at 11.81°S 7.96°W",
+   "confirmed": false,
+   "at": "2026-12-20T23:36:22.346Z",
+   "by": "Rick"
+  },
+  {
+   "id": "m21",
+   "asset": "d11969737f533a49",
+   "session": "dwarf:2026-12-14T03:06:58Z",
+   "x": 0.65421,
+   "y": 0.54624,
+   "feature": "Atlas",
+   "label": null,
+   "note": "circle 101.7 km across at 46.52°N 44.38°E",
+   "confirmed": true,
+   "at": "2026-12-20T23:45:03.477Z",
+   "by": "Rick"
+  },
+  {
+   "id": "m22",
+   "asset": "0cbf8c695a9a7f4d",
+   "session": "moon-mosaic:2026-12-19_23-00",
+   "x": 0.92606,
+   "y": 0.3465,
+   "feature": "Mare Frigoris",
+   "label": null,
+   "note": "circle 192.7 km across at 53.46°N 11.88°E",
+   "confirmed": true,
+   "at": "2026-12-20T23:44:11.707Z",
+   "by": "Rick"
+  },
+  {
+   "id": "m23",
+   "asset": "0cbf8c695a9a7f4d",
+   "session": "moon-mosaic:2026-12-19_23-00",
+   "x": 0.88452,
+   "y": 0.23019,
+   "feature": "Plato",
+   "label": null,
+   "note": "circle 100.8 km across at 51.47°N 9.19°W",
+   "confirmed": true,
+   "at": "2026-12-20T23:44:15.143Z",
+   "by": "Rick"
   }
  ],
  "observations": [
@@ -105,6 +209,86 @@
    "notes": null,
    "at": "2026-12-17T02:29:05Z",
    "by": "Rick (local review page)"
+  },
+  {
+   "id": "o18",
+   "session": "moon-mosaic:2026-11-25_20-41",
+   "asset": "7bed784180e72d28",
+   "modality": "imaging",
+   "method": null,
+   "time_utc": "2026-11-26T04:41:00Z",
+   "features": [
+    "Aristarchus",
+    "Copernicus",
+    "Kepler",
+    "Tycho"
+   ],
+   "at": "2026-12-20T21:54:58.100Z",
+   "by": "Rick",
+   "description": null,
+   "epoch_estimate": null,
+   "epoch_actual": null,
+   "epoch_reasoning": null,
+   "site_rationale": null,
+   "notes": null
+  },
+  {
+   "id": "o24",
+   "session": "moon-mosaic:2026-12-19_23-00",
+   "asset": "0cbf8c695a9a7f4d",
+   "modality": "imaging",
+   "method": null,
+   "time_utc": "2026-12-20T07:00:00Z",
+   "features": [
+    "Mare Frigoris",
+    "Plato"
+   ],
+   "at": "2026-12-20T23:44:23.187Z",
+   "by": "Rick",
+   "description": null,
+   "epoch_estimate": null,
+   "epoch_actual": null,
+   "epoch_reasoning": null,
+   "site_rationale": null,
+   "notes": null
+  },
+  {
+   "id": "o25",
+   "session": "dwarf:2026-12-14T03:06:58Z",
+   "asset": "d11969737f533a49",
+   "modality": "imaging",
+   "method": null,
+   "time_utc": "2026-12-14T03:06:58Z",
+   "features": [
+    "Atlas"
+   ],
+   "at": "2026-12-20T23:57:52.314Z",
+   "by": "Rick",
+   "description": null,
+   "epoch_estimate": null,
+   "epoch_actual": null,
+   "epoch_reasoning": null,
+   "site_rationale": null,
+   "notes": null
+  },
+  {
+   "id": "o26",
+   "session": "moon-mosaic:2026-12-17_17-09",
+   "asset": "18dbb423582b99a1",
+   "modality": "imaging",
+   "method": null,
+   "time_utc": "2026-12-18T01:09:00Z",
+   "features": [
+    "Davy"
+   ],
+   "at": "2026-12-20T23:45:44.065Z",
+   "by": "Rick",
+   "description": null,
+   "epoch_estimate": null,
+   "epoch_actual": null,
+   "epoch_reasoning": null,
+   "site_rationale": null,
+   "notes": null
   }
  ],
  "evidence": [
@@ -114,11 +298,11 @@
    "path": "lunar.imaging",
    "observation": "o7",
    "asset": "2aa296732ad33c47",
-   "state": "captured",
+   "state": "verified",
    "note": null,
-   "reviewed": null,
+   "reviewed": "2026-12-20T22:26:30.391Z",
    "at": "2026-12-17T02:30:03Z",
-   "by": "Rick (local review page)"
+   "by": "Rick"
   },
   {
    "id": "e9",
@@ -126,11 +310,11 @@
    "path": "lunar.imaging",
    "observation": "o7",
    "asset": "2aa296732ad33c47",
-   "state": "captured",
+   "state": "verified",
    "note": null,
-   "reviewed": null,
+   "reviewed": "2026-12-20T22:54:52.415Z",
    "at": "2026-12-17T02:30:12Z",
-   "by": "Rick (local review page)"
+   "by": "Rick"
   },
   {
    "id": "e10",
@@ -138,11 +322,11 @@
    "path": "lunar.imaging",
    "observation": "o7",
    "asset": "2aa296732ad33c47",
-   "state": "captured",
+   "state": "verified",
    "note": null,
-   "reviewed": null,
+   "reviewed": "2026-12-20T22:54:54.702Z",
    "at": "2026-12-17T02:30:25Z",
-   "by": "Rick (local review page)"
+   "by": "Rick"
   },
   {
    "id": "e11",
@@ -150,11 +334,59 @@
    "path": "lunar.imaging",
    "observation": "o7",
    "asset": "2aa296732ad33c47",
-   "state": "captured",
+   "state": "verified",
    "note": null,
-   "reviewed": null,
+   "reviewed": "2026-12-20T22:54:57.651Z",
    "at": "2026-12-17T02:30:29Z",
-   "by": "Rick (local review page)"
+   "by": "Rick"
+  },
+  {
+   "id": "e19",
+   "requirement": "lunar.bn.rays",
+   "path": "lunar.imaging",
+   "observation": "o18",
+   "asset": "7bed784180e72d28",
+   "state": "verified",
+   "note": null,
+   "reviewed": "2026-12-20T22:25:47.582Z",
+   "at": "2026-12-20T21:55:38.859Z",
+   "by": "Rick"
+  },
+  {
+   "id": "e28",
+   "requirement": "lunar.ne.mare-frigoris",
+   "path": "lunar.imaging",
+   "observation": "o24",
+   "asset": "0cbf8c695a9a7f4d",
+   "state": "verified",
+   "note": null,
+   "reviewed": "2026-12-20T23:55:56.795Z",
+   "at": "2026-12-20T23:47:02.698Z",
+   "by": "Rick"
+  },
+  {
+   "id": "e29",
+   "requirement": "lunar.bn.plato",
+   "path": "lunar.imaging",
+   "observation": "o24",
+   "asset": "0cbf8c695a9a7f4d",
+   "state": "verified",
+   "note": null,
+   "reviewed": "2026-12-20T23:55:53.974Z",
+   "at": "2026-12-20T23:55:17.849Z",
+   "by": "Rick"
+  },
+  {
+   "id": "e30",
+   "requirement": "lunar.bn.atlas",
+   "path": "lunar.imaging",
+   "observation": "o25",
+   "asset": "d11969737f533a49",
+   "state": "verified",
+   "note": null,
+   "reviewed": "2026-12-21T00:01:19.181Z",
+   "at": "2026-12-20T23:57:14.148Z",
+   "by": "Rick"
   }
  ],
  "sessions": {
@@ -189,5 +421,5 @@
    "at": "2026-12-17T02:43:15Z"
   }
  },
- "updated": "2026-12-17T23:52:07.012Z"
+ "updated": "2026-12-21T00:01:19.181Z"
 }
