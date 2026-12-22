@@ -25,11 +25,11 @@
    "assets": [
     {
      "key": "8c0083a849839e10",
-     "image": "images/journal/mosaic_2026-12-22T02-53_8c0083a8.jpg",
-     "thumb": "images/journal/thumbs/mosaic_2026-12-22T02-53_8c0083a8.jpg",
+     "image": "images/journal/mosaic_2026-12-22T02-53_7600ac7f.jpg",
+     "thumb": "images/journal/thumbs/mosaic_2026-12-22T02-53_7600ac7f.jpg",
      "kind": "mosaic",
-     "full": "images/journal/full/mosaic_2026-12-22T02-53_8c0083a8.jpg",
-     "full_bytes": 2054780,
+     "full": "images/journal/full/mosaic_2026-12-22T02-53_7600ac7f.jpg",
+     "full_bytes": 2069037,
      "capture_utc": "2026-12-22T02:53:00Z",
      "capture_local": "2026-12-21T18:53:00-08:00",
      "camera": "ZWO ASI482MC",
@@ -39,8 +39,8 @@
      "iso": null,
      "frames_captured": 364,
      "frames_stacked": null,
-     "width": 3442,
-     "height": 3420,
+     "width": 3668,
+     "height": 3646,
      "capture": {
       "camera": "ZWO ASI482MC",
       "telescope": "Celestron NexStar Evolution 8 EdgeHD",
@@ -240,8 +240,37 @@
       ],
       "aperture_mm": 203
      },
-     "geo": null,
-     "report": "images/journal/reports/mosaic_2026-12-22T02-53_8c0083a8.pdf"
+     "geo": {
+      "cx": 1797.2,
+      "cy": 1877.0,
+      "r": 1722.7,
+      "north_deg": 49.04,
+      "sub_earth_lat": -6.0828,
+      "sub_earth_lon": -3.8892,
+      "mirrored": false,
+      "format": 1,
+      "width": 3668,
+      "height": 3646,
+      "sub_solar_lat": -1.235,
+      "sub_solar_lon": 22.986,
+      "utc": "2026-12-22T02:56:46Z",
+      "method": "craters",
+      "placed": {
+       "by": "craters",
+       "craters": 150,
+       "left_px": 0.97,
+       "error": {
+        "centre_px": 0.14,
+        "size_percent": 0.008,
+        "turn_deg": 0.005
+       }
+      },
+      "distance_radii": 205.338,
+      "zenith_up_north_deg": 49.03,
+      "observer_lat": 37.693,
+      "observer_lon": -121.9183
+     },
+     "report": "images/journal/reports/mosaic_2026-12-22T02-53_7600ac7f.pdf"
     }
    ],
    "observations": [],
@@ -276,11 +305,11 @@
    "assets": [
     {
      "key": "94b41fea44af80ec",
-     "image": "images/journal/mosaic_2026-12-22T02-37_94b41fea.jpg",
-     "thumb": "images/journal/thumbs/mosaic_2026-12-22T02-37_94b41fea.jpg",
+     "image": "images/journal/mosaic_2026-12-22T02-37_5040d27e.jpg",
+     "thumb": "images/journal/thumbs/mosaic_2026-12-22T02-37_5040d27e.jpg",
      "kind": "mosaic",
-     "full": "images/journal/full/mosaic_2026-12-22T02-37_94b41fea.jpg",
-     "full_bytes": 1797626,
+     "full": "images/journal/full/mosaic_2026-12-22T02-37_5040d27e.jpg",
+     "full_bytes": 1810396,
      "capture_utc": "2026-12-22T02:37:00Z",
      "capture_local": "2026-12-21T18:37:00-08:00",
      "camera": "ZWO ASI482MC",
@@ -290,8 +319,8 @@
      "iso": null,
      "frames_captured": 365,
      "frames_stacked": null,
-     "width": 3444,
-     "height": 3412,
+     "width": 3665,
+     "height": 3634,
      "capture": {
       "camera": "ZWO ASI482MC",
       "telescope": "Celestron NexStar Evolution 8 EdgeHD",
@@ -545,8 +574,37 @@
       ],
       "aperture_mm": 203
      },
-     "geo": null,
-     "report": "images/journal/reports/mosaic_2026-12-22T02-37_94b41fea.pdf"
+     "geo": {
+      "cx": 1795.5,
+      "cy": 1874.4,
+      "r": 1722.1,
+      "north_deg": 49.13,
+      "sub_earth_lat": -6.0626,
+      "sub_earth_lon": -3.8792,
+      "mirrored": false,
+      "format": 1,
+      "width": 3665,
+      "height": 3634,
+      "sub_solar_lat": -1.236,
+      "sub_solar_lon": 23.112,
+      "utc": "2026-12-22T02:41:53Z",
+      "method": "craters",
+      "placed": {
+       "by": "craters",
+       "craters": 142,
+       "left_px": 0.94,
+       "error": {
+        "centre_px": 0.14,
+        "size_percent": 0.009,
+        "turn_deg": 0.005
+       }
+      },
+      "distance_radii": 205.487,
+      "zenith_up_north_deg": 49.12,
+      "observer_lat": 37.693,
+      "observer_lon": -121.9183
+     },
+     "report": "images/journal/reports/mosaic_2026-12-22T02-37_5040d27e.pdf"
     }
    ],
    "observations": [],
