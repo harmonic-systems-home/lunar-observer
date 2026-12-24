@@ -6251,6 +6251,36 @@
     "next_new_moon_utc": "2026-12-09T00:52Z",
     "age_days": 16.9
    }
+  },
+  {
+   "id": 9,
+   "key": "moon-mosaic:2026-11-23_19-03",
+   "start_utc": "2026-11-24T03:04:00Z",
+   "start_local": "2026-11-23T19:04:00-08:00",
+   "end_local": "2026-11-23T19:16:00-08:00",
+   "site": "Pleasanton, CA",
+   "approx_location": "38°N 122°W",
+   "instrument": "Evolution 8 EdgeHD + ASI482MC, Moon Mosaic",
+   "sky": null,
+   "seeing": null,
+   "transparency": null,
+   "notes": "Scope in the back yard (operator, 19:09: 'It's outside our back yard'). Low clouds scooting by all evening; some obscured the Moon during the last part of the second run (operator, 20:06). Moon 99% lit, about 32 deg up in the east at 18:55. Seeing, wind and temperature not recorded.",
+   "moon": {
+    "altitude_deg": 33.6,
+    "azimuth_deg": 84.8,
+    "lit_percent": 99,
+    "phase": "full",
+    "age_days": 14.2,
+    "diameter_deg": 0.5553
+   },
+   "assets": [],
+   "observations": [],
+   "lunation": {
+    "ln": 332,
+    "new_moon_utc": "2026-11-09T07:02Z",
+    "next_new_moon_utc": "2026-12-09T00:52Z",
+    "age_days": 14.8
+   }
   }
  ],
  "composites": [
